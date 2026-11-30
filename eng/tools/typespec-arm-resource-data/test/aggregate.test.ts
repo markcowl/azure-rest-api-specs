@@ -180,7 +180,7 @@ describe("Markdown aggregation", () => {
     );
   });
 
-  it("renders operations under each resource without repeating HTTP paths", () => {
+  it("renders each resource path once and nests linked operations without operation paths", () => {
     const markdown = createProjectReadme(result());
     expect(markdown).toContain("### NRNC-ABC123");
     expect(markdown).toContain(
@@ -188,7 +188,11 @@ describe("Markdown aggregation", () => {
     );
     expect(markdown).toContain("[`get`](https://github.com/");
     expect(markdown).toContain("— `GET` (read)");
-    expect(markdown).not.toContain("/widgets/{one}");
+    expect(markdown).toContain("  - Scope: custom scope");
+    expect(markdown).toContain("  - Resource instance path: `/widgets/{one}`");
+    expect(markdown.match(/\/widgets\/\{one\}/g)).toHaveLength(1);
+    expect(markdown).not.toContain("GET /widgets/{one}");
+    expect(markdown).toContain("  - Operations:\n    - [`get`]");
     expect(markdown.indexOf("Microsoft.Example/widgets")).toBeLessThan(
       markdown.indexOf("[`get`](https://github.com/"),
     );

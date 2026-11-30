@@ -96,12 +96,15 @@ function findingDetails(finding: TargetRuleDiagnostic): string {
           `- ${markdownLink(
             `\`${resource.resourceType || "untyped resource"}\``,
             resource.authoredSource,
-          )} — ${resourceScope(resource.resourceInstancePath)}`,
+          )}`,
+          `  - Scope: ${resourceScope(resource.resourceInstancePath)}`,
+          `  - Resource instance path: \`${resource.resourceInstancePath}\``,
+          "  - Operations:",
           ...(uniqueOperations(resource).length === 0
-            ? ["  - No associated operations were resolved."]
+            ? ["    - No associated operations were resolved."]
             : uniqueOperations(resource).map(
                 (operation) =>
-                  `  - ${markdownLink(
+                  `    - ${markdownLink(
                     `\`${operation.operationName}\``,
                     operation.operationDefinition,
                   )} — \`${operation.operationVerb.toUpperCase()}\` (${operation.operationKind})`,
