@@ -23,12 +23,18 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.Support/supportTickets/chatTranscripts`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L15) — tenant or provider scope
-  - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L106) — `GET` (read)
-  - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L111) — `GET` (list)
-- [`Microsoft.Support/supportTickets/chatTranscripts`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L15) — subscription scope
-  - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L70) — `GET` (read)
-  - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L75) — `GET` (list)
+- [`Microsoft.Support/supportTickets/chatTranscripts`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L15)
+  - Scope: tenant or provider scope
+  - Resource instance path: `/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}`
+  - Operations:
+    - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L106) — `GET` (read)
+    - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L111) — `GET` (list)
+- [`Microsoft.Support/supportTickets/chatTranscripts`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L15)
+  - Scope: subscription scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}`
+  - Operations:
+    - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L70) — `GET` (read)
+    - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L75) — `GET` (list)
 
 ### NRNC-B7E92876F475
 
@@ -46,14 +52,20 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.Support/supportTickets/communications`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L15) — tenant or provider scope
-  - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L141) — `PUT` (createOrUpdate)
-  - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L136) — `GET` (read)
-  - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L155) — `GET` (list)
-- [`Microsoft.Support/supportTickets/communications`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L15) — subscription scope
-  - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L77) — `PUT` (createOrUpdate)
-  - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L72) — `GET` (read)
-  - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L91) — `GET` (list)
+- [`Microsoft.Support/supportTickets/communications`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L15)
+  - Scope: tenant or provider scope
+  - Resource instance path: `/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}`
+  - Operations:
+    - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L141) — `PUT` (createOrUpdate)
+    - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L136) — `GET` (read)
+    - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L155) — `GET` (list)
+- [`Microsoft.Support/supportTickets/communications`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L15)
+  - Scope: subscription scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}`
+  - Operations:
+    - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L77) — `PUT` (createOrUpdate)
+    - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L72) — `GET` (read)
+    - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L91) — `GET` (list)
 
 ### NRNC-4BB1800F4C2B
 
@@ -71,16 +83,22 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.Support/fileWorkspaces/files`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L13) — tenant or provider scope
-  - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L120) — `PUT` (createOrUpdate)
-  - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L115) — `GET` (read)
-  - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L129) — `GET` (list)
-  - [`upload`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L134) — `POST` (action)
-- [`Microsoft.Support/fileWorkspaces/files`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L13) — subscription scope
-  - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L72) — `PUT` (createOrUpdate)
-  - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L67) — `GET` (read)
-  - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L81) — `GET` (list)
-  - [`upload`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L86) — `POST` (action)
+- [`Microsoft.Support/fileWorkspaces/files`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L13)
+  - Scope: tenant or provider scope
+  - Resource instance path: `/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}`
+  - Operations:
+    - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L120) — `PUT` (createOrUpdate)
+    - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L115) — `GET` (read)
+    - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L129) — `GET` (list)
+    - [`upload`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L134) — `POST` (action)
+- [`Microsoft.Support/fileWorkspaces/files`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L13)
+  - Scope: subscription scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}`
+  - Operations:
+    - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L72) — `PUT` (createOrUpdate)
+    - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L67) — `GET` (read)
+    - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L81) — `GET` (list)
+    - [`upload`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L86) — `POST` (action)
 
 ### NRNC-B4144C266C51
 
@@ -98,12 +116,18 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.Support/fileWorkspaces`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L13) — tenant or provider scope
-  - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L83) — `PUT` (createOrUpdate)
-  - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L78) — `GET` (read)
-- [`Microsoft.Support/fileWorkspaces`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L13) — subscription scope
-  - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L50) — `PUT` (createOrUpdate)
-  - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L44) — `GET` (read)
+- [`Microsoft.Support/fileWorkspaces`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L13)
+  - Scope: tenant or provider scope
+  - Resource instance path: `/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}`
+  - Operations:
+    - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L83) — `PUT` (createOrUpdate)
+    - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L78) — `GET` (read)
+- [`Microsoft.Support/fileWorkspaces`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L13)
+  - Scope: subscription scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}`
+  - Operations:
+    - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L50) — `PUT` (createOrUpdate)
+    - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L44) — `GET` (read)
 
 ### NRNC-F07F90E864A3
 
@@ -121,15 +145,21 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.Support/supportTickets`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L15) — tenant or provider scope
-  - [`checkNameAvailability`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L203) — `POST` (action)
-  - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L159) — `PUT` (createOrUpdate)
-  - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L154) — `GET` (read)
-  - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L182) — `GET` (list)
-  - [`update`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L173) — `PATCH` (update)
-- [`Microsoft.Support/supportTickets`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L15) — subscription scope
-  - [`checkNameAvailability`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L114) — `POST` (action)
-  - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L70) — `PUT` (createOrUpdate)
-  - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L65) — `GET` (read)
-  - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L93) — `GET` (list)
-  - [`update`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L84) — `PATCH` (update)
+- [`Microsoft.Support/supportTickets`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L15)
+  - Scope: tenant or provider scope
+  - Resource instance path: `/providers/Microsoft.Support/supportTickets/{supportTicketName}`
+  - Operations:
+    - [`checkNameAvailability`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L203) — `POST` (action)
+    - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L159) — `PUT` (createOrUpdate)
+    - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L154) — `GET` (read)
+    - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L182) — `GET` (list)
+    - [`update`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L173) — `PATCH` (update)
+- [`Microsoft.Support/supportTickets`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L15)
+  - Scope: subscription scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}`
+  - Operations:
+    - [`checkNameAvailability`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L114) — `POST` (action)
+    - [`create`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L70) — `PUT` (createOrUpdate)
+    - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L65) — `GET` (read)
+    - [`list`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L93) — `GET` (list)
+    - [`update`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L84) — `PATCH` (update)

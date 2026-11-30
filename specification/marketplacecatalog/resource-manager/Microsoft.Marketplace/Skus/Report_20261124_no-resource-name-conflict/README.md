@@ -22,9 +22,15 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.Marketplace/skus`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L27) — billing profile scope
-  - [`getByBillingProfile`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L145) — `GET` (read)
-  - [`listByBillingProfile`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L76) — `GET` (list)
-- [`Microsoft.Marketplace/skus`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L27) — billing account scope
-  - [`getByBillingAccount`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L116) — `GET` (read)
-  - [`listByBillingAccount`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L36) — `GET` (list)
+- [`Microsoft.Marketplace/skus`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L27)
+  - Scope: billing profile scope
+  - Resource instance path: `/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/skus/{skuId}`
+  - Operations:
+    - [`getByBillingProfile`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L145) — `GET` (read)
+    - [`listByBillingProfile`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L76) — `GET` (list)
+- [`Microsoft.Marketplace/skus`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L27)
+  - Scope: billing account scope
+  - Resource instance path: `/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/skus/{skuId}`
+  - Operations:
+    - [`getByBillingAccount`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L116) — `GET` (read)
+    - [`listByBillingAccount`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L36) — `GET` (list)

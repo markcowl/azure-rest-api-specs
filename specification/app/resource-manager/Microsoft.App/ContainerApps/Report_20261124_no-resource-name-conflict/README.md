@@ -23,11 +23,17 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.App/containerApps/labelHistories`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L33) — resource group scope
-  - [`deleteLabelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L144) — `DELETE` (delete)
-  - [`getLabelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L138) — `GET` (read)
-  - [`listLabelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L150) — `GET` (list)
-- [`Microsoft.App/containerApps/labelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L15) — resource group scope
-  - [`deleteLabelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L112) — `DELETE` (delete)
-  - [`getLabelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L106) — `GET` (read)
-  - [`listLabelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L118) — `GET` (list)
+- [`Microsoft.App/containerApps/labelHistories`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L33)
+  - Scope: resource group scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistories/{labelName}`
+  - Operations:
+    - [`deleteLabelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L144) — `DELETE` (delete)
+    - [`getLabelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L138) — `GET` (read)
+    - [`listLabelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L150) — `GET` (list)
+- [`Microsoft.App/containerApps/labelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L15)
+  - Scope: resource group scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistory/{labelName}`
+  - Operations:
+    - [`deleteLabelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L112) — `DELETE` (delete)
+    - [`getLabelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L106) — `GET` (read)
+    - [`listLabelHistory`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L118) — `GET` (list)

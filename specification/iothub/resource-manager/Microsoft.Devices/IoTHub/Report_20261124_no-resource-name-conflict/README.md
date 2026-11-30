@@ -23,23 +23,29 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.Devices/IotHubs/jobs`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L13) — resource group scope
-  - [`getJob`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L177) — `GET` (read)
-- [`Microsoft.Devices/IotHubs`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L13) — resource group scope
-  - [`createOrUpdate`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L69) — `PUT` (createOrUpdate)
-  - [`delete`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L108) — `DELETE` (delete)
-  - [`exportDevices`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L288) — `POST` (action)
-  - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L62) — `GET` (read)
-  - [`getEndpointHealth`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L212) — `GET` (action)
-  - [`getKeysForKeyName`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L267) — `POST` (action)
-  - [`getQuotaMetrics`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L197) — `GET` (action)
-  - [`getValidSkus`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L147) — `GET` (action)
-  - [`importDevices`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L300) — `POST` (action)
-  - [`listByResourceGroup`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L127) — `GET` (list)
-  - [`listBySubscription`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L137) — `GET` (list)
-  - [`listJobs`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L162) — `GET` (action)
-  - [`listKeys`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L253) — `POST` (action)
-  - [`manualFailover`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L312) — `POST` (action)
-  - [`testAllRoutes`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L227) — `POST` (action)
-  - [`testRoute`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L240) — `POST` (action)
-  - [`update`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L91) — `PATCH` (update)
+- [`Microsoft.Devices/IotHubs/jobs`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L13)
+  - Scope: resource group scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/jobs/{jobId}`
+  - Operations:
+    - [`getJob`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L177) — `GET` (read)
+- [`Microsoft.Devices/IotHubs`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L13)
+  - Scope: resource group scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}`
+  - Operations:
+    - [`createOrUpdate`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L69) — `PUT` (createOrUpdate)
+    - [`delete`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L108) — `DELETE` (delete)
+    - [`exportDevices`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L288) — `POST` (action)
+    - [`get`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L62) — `GET` (read)
+    - [`getEndpointHealth`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L212) — `GET` (action)
+    - [`getKeysForKeyName`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L267) — `POST` (action)
+    - [`getQuotaMetrics`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L197) — `GET` (action)
+    - [`getValidSkus`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L147) — `GET` (action)
+    - [`importDevices`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L300) — `POST` (action)
+    - [`listByResourceGroup`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L127) — `GET` (list)
+    - [`listBySubscription`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L137) — `GET` (list)
+    - [`listJobs`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L162) — `GET` (action)
+    - [`listKeys`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L253) — `POST` (action)
+    - [`manualFailover`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L312) — `POST` (action)
+    - [`testAllRoutes`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L227) — `POST` (action)
+    - [`testRoute`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L240) — `POST` (action)
+    - [`update`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L91) — `PATCH` (update)

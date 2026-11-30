@@ -23,17 +23,23 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.Security/locations/alerts`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L15) — subscription scope
-  - [`getSubscriptionLevel`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L56) — `GET` (read)
-  - [`listSubscriptionLevelByRegion`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L62) — `GET` (list)
-  - [`updateSubscriptionLevelStateToActivate`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L96) — `POST` (action)
-  - [`updateSubscriptionLevelStateToDismiss`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L72) — `POST` (action)
-  - [`updateSubscriptionLevelStateToInProgress`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L108) — `POST` (action)
-  - [`updateSubscriptionLevelStateToResolve`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L84) — `POST` (action)
-- [`Microsoft.Security/locations/alerts`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L15) — resource group scope
-  - [`getResourceGroupLevel`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L144) — `GET` (read)
-  - [`listResourceGroupLevelByRegion`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L153) — `GET` (list)
-  - [`updateResourceGroupLevelStateToActivate`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L186) — `POST` (action)
-  - [`updateResourceGroupLevelStateToDismiss`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L174) — `POST` (action)
-  - [`updateResourceGroupLevelStateToInProgress`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L198) — `POST` (action)
-  - [`updateResourceGroupLevelStateToResolve`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L162) — `POST` (action)
+- [`Microsoft.Security/locations/alerts`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L15)
+  - Scope: subscription scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}`
+  - Operations:
+    - [`getSubscriptionLevel`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L56) — `GET` (read)
+    - [`listSubscriptionLevelByRegion`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L62) — `GET` (list)
+    - [`updateSubscriptionLevelStateToActivate`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L96) — `POST` (action)
+    - [`updateSubscriptionLevelStateToDismiss`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L72) — `POST` (action)
+    - [`updateSubscriptionLevelStateToInProgress`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L108) — `POST` (action)
+    - [`updateSubscriptionLevelStateToResolve`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L84) — `POST` (action)
+- [`Microsoft.Security/locations/alerts`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L15)
+  - Scope: resource group scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}`
+  - Operations:
+    - [`getResourceGroupLevel`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L144) — `GET` (read)
+    - [`listResourceGroupLevelByRegion`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L153) — `GET` (list)
+    - [`updateResourceGroupLevelStateToActivate`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L186) — `POST` (action)
+    - [`updateResourceGroupLevelStateToDismiss`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L174) — `POST` (action)
+    - [`updateResourceGroupLevelStateToInProgress`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L198) — `POST` (action)
+    - [`updateResourceGroupLevelStateToResolve`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L162) — `POST` (action)

@@ -23,9 +23,15 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.KeyVault/managedHSMs/keys/versions`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L14) — resource group scope
-  - [`getVersion`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L127) — `GET` (read)
-  - [`listVersions`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L135) — `GET` (list)
-- [`Microsoft.KeyVault/vaults/keys/versions`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Key.tsp#L14) — resource group scope
-  - [`getVersion`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Key.tsp#L127) — `GET` (read)
-  - [`listVersions`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Key.tsp#L132) — `GET` (list)
+- [`Microsoft.KeyVault/managedHSMs/keys/versions`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L14)
+  - Scope: resource group scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}/keys/{keyName}/versions/{keyVersion}`
+  - Operations:
+    - [`getVersion`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L127) — `GET` (read)
+    - [`listVersions`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L135) — `GET` (list)
+- [`Microsoft.KeyVault/vaults/keys/versions`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Key.tsp#L14)
+  - Scope: resource group scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/keys/{keyName}/versions/{keyVersion}`
+  - Operations:
+    - [`getVersion`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Key.tsp#L127) — `GET` (read)
+    - [`listVersions`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Key.tsp#L132) — `GET` (list)

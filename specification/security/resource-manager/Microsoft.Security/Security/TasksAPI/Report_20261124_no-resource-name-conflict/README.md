@@ -23,11 +23,17 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.Security/locations/tasks`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L15) — subscription scope
-  - [`getSubscriptionLevelTask`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L81) — `GET` (read)
-  - [`listByHomeRegion`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L90) — `GET` (list)
-  - [`updateSubscriptionLevelTaskState`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L107) — `POST` (action)
-- [`Microsoft.Security/locations/tasks`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L15) — resource group scope
-  - [`getResourceGroupLevelTask`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L174) — `GET` (read)
-  - [`listByResourceGroup`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L182) — `GET` (list)
-  - [`updateResourceGroupLevelTaskState`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L198) — `POST` (action)
+- [`Microsoft.Security/locations/tasks`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L15)
+  - Scope: subscription scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}`
+  - Operations:
+    - [`getSubscriptionLevelTask`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L81) — `GET` (read)
+    - [`listByHomeRegion`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L90) — `GET` (list)
+    - [`updateSubscriptionLevelTaskState`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L107) — `POST` (action)
+- [`Microsoft.Security/locations/tasks`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L15)
+  - Scope: resource group scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}`
+  - Operations:
+    - [`getResourceGroupLevelTask`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L174) — `GET` (read)
+    - [`listByResourceGroup`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L182) — `GET` (list)
+    - [`updateResourceGroupLevelTaskState`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L198) — `POST` (action)

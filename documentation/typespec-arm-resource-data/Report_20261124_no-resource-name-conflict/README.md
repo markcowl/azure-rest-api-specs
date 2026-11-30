@@ -5,13 +5,13 @@
 - Repository: `Azure/azure-rest-api-specs`
 - Source commit: `965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6`
 - Source timestamp: `2026-11-24T13:26:04+08:00`
-- Generation timestamp: `2026-11-24T23:40:17.398Z`
+- Generation timestamp: `2026-11-30T21:02:13.543Z`
 - Report ID: `Report_20261124_no-resource-name-conflict`
 - Source lock SHA-256: `c9f31e6fdd233ffaa8e9937551dfe1fc2c532bc338992209e82470706de837a0`
 - Report-branch lock SHA-256: `70ffef339bcc28168d695defa7790bb1b060e2f9b196bd97ad14f75a2b7ca301`
 - Report tool: `@azure-tools/typespec-arm-resource-data-report@1.5.0`
 - Report tool reference commit: `59e16c42bb15e830d4c7cffc126a2ef2beae0b81`
-- Report tool source commit: `6ee60da1984fb32e4eefdf04be15158f58cb37a9`
+- Report tool source commit: `c54d07fda813f112d8463b1d91cb2b636f150eac`
 - Node.js: `v24.14.1`
 - pnpm: `12.6.0`
 - TypeSpec compiler: `@typespec/compiler@1.18.0`
@@ -230,7 +230,7 @@ The configured ARM validation inventory and the Git-backed report inventory matc
 ## Reproduction
 
 ```powershell
-mise exec node@24.14.1 pnpm@12.6.0 -- node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --root . --source-ref 965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6 --tool-source-commit 6ee60da1984fb32e4eefdf04be15158f58cb37a9 --report-directory Report_20261124_no-resource-name-conflict --timeout 300 --concurrency 4 --resume
+mise exec node@24.14.1 pnpm@12.6.0 -- node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --root . --source-ref 965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6 --tool-source-commit c54d07fda813f112d8463b1d91cb2b636f150eac --report-directory Report_20261124_no-resource-name-conflict --timeout 300 --concurrency 4 --resume
 ```
 
 ## Limitations

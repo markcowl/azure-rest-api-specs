@@ -22,14 +22,26 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31) — billing profile scope
-  - [`getByBillingProfile`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L311) — `GET` (read)
-- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31) — billing account scope
-  - [`getByBillingAccount`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L277) — `GET` (read)
-- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31) — tenant or provider scope
-  - [`getByTenant`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L198) — `GET` (read)
-- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31) — subscription scope
-  - [`getBySubscription`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L239) — `GET` (read)
+- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31)
+  - Scope: billing profile scope
+  - Resource instance path: `/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}`
+  - Operations:
+    - [`getByBillingProfile`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L311) — `GET` (read)
+- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31)
+  - Scope: billing account scope
+  - Resource instance path: `/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}`
+  - Operations:
+    - [`getByBillingAccount`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L277) — `GET` (read)
+- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31)
+  - Scope: tenant or provider scope
+  - Resource instance path: `/providers/Microsoft.Marketplace/products/{productId}`
+  - Operations:
+    - [`getByTenant`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L198) — `GET` (read)
+- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31)
+  - Scope: subscription scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}`
+  - Operations:
+    - [`getBySubscription`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L239) — `GET` (read)
 
 ### NRNC-D03142A6FF6C
 
@@ -46,14 +58,26 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31) — billing profile scope
-  - [`getByBillingProfile`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L311) — `GET` (read)
-- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31) — billing account scope
-  - [`getByBillingAccount`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L277) — `GET` (read)
-- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31) — tenant or provider scope
-  - [`getByTenant`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L198) — `GET` (read)
-- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31) — subscription scope
-  - [`getBySubscription`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L239) — `GET` (read)
+- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31)
+  - Scope: billing profile scope
+  - Resource instance path: `/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}`
+  - Operations:
+    - [`getByBillingProfile`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L311) — `GET` (read)
+- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31)
+  - Scope: billing account scope
+  - Resource instance path: `/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}`
+  - Operations:
+    - [`getByBillingAccount`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L277) — `GET` (read)
+- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31)
+  - Scope: tenant or provider scope
+  - Resource instance path: `/providers/Microsoft.Marketplace/products/{productId}`
+  - Operations:
+    - [`getByTenant`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L198) — `GET` (read)
+- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31)
+  - Scope: subscription scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}`
+  - Operations:
+    - [`getBySubscription`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L239) — `GET` (read)
 
 ### NRNC-1B95C01C42DF
 
@@ -70,11 +94,23 @@
 
 **Conflicting resources and operations:**
 
-- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31) — billing profile scope
-  - [`getByBillingProfile`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L311) — `GET` (read)
-- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31) — billing account scope
-  - [`getByBillingAccount`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L277) — `GET` (read)
-- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31) — tenant or provider scope
-  - [`getByTenant`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L198) — `GET` (read)
-- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31) — subscription scope
-  - [`getBySubscription`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L239) — `GET` (read)
+- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31)
+  - Scope: billing profile scope
+  - Resource instance path: `/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}`
+  - Operations:
+    - [`getByBillingProfile`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L311) — `GET` (read)
+- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31)
+  - Scope: billing account scope
+  - Resource instance path: `/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}`
+  - Operations:
+    - [`getByBillingAccount`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L277) — `GET` (read)
+- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31)
+  - Scope: tenant or provider scope
+  - Resource instance path: `/providers/Microsoft.Marketplace/products/{productId}`
+  - Operations:
+    - [`getByTenant`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L198) — `GET` (read)
+- [`Microsoft.Marketplace/products`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31)
+  - Scope: subscription scope
+  - Resource instance path: `/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}`
+  - Operations:
+    - [`getBySubscription`](https://github.com/Azure/azure-rest-api-specs/blob/965a33b4c632fb1aaf5f2ea02e6d603e1c81baa6/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L239) — `GET` (read)
