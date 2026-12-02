@@ -1,0 +1,76 @@
+# Reusable ARM reporting tools
+
+This branch collects the reusable ARM reporting collateral produced during the repository-wide
+TypeSpec analysis work. It intentionally excludes generated reports, per-project CSV and status
+files, service specification fixes, and linter ruleset or suppression changes.
+
+## Repository-wide resource data generator
+
+The
+[`typespec-arm-resource-data` tool](https://github.com/markcowl/azure-rest-api-specs/tree/reusable-arm-tools/eng/tools/typespec-arm-resource-data)
+discovers Git-tracked resource-manager TypeSpec projects without a static inventory, compiles their
+entrypoints with emitters disabled, resolves ARM resources and operations, and writes per-project
+and aggregate reports.
+
+The generator is deterministic and resumable. It sorts canonical output, records immutable source
+and tool commits, hashes project inputs and generated outputs, validates dependency and optional
+package provenance, retries timeouts once, preserves failure records, supports filtered runs, and
+merges only compatible prior results when `--resume` is used.
+
+The current implementation includes structured
+`no-resource-name-conflict` diagnostic capture and correlation with resolved resources and
+operations. The parameterized prompt below describes the controlled adaptation required for an
+arbitrary ARM lint rule, including rule-semantic fixtures and resource, operation, hybrid, or
+uncorrelated report modes. The CLI does not expose a generic `--rule` switch.
+
+Install dependencies from the repository root, then run the package checks:
+
+```console
+pnpm install
+pnpm --dir eng/tools/typespec-arm-resource-data run check
+```
+
+Show all generator options:
+
+```console
+node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --help
+```
+
+Run a filtered, resumable report:
+
+```console
+node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js \
+  --service network \
+  --report-directory Report_YYYYMMDD_no-resource-name-conflict \
+  --source-ref upstream/main \
+  --tool-source-commit reusable-arm-tools \
+  --resume
+```
+
+See the [tool README](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/eng/tools/typespec-arm-resource-data/README.md)
+for provenance options, output details, and additional examples.
+
+## Reusable prompts
+
+- [Generate an arbitrary ARM linter-rule report](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/.github/prompts/generate-arm-linter-rule-report.prompt.md)
+  defines the parameterized workflow for establishing rule semantics, choosing a correlation mode,
+  adapting the generator, validating fixtures, publishing a reproducible report branch, and
+  recording exact provenance.
+- [Generate a `no-resource-name-conflict` report](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/.github/prompts/generate-no-resource-name-conflict-report.prompt.md)
+  is the concrete workflow used for the latest specialized ARM lint report.
+
+Related reusable collateral for the ARM linter and report-side rule analysis is maintained in the
+[`markcowl/typespec-azure` `reusable-tools` branch](https://github.com/markcowl/typespec-azure/tree/reusable-tools).
+
+## Output examples
+
+- [`Report_20261106`](https://github.com/markcowl/azure-rest-api-specs/blob/59e16c42bb15e830d4c7cffc126a2ef2beae0b81/documentation/typespec-arm-resource-data/Report_20261106/README.md)
+- [Latest `no-resource-name-conflict` report](https://github.com/markcowl/azure-rest-api-specs/blob/002b4225da63c22f5ce264fccccba6166c8d41bd/documentation/typespec-arm-resource-data/Report_20261124_no-resource-name-conflict/README.md)
+
+These are links to published examples only; their generated outputs are not copied into this
+branch.
+
+## Copilot skills
+
+No standalone Copilot skill was produced in this repository. Existing Copilot skills used during
+development are repository or user tooling and are not session-produced collateral.
