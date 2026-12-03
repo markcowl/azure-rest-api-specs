@@ -1,0 +1,225 @@
+{
+  "service": "app",
+  "projectRoot": "specification/app/resource-manager/Microsoft.App/ContainerApps",
+  "entrypoint": "specification/app/resource-manager/Microsoft.App/ContainerApps/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "5b9885a4607421359d9ee65968e7f632f8b7cb3d",
+  "sourceLockHash": "ac505a87ce084df23fb014853268d40a81741455fd6ed6ad7f82b62dd51fa4ff",
+  "reportLockHash": "a45589f423229ce1148d9b3643a706abdd6e84b2f3c6de75b5f79e7345f2cd89",
+  "projectInputHash": "c228c328faea7b89271753aaf1b6333a9d3d223087e8740b6ab0dd7da3802df0",
+  "toolVersion": "1.6.0",
+  "toolSourceCommit": "45c0afe6a7ea98e18f69cce8264e5927f1ef6e94",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "reportDirectory": "Report_20261203_no-resource-name-conflict",
+  "status": "succeeded-findings",
+  "resourceCount": 45,
+  "operationCount": 197,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "ContainerAppLabelHistory"
+  ],
+  "correlatedResourceCount": 2,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "NRNC-83B6C2C28445",
+      "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+      "severity": "warning",
+      "message": "Resources must have unique names. Resource name 'ContainerAppLabelHistory' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistory/{labelName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistories/{labelName}'. Provide a unique resource name when instantiating the resource operations.",
+      "sourceFile": "specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp",
+      "line": 138,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L138",
+      "projectRoot": "specification/app/resource-manager/Microsoft.App/ContainerApps",
+      "entrypoint": "specification/app/resource-manager/Microsoft.App/ContainerApps/main.tsp",
+      "service": "app",
+      "resourceName": "ContainerAppLabelHistory",
+      "conflictingInstancePaths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistory/{labelName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistories/{labelName}"
+      ],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.app/containerapps/labelhistories|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistories/{}",
+          "resourceType": "Microsoft.App/containerApps/labelHistories",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistories/{labelName}",
+          "resourceName": "ContainerAppLabelHistory",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L33",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L33",
+          "operations": [
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistories/{}",
+              "operationName": "deleteLabelHistory",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistories/{labelName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L144",
+              "resourceKey": "microsoft.app/containerapps/labelhistories|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistories/{}",
+              "resourceType": "Microsoft.App/containerApps/labelHistories",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistories/{labelName}",
+              "resourceName": "ContainerAppLabelHistory"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistories/{}",
+              "operationName": "getLabelHistory",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistories/{labelName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L138",
+              "resourceKey": "microsoft.app/containerapps/labelhistories|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistories/{}",
+              "resourceType": "Microsoft.App/containerApps/labelHistories",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistories/{labelName}",
+              "resourceName": "ContainerAppLabelHistory"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistories",
+              "operationName": "listLabelHistory",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistories",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L150",
+              "resourceKey": "microsoft.app/containerapps/labelhistories|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistories/{}",
+              "resourceType": "Microsoft.App/containerApps/labelHistories",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistories/{labelName}",
+              "resourceName": "ContainerAppLabelHistory"
+            }
+          ]
+        },
+        {
+          "resourceKey": "microsoft.app/containerapps/labelhistory|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistory/{}",
+          "resourceType": "Microsoft.App/containerApps/labelHistory",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistory/{labelName}",
+          "resourceName": "ContainerAppLabelHistory",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistory/{}",
+              "operationName": "deleteLabelHistory",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistory/{labelName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L112",
+              "resourceKey": "microsoft.app/containerapps/labelhistory|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistory/{}",
+              "resourceType": "Microsoft.App/containerApps/labelHistory",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistory/{labelName}",
+              "resourceName": "ContainerAppLabelHistory"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistory/{}",
+              "operationName": "getLabelHistory",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistory/{labelName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L106",
+              "resourceKey": "microsoft.app/containerapps/labelhistory|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistory/{}",
+              "resourceType": "Microsoft.App/containerApps/labelHistory",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistory/{labelName}",
+              "resourceName": "ContainerAppLabelHistory"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistory",
+              "operationName": "listLabelHistory",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistory",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L118",
+              "resourceKey": "microsoft.app/containerapps/labelhistory|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/labelhistory/{}",
+              "resourceType": "Microsoft.App/containerApps/labelHistory",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistory/{labelName}",
+              "resourceName": "ContainerAppLabelHistory"
+            }
+          ]
+        }
+      ],
+      "triggerOperation": {
+        "name": "getLabelHistory",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L138",
+        "templateName": "LabelHistoryOps.Read",
+        "interfaceName": "ContainerAppsLabelHistory",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L135"
+      },
+      "recommendation": {
+        "kind": "add-template-resource-name",
+        "text": "Give the operation set containing `getLabelHistory` a distinct logical resource name such as `ContainerAppLabelHistoryResourceGroup`. Pass that name through the `LabelHistoryOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ContainerAppsLabelHistory` and forward it consistently to every lifecycle/list operation for this resource.",
+        "evidence": [
+          "`getLabelHistory` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L138).",
+          "It is instantiated from `LabelHistoryOps.Read`.",
+          "It is declared in interface `ContainerAppsLabelHistory` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L135).",
+          "The conflicting operation resolves to `Microsoft.App/containerApps/labelHistories`."
+        ]
+      },
+      "implementation": {
+        "implementationGroupId": "NRNC-GROUP-4E84E1E2172C",
+        "groupingReason": "Findings targeting interface `ContainerAppsLabelHistory` share one editable declaration.",
+        "changeSafety": "design-judgment",
+        "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+        "declarations": [
+          {
+            "kind": "resource",
+            "name": "Microsoft.App/containerApps/labelHistories",
+            "role": "Conflicting resolved resource",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L33"
+          },
+          {
+            "kind": "resource",
+            "name": "Microsoft.App/containerApps/labelHistory",
+            "role": "Conflicting resolved resource",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L15"
+          },
+          {
+            "kind": "operation",
+            "name": "getLabelHistory",
+            "role": "Diagnostic target operation",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L138"
+          },
+          {
+            "kind": "interface",
+            "name": "ContainerAppsLabelHistory",
+            "role": "Containing operation interface",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L135"
+          },
+          {
+            "kind": "template",
+            "name": "LabelHistoryOps.Read",
+            "role": "Instantiated operation template"
+          }
+        ],
+        "requiredConstructIds": [
+          "arm-operation-resource-name-argument",
+          "legacy-resource-name-parameter"
+        ],
+        "expectedWireApiInvariants": [
+          "Preserve every existing HTTP route and API version.",
+          "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+          "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+        ],
+        "validationCommands": [
+          "pnpm exec tsp compile \"specification/app/resource-manager/Microsoft.App/ContainerApps/main.tsp\" --no-emit",
+          "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/app/resource-manager/Microsoft.App/ContainerApps\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+        ]
+      },
+      "suggestedFix": "Give the operation set containing `getLabelHistory` a distinct logical resource name such as `ContainerAppLabelHistoryResourceGroup`. Pass that name through the `LabelHistoryOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ContainerAppsLabelHistory` and forward it consistently to every lifecycle/list operation for this resource."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "67a43cdab6e652feeaba300d388798929537993a6b6bacdf1aecac2ac45d2425",
+    "operationsCsv": "eb9730187feac46b25a3b33f9bb78605bcfd9baf3f43753c6383ac729e2bb2bf",
+    "diagnosticsJson": "049dca71c762474375174db2d3f4884096c9be93b12663a42d181bd99e54a53f",
+    "readmeMd": "803d21e6cb46b51d8ea65c6d400b3c540f932cc5058e0bb033f4e75db16c83d2",
+    "statusJson": "65894a02121c505ef13308e21dba95b57bd62a5b4e7e6a7ed1d2fd7635d0a5ea"
+  }
+}

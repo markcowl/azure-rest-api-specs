@@ -1,0 +1,941 @@
+[
+  {
+    "findingId": "NRNC-9C9A815AD9F6",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'SupportTicketsChatTranscripts' is used by both '/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}' and '/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp",
+    "line": 70,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L70",
+    "projectRoot": "specification/support/resource-manager/Microsoft.Support/Support",
+    "entrypoint": "specification/support/resource-manager/Microsoft.Support/Support/main.tsp",
+    "service": "support",
+    "resourceName": "SupportTicketsChatTranscripts",
+    "conflictingInstancePaths": [
+      "/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}",
+      "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.support/supporttickets/chattranscripts|/providers/microsoft.support/supporttickets/{}/chattranscripts/{}",
+        "resourceType": "Microsoft.Support/supportTickets/chatTranscripts",
+        "resourceInstancePath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}",
+        "resourceName": "SupportTicketsChatTranscripts",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L15",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L15",
+        "operations": [
+          {
+            "operationKey": "get|/providers/microsoft.support/supporttickets/{}/chattranscripts/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L106",
+            "resourceKey": "microsoft.support/supporttickets/chattranscripts|/providers/microsoft.support/supporttickets/{}/chattranscripts/{}",
+            "resourceType": "Microsoft.Support/supportTickets/chatTranscripts",
+            "resourceInstancePath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}",
+            "resourceName": "SupportTicketsChatTranscripts"
+          },
+          {
+            "operationKey": "get|/providers/microsoft.support/supporttickets/{}/chattranscripts",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L111",
+            "resourceKey": "microsoft.support/supporttickets/chattranscripts|/providers/microsoft.support/supporttickets/{}/chattranscripts/{}",
+            "resourceType": "Microsoft.Support/supportTickets/chatTranscripts",
+            "resourceInstancePath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}",
+            "resourceName": "SupportTicketsChatTranscripts"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.support/supporttickets/chattranscripts|/subscriptions/{}/providers/microsoft.support/supporttickets/{}/chattranscripts/{}",
+        "resourceType": "Microsoft.Support/supportTickets/chatTranscripts",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}",
+        "resourceName": "SupportTicketsChatTranscripts",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L15",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L15",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.support/supporttickets/{}/chattranscripts/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L70",
+            "resourceKey": "microsoft.support/supporttickets/chattranscripts|/subscriptions/{}/providers/microsoft.support/supporttickets/{}/chattranscripts/{}",
+            "resourceType": "Microsoft.Support/supportTickets/chatTranscripts",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}",
+            "resourceName": "SupportTicketsChatTranscripts"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.support/supporttickets/{}/chattranscripts",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L75",
+            "resourceKey": "microsoft.support/supporttickets/chattranscripts|/subscriptions/{}/providers/microsoft.support/supporttickets/{}/chattranscripts/{}",
+            "resourceType": "Microsoft.Support/supportTickets/chatTranscripts",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}",
+            "resourceName": "SupportTicketsChatTranscripts"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L70",
+      "templateName": "ChatTranscriptOps.Read",
+      "interfaceName": "ChatTranscripts",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L68"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `SupportTicketsChatTranscriptsSubscription`. Pass that name through the `ChatTranscriptOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ChatTranscripts` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L70).",
+        "It is instantiated from `ChatTranscriptOps.Read`.",
+        "It is declared in interface `ChatTranscripts` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L68).",
+        "The conflicting operation resolves to `Microsoft.Support/supportTickets/chatTranscripts`."
+      ]
+    },
+    "implementation": {
+      "implementationGroupId": "NRNC-GROUP-EDBBA60D4DD2",
+      "groupingReason": "Findings targeting interface `ChatTranscripts` share one editable declaration.",
+      "changeSafety": "design-judgment",
+      "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+      "declarations": [
+        {
+          "kind": "resource",
+          "name": "Microsoft.Support/supportTickets/chatTranscripts",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L15"
+        },
+        {
+          "kind": "resource",
+          "name": "Microsoft.Support/supportTickets/chatTranscripts",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L15"
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "role": "Diagnostic target operation",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L70"
+        },
+        {
+          "kind": "interface",
+          "name": "ChatTranscripts",
+          "role": "Containing operation interface",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L68"
+        },
+        {
+          "kind": "template",
+          "name": "ChatTranscriptOps.Read",
+          "role": "Instantiated operation template"
+        }
+      ],
+      "requiredConstructIds": [
+        "arm-operation-resource-name-argument",
+        "legacy-resource-name-parameter"
+      ],
+      "expectedWireApiInvariants": [
+        "Preserve every existing HTTP route and API version.",
+        "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+        "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+      ],
+      "validationCommands": [
+        "pnpm exec tsp compile \"specification/support/resource-manager/Microsoft.Support/Support/main.tsp\" --no-emit",
+        "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/support/resource-manager/Microsoft.Support/Support\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `SupportTicketsChatTranscriptsSubscription`. Pass that name through the `ChatTranscriptOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ChatTranscripts` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-B7E92876F475",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'SupportTicketsCommunications' is used by both '/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}' and '/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp",
+    "line": 72,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L72",
+    "projectRoot": "specification/support/resource-manager/Microsoft.Support/Support",
+    "entrypoint": "specification/support/resource-manager/Microsoft.Support/Support/main.tsp",
+    "service": "support",
+    "resourceName": "SupportTicketsCommunications",
+    "conflictingInstancePaths": [
+      "/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+      "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.support/supporttickets/communications|/providers/microsoft.support/supporttickets/{}/communications/{}",
+        "resourceType": "Microsoft.Support/supportTickets/communications",
+        "resourceInstancePath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+        "resourceName": "SupportTicketsCommunications",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L15",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L15",
+        "operations": [
+          {
+            "operationKey": "put|/providers/microsoft.support/supporttickets/{}/communications/{}",
+            "operationName": "create",
+            "operationVerb": "put",
+            "operationPath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L141",
+            "resourceKey": "microsoft.support/supporttickets/communications|/providers/microsoft.support/supporttickets/{}/communications/{}",
+            "resourceType": "Microsoft.Support/supportTickets/communications",
+            "resourceInstancePath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+            "resourceName": "SupportTicketsCommunications"
+          },
+          {
+            "operationKey": "get|/providers/microsoft.support/supporttickets/{}/communications/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L136",
+            "resourceKey": "microsoft.support/supporttickets/communications|/providers/microsoft.support/supporttickets/{}/communications/{}",
+            "resourceType": "Microsoft.Support/supportTickets/communications",
+            "resourceInstancePath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+            "resourceName": "SupportTicketsCommunications"
+          },
+          {
+            "operationKey": "get|/providers/microsoft.support/supporttickets/{}/communications",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L155",
+            "resourceKey": "microsoft.support/supporttickets/communications|/providers/microsoft.support/supporttickets/{}/communications/{}",
+            "resourceType": "Microsoft.Support/supportTickets/communications",
+            "resourceInstancePath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+            "resourceName": "SupportTicketsCommunications"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.support/supporttickets/communications|/subscriptions/{}/providers/microsoft.support/supporttickets/{}/communications/{}",
+        "resourceType": "Microsoft.Support/supportTickets/communications",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+        "resourceName": "SupportTicketsCommunications",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L15",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L15",
+        "operations": [
+          {
+            "operationKey": "put|/subscriptions/{}/providers/microsoft.support/supporttickets/{}/communications/{}",
+            "operationName": "create",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L77",
+            "resourceKey": "microsoft.support/supporttickets/communications|/subscriptions/{}/providers/microsoft.support/supporttickets/{}/communications/{}",
+            "resourceType": "Microsoft.Support/supportTickets/communications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+            "resourceName": "SupportTicketsCommunications"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.support/supporttickets/{}/communications/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L72",
+            "resourceKey": "microsoft.support/supporttickets/communications|/subscriptions/{}/providers/microsoft.support/supporttickets/{}/communications/{}",
+            "resourceType": "Microsoft.Support/supportTickets/communications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+            "resourceName": "SupportTicketsCommunications"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.support/supporttickets/{}/communications",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L91",
+            "resourceKey": "microsoft.support/supporttickets/communications|/subscriptions/{}/providers/microsoft.support/supporttickets/{}/communications/{}",
+            "resourceType": "Microsoft.Support/supportTickets/communications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+            "resourceName": "SupportTicketsCommunications"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L72",
+      "templateName": "CommunicationOps.Read",
+      "interfaceName": "Communications",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L70"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `SupportTicketsCommunicationsSubscription`. Pass that name through the `CommunicationOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `Communications` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L72).",
+        "It is instantiated from `CommunicationOps.Read`.",
+        "It is declared in interface `Communications` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L70).",
+        "The conflicting operation resolves to `Microsoft.Support/supportTickets/communications`."
+      ]
+    },
+    "implementation": {
+      "implementationGroupId": "NRNC-GROUP-CC3093BCB262",
+      "groupingReason": "Findings targeting interface `Communications` share one editable declaration.",
+      "changeSafety": "design-judgment",
+      "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+      "declarations": [
+        {
+          "kind": "resource",
+          "name": "Microsoft.Support/supportTickets/communications",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L15"
+        },
+        {
+          "kind": "resource",
+          "name": "Microsoft.Support/supportTickets/communications",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L15"
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "role": "Diagnostic target operation",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L72"
+        },
+        {
+          "kind": "interface",
+          "name": "Communications",
+          "role": "Containing operation interface",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L70"
+        },
+        {
+          "kind": "template",
+          "name": "CommunicationOps.Read",
+          "role": "Instantiated operation template"
+        }
+      ],
+      "requiredConstructIds": [
+        "arm-operation-resource-name-argument",
+        "legacy-resource-name-parameter"
+      ],
+      "expectedWireApiInvariants": [
+        "Preserve every existing HTTP route and API version.",
+        "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+        "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+      ],
+      "validationCommands": [
+        "pnpm exec tsp compile \"specification/support/resource-manager/Microsoft.Support/Support/main.tsp\" --no-emit",
+        "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/support/resource-manager/Microsoft.Support/Support\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `SupportTicketsCommunicationsSubscription`. Pass that name through the `CommunicationOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `Communications` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-4BB1800F4C2B",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'FileWorkspacesFiles' is used by both '/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}' and '/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp",
+    "line": 67,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L67",
+    "projectRoot": "specification/support/resource-manager/Microsoft.Support/Support",
+    "entrypoint": "specification/support/resource-manager/Microsoft.Support/Support/main.tsp",
+    "service": "support",
+    "resourceName": "FileWorkspacesFiles",
+    "conflictingInstancePaths": [
+      "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+      "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.support/fileworkspaces/files|/providers/microsoft.support/fileworkspaces/{}/files/{}",
+        "resourceType": "Microsoft.Support/fileWorkspaces/files",
+        "resourceInstancePath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+        "resourceName": "FileWorkspacesFiles",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L13",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L13",
+        "operations": [
+          {
+            "operationKey": "put|/providers/microsoft.support/fileworkspaces/{}/files/{}",
+            "operationName": "create",
+            "operationVerb": "put",
+            "operationPath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L120",
+            "resourceKey": "microsoft.support/fileworkspaces/files|/providers/microsoft.support/fileworkspaces/{}/files/{}",
+            "resourceType": "Microsoft.Support/fileWorkspaces/files",
+            "resourceInstancePath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+            "resourceName": "FileWorkspacesFiles"
+          },
+          {
+            "operationKey": "get|/providers/microsoft.support/fileworkspaces/{}/files/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L115",
+            "resourceKey": "microsoft.support/fileworkspaces/files|/providers/microsoft.support/fileworkspaces/{}/files/{}",
+            "resourceType": "Microsoft.Support/fileWorkspaces/files",
+            "resourceInstancePath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+            "resourceName": "FileWorkspacesFiles"
+          },
+          {
+            "operationKey": "get|/providers/microsoft.support/fileworkspaces/{}/files",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L129",
+            "resourceKey": "microsoft.support/fileworkspaces/files|/providers/microsoft.support/fileworkspaces/{}/files/{}",
+            "resourceType": "Microsoft.Support/fileWorkspaces/files",
+            "resourceInstancePath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+            "resourceName": "FileWorkspacesFiles"
+          },
+          {
+            "operationKey": "post|/providers/microsoft.support/fileworkspaces/{}/files/{}/upload",
+            "operationName": "upload",
+            "operationVerb": "post",
+            "operationPath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}/upload",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L134",
+            "resourceKey": "microsoft.support/fileworkspaces/files|/providers/microsoft.support/fileworkspaces/{}/files/{}",
+            "resourceType": "Microsoft.Support/fileWorkspaces/files",
+            "resourceInstancePath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+            "resourceName": "FileWorkspacesFiles"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.support/fileworkspaces/files|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}/files/{}",
+        "resourceType": "Microsoft.Support/fileWorkspaces/files",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+        "resourceName": "FileWorkspacesFiles",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L13",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L13",
+        "operations": [
+          {
+            "operationKey": "put|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}/files/{}",
+            "operationName": "create",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L72",
+            "resourceKey": "microsoft.support/fileworkspaces/files|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}/files/{}",
+            "resourceType": "Microsoft.Support/fileWorkspaces/files",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+            "resourceName": "FileWorkspacesFiles"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}/files/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L67",
+            "resourceKey": "microsoft.support/fileworkspaces/files|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}/files/{}",
+            "resourceType": "Microsoft.Support/fileWorkspaces/files",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+            "resourceName": "FileWorkspacesFiles"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}/files",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L81",
+            "resourceKey": "microsoft.support/fileworkspaces/files|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}/files/{}",
+            "resourceType": "Microsoft.Support/fileWorkspaces/files",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+            "resourceName": "FileWorkspacesFiles"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}/files/{}/upload",
+            "operationName": "upload",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}/upload",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L86",
+            "resourceKey": "microsoft.support/fileworkspaces/files|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}/files/{}",
+            "resourceType": "Microsoft.Support/fileWorkspaces/files",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+            "resourceName": "FileWorkspacesFiles"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L67",
+      "templateName": "FileOps.Read",
+      "interfaceName": "Files",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L65"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `FileWorkspacesFilesSubscription`. Pass that name through the `FileOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `Files` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L67).",
+        "It is instantiated from `FileOps.Read`.",
+        "It is declared in interface `Files` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L65).",
+        "The conflicting operation resolves to `Microsoft.Support/fileWorkspaces/files`."
+      ]
+    },
+    "implementation": {
+      "implementationGroupId": "NRNC-GROUP-A8A44BF44605",
+      "groupingReason": "Findings targeting interface `Files` share one editable declaration.",
+      "changeSafety": "design-judgment",
+      "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+      "declarations": [
+        {
+          "kind": "resource",
+          "name": "Microsoft.Support/fileWorkspaces/files",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L13"
+        },
+        {
+          "kind": "resource",
+          "name": "Microsoft.Support/fileWorkspaces/files",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L13"
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "role": "Diagnostic target operation",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L67"
+        },
+        {
+          "kind": "interface",
+          "name": "Files",
+          "role": "Containing operation interface",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L65"
+        },
+        {
+          "kind": "template",
+          "name": "FileOps.Read",
+          "role": "Instantiated operation template"
+        }
+      ],
+      "requiredConstructIds": [
+        "arm-operation-resource-name-argument",
+        "legacy-resource-name-parameter"
+      ],
+      "expectedWireApiInvariants": [
+        "Preserve every existing HTTP route and API version.",
+        "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+        "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+      ],
+      "validationCommands": [
+        "pnpm exec tsp compile \"specification/support/resource-manager/Microsoft.Support/Support/main.tsp\" --no-emit",
+        "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/support/resource-manager/Microsoft.Support/Support\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `FileWorkspacesFilesSubscription`. Pass that name through the `FileOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `Files` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-B4144C266C51",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'FileWorkspaces' is used by both '/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}' and '/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp",
+    "line": 44,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L44",
+    "projectRoot": "specification/support/resource-manager/Microsoft.Support/Support",
+    "entrypoint": "specification/support/resource-manager/Microsoft.Support/Support/main.tsp",
+    "service": "support",
+    "resourceName": "FileWorkspaces",
+    "conflictingInstancePaths": [
+      "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}",
+      "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.support/fileworkspaces|/providers/microsoft.support/fileworkspaces/{}",
+        "resourceType": "Microsoft.Support/fileWorkspaces",
+        "resourceInstancePath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}",
+        "resourceName": "FileWorkspaces",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L13",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L13",
+        "operations": [
+          {
+            "operationKey": "put|/providers/microsoft.support/fileworkspaces/{}",
+            "operationName": "create",
+            "operationVerb": "put",
+            "operationPath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L83",
+            "resourceKey": "microsoft.support/fileworkspaces|/providers/microsoft.support/fileworkspaces/{}",
+            "resourceType": "Microsoft.Support/fileWorkspaces",
+            "resourceInstancePath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}",
+            "resourceName": "FileWorkspaces"
+          },
+          {
+            "operationKey": "get|/providers/microsoft.support/fileworkspaces/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L78",
+            "resourceKey": "microsoft.support/fileworkspaces|/providers/microsoft.support/fileworkspaces/{}",
+            "resourceType": "Microsoft.Support/fileWorkspaces",
+            "resourceInstancePath": "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}",
+            "resourceName": "FileWorkspaces"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.support/fileworkspaces|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}",
+        "resourceType": "Microsoft.Support/fileWorkspaces",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}",
+        "resourceName": "FileWorkspaces",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L13",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L13",
+        "operations": [
+          {
+            "operationKey": "put|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}",
+            "operationName": "create",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L50",
+            "resourceKey": "microsoft.support/fileworkspaces|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}",
+            "resourceType": "Microsoft.Support/fileWorkspaces",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}",
+            "resourceName": "FileWorkspaces"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L44",
+            "resourceKey": "microsoft.support/fileworkspaces|/subscriptions/{}/providers/microsoft.support/fileworkspaces/{}",
+            "resourceType": "Microsoft.Support/fileWorkspaces",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}",
+            "resourceName": "FileWorkspaces"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L44",
+      "templateName": "FileWorkspaceOps.Read",
+      "interfaceName": "FileWorkspaces",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L42"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `FileWorkspacesSubscription`. Pass that name through the `FileWorkspaceOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `FileWorkspaces` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L44).",
+        "It is instantiated from `FileWorkspaceOps.Read`.",
+        "It is declared in interface `FileWorkspaces` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L42).",
+        "The conflicting operation resolves to `Microsoft.Support/fileWorkspaces`."
+      ]
+    },
+    "implementation": {
+      "implementationGroupId": "NRNC-GROUP-979D75827988",
+      "groupingReason": "Findings targeting interface `FileWorkspaces` share one editable declaration.",
+      "changeSafety": "design-judgment",
+      "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+      "declarations": [
+        {
+          "kind": "resource",
+          "name": "Microsoft.Support/fileWorkspaces",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L13"
+        },
+        {
+          "kind": "resource",
+          "name": "Microsoft.Support/fileWorkspaces",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L13"
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "role": "Diagnostic target operation",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L44"
+        },
+        {
+          "kind": "interface",
+          "name": "FileWorkspaces",
+          "role": "Containing operation interface",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L42"
+        },
+        {
+          "kind": "template",
+          "name": "FileWorkspaceOps.Read",
+          "role": "Instantiated operation template"
+        }
+      ],
+      "requiredConstructIds": [
+        "arm-operation-resource-name-argument",
+        "legacy-resource-name-parameter"
+      ],
+      "expectedWireApiInvariants": [
+        "Preserve every existing HTTP route and API version.",
+        "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+        "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+      ],
+      "validationCommands": [
+        "pnpm exec tsp compile \"specification/support/resource-manager/Microsoft.Support/Support/main.tsp\" --no-emit",
+        "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/support/resource-manager/Microsoft.Support/Support\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `FileWorkspacesSubscription`. Pass that name through the `FileWorkspaceOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `FileWorkspaces` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-F07F90E864A3",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'SupportTickets' is used by both '/providers/Microsoft.Support/supportTickets/{supportTicketName}' and '/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp",
+    "line": 65,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L65",
+    "projectRoot": "specification/support/resource-manager/Microsoft.Support/Support",
+    "entrypoint": "specification/support/resource-manager/Microsoft.Support/Support/main.tsp",
+    "service": "support",
+    "resourceName": "SupportTickets",
+    "conflictingInstancePaths": [
+      "/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+      "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.support/supporttickets|/providers/microsoft.support/supporttickets/{}",
+        "resourceType": "Microsoft.Support/supportTickets",
+        "resourceInstancePath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+        "resourceName": "SupportTickets",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L15",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L15",
+        "operations": [
+          {
+            "operationKey": "post|/providers/microsoft.support/supporttickets/{}/checknameavailability",
+            "operationName": "checkNameAvailability",
+            "operationVerb": "post",
+            "operationPath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}/checkNameAvailability",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L203",
+            "resourceKey": "microsoft.support/supporttickets|/providers/microsoft.support/supporttickets/{}",
+            "resourceType": "Microsoft.Support/supportTickets",
+            "resourceInstancePath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "resourceName": "SupportTickets"
+          },
+          {
+            "operationKey": "put|/providers/microsoft.support/supporttickets/{}",
+            "operationName": "create",
+            "operationVerb": "put",
+            "operationPath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L159",
+            "resourceKey": "microsoft.support/supporttickets|/providers/microsoft.support/supporttickets/{}",
+            "resourceType": "Microsoft.Support/supportTickets",
+            "resourceInstancePath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "resourceName": "SupportTickets"
+          },
+          {
+            "operationKey": "get|/providers/microsoft.support/supporttickets/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L154",
+            "resourceKey": "microsoft.support/supporttickets|/providers/microsoft.support/supporttickets/{}",
+            "resourceType": "Microsoft.Support/supportTickets",
+            "resourceInstancePath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "resourceName": "SupportTickets"
+          },
+          {
+            "operationKey": "get|/providers/microsoft.support/supporttickets",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Support/supportTickets",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L182",
+            "resourceKey": "microsoft.support/supporttickets|/providers/microsoft.support/supporttickets/{}",
+            "resourceType": "Microsoft.Support/supportTickets",
+            "resourceInstancePath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "resourceName": "SupportTickets"
+          },
+          {
+            "operationKey": "patch|/providers/microsoft.support/supporttickets/{}",
+            "operationName": "update",
+            "operationVerb": "patch",
+            "operationPath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "operationKind": "update",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L173",
+            "resourceKey": "microsoft.support/supporttickets|/providers/microsoft.support/supporttickets/{}",
+            "resourceType": "Microsoft.Support/supportTickets",
+            "resourceInstancePath": "/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "resourceName": "SupportTickets"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.support/supporttickets|/subscriptions/{}/providers/microsoft.support/supporttickets/{}",
+        "resourceType": "Microsoft.Support/supportTickets",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+        "resourceName": "SupportTickets",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L15",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L15",
+        "operations": [
+          {
+            "operationKey": "post|/subscriptions/{}/providers/microsoft.support/supporttickets/{}/checknameavailability",
+            "operationName": "checkNameAvailability",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/checkNameAvailability",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L114",
+            "resourceKey": "microsoft.support/supporttickets|/subscriptions/{}/providers/microsoft.support/supporttickets/{}",
+            "resourceType": "Microsoft.Support/supportTickets",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "resourceName": "SupportTickets"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/providers/microsoft.support/supporttickets/{}",
+            "operationName": "create",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L70",
+            "resourceKey": "microsoft.support/supporttickets|/subscriptions/{}/providers/microsoft.support/supporttickets/{}",
+            "resourceType": "Microsoft.Support/supportTickets",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "resourceName": "SupportTickets"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.support/supporttickets/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L65",
+            "resourceKey": "microsoft.support/supporttickets|/subscriptions/{}/providers/microsoft.support/supporttickets/{}",
+            "resourceType": "Microsoft.Support/supportTickets",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "resourceName": "SupportTickets"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.support/supporttickets",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L93",
+            "resourceKey": "microsoft.support/supporttickets|/subscriptions/{}/providers/microsoft.support/supporttickets/{}",
+            "resourceType": "Microsoft.Support/supportTickets",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "resourceName": "SupportTickets"
+          },
+          {
+            "operationKey": "patch|/subscriptions/{}/providers/microsoft.support/supporttickets/{}",
+            "operationName": "update",
+            "operationVerb": "patch",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "operationKind": "update",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L84",
+            "resourceKey": "microsoft.support/supporttickets|/subscriptions/{}/providers/microsoft.support/supporttickets/{}",
+            "resourceType": "Microsoft.Support/supportTickets",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+            "resourceName": "SupportTickets"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L65",
+      "templateName": "SupportTicketOps.Read",
+      "interfaceName": "SupportTickets",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L63"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `SupportTicketsSubscription`. Pass that name through the `SupportTicketOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `SupportTickets` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L65).",
+        "It is instantiated from `SupportTicketOps.Read`.",
+        "It is declared in interface `SupportTickets` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L63).",
+        "The conflicting operation resolves to `Microsoft.Support/supportTickets`."
+      ]
+    },
+    "implementation": {
+      "implementationGroupId": "NRNC-GROUP-9D57899D2BE0",
+      "groupingReason": "Findings targeting interface `SupportTickets` share one editable declaration.",
+      "changeSafety": "design-judgment",
+      "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+      "declarations": [
+        {
+          "kind": "resource",
+          "name": "Microsoft.Support/supportTickets",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L15"
+        },
+        {
+          "kind": "resource",
+          "name": "Microsoft.Support/supportTickets",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L15"
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "role": "Diagnostic target operation",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L65"
+        },
+        {
+          "kind": "interface",
+          "name": "SupportTickets",
+          "role": "Containing operation interface",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L63"
+        },
+        {
+          "kind": "template",
+          "name": "SupportTicketOps.Read",
+          "role": "Instantiated operation template"
+        }
+      ],
+      "requiredConstructIds": [
+        "arm-operation-resource-name-argument",
+        "legacy-resource-name-parameter"
+      ],
+      "expectedWireApiInvariants": [
+        "Preserve every existing HTTP route and API version.",
+        "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+        "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+      ],
+      "validationCommands": [
+        "pnpm exec tsp compile \"specification/support/resource-manager/Microsoft.Support/Support/main.tsp\" --no-emit",
+        "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/support/resource-manager/Microsoft.Support/Support\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `SupportTicketsSubscription`. Pass that name through the `SupportTicketOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `SupportTickets` and forward it consistently to every lifecycle/list operation for this resource."
+  }
+]

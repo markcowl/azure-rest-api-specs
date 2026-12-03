@@ -1,0 +1,654 @@
+{
+  "service": "cosmos-db",
+  "projectRoot": "specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB",
+  "entrypoint": "specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "5b9885a4607421359d9ee65968e7f632f8b7cb3d",
+  "sourceLockHash": "ac505a87ce084df23fb014853268d40a81741455fd6ed6ad7f82b62dd51fa4ff",
+  "reportLockHash": "a45589f423229ce1148d9b3643a706abdd6e84b2f3c6de75b5f79e7345f2cd89",
+  "projectInputHash": "cd4f469f0602b54fddd4cfcf73145824ddf105ef0ab18069fdbb4e09570084d8",
+  "toolVersion": "1.6.0",
+  "toolSourceCommit": "45c0afe6a7ea98e18f69cce8264e5927f1ef6e94",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "reportDirectory": "Report_20261203_no-resource-name-conflict",
+  "status": "succeeded-findings",
+  "resourceCount": 59,
+  "operationCount": 301,
+  "diagnosticCount": 2,
+  "findingCount": 2,
+  "affectedLogicalNames": [
+    "ClusterResource"
+  ],
+  "correlatedResourceCount": 3,
+  "matchedDiagnosticCount": 2,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "NRNC-88CE4575F6EE",
+      "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+      "severity": "warning",
+      "message": "Resources must have unique names. Resource name 'ClusterResource' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands/{commandId}'. Provide a unique resource name when instantiating the resource operations.",
+      "sourceFile": "specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp",
+      "line": 162,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L162",
+      "projectRoot": "specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB",
+      "entrypoint": "specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/main.tsp",
+      "service": "cosmos-db",
+      "resourceName": "ClusterResource",
+      "conflictingInstancePaths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands/{commandId}"
+      ],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.documentdb/cassandraclusters/backups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/backups/{}",
+          "resourceType": "Microsoft.DocumentDB/cassandraClusters/backups",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups/{backupId}",
+          "resourceName": "ClusterResource",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/backups/{}",
+              "operationName": "getBackup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups/{backupId}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L203",
+              "resourceKey": "microsoft.documentdb/cassandraclusters/backups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/backups/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters/backups",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups/{backupId}",
+              "resourceName": "ClusterResource"
+            }
+          ]
+        },
+        {
+          "resourceKey": "microsoft.documentdb/cassandraclusters/commands|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/commands/{}",
+          "resourceType": "Microsoft.DocumentDB/cassandraClusters/commands",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands/{commandId}",
+          "resourceName": "ClusterResource",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/commands/{}",
+              "operationName": "getCommandAsync",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands/{commandId}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L162",
+              "resourceKey": "microsoft.documentdb/cassandraclusters/commands|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/commands/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters/commands",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands/{commandId}",
+              "resourceName": "ClusterResource"
+            }
+          ]
+        },
+        {
+          "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+          "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+          "resourceName": "ClusterResource",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "operationName": "createUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L59",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/deallocate",
+              "operationName": "deallocate",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/deallocate",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L228",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L87",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L54",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/invokecommand",
+              "operationName": "invokeCommand",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/invokeCommand",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L113",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/invokecommandasync",
+              "operationName": "invokeCommandAsync",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/invokeCommandAsync",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L129",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/backups",
+              "operationName": "listBackups",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L187",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L95",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.documentdb/cassandraclusters",
+              "operationName": "listBySubscription",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/cassandraClusters",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L104",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/commands",
+              "operationName": "listCommand",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L146",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/start",
+              "operationName": "start",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/start",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L240",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/status",
+              "operationName": "status",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/status",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L251",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L69",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            }
+          ]
+        }
+      ],
+      "triggerOperation": {
+        "name": "getCommandAsync",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L162",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "ClusterResources",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L52"
+      },
+      "recommendation": {
+        "kind": "override-operation-resource-name",
+        "text": "Set the optional resource-name argument on the ARM resource decorator for `getCommandAsync` to a distinct value such as `ClusterResourceResourceGroup`, and use the same value for every operation that belongs to this resolved resource. If the operations are currently declared independently, refactor them into one resource operation interface so the name is defined once.",
+        "evidence": [
+          "`getCommandAsync` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L162).",
+          "It is instantiated from `ArmResourceRead`.",
+          "It is declared in interface `ClusterResources` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L52).",
+          "The conflicting operation resolves to `Microsoft.DocumentDB/cassandraClusters/commands`."
+        ]
+      },
+      "implementation": {
+        "implementationGroupId": "NRNC-GROUP-3EADA0F4369F",
+        "groupingReason": "Findings targeting interface `ClusterResources` share one editable declaration.",
+        "changeSafety": "mechanical",
+        "safetyRationale": "The diagnostic is fully correlated, the target operation is known, and the change only supplies an existing optional logical-name argument.",
+        "declarations": [
+          {
+            "kind": "resource",
+            "name": "Microsoft.DocumentDB/cassandraClusters/backups",
+            "role": "Conflicting resolved resource",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15"
+          },
+          {
+            "kind": "resource",
+            "name": "Microsoft.DocumentDB/cassandraClusters/commands",
+            "role": "Conflicting resolved resource",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15"
+          },
+          {
+            "kind": "resource",
+            "name": "Microsoft.DocumentDB/cassandraClusters",
+            "role": "Conflicting resolved resource",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15"
+          },
+          {
+            "kind": "operation",
+            "name": "getCommandAsync",
+            "role": "Diagnostic target operation",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L162"
+          },
+          {
+            "kind": "interface",
+            "name": "ClusterResources",
+            "role": "Containing operation interface",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L52"
+          },
+          {
+            "kind": "template",
+            "name": "ArmResourceRead",
+            "role": "Instantiated operation template"
+          }
+        ],
+        "requiredConstructIds": [
+          "arm-operation-resource-name-argument"
+        ],
+        "expectedWireApiInvariants": [
+          "Preserve every existing HTTP route and API version.",
+          "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+          "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+        ],
+        "validationCommands": [
+          "pnpm exec tsp compile \"specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/main.tsp\" --no-emit",
+          "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+        ]
+      },
+      "suggestedFix": "Set the optional resource-name argument on the ARM resource decorator for `getCommandAsync` to a distinct value such as `ClusterResourceResourceGroup`, and use the same value for every operation that belongs to this resolved resource. If the operations are currently declared independently, refactor them into one resource operation interface so the name is defined once."
+    },
+    {
+      "findingId": "NRNC-EBB3A4E448DC",
+      "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+      "severity": "warning",
+      "message": "Resources must have unique names. Resource name 'ClusterResource' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups/{backupId}'. Provide a unique resource name when instantiating the resource operations.",
+      "sourceFile": "specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp",
+      "line": 203,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L203",
+      "projectRoot": "specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB",
+      "entrypoint": "specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/main.tsp",
+      "service": "cosmos-db",
+      "resourceName": "ClusterResource",
+      "conflictingInstancePaths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups/{backupId}"
+      ],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.documentdb/cassandraclusters/backups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/backups/{}",
+          "resourceType": "Microsoft.DocumentDB/cassandraClusters/backups",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups/{backupId}",
+          "resourceName": "ClusterResource",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/backups/{}",
+              "operationName": "getBackup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups/{backupId}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L203",
+              "resourceKey": "microsoft.documentdb/cassandraclusters/backups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/backups/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters/backups",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups/{backupId}",
+              "resourceName": "ClusterResource"
+            }
+          ]
+        },
+        {
+          "resourceKey": "microsoft.documentdb/cassandraclusters/commands|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/commands/{}",
+          "resourceType": "Microsoft.DocumentDB/cassandraClusters/commands",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands/{commandId}",
+          "resourceName": "ClusterResource",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/commands/{}",
+              "operationName": "getCommandAsync",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands/{commandId}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L162",
+              "resourceKey": "microsoft.documentdb/cassandraclusters/commands|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/commands/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters/commands",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands/{commandId}",
+              "resourceName": "ClusterResource"
+            }
+          ]
+        },
+        {
+          "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+          "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+          "resourceName": "ClusterResource",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "operationName": "createUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L59",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/deallocate",
+              "operationName": "deallocate",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/deallocate",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L228",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L87",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L54",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/invokecommand",
+              "operationName": "invokeCommand",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/invokeCommand",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L113",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/invokecommandasync",
+              "operationName": "invokeCommandAsync",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/invokeCommandAsync",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L129",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/backups",
+              "operationName": "listBackups",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L187",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L95",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.documentdb/cassandraclusters",
+              "operationName": "listBySubscription",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/cassandraClusters",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L104",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/commands",
+              "operationName": "listCommand",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L146",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/start",
+              "operationName": "start",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/start",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L240",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}/status",
+              "operationName": "status",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/status",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L251",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L69",
+              "resourceKey": "microsoft.documentdb/cassandraclusters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/cassandraclusters/{}",
+              "resourceType": "Microsoft.DocumentDB/cassandraClusters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+              "resourceName": "ClusterResource"
+            }
+          ]
+        }
+      ],
+      "triggerOperation": {
+        "name": "getBackup",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L203",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "ClusterResources",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L52"
+      },
+      "recommendation": {
+        "kind": "override-operation-resource-name",
+        "text": "Set the optional resource-name argument on the ARM resource decorator for `getBackup` to a distinct value such as `ClusterResourceResourceGroup`, and use the same value for every operation that belongs to this resolved resource. If the operations are currently declared independently, refactor them into one resource operation interface so the name is defined once.",
+        "evidence": [
+          "`getBackup` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L203).",
+          "It is instantiated from `ArmResourceRead`.",
+          "It is declared in interface `ClusterResources` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L52).",
+          "The conflicting operation resolves to `Microsoft.DocumentDB/cassandraClusters/backups`."
+        ]
+      },
+      "implementation": {
+        "implementationGroupId": "NRNC-GROUP-3EADA0F4369F",
+        "groupingReason": "Findings targeting interface `ClusterResources` share one editable declaration.",
+        "changeSafety": "mechanical",
+        "safetyRationale": "The diagnostic is fully correlated, the target operation is known, and the change only supplies an existing optional logical-name argument.",
+        "declarations": [
+          {
+            "kind": "resource",
+            "name": "Microsoft.DocumentDB/cassandraClusters/backups",
+            "role": "Conflicting resolved resource",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15"
+          },
+          {
+            "kind": "resource",
+            "name": "Microsoft.DocumentDB/cassandraClusters/commands",
+            "role": "Conflicting resolved resource",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15"
+          },
+          {
+            "kind": "resource",
+            "name": "Microsoft.DocumentDB/cassandraClusters",
+            "role": "Conflicting resolved resource",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L15"
+          },
+          {
+            "kind": "operation",
+            "name": "getBackup",
+            "role": "Diagnostic target operation",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L203"
+          },
+          {
+            "kind": "interface",
+            "name": "ClusterResources",
+            "role": "Containing operation interface",
+            "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L52"
+          },
+          {
+            "kind": "template",
+            "name": "ArmResourceRead",
+            "role": "Instantiated operation template"
+          }
+        ],
+        "requiredConstructIds": [
+          "arm-operation-resource-name-argument"
+        ],
+        "expectedWireApiInvariants": [
+          "Preserve every existing HTTP route and API version.",
+          "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+          "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+        ],
+        "validationCommands": [
+          "pnpm exec tsp compile \"specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/main.tsp\" --no-emit",
+          "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+        ]
+      },
+      "suggestedFix": "Set the optional resource-name argument on the ARM resource decorator for `getBackup` to a distinct value such as `ClusterResourceResourceGroup`, and use the same value for every operation that belongs to this resolved resource. If the operations are currently declared independently, refactor them into one resource operation interface so the name is defined once."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 2,
+    "total": 2
+  },
+  "outputHashes": {
+    "resourcesCsv": "f96ce1355789b3883fa0f3d9d3742f18d37fb25de33d49610b8b8702242cc8fb",
+    "operationsCsv": "59cbe6e11725300d7f498dab96ad0117c90d8254767f428e548fc31af7ea4cb0",
+    "diagnosticsJson": "56b11d0b7f4a383777575f9add126a647b2e005c36db8e07755caac24d3af7d0",
+    "readmeMd": "a5ee617bdfc16b21619adc9b6fa38a4b8c7c9a851f91c501ae84d055287061cf",
+    "statusJson": "9bfad962a98a66a602fc61add3c70a77afb49b274290d3ecf3ce11a0b6e1a0a4"
+  }
+}

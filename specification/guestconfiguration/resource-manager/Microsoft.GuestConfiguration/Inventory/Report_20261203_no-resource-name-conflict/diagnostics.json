@@ -1,0 +1,1274 @@
+[
+  {
+    "findingId": "NRNC-16349D3BEC17",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ExternalResourceApplication' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp",
+    "line": 226,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L226",
+    "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+    "entrypoint": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp",
+    "service": "guestconfiguration",
+    "resourceName": "ExternalResourceApplication",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.guestconfiguration/applications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/applications/{}",
+        "resourceType": "Microsoft.GuestConfiguration/applications",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}",
+        "resourceName": "ExternalResourceApplication",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L568",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L568",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/applications/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L54",
+            "resourceKey": "microsoft.guestconfiguration/applications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/applications/{}",
+            "resourceType": "Microsoft.GuestConfiguration/applications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}",
+            "resourceName": "ExternalResourceApplication"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/applications",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/applications",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L63",
+            "resourceKey": "microsoft.guestconfiguration/applications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/applications/{}",
+            "resourceType": "Microsoft.GuestConfiguration/applications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}",
+            "resourceName": "ExternalResourceApplication"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.guestconfiguration/applications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/applications/{}",
+        "resourceType": "Microsoft.GuestConfiguration/applications",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}",
+        "resourceName": "ExternalResourceApplication",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L568",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L568",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/applications/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L226",
+            "resourceKey": "microsoft.guestconfiguration/applications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/applications/{}",
+            "resourceType": "Microsoft.GuestConfiguration/applications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}",
+            "resourceName": "ExternalResourceApplication"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/applications",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/applications",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L235",
+            "resourceKey": "microsoft.guestconfiguration/applications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/applications/{}",
+            "resourceType": "Microsoft.GuestConfiguration/applications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}",
+            "resourceName": "ExternalResourceApplication"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L226",
+      "templateName": "Azure.ResourceManager.Extension.Read",
+      "interfaceName": "ArcApplications",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L224"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceApplicationResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcApplications` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L226).",
+        "It is instantiated from `Azure.ResourceManager.Extension.Read`.",
+        "It is declared in interface `ArcApplications` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L224).",
+        "The conflicting operation resolves to `Microsoft.GuestConfiguration/applications`."
+      ]
+    },
+    "implementation": {
+      "implementationGroupId": "NRNC-GROUP-017BD1CEE9E5",
+      "groupingReason": "Findings targeting interface `ArcApplications` share one editable declaration.",
+      "changeSafety": "design-judgment",
+      "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+      "declarations": [
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/applications",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L568"
+        },
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/applications",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L568"
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "role": "Diagnostic target operation",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L226"
+        },
+        {
+          "kind": "interface",
+          "name": "ArcApplications",
+          "role": "Containing operation interface",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L224"
+        },
+        {
+          "kind": "template",
+          "name": "Azure.ResourceManager.Extension.Read",
+          "role": "Instantiated operation template"
+        }
+      ],
+      "requiredConstructIds": [
+        "arm-operation-resource-name-argument",
+        "extension-override-resource-name"
+      ],
+      "expectedWireApiInvariants": [
+        "Preserve every existing HTTP route and API version.",
+        "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+        "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+      ],
+      "validationCommands": [
+        "pnpm exec tsp compile \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp\" --no-emit",
+        "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceApplicationResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcApplications` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-47B4FA8E1671",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ExternalResourceCertificate' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp",
+    "line": 247,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L247",
+    "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+    "entrypoint": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp",
+    "service": "guestconfiguration",
+    "resourceName": "ExternalResourceCertificate",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.guestconfiguration/certificates|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/certificates/{}",
+        "resourceType": "Microsoft.GuestConfiguration/certificates",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}",
+        "resourceName": "ExternalResourceCertificate",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L585",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L585",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/certificates/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L75",
+            "resourceKey": "microsoft.guestconfiguration/certificates|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/certificates/{}",
+            "resourceType": "Microsoft.GuestConfiguration/certificates",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}",
+            "resourceName": "ExternalResourceCertificate"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/certificates",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/certificates",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L84",
+            "resourceKey": "microsoft.guestconfiguration/certificates|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/certificates/{}",
+            "resourceType": "Microsoft.GuestConfiguration/certificates",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}",
+            "resourceName": "ExternalResourceCertificate"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.guestconfiguration/certificates|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/certificates/{}",
+        "resourceType": "Microsoft.GuestConfiguration/certificates",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}",
+        "resourceName": "ExternalResourceCertificate",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L585",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L585",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/certificates/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L247",
+            "resourceKey": "microsoft.guestconfiguration/certificates|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/certificates/{}",
+            "resourceType": "Microsoft.GuestConfiguration/certificates",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}",
+            "resourceName": "ExternalResourceCertificate"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/certificates",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/certificates",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L256",
+            "resourceKey": "microsoft.guestconfiguration/certificates|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/certificates/{}",
+            "resourceType": "Microsoft.GuestConfiguration/certificates",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}",
+            "resourceName": "ExternalResourceCertificate"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L247",
+      "templateName": "Azure.ResourceManager.Extension.Read",
+      "interfaceName": "ArcCertificates",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L245"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceCertificateResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcCertificates` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L247).",
+        "It is instantiated from `Azure.ResourceManager.Extension.Read`.",
+        "It is declared in interface `ArcCertificates` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L245).",
+        "The conflicting operation resolves to `Microsoft.GuestConfiguration/certificates`."
+      ]
+    },
+    "implementation": {
+      "implementationGroupId": "NRNC-GROUP-0FF0C101035C",
+      "groupingReason": "Findings targeting interface `ArcCertificates` share one editable declaration.",
+      "changeSafety": "design-judgment",
+      "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+      "declarations": [
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/certificates",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L585"
+        },
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/certificates",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L585"
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "role": "Diagnostic target operation",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L247"
+        },
+        {
+          "kind": "interface",
+          "name": "ArcCertificates",
+          "role": "Containing operation interface",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L245"
+        },
+        {
+          "kind": "template",
+          "name": "Azure.ResourceManager.Extension.Read",
+          "role": "Instantiated operation template"
+        }
+      ],
+      "requiredConstructIds": [
+        "arm-operation-resource-name-argument",
+        "extension-override-resource-name"
+      ],
+      "expectedWireApiInvariants": [
+        "Preserve every existing HTTP route and API version.",
+        "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+        "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+      ],
+      "validationCommands": [
+        "pnpm exec tsp compile \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp\" --no-emit",
+        "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceCertificateResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcCertificates` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-F86B63FDB89D",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ExternalResourceWindowsRole' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp",
+    "line": 268,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L268",
+    "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+    "entrypoint": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp",
+    "service": "guestconfiguration",
+    "resourceName": "ExternalResourceWindowsRole",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.guestconfiguration/windowsroles|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/windowsroles/{}",
+        "resourceType": "Microsoft.GuestConfiguration/windowsRoles",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}",
+        "resourceName": "ExternalResourceWindowsRole",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L636",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L636",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/windowsroles/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L96",
+            "resourceKey": "microsoft.guestconfiguration/windowsroles|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/windowsroles/{}",
+            "resourceType": "Microsoft.GuestConfiguration/windowsRoles",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}",
+            "resourceName": "ExternalResourceWindowsRole"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/windowsroles",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/windowsRoles",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L105",
+            "resourceKey": "microsoft.guestconfiguration/windowsroles|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/windowsroles/{}",
+            "resourceType": "Microsoft.GuestConfiguration/windowsRoles",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}",
+            "resourceName": "ExternalResourceWindowsRole"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.guestconfiguration/windowsroles|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/windowsroles/{}",
+        "resourceType": "Microsoft.GuestConfiguration/windowsRoles",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}",
+        "resourceName": "ExternalResourceWindowsRole",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L636",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L636",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/windowsroles/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L268",
+            "resourceKey": "microsoft.guestconfiguration/windowsroles|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/windowsroles/{}",
+            "resourceType": "Microsoft.GuestConfiguration/windowsRoles",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}",
+            "resourceName": "ExternalResourceWindowsRole"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/windowsroles",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/windowsRoles",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L277",
+            "resourceKey": "microsoft.guestconfiguration/windowsroles|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/windowsroles/{}",
+            "resourceType": "Microsoft.GuestConfiguration/windowsRoles",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}",
+            "resourceName": "ExternalResourceWindowsRole"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L268",
+      "templateName": "Azure.ResourceManager.Extension.Read",
+      "interfaceName": "ArcWindowsRoles",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L266"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceWindowsRoleResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcWindowsRoles` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L268).",
+        "It is instantiated from `Azure.ResourceManager.Extension.Read`.",
+        "It is declared in interface `ArcWindowsRoles` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L266).",
+        "The conflicting operation resolves to `Microsoft.GuestConfiguration/windowsRoles`."
+      ]
+    },
+    "implementation": {
+      "implementationGroupId": "NRNC-GROUP-16844CA8D03C",
+      "groupingReason": "Findings targeting interface `ArcWindowsRoles` share one editable declaration.",
+      "changeSafety": "design-judgment",
+      "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+      "declarations": [
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/windowsRoles",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L636"
+        },
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/windowsRoles",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L636"
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "role": "Diagnostic target operation",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L268"
+        },
+        {
+          "kind": "interface",
+          "name": "ArcWindowsRoles",
+          "role": "Containing operation interface",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L266"
+        },
+        {
+          "kind": "template",
+          "name": "Azure.ResourceManager.Extension.Read",
+          "role": "Instantiated operation template"
+        }
+      ],
+      "requiredConstructIds": [
+        "arm-operation-resource-name-argument",
+        "extension-override-resource-name"
+      ],
+      "expectedWireApiInvariants": [
+        "Preserve every existing HTTP route and API version.",
+        "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+        "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+      ],
+      "validationCommands": [
+        "pnpm exec tsp compile \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp\" --no-emit",
+        "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceWindowsRoleResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcWindowsRoles` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-702954012656",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ExternalResourceUser' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/users/{userName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/users/{userName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp",
+    "line": 289,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L289",
+    "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+    "entrypoint": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp",
+    "service": "guestconfiguration",
+    "resourceName": "ExternalResourceUser",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/users/{userName}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/users/{userName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.guestconfiguration/users|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/users/{}",
+        "resourceType": "Microsoft.GuestConfiguration/users",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/users/{userName}",
+        "resourceName": "ExternalResourceUser",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L653",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L653",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/users/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/users/{userName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L117",
+            "resourceKey": "microsoft.guestconfiguration/users|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/users/{}",
+            "resourceType": "Microsoft.GuestConfiguration/users",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/users/{userName}",
+            "resourceName": "ExternalResourceUser"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/users",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/users",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L126",
+            "resourceKey": "microsoft.guestconfiguration/users|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/users/{}",
+            "resourceType": "Microsoft.GuestConfiguration/users",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/users/{userName}",
+            "resourceName": "ExternalResourceUser"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.guestconfiguration/users|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/users/{}",
+        "resourceType": "Microsoft.GuestConfiguration/users",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/users/{userName}",
+        "resourceName": "ExternalResourceUser",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L653",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L653",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/users/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/users/{userName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L289",
+            "resourceKey": "microsoft.guestconfiguration/users|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/users/{}",
+            "resourceType": "Microsoft.GuestConfiguration/users",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/users/{userName}",
+            "resourceName": "ExternalResourceUser"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/users",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/users",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L298",
+            "resourceKey": "microsoft.guestconfiguration/users|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/users/{}",
+            "resourceType": "Microsoft.GuestConfiguration/users",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/users/{userName}",
+            "resourceName": "ExternalResourceUser"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L289",
+      "templateName": "Azure.ResourceManager.Extension.Read",
+      "interfaceName": "ArcUsers",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L287"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceUserResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcUsers` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L289).",
+        "It is instantiated from `Azure.ResourceManager.Extension.Read`.",
+        "It is declared in interface `ArcUsers` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L287).",
+        "The conflicting operation resolves to `Microsoft.GuestConfiguration/users`."
+      ]
+    },
+    "implementation": {
+      "implementationGroupId": "NRNC-GROUP-2212F18B7D05",
+      "groupingReason": "Findings targeting interface `ArcUsers` share one editable declaration.",
+      "changeSafety": "design-judgment",
+      "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+      "declarations": [
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/users",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L653"
+        },
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/users",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L653"
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "role": "Diagnostic target operation",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L289"
+        },
+        {
+          "kind": "interface",
+          "name": "ArcUsers",
+          "role": "Containing operation interface",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L287"
+        },
+        {
+          "kind": "template",
+          "name": "Azure.ResourceManager.Extension.Read",
+          "role": "Instantiated operation template"
+        }
+      ],
+      "requiredConstructIds": [
+        "arm-operation-resource-name-argument",
+        "extension-override-resource-name"
+      ],
+      "expectedWireApiInvariants": [
+        "Preserve every existing HTTP route and API version.",
+        "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+        "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+      ],
+      "validationCommands": [
+        "pnpm exec tsp compile \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp\" --no-emit",
+        "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceUserResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcUsers` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-5C6A1D07EAF4",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ExternalResourceService' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/services/{serviceName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/services/{serviceName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp",
+    "line": 310,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L310",
+    "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+    "entrypoint": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp",
+    "service": "guestconfiguration",
+    "resourceName": "ExternalResourceService",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/services/{serviceName}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/services/{serviceName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.guestconfiguration/services|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/services/{}",
+        "resourceType": "Microsoft.GuestConfiguration/services",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/services/{serviceName}",
+        "resourceName": "ExternalResourceService",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L669",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L669",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/services/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/services/{serviceName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L138",
+            "resourceKey": "microsoft.guestconfiguration/services|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/services/{}",
+            "resourceType": "Microsoft.GuestConfiguration/services",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/services/{serviceName}",
+            "resourceName": "ExternalResourceService"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/services",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/services",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L147",
+            "resourceKey": "microsoft.guestconfiguration/services|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/services/{}",
+            "resourceType": "Microsoft.GuestConfiguration/services",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/services/{serviceName}",
+            "resourceName": "ExternalResourceService"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.guestconfiguration/services|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/services/{}",
+        "resourceType": "Microsoft.GuestConfiguration/services",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/services/{serviceName}",
+        "resourceName": "ExternalResourceService",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L669",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L669",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/services/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/services/{serviceName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L310",
+            "resourceKey": "microsoft.guestconfiguration/services|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/services/{}",
+            "resourceType": "Microsoft.GuestConfiguration/services",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/services/{serviceName}",
+            "resourceName": "ExternalResourceService"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/services",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/services",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L319",
+            "resourceKey": "microsoft.guestconfiguration/services|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/services/{}",
+            "resourceType": "Microsoft.GuestConfiguration/services",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/services/{serviceName}",
+            "resourceName": "ExternalResourceService"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L310",
+      "templateName": "Azure.ResourceManager.Extension.Read",
+      "interfaceName": "ArcServices",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L308"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceServiceResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcServices` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L310).",
+        "It is instantiated from `Azure.ResourceManager.Extension.Read`.",
+        "It is declared in interface `ArcServices` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L308).",
+        "The conflicting operation resolves to `Microsoft.GuestConfiguration/services`."
+      ]
+    },
+    "implementation": {
+      "implementationGroupId": "NRNC-GROUP-0C07E4214763",
+      "groupingReason": "Findings targeting interface `ArcServices` share one editable declaration.",
+      "changeSafety": "design-judgment",
+      "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+      "declarations": [
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/services",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L669"
+        },
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/services",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L669"
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "role": "Diagnostic target operation",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L310"
+        },
+        {
+          "kind": "interface",
+          "name": "ArcServices",
+          "role": "Containing operation interface",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L308"
+        },
+        {
+          "kind": "template",
+          "name": "Azure.ResourceManager.Extension.Read",
+          "role": "Instantiated operation template"
+        }
+      ],
+      "requiredConstructIds": [
+        "arm-operation-resource-name-argument",
+        "extension-override-resource-name"
+      ],
+      "expectedWireApiInvariants": [
+        "Preserve every existing HTTP route and API version.",
+        "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+        "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+      ],
+      "validationCommands": [
+        "pnpm exec tsp compile \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp\" --no-emit",
+        "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceServiceResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcServices` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-18E59C389215",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ExternalResourceGroup' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/groups/{groupName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/groups/{groupName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp",
+    "line": 331,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L331",
+    "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+    "entrypoint": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp",
+    "service": "guestconfiguration",
+    "resourceName": "ExternalResourceGroup",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/groups/{groupName}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/groups/{groupName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.guestconfiguration/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/groups/{}",
+        "resourceType": "Microsoft.GuestConfiguration/groups",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/groups/{groupName}",
+        "resourceName": "ExternalResourceGroup",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L685",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L685",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/groups/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/groups/{groupName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L159",
+            "resourceKey": "microsoft.guestconfiguration/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/groups/{}",
+            "resourceType": "Microsoft.GuestConfiguration/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/groups/{groupName}",
+            "resourceName": "ExternalResourceGroup"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/groups",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/groups",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L168",
+            "resourceKey": "microsoft.guestconfiguration/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/groups/{}",
+            "resourceType": "Microsoft.GuestConfiguration/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/groups/{groupName}",
+            "resourceName": "ExternalResourceGroup"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.guestconfiguration/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/groups/{}",
+        "resourceType": "Microsoft.GuestConfiguration/groups",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/groups/{groupName}",
+        "resourceName": "ExternalResourceGroup",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L685",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L685",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/groups/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/groups/{groupName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L331",
+            "resourceKey": "microsoft.guestconfiguration/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/groups/{}",
+            "resourceType": "Microsoft.GuestConfiguration/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/groups/{groupName}",
+            "resourceName": "ExternalResourceGroup"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/groups",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/groups",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L340",
+            "resourceKey": "microsoft.guestconfiguration/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/groups/{}",
+            "resourceType": "Microsoft.GuestConfiguration/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/groups/{groupName}",
+            "resourceName": "ExternalResourceGroup"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L331",
+      "templateName": "Azure.ResourceManager.Extension.Read",
+      "interfaceName": "ArcGroups",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L329"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceGroupResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcGroups` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L331).",
+        "It is instantiated from `Azure.ResourceManager.Extension.Read`.",
+        "It is declared in interface `ArcGroups` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L329).",
+        "The conflicting operation resolves to `Microsoft.GuestConfiguration/groups`."
+      ]
+    },
+    "implementation": {
+      "implementationGroupId": "NRNC-GROUP-351AB82D0D18",
+      "groupingReason": "Findings targeting interface `ArcGroups` share one editable declaration.",
+      "changeSafety": "design-judgment",
+      "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+      "declarations": [
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/groups",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L685"
+        },
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/groups",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L685"
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "role": "Diagnostic target operation",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L331"
+        },
+        {
+          "kind": "interface",
+          "name": "ArcGroups",
+          "role": "Containing operation interface",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L329"
+        },
+        {
+          "kind": "template",
+          "name": "Azure.ResourceManager.Extension.Read",
+          "role": "Instantiated operation template"
+        }
+      ],
+      "requiredConstructIds": [
+        "arm-operation-resource-name-argument",
+        "extension-override-resource-name"
+      ],
+      "expectedWireApiInvariants": [
+        "Preserve every existing HTTP route and API version.",
+        "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+        "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+      ],
+      "validationCommands": [
+        "pnpm exec tsp compile \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp\" --no-emit",
+        "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceGroupResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcGroups` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-C5BAEC959571",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ExternalResourceDeviceInfo' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp",
+    "line": 352,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L352",
+    "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+    "entrypoint": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp",
+    "service": "guestconfiguration",
+    "resourceName": "ExternalResourceDeviceInfo",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.guestconfiguration/deviceinfos|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/deviceinfos/{}",
+        "resourceType": "Microsoft.GuestConfiguration/deviceInfos",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}",
+        "resourceName": "ExternalResourceDeviceInfo",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L602",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L602",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/deviceinfos/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L180",
+            "resourceKey": "microsoft.guestconfiguration/deviceinfos|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/deviceinfos/{}",
+            "resourceType": "Microsoft.GuestConfiguration/deviceInfos",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}",
+            "resourceName": "ExternalResourceDeviceInfo"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/deviceinfos",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/deviceInfos",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L189",
+            "resourceKey": "microsoft.guestconfiguration/deviceinfos|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/deviceinfos/{}",
+            "resourceType": "Microsoft.GuestConfiguration/deviceInfos",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}",
+            "resourceName": "ExternalResourceDeviceInfo"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.guestconfiguration/deviceinfos|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/deviceinfos/{}",
+        "resourceType": "Microsoft.GuestConfiguration/deviceInfos",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}",
+        "resourceName": "ExternalResourceDeviceInfo",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L602",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L602",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/deviceinfos/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L352",
+            "resourceKey": "microsoft.guestconfiguration/deviceinfos|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/deviceinfos/{}",
+            "resourceType": "Microsoft.GuestConfiguration/deviceInfos",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}",
+            "resourceName": "ExternalResourceDeviceInfo"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/deviceinfos",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/deviceInfos",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L361",
+            "resourceKey": "microsoft.guestconfiguration/deviceinfos|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/deviceinfos/{}",
+            "resourceType": "Microsoft.GuestConfiguration/deviceInfos",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}",
+            "resourceName": "ExternalResourceDeviceInfo"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L352",
+      "templateName": "Azure.ResourceManager.Extension.Read",
+      "interfaceName": "ArcDeviceInfos",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L350"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceDeviceInfoResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcDeviceInfos` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L352).",
+        "It is instantiated from `Azure.ResourceManager.Extension.Read`.",
+        "It is declared in interface `ArcDeviceInfos` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L350).",
+        "The conflicting operation resolves to `Microsoft.GuestConfiguration/deviceInfos`."
+      ]
+    },
+    "implementation": {
+      "implementationGroupId": "NRNC-GROUP-47D1C0F72A5E",
+      "groupingReason": "Findings targeting interface `ArcDeviceInfos` share one editable declaration.",
+      "changeSafety": "design-judgment",
+      "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+      "declarations": [
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/deviceInfos",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L602"
+        },
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/deviceInfos",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L602"
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "role": "Diagnostic target operation",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L352"
+        },
+        {
+          "kind": "interface",
+          "name": "ArcDeviceInfos",
+          "role": "Containing operation interface",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L350"
+        },
+        {
+          "kind": "template",
+          "name": "Azure.ResourceManager.Extension.Read",
+          "role": "Instantiated operation template"
+        }
+      ],
+      "requiredConstructIds": [
+        "arm-operation-resource-name-argument",
+        "extension-override-resource-name"
+      ],
+      "expectedWireApiInvariants": [
+        "Preserve every existing HTTP route and API version.",
+        "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+        "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+      ],
+      "validationCommands": [
+        "pnpm exec tsp compile \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp\" --no-emit",
+        "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceDeviceInfoResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcDeviceInfos` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-5360F1BC2BD5",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ExternalResourceFirmwareResource' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp",
+    "line": 373,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L373",
+    "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+    "entrypoint": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp",
+    "service": "guestconfiguration",
+    "resourceName": "ExternalResourceFirmwareResource",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.guestconfiguration/firmwareresources|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/firmwareresources/{}",
+        "resourceType": "Microsoft.GuestConfiguration/firmwareResources",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}",
+        "resourceName": "ExternalResourceFirmwareResource",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L619",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L619",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/firmwareresources/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L201",
+            "resourceKey": "microsoft.guestconfiguration/firmwareresources|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/firmwareresources/{}",
+            "resourceType": "Microsoft.GuestConfiguration/firmwareResources",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}",
+            "resourceName": "ExternalResourceFirmwareResource"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/firmwareresources",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/firmwareResources",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L210",
+            "resourceKey": "microsoft.guestconfiguration/firmwareresources|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/virtualmachines/{}/providers/microsoft.guestconfiguration/firmwareresources/{}",
+            "resourceType": "Microsoft.GuestConfiguration/firmwareResources",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}",
+            "resourceName": "ExternalResourceFirmwareResource"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.guestconfiguration/firmwareresources|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/firmwareresources/{}",
+        "resourceType": "Microsoft.GuestConfiguration/firmwareResources",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}",
+        "resourceName": "ExternalResourceFirmwareResource",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L619",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L619",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/firmwareresources/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L373",
+            "resourceKey": "microsoft.guestconfiguration/firmwareresources|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/firmwareresources/{}",
+            "resourceType": "Microsoft.GuestConfiguration/firmwareResources",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}",
+            "resourceName": "ExternalResourceFirmwareResource"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/firmwareresources",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/firmwareResources",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L382",
+            "resourceKey": "microsoft.guestconfiguration/firmwareresources|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hybridcompute/machines/{}/providers/microsoft.guestconfiguration/firmwareresources/{}",
+            "resourceType": "Microsoft.GuestConfiguration/firmwareResources",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}",
+            "resourceName": "ExternalResourceFirmwareResource"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L373",
+      "templateName": "Azure.ResourceManager.Extension.Read",
+      "interfaceName": "ArcFirmwareResources",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L371"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceFirmwareResourceResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcFirmwareResources` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L373).",
+        "It is instantiated from `Azure.ResourceManager.Extension.Read`.",
+        "It is declared in interface `ArcFirmwareResources` at [source](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L371).",
+        "The conflicting operation resolves to `Microsoft.GuestConfiguration/firmwareResources`."
+      ]
+    },
+    "implementation": {
+      "implementationGroupId": "NRNC-GROUP-D03C718E42A7",
+      "groupingReason": "Findings targeting interface `ArcFirmwareResources` share one editable declaration.",
+      "changeSafety": "design-judgment",
+      "safetyRationale": "The change affects a shared interface/template or resource grouping and requires review of all operations instantiated from it.",
+      "declarations": [
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/firmwareResources",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L619"
+        },
+        {
+          "kind": "resource",
+          "name": "Microsoft.GuestConfiguration/firmwareResources",
+          "role": "Conflicting resolved resource",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/models.tsp#L619"
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "role": "Diagnostic target operation",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L373"
+        },
+        {
+          "kind": "interface",
+          "name": "ArcFirmwareResources",
+          "role": "Containing operation interface",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L371"
+        },
+        {
+          "kind": "template",
+          "name": "Azure.ResourceManager.Extension.Read",
+          "role": "Instantiated operation template"
+        }
+      ],
+      "requiredConstructIds": [
+        "arm-operation-resource-name-argument",
+        "extension-override-resource-name"
+      ],
+      "expectedWireApiInvariants": [
+        "Preserve every existing HTTP route and API version.",
+        "Preserve request and response schemas, status codes, and long-running-operation behavior.",
+        "Preserve each operation's existing HTTP verb; change only logical ARM resource naming or grouping metadata."
+      ],
+      "validationCommands": [
+        "pnpm exec tsp compile \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/main.tsp\" --no-emit",
+        "node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project \"specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory\" --source-ref 5b9885a4607421359d9ee65968e7f632f8b7cb3d --tool-source-commit 45c0afe6a7ea98e18f69cce8264e5927f1ef6e94 --report-directory Report_20261203_no-resource-name-conflict --timeout 300"
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `ExternalResourceFirmwareResourceResourceGroup`. Pass that name through the `Azure.ResourceManager.Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ArcFirmwareResources` and forward it consistently to every lifecycle/list operation for this resource."
+  }
+]
