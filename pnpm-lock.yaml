@@ -870,6 +870,9 @@ importers:
       '@azure-tools/tsp-client-tests':
         specifier: workspace:*
         version: link:tsp-client-tests
+      '@azure-tools/typespec-arm-resource-data-report':
+        specifier: workspace:*
+        version: link:typespec-arm-resource-data
       '@azure-tools/typespec-migration-validation':
         specifier: workspace:*
         version: link:typespec-migration-validation
@@ -1098,6 +1101,18 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
+
+  eng/tools/typespec-arm-resource-data:
+    dependencies:
+      '@azure-tools/specs-shared':
+        specifier: workspace:*
+        version: link:../../../.github/shared
+      '@azure-tools/typespec-azure-resource-manager':
+        specifier: 'catalog:'
+        version: 0.74.0(bd6d6db168dfd70d28f7c2698c2a9925)
+      '@typespec/compiler':
+        specifier: 'catalog:'
+        version: 1.18.0(@types/node@26.6.6)
 
   eng/tools/typespec-migration-validation:
     dependencies:
