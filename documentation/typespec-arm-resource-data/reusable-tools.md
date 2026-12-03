@@ -60,7 +60,7 @@ for provenance options, output details, and additional examples.
   is the concrete workflow used for the latest specialized ARM lint report.
 
 Related reusable collateral for the ARM linter and report-side rule analysis is maintained in the
-[`markcowl/typespec-azure` `reusable-tools` branch](https://github.com/markcowl/typespec-azure/tree/reusable-tools).
+[`markcowl/typespec-azure` `reusable-arm-tools` branch](https://github.com/markcowl/typespec-azure/tree/reusable-arm-tools).
 
 ## Output examples
 
