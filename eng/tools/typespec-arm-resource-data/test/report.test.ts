@@ -1,10 +1,24 @@
-import type { Program } from "@typespec/compiler";
-import type { ResolvedResource } from "@azure-tools/typespec-azure-resource-manager";
-import { describe, expect, it } from "vitest";
+import {
+  $linter,
+  resolveArmResources,
+  type ResolvedResource,
+} from "@azure-tools/typespec-azure-resource-manager";
+import {
+  compile,
+  NodeHost,
+  NoTarget,
+  type Diagnostic,
+  type Operation,
+  type Program,
+} from "@typespec/compiler";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { join, relative, resolve } from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   applyDuplicateResourceErrorAnalysis,
   applyNameClashAnalysis,
   collectRows,
+  collectTargetDiagnostics,
   getDuplicateResourceErrorGroups,
   getNameClashGroups,
   getOperationKey,
@@ -13,8 +27,14 @@ import {
   operationsCsv,
   resourcesCsv,
   toCsv,
+  type ReportRows,
 } from "../src/report.ts";
-import type { ResourceRow } from "../src/types.ts";
+import {
+  providerOrResourceRuleCode,
+  type ProjectInventory,
+  type ResourceRow,
+  type TargetRuleDiagnostic,
+} from "../src/types.ts";
 
 describe("report canonicalization", () => {
   it("normalizes literal ARM segments and parameter names", () => {
@@ -32,6 +52,241 @@ describe("report canonicalization", () => {
     expect(getOperationKey("GET", "/subscriptions/{subscriptionId}/widgets/{name}")).toBe(
       "get|/subscriptions/{}/widgets/{}",
     );
+  });
+
+  describe("provider or resource operation findings", () => {
+    const root = resolve(import.meta.dirname, "../../../..");
+    const sourceSha = "a".repeat(40);
+    const operationRuleAvailable = $linter.rules.some(
+      (rule) => rule.name === "provider-or-resource-operation",
+    );
+    let fixture: string;
+    let project: ProjectInventory;
+    let program: Program;
+    let rows: ReportRows;
+    let raw: Diagnostic[];
+    let findings: TargetRuleDiagnostic[];
+
+    beforeAll(async () => {
+      fixture = await mkdtemp(join(import.meta.dirname, "operation-findings-"));
+      const projectRoot = relative(root, fixture).replaceAll("\\", "/");
+      project = {
+        service: "test",
+        root: projectRoot,
+        tspconfig: `${projectRoot}/tspconfig.yaml`,
+        classification: "main-bearing",
+        main: `${projectRoot}/main.tsp`,
+        client: null,
+      };
+      await writeFile(
+        join(fixture, "main.tsp"),
+        `
+  import "@azure-tools/typespec-azure-resource-manager";
+  using TypeSpec.Http;
+  using Azure.ResourceManager;
+  @armProviderNamespace("Microsoft.Test") namespace Microsoft.Test;
+  model Widget is ProxyResource<{}> { ...ResourceNameParameter<Widget>; }
+  @Legacy.customAzureResource model Custom {}
+  @armResourceOperations interface Widgets {
+    ${operationRuleAvailable ? "@providerOperation" : ""} mixed is ArmResourceRead<Widget>;
+  }
+  interface Others {
+    @armResourceRead(Custom) @get @route("/information") bad(): void;
+  }
+  @get @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/tasks/{id}") op first(@path subscriptionId: string, @path id: string): void; @get @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/reports/{id}") op second(@path subscriptionId: string, @path id: string): void;
+  @get @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/ghosts") op possibleList(@path subscriptionId: string): void;
+  `,
+      );
+      program = await compile(NodeHost, join(fixture, "main.tsp"), {
+        noEmit: true,
+        emit: [],
+        ...(operationRuleAvailable
+          ? { linterRuleSet: { enable: { [providerOrResourceRuleCode]: true } } }
+          : {}),
+      });
+      expect(
+        program.diagnostics
+          .filter((diagnostic) => diagnostic.severity === "error")
+          .map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`),
+      ).toEqual([]);
+      if (operationRuleAvailable) {
+        raw = program.diagnostics.filter(
+          (diagnostic) => diagnostic.code === providerOrResourceRuleCode,
+        );
+      } else {
+        const namespace = program
+          .getGlobalNamespaceType()
+          .namespaces.get("Microsoft")
+          ?.namespaces.get("Test");
+        const operation = (name: string, interfaceName?: string): Operation => {
+          const value = interfaceName
+            ? namespace?.interfaces.get(interfaceName)?.operations.get(name)
+            : namespace?.operations.get(name);
+          if (!value) throw new Error(`Missing fixture operation ${name}.`);
+          return value;
+        };
+        raw = [
+          {
+            code: providerOrResourceRuleCode,
+            severity: "warning",
+            message:
+              "This operation is registered as both a provider operation and a resource operation. Remove @providerOperation or the resource operation registration.",
+            target: operation("mixed", "Widgets"),
+          },
+          {
+            code: providerOrResourceRuleCode,
+            severity: "warning",
+            message:
+              'The resource "Custom" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.',
+            target: operation("bad", "Others"),
+          },
+          ...["first", "second"].map((name): Diagnostic => ({
+            code: providerOrResourceRuleCode,
+            severity: "warning",
+            message:
+              "This read operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+            target: operation(name),
+          })),
+          {
+            code: providerOrResourceRuleCode,
+            severity: "warning",
+            message:
+              "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+            target: operation("possibleList"),
+          },
+        ];
+      }
+      rows = collectRows(program, resolveArmResources(program).resources ?? [], root, sourceSha);
+      findings = collectTargetDiagnostics(
+        raw,
+        rows,
+        project,
+        root,
+        sourceSha,
+        providerOrResourceRuleCode,
+        program,
+      );
+    }, 90_000);
+
+    afterAll(async () => {
+      if (fixture) await rm(fixture, { recursive: true, force: true });
+    });
+
+    it("preserves same-line operations with semantic HTTP metadata and stable distinct IDs", () => {
+      const sameLine = findings.filter((finding) =>
+        ["first", "second"].includes(finding.operation?.name ?? ""),
+      );
+      expect(sameLine).toHaveLength(2);
+      expect(sameLine[0].line).toBe(sameLine[1].line);
+      expect(new Set(sameLine.map((finding) => finding.column)).size).toBe(2);
+      expect(new Set(sameLine.map((finding) => finding.findingId)).size).toBe(2);
+      for (const finding of sameLine) {
+        expect(finding.operation).toMatchObject({
+          verb: "get",
+          path: `/subscriptions/{subscriptionId}/providers/Microsoft.Test/${finding.operation?.name === "first" ? "tasks" : "reports"}/{id}`,
+        });
+        expect(finding.sourceUrl).toContain(
+          `/blob/${sourceSha}/${project.root}/main.tsp#L${finding.line}`,
+        );
+        expect(finding.correlationState).toBe("unmatched");
+        expect(finding.recommendation.text).toContain("`@armResourceRead`");
+        expect(finding.recommendation.text).toContain("Only if it is genuinely provider-scoped");
+        expect(finding.recommendation.text).toContain("has not been validated");
+      }
+      const reversed = collectTargetDiagnostics(
+        [...raw].reverse(),
+        rows,
+        project,
+        root,
+        sourceSha,
+        providerOrResourceRuleCode,
+        program,
+      );
+      expect(reversed.map((finding) => finding.findingId)).toEqual(
+        findings.map((finding) => finding.findingId),
+      );
+    });
+
+    it("correlates only the identical semantic operation and makes conditional recommendations", () => {
+      const mixed = findings.find((finding) => finding.operation?.name === "mixed")!;
+      expect(mixed).toMatchObject({
+        diagnosticVariant: "mixed-registration",
+        correlationState: "matched",
+        recommendation: { kind: "resolve-mixed-registration" },
+      });
+      expect(mixed.correlatedResources.some((resource) => resource.resourceName === "Widget")).toBe(
+        true,
+      );
+
+      const unregistered = findings.find((finding) => finding.operation?.name === "bad")!;
+      expect(unregistered).toMatchObject({
+        diagnosticVariant: "unregistered-resource",
+        referencedModelName: "Custom",
+        recommendation: { kind: "register-resource-model" },
+      });
+      expect(unregistered.recommendation.text).toContain("exact referenced model `Custom`");
+      expect(unregistered.recommendation.text).toContain("`ProxyResource`");
+      expect(unregistered.recommendation.text).toContain("alone does not register");
+
+      const possibleList = findings.find((finding) => finding.operation?.name === "possibleList")!;
+      expect(possibleList.diagnosticVariant).toBe("unclassified");
+      expect(possibleList.recommendation.text).toContain("only for a genuine provider operation");
+      expect(possibleList.recommendation.text).toContain("If it belongs to a resource");
+      expect(possibleList.recommendation.text).toContain("`@armResourceList`");
+
+      const mixedRaw = raw.find(
+        (diagnostic) =>
+          diagnostic.target !== NoTarget &&
+          "kind" in diagnostic.target &&
+          diagnostic.target.kind === "Operation" &&
+          diagnostic.target.name === "mixed",
+      )!;
+      const lookalike = {
+        ...mixedRaw,
+        target: { ...(mixedRaw.target as Operation) } as Operation,
+      };
+      const [notMatched] = collectTargetDiagnostics(
+        [lookalike],
+        rows,
+        project,
+        root,
+        sourceSha,
+        providerOrResourceRuleCode,
+        program,
+      );
+      expect(notMatched.correlationState).toBe("unmatched");
+      expect(notMatched.correlatedResources).toEqual([]);
+    });
+
+    it("retains unexpected messages, repeated diagnostics, and unavailable semantic targets", () => {
+      const diagnostic = {
+        ...raw[0],
+        message: "Unexpected future rule message.",
+      };
+      const captured = collectTargetDiagnostics(
+        [diagnostic, diagnostic, { ...diagnostic, target: NoTarget }],
+        rows,
+        project,
+        root,
+        sourceSha,
+        providerOrResourceRuleCode,
+        program,
+      );
+      expect(captured).toHaveLength(3);
+      expect(new Set(captured.map((finding) => finding.findingId)).size).toBe(3);
+      expect(captured.every((finding) => finding.message === diagnostic.message)).toBe(true);
+      expect(captured.every((finding) => finding.diagnosticVariant === "unexpected-message")).toBe(
+        true,
+      );
+      expect(captured.every((finding) => finding.recommendation.kind === "indeterminate")).toBe(
+        true,
+      );
+      expect(
+        captured.some((finding) =>
+          finding.correlationReason?.includes("not an available semantic Operation"),
+        ),
+      ).toBe(true);
+    });
   });
 
   it("quotes CSV fields using RFC-compatible escaping", () => {

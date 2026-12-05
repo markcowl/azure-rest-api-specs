@@ -1,21 +1,24 @@
 import type { Diagnostic, DiagnosticTarget, Operation, Program, Type } from "@typespec/compiler";
-import { formatDiagnostic, getSourceLocation, NoTarget } from "@typespec/compiler";
+import { formatDiagnostic, getSourceLocation, getTypeName, NoTarget } from "@typespec/compiler";
+import { getHttpOperation } from "@typespec/http";
 import type {
   ArmResourceOperation,
   ResolvedResource,
 } from "@azure-tools/typespec-azure-resource-manager";
 import { createHash } from "node:crypto";
-import { relative, sep } from "node:path";
+import { isAbsolute, relative, sep } from "node:path";
 import type {
+  DiagnosticOperation,
   DuplicateResourceErrorGroup,
   NameClashGroup,
+  OperationDiagnosticVariant,
   OperationRow,
   ProjectInventory,
   RecommendationKind,
   ResourceRow,
   TargetRuleDiagnostic,
 } from "./types.ts";
-import { targetRuleCode } from "./types.ts";
+import { providerOrResourceRuleCode, targetRuleCode, type RuleCode } from "./types.ts";
 
 const resourceColumns: (keyof ResourceRow)[] = [
   "resourceKey",
@@ -85,14 +88,16 @@ function sourceDetails(
   target: Type | Operation | DiagnosticTarget | undefined,
   repositoryRoot: string,
   sourceSha: string,
+  locateId = false,
 ): { file: string; line: number; column: number; url: string } | undefined {
   if (!target) return undefined;
   let location;
   try {
-    location = getSourceLocation(target);
+    location = getSourceLocation(target, { locateId });
   } catch {
     return undefined;
   }
+  if (!location || location.isSynthetic || !isAbsolute(location.file.path)) return undefined;
   const path = relative(repositoryRoot, location.file.path).split(sep).join("/");
   if (path.startsWith("../") || path === "node_modules" || path.startsWith("node_modules/")) {
     return undefined;
@@ -132,23 +137,33 @@ function operationRows(
   resource: ResolvedResource,
   repositoryRoot: string,
   sourceSha: string,
-): OperationRow[] {
+): { target: Operation | undefined; row: OperationRow }[] {
   const resourceType = getResourceType(resource);
   const resourceKey = getResourceKey(resourceType, resource.resourceInstancePath);
   const lifecycle = resource.operations.lifecycle;
-  const rows: OperationRow[] = [];
+  const rows: { target: Operation | undefined; row: OperationRow }[] = [];
   const add = (operation: ArmResourceOperation, operationKind: string) =>
     rows.push({
-      operationKey: getOperationKey(operation.httpOperation.verb, operation.path),
-      operationName: operation.name,
-      operationVerb: operation.httpOperation.verb,
-      operationPath: operation.path,
-      operationKind,
-      operationDefinition: sourceLink(operation.operation, repositoryRoot, sourceSha),
-      resourceKey,
-      resourceType,
-      resourceInstancePath: resource.resourceInstancePath,
-      resourceName: resource.resourceName,
+      target: operation.operation,
+      row: {
+        operationKey: getOperationKey(operation.httpOperation.verb, operation.path),
+        operationName: operation.name,
+        operationVerb: operation.httpOperation.verb,
+        operationPath: operation.path,
+        operationKind,
+        operationDefinition: sourceLink(operation.operation, repositoryRoot, sourceSha),
+        ...(operation.operation
+          ? {
+              operationQualifiedName: getTypeName(operation.operation),
+              operationColumn: sourceDetails(operation.operation, repositoryRoot, sourceSha, true)
+                ?.column,
+            }
+          : {}),
+        resourceKey,
+        resourceType,
+        resourceInstancePath: resource.resourceInstancePath,
+        resourceName: resource.resourceName,
+      },
     });
   for (const operation of lifecycle.read ?? []) add(operation, "read");
   for (const operation of lifecycle.createOrUpdate ?? []) add(operation, "createOrUpdate");
@@ -161,17 +176,28 @@ function operationRows(
   return rows;
 }
 
+interface OperationAssociation {
+  resource: ResourceRow;
+  operations: OperationRow[];
+}
+
+export interface ReportRows {
+  resources: ResourceRow[];
+  operations: OperationRow[];
+  operationAssociations: Map<Operation, OperationAssociation[]>;
+}
+
 export function collectRows(
   program: Program,
   resources: ResolvedResource[],
   repositoryRoot: string,
   sourceSha: string,
-): { resources: ResourceRow[]; operations: OperationRow[] } {
-  const rows: ResourceRow[] = resources.map((resource) => {
+): ReportRows {
+  const entries = resources.map((resource) => {
     const resourceType = getResourceType(resource);
     const read = resource.operations.lifecycle.read ?? [];
     const createOrUpdate = resource.operations.lifecycle.createOrUpdate ?? [];
-    return {
+    const row: ResourceRow = {
       resourceKey: getResourceKey(resourceType, resource.resourceInstancePath),
       resourceType,
       resourceInstancePath: resource.resourceInstancePath,
@@ -193,14 +219,26 @@ export function collectRows(
       duplicateResourceError: false,
       duplicateResourceErrorAnalysis: "",
     };
+    return { row, operations: operationRows(resource, repositoryRoot, sourceSha) };
   });
 
+  const rows = entries.map((entry) => entry.row);
   applyNameClashAnalysis(rows);
   applyDuplicateResourceErrorAnalysis(rows);
 
-  const operations = resources.flatMap((resource) =>
-    operationRows(resource, repositoryRoot, sourceSha),
-  );
+  const operations = entries.flatMap((entry) => entry.operations.map((operation) => operation.row));
+  const operationAssociations = new Map<Operation, OperationAssociation[]>();
+  for (const entry of entries) {
+    const resourceOperations = entry.operations.map((operation) => operation.row);
+    for (const { target } of entry.operations) {
+      if (!target) continue;
+      const associations = operationAssociations.get(target) ?? [];
+      if (!associations.some((association) => association.resource === entry.row)) {
+        associations.push({ resource: entry.row, operations: resourceOperations });
+        operationAssociations.set(target, associations);
+      }
+    }
+  }
   rows.sort((left, right) =>
     `${left.resourceName}|${left.resourceKey}`.localeCompare(
       `${right.resourceName}|${right.resourceKey}`,
@@ -216,7 +254,7 @@ export function collectRows(
       ),
   );
   void program;
-  return { resources: rows, operations };
+  return { resources: rows, operations, operationAssociations };
 }
 
 export function applyNameClashAnalysis(rows: ResourceRow[]): void {
@@ -274,6 +312,9 @@ function uniqueOperations(operations: OperationRow[]): OperationRow[] {
           operation.operationName,
           operation.operationVerb,
           operation.operationKind,
+          operation.operationPath,
+          operation.operationQualifiedName,
+          operation.operationColumn,
         ].join("|"),
         operation,
       ]),
@@ -441,13 +482,312 @@ function createRecommendation(finding: {
   return { kind, text, evidence };
 }
 
-export function collectTargetDiagnostics(
+function parseOperationDiagnostic(message: string): {
+  variant: OperationDiagnosticVariant;
+  inferredOperationKind?: string;
+  referencedModelName?: string;
+} {
+  if (
+    message ===
+    "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template."
+  ) {
+    return { variant: "unclassified" };
+  }
+  const missing =
+    /^This (read|createOrUpdate|update|delete|checkExistence|list|action) operation looks like an ARM resource operation\. Use an ARM resource operation decorator or template associated with a registered resource model\.$/.exec(
+      message,
+    );
+  if (missing) return { variant: "missing-resource", inferredOperationKind: missing[1] };
+  const unregistered =
+    /^The resource "(.*)" for this operation is not a registered ARM resource\. Use a standard resource template or a resource registration decorator\.$/.exec(
+      message,
+    );
+  if (unregistered) {
+    return { variant: "unregistered-resource", referencedModelName: unregistered[1] };
+  }
+  if (
+    message ===
+    "This operation is registered as both a provider operation and a resource operation. Remove @providerOperation or the resource operation registration."
+  ) {
+    return { variant: "mixed-registration" };
+  }
+  return { variant: "unexpected-message" };
+}
+
+function getDiagnosticOperation(
+  target: Operation | undefined,
+  program: Program | undefined,
+): DiagnosticOperation | undefined {
+  if (!target) return undefined;
+  const operation: DiagnosticOperation = {
+    name: target.name,
+    qualifiedName: getTypeName(target),
+    ...(target.interface?.name ? { interfaceName: target.interface.name } : {}),
+  };
+  if (program) {
+    try {
+      const [httpOperation, diagnostics] = getHttpOperation(program, target);
+      if (httpOperation) {
+        operation.verb = httpOperation.verb;
+        operation.path = httpOperation.path;
+      }
+      if (diagnostics.length > 0) {
+        operation.httpDiagnostics = diagnostics.map((diagnostic) => ({
+          code: String(diagnostic.code),
+          severity: diagnostic.severity,
+          message: diagnostic.message,
+        }));
+      }
+    } catch (error) {
+      operation.httpResolutionError = error instanceof Error ? error.message : String(error);
+    }
+  }
+  return operation;
+}
+
+const resourceOperationDecorators: Record<string, string> = {
+  read: "`@armResourceRead`",
+  createOrUpdate: "`@armResourceCreateOrUpdate`",
+  update: "`@armResourceUpdate`",
+  delete: "`@armResourceDelete`",
+  checkExistence: "`@armResourceCheckExistence`",
+  list: "`@armResourceList`",
+  action: "`@armResourceAction`",
+};
+
+const resourceDecoratorsByVerb: Record<string, string> = {
+  get: "`@armResourceRead` or `@armResourceList`",
+  put: "`@armResourceCreateOrUpdate`",
+  patch: "`@armResourceUpdate`",
+  delete: "`@armResourceDelete`",
+  head: "`@armResourceCheckExistence`",
+  post: "`@armResourceAction`",
+};
+
+function createOperationRecommendation(finding: {
+  variant: OperationDiagnosticVariant;
+  inferredOperationKind?: string;
+  referencedModelName?: string;
+  operation?: DiagnosticOperation;
+  correlatedResources: TargetRuleDiagnostic["correlatedResources"];
+}): TargetRuleDiagnostic["recommendation"] {
+  const evidence: string[] = [];
+  if (finding.operation?.verb && finding.operation.path) {
+    evidence.push(
+      `The semantic operation resolves to \`${finding.operation.verb.toUpperCase()} ${finding.operation.path}\`.`,
+    );
+  }
+  if (finding.inferredOperationKind) {
+    evidence.push(
+      `The diagnostic describes a resource-shaped \`${finding.inferredOperationKind}\` operation; this is a route heuristic, not proof of the operation's intended role.`,
+    );
+  }
+  if (finding.referencedModelName !== undefined) {
+    evidence.push(`The diagnostic names the referenced model \`${finding.referencedModelName}\`.`);
+  }
+  if (finding.correlatedResources.length > 0) {
+    evidence.push(
+      `${finding.correlatedResources.length} resolved resource record(s) contain the exact semantic operation.`,
+    );
+  } else {
+    evidence.push(
+      "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope.",
+    );
+  }
+
+  let kind: RecommendationKind;
+  let text: string;
+  switch (finding.variant) {
+    case "missing-resource": {
+      kind = "associate-resource-operation";
+      const decorator =
+        resourceOperationDecorators[finding.inferredOperationKind ?? ""] ??
+        "the matching ARM resource operation decorator";
+      text =
+        `Review the operation's intended role. If it is a resource operation, use ${decorator} ` +
+        "or a matching template with its exact registered resource model; " +
+        "register that model if necessary. Only if it is genuinely provider-scoped, use " +
+        "`@providerOperation` or a standard provider operation template.";
+      break;
+    }
+    case "unregistered-resource":
+      kind = "register-resource-model";
+      text =
+        `Review and register the exact referenced model \`${finding.referencedModelName}\` using ` +
+        "an appropriate standard ARM resource model template, such as `ProxyResource`, " +
+        "`TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. " +
+        "Retain the appropriate operation association and validate the resulting resource schema. " +
+        "`@Legacy.customAzureResource` alone does not register a model; adding " +
+        "`@providerOperation` does not fix an unregistered resource association.";
+      break;
+    case "mixed-registration":
+      kind = "resolve-mixed-registration";
+      text =
+        "Determine whether this is genuinely a provider operation or a resource operation, " +
+        "then remove the conflicting `@providerOperation` or resource-operation registration. " +
+        "Check whether either registration is inherited from a template before changing it.";
+      break;
+    case "unclassified": {
+      kind = "review-operation-classification";
+      const resourceDecorator =
+        resourceDecoratorsByVerb[finding.operation?.verb ?? ""] ??
+        "a matching ARM resource operation decorator";
+      text =
+        "Review the operation's intended role. Use `@providerOperation` or a standard provider " +
+        `template only for a genuine provider operation. If it belongs to a resource, use ${resourceDecorator} ` +
+        "or a matching template with its registered model.";
+      break;
+    }
+    default:
+      kind = "indeterminate";
+      text =
+        "The message does not match the expected rule contract. Review the exact diagnostic, " +
+        "operation, and installed rule implementation before selecting a remediation.";
+      break;
+  }
+  return { kind, text: `${text} The suggested remediation has not been validated.`, evidence };
+}
+
+function collectOperationDiagnostics(
   diagnostics: readonly Diagnostic[],
-  rows: { resources: ResourceRow[]; operations: OperationRow[] },
+  rows: Pick<ReportRows, "resources" | "operations"> &
+    Partial<Pick<ReportRows, "operationAssociations">>,
   project: ProjectInventory,
   repositoryRoot: string,
   sourceSha: string,
+  program: Program | undefined,
 ): TargetRuleDiagnostic[] {
+  const findings = diagnostics
+    .filter((diagnostic) => diagnostic.code === providerOrResourceRuleCode)
+    .map((diagnostic): TargetRuleDiagnostic => {
+      const parsed = parseOperationDiagnostic(diagnostic.message);
+      const target = operationTarget(
+        diagnostic.target === NoTarget ? undefined : diagnostic.target,
+      );
+      const location = sourceDetails(
+        diagnostic.target === NoTarget ? undefined : diagnostic.target,
+        repositoryRoot,
+        sourceSha,
+        true,
+      );
+      const operation = getDiagnosticOperation(target, program);
+      const associations = target ? (rows.operationAssociations?.get(target) ?? []) : [];
+      const correlatedResources = associations.map(({ resource, operations }) => ({
+        resourceKey: resource.resourceKey,
+        resourceType: resource.resourceType,
+        resourceInstancePath: resource.resourceInstancePath,
+        resourceName: resource.resourceName,
+        resourceDefinition: resource.resourceDefinition,
+        authoredSource: resourceSourceUrl(resource),
+        operations: uniqueOperations(operations),
+      }));
+      const logicalNames = [
+        ...new Set(correlatedResources.map((resource) => resource.resourceName)),
+      ];
+      const key = [
+        diagnostic.code,
+        project.root,
+        location?.file ?? "",
+        location?.line ?? 0,
+        location?.column ?? 0,
+        operation?.qualifiedName ?? "",
+        operation?.verb ?? "",
+        operation?.path ?? "",
+        diagnostic.severity,
+        diagnostic.message,
+      ].join("\0");
+      const recommendation = createOperationRecommendation({
+        ...parsed,
+        operation,
+        correlatedResources,
+      });
+      return {
+        findingId: `PORO-${sha256(key).slice(0, 16).toUpperCase()}`,
+        code: String(diagnostic.code),
+        severity: diagnostic.severity,
+        message: diagnostic.message,
+        sourceFile: location?.file ?? "",
+        line: location?.line ?? 0,
+        column: location?.column ?? 0,
+        sourceUrl: location?.url ?? "",
+        projectRoot: project.root,
+        entrypoint: project.main ?? "",
+        service: project.service,
+        resourceName: logicalNames.length === 1 ? logicalNames[0] : "",
+        conflictingInstancePaths: [],
+        correlationState: associations.length > 0 ? "matched" : "unmatched",
+        correlatedResources,
+        ...(associations.length > 0
+          ? {}
+          : {
+              correlationReason: target
+                ? "No resolved resource operation has the same semantic Operation target; route or name similarity was not used."
+                : "The diagnostic target was not an available semantic Operation.",
+            }),
+        ...(operation ? { operation } : {}),
+        diagnosticVariant: parsed.variant,
+        ...(parsed.inferredOperationKind
+          ? { inferredOperationKind: parsed.inferredOperationKind }
+          : {}),
+        ...(parsed.referencedModelName !== undefined
+          ? { referencedModelName: parsed.referencedModelName }
+          : {}),
+        recommendation,
+        suggestedFix: recommendation.text,
+      };
+    })
+    .sort((left, right) =>
+      [
+        left.sourceFile,
+        left.line.toString().padStart(10, "0"),
+        left.column.toString().padStart(10, "0"),
+        left.operation?.qualifiedName ?? "",
+        left.operation?.verb ?? "",
+        left.operation?.path ?? "",
+        left.message,
+      ]
+        .join("|")
+        .localeCompare(
+          [
+            right.sourceFile,
+            right.line.toString().padStart(10, "0"),
+            right.column.toString().padStart(10, "0"),
+            right.operation?.qualifiedName ?? "",
+            right.operation?.verb ?? "",
+            right.operation?.path ?? "",
+            right.message,
+          ].join("|"),
+        ),
+    );
+  const occurrences = new Map<string, number>();
+  for (const finding of findings) {
+    const occurrence = (occurrences.get(finding.findingId) ?? 0) + 1;
+    occurrences.set(finding.findingId, occurrence);
+    if (occurrence > 1) finding.findingId += `-${occurrence}`;
+  }
+  return findings;
+}
+
+export function collectTargetDiagnostics(
+  diagnostics: readonly Diagnostic[],
+  rows: Pick<ReportRows, "resources" | "operations"> &
+    Partial<Pick<ReportRows, "operationAssociations">>,
+  project: ProjectInventory,
+  repositoryRoot: string,
+  sourceSha: string,
+  ruleCode: RuleCode = targetRuleCode,
+  program?: Program,
+): TargetRuleDiagnostic[] {
+  if (ruleCode === providerOrResourceRuleCode) {
+    return collectOperationDiagnostics(
+      diagnostics,
+      rows,
+      project,
+      repositoryRoot,
+      sourceSha,
+      program,
+    );
+  }
   const findings = diagnostics
     .filter((diagnostic) => diagnostic.code === targetRuleCode)
     .map((diagnostic): TargetRuleDiagnostic => {

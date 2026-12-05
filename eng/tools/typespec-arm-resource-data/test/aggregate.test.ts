@@ -1,12 +1,30 @@
 import { describe, expect, it } from "vitest";
-import { createProjectReadme, createReadme, createSummary } from "../src/aggregate.ts";
 import {
+  createOperationExecutiveSummary,
+  createProjectReadme,
+  createReadme,
+  createSummary,
+} from "../src/aggregate.ts";
+import {
+  providerOrResourceRuleBehaviorCommit,
+  providerOrResourceRuleCode,
   targetRuleCode,
   targetRuleDocumentationUrl,
+  verifiedRuleBehaviorCommit,
+  type AnalysisConfiguration,
   type Manifest,
   type ProjectResult,
   type TargetRuleDiagnostic,
 } from "../src/types.ts";
+
+const analysis: AnalysisConfiguration = {
+  ruleCode: targetRuleCode,
+  ruleSourceCommit: verifiedRuleBehaviorCommit,
+  sourceCommitEvidence: "rule-baseline",
+  operationCorrelationMode: "logical-name-and-path",
+  linterConfiguration: "selected-rule-only",
+  configuredRulesetValidation: "without-running-rules",
+};
 
 const finding: TargetRuleDiagnostic = {
   findingId: "NRNC-ABC123",
@@ -94,9 +112,11 @@ function result(overrides: Partial<ProjectResult> = {}): ProjectResult {
     projectInputHash: "input",
     toolVersion: "1.5.0",
     toolSourceCommit: "tool",
+    toolSourceHash: "tool-hash",
     compilerVersion: "1.18.0",
     armLibraryVersion: "0.74.0",
     rulesetVersion: "0.74.0",
+    analysis,
     diagnostics: { errors: 0, warnings: 1, total: 1 },
     outputHashes: {
       resourcesCsv: "resources",
@@ -111,7 +131,7 @@ function result(overrides: Partial<ProjectResult> = {}): ProjectResult {
 
 function manifest(projects: ProjectResult[]): Manifest {
   return {
-    schemaVersion: 7,
+    schemaVersion: 8,
     repository: "Azure/azure-rest-api-specs",
     sourceSha: "abc",
     sourceTimestamp: "2026-11-24T00:00:00Z",
@@ -124,12 +144,14 @@ function manifest(projects: ProjectResult[]): Manifest {
       packageVersion: "1.5.0",
       referenceCommit: "reference",
       sourceCommit: "tool",
+      sourceHash: "tool-hash",
     },
     nodeVersion: "v24.14.1",
     pnpmVersion: "12.6.0",
     compilerVersion: "1.18.0",
     armLibraryVersion: "0.74.0",
     rulesetVersion: "0.74.0",
+    analysis,
     targetRule: {
       code: targetRuleCode,
       shortName: "no-resource-name-conflict",
@@ -247,5 +269,182 @@ describe("Markdown aggregation", () => {
       skipped: 1,
     });
     expect(createReadme(manifest(projects))).toContain("Coverage is incomplete");
+  });
+
+  it("reports operation findings and local provenance even when the project failed", () => {
+    const operationAnalysis: AnalysisConfiguration = {
+      ...analysis,
+      ruleCode: providerOrResourceRuleCode,
+      ruleSourceCommit: providerOrResourceRuleBehaviorCommit,
+      sourceCommitEvidence: "local-package-declared",
+      operationCorrelationMode: "semantic-operation-identity",
+    };
+    const operationFinding: TargetRuleDiagnostic = {
+      ...finding,
+      findingId: "PORO-ABC123",
+      code: providerOrResourceRuleCode,
+      message:
+        "This read operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      resourceName: "",
+      conflictingInstancePaths: [],
+      correlationState: "unmatched",
+      correlatedResources: [],
+      triggerOperation: undefined,
+      diagnosticVariant: "missing-resource",
+      inferredOperationKind: "read",
+      operation: {
+        name: "getGenerateStatus",
+        qualifiedName: "Microsoft.Advisor.Recommendations.getGenerateStatus",
+        verb: "get",
+        path: "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/generateRecommendations/{operationId}",
+      },
+      recommendation: {
+        kind: "associate-resource-operation",
+        text: "If genuinely provider-scoped, use `@providerOperation`; otherwise review resource registration. This has not been validated.",
+        evidence: ["The operation shape is a heuristic."],
+      },
+    };
+    const project = result({
+      status: "failed-compilation",
+      analysis: operationAnalysis,
+      targetDiagnostics: [operationFinding],
+      matchedDiagnosticCount: 0,
+      unmatchedDiagnosticCount: 1,
+      correlatedResourceCount: 0,
+      affectedLogicalNames: [],
+    });
+    const operationManifest: Manifest = {
+      ...manifest([project]),
+      analysis: operationAnalysis,
+      targetRule: {
+        ...manifest([project]).targetRule,
+        code: providerOrResourceRuleCode,
+        shortName: "provider-or-resource-operation",
+      },
+      armLibraryProvenance: {
+        kind: "local-package",
+        packageVersion: "0.74.0",
+        packageSha256: "b".repeat(64),
+        sourceCommit: providerOrResourceRuleBehaviorCommit,
+      },
+    };
+    const details = createProjectReadme(project);
+    const summary = createReadme(operationManifest);
+
+    expect(details).toContain(operationFinding.message);
+    expect(details).toContain("GET /subscriptions/{subscriptionId}/providers/Microsoft.Advisor");
+    expect(details).toContain("If genuinely provider-scoped");
+    expect(details).toContain("has not been validated");
+    expect(summary).toContain("1 affected projects");
+    expect(summary).toContain("failed-compilation");
+    expect(summary).toContain("#poro-abc123");
+    expect(summary).toContain("Declared local tarball SHA-256");
+    expect(summary).toContain("no published package URL");
+    expect(summary).toContain(
+      `https://github.com/Azure/typespec-azure/blob/${providerOrResourceRuleBehaviorCommit}/packages/typespec-azure-resource-manager/src/rules/provider-or-resource-operation.md`,
+    );
+    expect(summary).toContain("Coverage is incomplete");
+  });
+
+  it("summarizes operation variants, affected specs, incomplete coverage, and missing provenance", () => {
+    const operationAnalysis: AnalysisConfiguration = {
+      ...analysis,
+      ruleCode: providerOrResourceRuleCode,
+      ruleSourceCommit: providerOrResourceRuleBehaviorCommit,
+      operationCorrelationMode: "semantic-operation-identity",
+    };
+    const variants = [
+      "unregistered-resource",
+      "missing-resource",
+      "unclassified",
+      "mixed-registration",
+      "unexpected-message",
+      undefined,
+    ] as const;
+    const findings = variants.map((diagnosticVariant, index): TargetRuleDiagnostic => ({
+      ...finding,
+      findingId: `PORO-${index}`,
+      code: providerOrResourceRuleCode,
+      diagnosticVariant,
+    }));
+    const affected = result({
+      status: "failed-compilation",
+      analysis: operationAnalysis,
+      diagnosticCount: findings.length,
+      findingCount: findings.length,
+      targetDiagnostics: findings,
+      matchedDiagnosticCount: findings.length,
+    });
+    const empty = {
+      analysis: operationAnalysis,
+      resourceCount: 0,
+      operationCount: 0,
+      diagnosticCount: 0,
+      findingCount: 0,
+      affectedLogicalNames: [],
+      correlatedResourceCount: 0,
+      matchedDiagnosticCount: 0,
+      targetDiagnostics: [],
+    };
+    const blocked = result({
+      ...empty,
+      projectRoot: "specification/blocked/resource-manager/Blocked",
+      status: "blocked-rule-unavailable",
+    });
+    const skipped = result({
+      ...empty,
+      projectRoot: "specification/skipped/resource-manager/Client",
+      classification: "client-only",
+      status: "skipped-client-only",
+    });
+    const initial = manifest([affected, blocked, skipped]);
+    const report: Manifest = {
+      ...initial,
+      analysis: operationAnalysis,
+      targetRule: { ...initial.targetRule, code: providerOrResourceRuleCode },
+      inventory: {
+        ...initial.inventory,
+        discoveredArmProjects: 4,
+        missingFromReportInventory: ["specification/missing/resource-manager/Example"],
+      },
+    };
+    const markdown = createOperationExecutiveSummary(report);
+
+    expect(markdown).toContain("**6 findings in 1 ARM projects**");
+    expect(markdown).toContain("| Other | 2 |");
+    expect(markdown).toContain("| 6 | 1 | 1 | 1 | 1 | 2 |");
+    expect(markdown).toContain(
+      "../../../specification/example/resource-manager/Microsoft.Example/Example/Report_20261124_no-resource-name-conflict/README.md",
+    );
+    expect(markdown).toContain("1 failed, 0 timed out, 1 were blocked, 1 client-only");
+    expect(markdown).toContain("1 discovered projects were not included");
+    expect(markdown).toContain("1 ARM projects are missing from report discovery");
+    expect(markdown).toContain("Package source and artifact provenance were not supplied");
+    expect(markdown).toContain("baseline alone does not establish the installed package's source");
+    expect(markdown).toContain("/Report_20261124_no-resource-name-conflict/errors.md");
+    expect(markdown).toContain("/Report_20261124_no-resource-name-conflict/status.json");
+
+    const defaultDirectory = createOperationExecutiveSummary({
+      ...report,
+      reportDirectory: "resource-data",
+    });
+    expect(defaultDirectory).toContain(
+      "../../specification/example/resource-manager/Microsoft.Example/Example/resource-data/README.md",
+    );
+    expect(() => createOperationExecutiveSummary(manifest([result()]))).toThrow(
+      "requires a provider-or-resource-operation report",
+    );
+    expect(() =>
+      createOperationExecutiveSummary({
+        ...report,
+        projects: [{ ...affected, findingCount: 5 }],
+      }),
+    ).toThrow("Finding count mismatch");
+    expect(() =>
+      createOperationExecutiveSummary({
+        ...report,
+        inventory: { ...report.inventory, discoveredArmProjects: 0 },
+      }),
+    ).toThrow("exceed the discovered ARM inventory");
   });
 });

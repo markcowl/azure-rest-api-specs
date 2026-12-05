@@ -1,6 +1,26 @@
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, sep } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+
+async function renameWithRetry(source: string, target: string): Promise<void> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await rename(source, target);
+      return;
+    } catch (error) {
+      if (
+        process.platform !== "win32" ||
+        !(error instanceof Error && "code" in error) ||
+        !["EPERM", "EACCES", "EBUSY"].includes(String(error.code)) ||
+        attempt >= 5
+      ) {
+        throw error;
+      }
+      await delay(50 * 2 ** attempt);
+    }
+  }
+}
 
 export async function atomicWriteFile(path: string, content: string): Promise<void> {
   await mkdir(dirname(path), { recursive: true });
@@ -14,11 +34,11 @@ export async function atomicWriteFile(path: string, content: string): Promise<vo
   } catch {
     // Target does not exist.
   }
-  if (hadTarget) await rename(path, backup);
+  if (hadTarget) await renameWithRetry(path, backup);
   try {
-    await rename(temporary, path);
+    await renameWithRetry(temporary, path);
   } catch (error) {
-    if (hadTarget) await rename(backup, path);
+    if (hadTarget) await renameWithRetry(backup, path);
     throw error;
   } finally {
     await rm(temporary, { force: true });
@@ -44,11 +64,11 @@ export async function replaceDirectory(
     } catch {
       // Target does not exist.
     }
-    if (hadTarget) await rename(target, backup);
+    if (hadTarget) await renameWithRetry(target, backup);
     try {
-      await rename(staging, target);
+      await renameWithRetry(staging, target);
     } catch (error) {
-      if (hadTarget) await rename(backup, target);
+      if (hadTarget) await renameWithRetry(backup, target);
       throw error;
     }
     await rm(backup, { recursive: true, force: true });

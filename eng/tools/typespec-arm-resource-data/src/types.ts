@@ -3,8 +3,65 @@ export const targetRuleCode =
 export const targetRuleShortName = "no-resource-name-conflict";
 export const targetRuleDocumentationUrl =
   "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/no-resource-name-conflict/";
-export const referenceToolCommit = "59e16c42bb15e830d4c7cffc126a2ef2beae0b81";
+export const providerOrResourceRuleCode =
+  "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation";
+export const referenceToolCommit = "e031a833499cbff6878ebd81c10f44fd1bfb6afc";
 export const verifiedRuleBehaviorCommit = "6a4865808cd7429cdb1ae1758ecc6b24212f89c9";
+export const providerOrResourceRuleBehaviorCommit = "7258d2c4b20b3213437edb14b42803dd32398a11";
+
+export type RuleCode = typeof targetRuleCode | typeof providerOrResourceRuleCode;
+export type OperationCorrelationMode = "logical-name-and-path" | "semantic-operation-identity";
+
+export interface RuleDefinition {
+  code: RuleCode;
+  shortName: string;
+  documentationUrl: string;
+  verifiedBehaviorCommit: string;
+  operationCorrelationMode: OperationCorrelationMode;
+}
+
+const ruleDefinitions: RuleDefinition[] = [
+  {
+    code: targetRuleCode,
+    shortName: targetRuleShortName,
+    documentationUrl: targetRuleDocumentationUrl,
+    verifiedBehaviorCommit: verifiedRuleBehaviorCommit,
+    operationCorrelationMode: "logical-name-and-path",
+  },
+  {
+    code: providerOrResourceRuleCode,
+    shortName: "provider-or-resource-operation",
+    documentationUrl:
+      "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/provider-or-resource-operation/",
+    verifiedBehaviorCommit: providerOrResourceRuleBehaviorCommit,
+    operationCorrelationMode: "semantic-operation-identity",
+  },
+];
+
+export function getRuleDefinition(code = targetRuleCode): RuleDefinition {
+  const rule = ruleDefinitions.find((item) => item.code === code || item.shortName === code);
+  if (!rule) {
+    throw new Error(
+      `Unknown rule ${JSON.stringify(code)}. Supported rules: ${ruleDefinitions
+        .map((item) => item.code)
+        .join(", ")}.`,
+    );
+  }
+  return rule;
+}
+
+export interface AnalysisConfiguration {
+  ruleCode: RuleCode;
+  ruleSourceCommit: string;
+  sourceCommitEvidence:
+    | "local-package-declared"
+    | "pr-package-declared"
+    | "user-declared"
+    | "rule-baseline";
+  operationCorrelationMode: OperationCorrelationMode;
+  linterConfiguration: "selected-rule-only";
+  configuredRulesetValidation: "without-running-rules";
+}
 
 export type ProjectClassification = "main-bearing" | "client-only";
 export type ProjectStatus =
@@ -12,6 +69,7 @@ export type ProjectStatus =
   | "succeeded-clean"
   | "zero-resource"
   | "failed-compilation"
+  | "failed-analysis"
   | "timed-out"
   | "skipped-client-only"
   | "blocked-rule-unavailable";
@@ -48,6 +106,8 @@ export interface OperationRow {
   operationPath: string;
   operationKind: string;
   operationDefinition: string;
+  operationQualifiedName?: string;
+  operationColumn?: number;
   resourceKey: string;
   resourceType: string;
   resourceInstancePath: string;
@@ -100,6 +160,10 @@ export type RecommendationKind =
   | "override-operation-resource-name"
   | "refactor-resource-interface"
   | "group-operations"
+  | "review-operation-classification"
+  | "associate-resource-operation"
+  | "register-resource-model"
+  | "resolve-mixed-registration"
   | "indeterminate";
 
 export interface FindingRecommendation {
@@ -117,6 +181,23 @@ export interface TriggerOperation {
   interfaceName?: string;
   interfaceDefinition?: string;
 }
+
+export interface DiagnosticOperation {
+  name: string;
+  qualifiedName: string;
+  interfaceName?: string;
+  verb?: string;
+  path?: string;
+  httpResolutionError?: string;
+  httpDiagnostics?: { code: string; severity: string; message: string }[];
+}
+
+export type OperationDiagnosticVariant =
+  | "unclassified"
+  | "missing-resource"
+  | "unregistered-resource"
+  | "mixed-registration"
+  | "unexpected-message";
 
 export interface TargetRuleDiagnostic {
   findingId: string;
@@ -136,6 +217,10 @@ export interface TargetRuleDiagnostic {
   correlatedResources: CorrelatedResource[];
   correlationReason?: string;
   triggerOperation?: TriggerOperation;
+  operation?: DiagnosticOperation;
+  diagnosticVariant?: OperationDiagnosticVariant;
+  inferredOperationKind?: string;
+  referencedModelName?: string;
   recommendation: FindingRecommendation;
   suggestedFix: string;
 }
@@ -149,7 +234,7 @@ export interface OutputHashes {
   errorsMd?: string;
 }
 
-export interface ArmLibraryProvenance {
+export interface PublishedArmLibraryProvenance {
   packageUrl: string;
   packageVersion: string;
   packageIntegrity: string;
@@ -157,6 +242,15 @@ export interface ArmLibraryProvenance {
   pullRequest: number;
   prHeadSha: string;
 }
+
+export interface LocalArmLibraryProvenance {
+  kind: "local-package";
+  packageVersion: string;
+  packageSha256: string;
+  sourceCommit: string;
+}
+
+export type ArmLibraryProvenance = PublishedArmLibraryProvenance | LocalArmLibraryProvenance;
 
 export interface ProjectResult {
   service: string;
@@ -181,10 +275,12 @@ export interface ProjectResult {
   projectInputHash: string;
   toolVersion: string;
   toolSourceCommit: string;
+  toolSourceHash: string;
   compilerVersion: string;
   armLibraryVersion: string;
   rulesetVersion: string;
   armLibraryProvenance?: ArmLibraryProvenance;
+  analysis: AnalysisConfiguration;
   diagnostics: DiagnosticSummary;
   outputHashes: OutputHashes;
   error?: string;
@@ -210,7 +306,7 @@ export interface InventoryReconciliation {
 }
 
 export interface Manifest {
-  schemaVersion: 7;
+  schemaVersion: 8;
   repository: string;
   sourceSha: string;
   sourceTimestamp: string;
@@ -223,6 +319,7 @@ export interface Manifest {
     packageVersion: string;
     referenceCommit: string;
     sourceCommit: string;
+    sourceHash: string;
   };
   nodeVersion: string;
   pnpmVersion: string;
@@ -230,6 +327,7 @@ export interface Manifest {
   armLibraryVersion: string;
   rulesetVersion: string;
   armLibraryProvenance?: ArmLibraryProvenance;
+  analysis: AnalysisConfiguration;
   targetRule: TargetRuleMetadata;
   reportDirectory: string;
   inventory: InventoryReconciliation;
@@ -244,6 +342,7 @@ export interface ManifestSummary {
   discovered: number;
   attempted: number;
   succeeded: number;
+  succeededWithFindings: number;
   clean: number;
   affected: number;
   zeroResource: number;

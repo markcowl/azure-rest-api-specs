@@ -1,25 +1,30 @@
 import { findTypeSpecProjects } from "@azure-tools/specs-shared/typespec-projects";
 import { execFile, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { createReadme, createSummary } from "./aggregate.ts";
+import {
+  createOperationExecutiveSummary,
+  createReadme,
+  createSummary,
+  operationSummaryMarker,
+} from "./aggregate.ts";
 import { discoverProjects, filterProjects } from "./discovery.ts";
-import { atomicWriteFile, replaceDirectory } from "./io.ts";
+import { atomicWriteFile, hashFiles, replaceDirectory } from "./io.ts";
 import { sha256 } from "./report.ts";
 import {
+  getRuleDefinition,
+  providerOrResourceRuleCode,
   referenceToolCommit,
-  targetRuleCode,
-  targetRuleDocumentationUrl,
-  targetRuleShortName,
-  verifiedRuleBehaviorCommit,
+  type AnalysisConfiguration,
   type ArmLibraryProvenance,
   type InventoryReconciliation,
   type Manifest,
   type ProjectInventory,
   type ProjectResult,
+  type RuleDefinition,
   type TargetRuleMetadata,
 } from "./types.ts";
 import type { WorkerRequest } from "./worker.ts";
@@ -42,6 +47,8 @@ export interface RunOptions {
   resume: boolean;
   reportDirectory?: string;
   armLibraryProvenance?: ArmLibraryProvenance;
+  armLibrarySourceCommit?: string;
+  rule?: string;
 }
 
 export function validateReportDirectoryName(value: string): string {
@@ -61,6 +68,21 @@ export function validateReportDirectoryName(value: string): string {
 }
 
 export function validateArmLibraryProvenance(value: ArmLibraryProvenance): ArmLibraryProvenance {
+  if ("kind" in value) {
+    if (value.kind !== "local-package") throw new Error("Unknown ARM library provenance kind.");
+    if (value.packageVersion.trim().length === 0) {
+      throw new Error("--arm-library-package-version must not be empty.");
+    }
+    if (!/^[0-9a-f]{64}$/i.test(value.packageSha256)) {
+      throw new Error("--arm-library-package-sha256 must be a 64-character SHA-256 hash.");
+    }
+    return {
+      kind: "local-package",
+      packageVersion: value.packageVersion,
+      packageSha256: value.packageSha256.toLowerCase(),
+      sourceCommit: validateSourceCommit(value.sourceCommit),
+    };
+  }
   let packageUrl: URL;
   try {
     packageUrl = new URL(value.packageUrl);
@@ -93,6 +115,61 @@ export function validateArmLibraryProvenance(value: ArmLibraryProvenance): ArmLi
     pullRequest: value.pullRequest,
     prHeadSha: value.prHeadSha.toLowerCase(),
   };
+}
+
+function validateSourceCommit(value: string): string {
+  if (!/^[0-9a-f]{40}$/i.test(value)) {
+    throw new Error("--arm-library-source-commit must be a 40-character Git commit SHA.");
+  }
+  return value.toLowerCase();
+}
+
+function analysisConfiguration(
+  rule: RuleDefinition,
+  provenance: ArmLibraryProvenance | undefined,
+  sourceCommit: string | undefined,
+): AnalysisConfiguration {
+  const declaredCommit = sourceCommit ? validateSourceCommit(sourceCommit) : undefined;
+  const provenanceCommit = provenance
+    ? "kind" in provenance
+      ? provenance.sourceCommit
+      : provenance.prHeadSha
+    : undefined;
+  if (declaredCommit && provenanceCommit && declaredCommit !== provenanceCommit) {
+    throw new Error("The declared ARM source commit does not match package provenance.");
+  }
+  return {
+    ruleCode: rule.code,
+    ruleSourceCommit: provenanceCommit ?? declaredCommit ?? rule.verifiedBehaviorCommit,
+    sourceCommitEvidence: provenance
+      ? "kind" in provenance
+        ? "local-package-declared"
+        : "pr-package-declared"
+      : declaredCommit
+        ? "user-declared"
+        : "rule-baseline",
+    operationCorrelationMode: rule.operationCorrelationMode,
+    linterConfiguration: "selected-rule-only",
+    configuredRulesetValidation: "without-running-rules",
+  };
+}
+
+async function reportToolSourceHash(): Promise<string> {
+  const toolRoot = fileURLToPath(new URL("..", import.meta.url));
+  const sourceFiles = await readdir(join(toolRoot, "src"), { withFileTypes: true });
+  const commandFiles = await readdir(join(toolRoot, "cmd"), { withFileTypes: true });
+  return hashFiles(
+    [
+      join(toolRoot, "package.json"),
+      ...sourceFiles
+        .filter((entry) => entry.isFile())
+        .map((entry) => join(toolRoot, "src", entry.name)),
+      ...commandFiles
+        .filter((entry) => entry.isFile())
+        .map((entry) => join(toolRoot, "cmd", entry.name)),
+    ],
+    toolRoot,
+  );
 }
 
 function projectOutputDirectory(
@@ -160,11 +237,14 @@ async function gitFile(repositoryRoot: string, ref: string, path: string): Promi
 }
 
 async function pnpmVersion(repositoryRoot: string): Promise<string> {
-  return (await execFileAsync("pnpm", ["--version"], { cwd: repositoryRoot })).stdout.trim();
+  const command = process.platform === "win32" ? (process.env.ComSpec ?? "cmd.exe") : "pnpm";
+  const args = process.platform === "win32" ? ["/d", "/s", "/c", "pnpm --version"] : ["--version"];
+  return (await execFileAsync(command, args, { cwd: repositoryRoot })).stdout.trim();
 }
 
 async function inspectTargetRule(
   armLibraryVersion: string,
+  definition: RuleDefinition,
 ): Promise<TargetRuleMetadata | undefined> {
   const module = (await import("@azure-tools/typespec-azure-resource-manager")) as {
     $linter?: {
@@ -172,16 +252,16 @@ async function inspectTargetRule(
       ruleSets?: Record<string, { enable?: Record<string, boolean> }>;
     };
   };
-  const rule = module.$linter?.rules?.find((candidate) => candidate.name === targetRuleShortName);
+  const rule = module.$linter?.rules?.find((candidate) => candidate.name === definition.shortName);
   if (!rule) return undefined;
   return {
-    code: targetRuleCode,
-    shortName: targetRuleShortName,
-    documentationUrl: rule.url ?? targetRuleDocumentationUrl,
+    code: definition.code,
+    shortName: definition.shortName,
+    documentationUrl: rule.url ?? definition.documentationUrl,
     severity: rule.severity,
-    enabledByDefault: module.$linter?.ruleSets?.all?.enable?.[targetRuleCode] === true,
+    enabledByDefault: module.$linter?.ruleSets?.all?.enable?.[definition.code] === true,
     installedPackage: `@azure-tools/typespec-azure-resource-manager@${armLibraryVersion}`,
-    verifiedBehaviorCommit: verifiedRuleBehaviorCommit,
+    verifiedBehaviorCommit: definition.verifiedBehaviorCommit,
   };
 }
 
@@ -242,10 +322,12 @@ async function validateStoredResult(
           "resourcesCsv",
           "operationsCsv",
           "diagnosticsJson",
-          ...(result.status === "succeeded-findings" ? ["readmeMd"] : []),
+          ...(result.findingCount > 0 ? ["readmeMd"] : []),
         ]
-      : result.status === "failed-compilation" || result.status === "timed-out"
-        ? ["errorsMd"]
+      : result.status === "failed-compilation" ||
+          result.status === "failed-analysis" ||
+          result.status === "timed-out"
+        ? ["errorsMd", ...(result.findingCount > 0 ? ["readmeMd", "diagnosticsJson"] : [])]
         : [];
     if (required.some((key) => !result.outputHashes[key as keyof typeof result.outputHashes])) {
       return false;
@@ -280,12 +362,18 @@ export async function canResume(
   try {
     const result = JSON.parse(await readFile(join(output, "status.json"), "utf8")) as ProjectResult;
     if (
+      !["succeeded-findings", "succeeded-clean", "zero-resource"].includes(result.status) ||
       result.sourceSha !== request.sourceSha ||
       result.toolVersion !== request.toolVersion ||
       result.toolSourceCommit !== request.toolSourceCommit ||
+      result.toolSourceHash !== request.toolSourceHash ||
       result.sourceLockHash !== request.sourceLockHash ||
       result.reportLockHash !== request.reportLockHash ||
       result.projectInputHash !== request.projectInputHash ||
+      result.compilerVersion !== request.compilerVersion ||
+      result.armLibraryVersion !== request.armLibraryVersion ||
+      result.rulesetVersion !== request.rulesetVersion ||
+      JSON.stringify(result.analysis) !== JSON.stringify(request.analysis) ||
       JSON.stringify(result.armLibraryProvenance) !==
         JSON.stringify(request.armLibraryProvenance) ||
       result.reportDirectory !== request.reportDirectory
@@ -475,6 +563,8 @@ function assertPinnedSourceLinks(manifest: Manifest): void {
   const urls = manifest.projects.flatMap((project) =>
     project.targetDiagnostics.flatMap((diagnostic) => [
       diagnostic.sourceUrl,
+      diagnostic.triggerOperation?.definition ?? "",
+      diagnostic.triggerOperation?.interfaceDefinition ?? "",
       ...diagnostic.correlatedResources.flatMap((resource) => [
         resource.resourceDefinition,
         resource.authoredSource,
@@ -531,12 +621,34 @@ export async function validateGeneratedReport(
   }
 }
 
+export async function writeOperationSummary(
+  repositoryRoot: string,
+  reportDirectory: string,
+): Promise<void> {
+  const root = resolve(repositoryRoot);
+  const report = validateReportDirectoryName(reportDirectory);
+  const directory = aggregateOutputDirectory(root, report);
+  const manifest = JSON.parse(await readFile(join(directory, "manifest.json"), "utf8")) as Manifest;
+  if (manifest.reportDirectory !== report || manifest.reportId !== report) {
+    throw new Error("Report manifest does not match the requested report directory.");
+  }
+  const summary = createOperationExecutiveSummary(manifest);
+  await validateGeneratedReport(root, manifest);
+  await atomicWriteFile(join(directory, "SUMMARY.md"), summary);
+}
+
 export async function runReports(options: RunOptions): Promise<Manifest> {
   const repositoryRoot = resolve(options.repositoryRoot);
   const reportDirectory = validateReportDirectoryName(options.reportDirectory ?? "resource-data");
+  const ruleDefinition = getRuleDefinition(options.rule);
   const armLibraryProvenance = options.armLibraryProvenance
     ? validateArmLibraryProvenance(options.armLibraryProvenance)
     : undefined;
+  const analysis = analysisConfiguration(
+    ruleDefinition,
+    armLibraryProvenance,
+    options.armLibrarySourceCommit,
+  );
   const sourceRef = options.sourceRef ?? "HEAD";
   const toolSourceRef = options.toolSourceCommit ?? "HEAD";
   const [
@@ -547,6 +659,7 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
     armLibraryVersion,
     rulesetVersion,
     toolVersion,
+    toolSourceHash,
     reportLock,
     sourceLock,
     installedPnpmVersion,
@@ -558,6 +671,7 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
     packageVersion(repositoryRoot, "@azure-tools/typespec-azure-resource-manager"),
     packageVersion(repositoryRoot, "@azure-tools/typespec-azure-rulesets-original"),
     packageVersion(repositoryRoot, reportToolPackage),
+    reportToolSourceHash(),
     readFile(join(repositoryRoot, "pnpm-lock.yaml")),
     gitFile(repositoryRoot, sourceRef, "pnpm-lock.yaml"),
     pnpmVersion(repositoryRoot),
@@ -569,7 +683,7 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
   }
   const sourceLockHash = sha256(sourceLock);
   const reportLockHash = sha256(reportLock);
-  const targetRule = await inspectTargetRule(armLibraryVersion);
+  const targetRule = await inspectTargetRule(armLibraryVersion, ruleDefinition);
   const discoveredInventory = await discoverProjects(repositoryRoot);
   const inventory = filterProjects(discoveredInventory, options.services, options.projects);
   const inventoryReconciliation = await reconcileInventory(repositoryRoot, discoveredInventory);
@@ -583,12 +697,17 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
   try {
     const previous = JSON.parse(await readFile(manifestPath, "utf8")) as Manifest;
     if (
-      previous.schemaVersion === 7 &&
+      previous.schemaVersion === 8 &&
       previous.sourceSha === sourceSha &&
       previous.sourceLockHash === sourceLockHash &&
       previous.reportLockHash === reportLockHash &&
       previous.customTool.sourceCommit === toolSourceCommit &&
+      previous.customTool.sourceHash === toolSourceHash &&
       previous.customTool.packageVersion === toolVersion &&
+      previous.compilerVersion === compilerVersion &&
+      previous.armLibraryVersion === armLibraryVersion &&
+      previous.rulesetVersion === rulesetVersion &&
+      JSON.stringify(previous.analysis) === JSON.stringify(analysis) &&
       JSON.stringify(previous.armLibraryProvenance) === JSON.stringify(armLibraryProvenance)
     ) {
       previousProjects = previous.projects;
@@ -604,10 +723,12 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
     projectInputHash: "",
     toolVersion,
     toolSourceCommit,
+    toolSourceHash,
     compilerVersion,
     armLibraryVersion,
     rulesetVersion,
     ...(armLibraryProvenance ? { armLibraryProvenance } : {}),
+    analysis,
   };
   const serviceFilters = new Set(options.services.map((value) => value.toLowerCase()));
   const projectFilters = options.projects.map((value) => value.replaceAll("\\", "/"));
@@ -628,7 +749,7 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
           .map((project) =>
             emptyResult(project, "blocked-rule-unavailable", {
               ...base,
-              error: `Installed ARM package ${armLibraryVersion} does not expose ${targetRuleCode}.`,
+              error: `Installed ARM package ${armLibraryVersion} does not expose ${ruleDefinition.code}.`,
             }),
           )
       : [];
@@ -655,10 +776,12 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
             ),
             toolVersion,
             toolSourceCommit,
+            toolSourceHash,
             compilerVersion,
             armLibraryVersion,
             rulesetVersion,
             ...(armLibraryProvenance ? { armLibraryProvenance } : {}),
+            analysis,
             reportDirectory,
           }),
         );
@@ -684,7 +807,7 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
       left.projectRoot.localeCompare(right.projectRoot),
     );
     return {
-      schemaVersion: 7,
+      schemaVersion: 8,
       repository: "Azure/azure-rest-api-specs",
       sourceSha,
       sourceTimestamp,
@@ -697,6 +820,7 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
         packageVersion: toolVersion,
         referenceCommit: referenceToolCommit,
         sourceCommit: toolSourceCommit,
+        sourceHash: toolSourceHash,
       },
       nodeVersion: process.version,
       pnpmVersion: installedPnpmVersion,
@@ -704,16 +828,17 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
       armLibraryVersion,
       rulesetVersion,
       ...(armLibraryProvenance ? { armLibraryProvenance } : {}),
+      analysis,
       targetRule:
         targetRule ??
         ({
-          code: targetRuleCode,
-          shortName: targetRuleShortName,
-          documentationUrl: targetRuleDocumentationUrl,
+          code: ruleDefinition.code,
+          shortName: ruleDefinition.shortName,
+          documentationUrl: ruleDefinition.documentationUrl,
           severity: "unknown",
           enabledByDefault: false,
           installedPackage: `@azure-tools/typespec-azure-resource-manager@${armLibraryVersion}`,
-          verifiedBehaviorCommit: verifiedRuleBehaviorCommit,
+          verifiedBehaviorCommit: ruleDefinition.verifiedBehaviorCommit,
         } satisfies TargetRuleMetadata),
       reportDirectory,
       inventory: inventoryReconciliation,
@@ -758,5 +883,17 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
   await atomicWriteFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   await atomicWriteFile(join(dirname(manifestPath), "README.md"), readme);
   await validateGeneratedReport(repositoryRoot, manifest);
+  const summaryPath = join(dirname(manifestPath), "SUMMARY.md");
+  if (ruleDefinition.code === providerOrResourceRuleCode) {
+    await atomicWriteFile(summaryPath, createOperationExecutiveSummary(manifest));
+  } else {
+    try {
+      if ((await readFile(summaryPath, "utf8")).startsWith(operationSummaryMarker)) {
+        await rm(summaryPath);
+      }
+    } catch (error) {
+      if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
+    }
+  }
   return manifest;
 }

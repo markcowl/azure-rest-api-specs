@@ -17,11 +17,13 @@ and tool commits, hashes project inputs and generated outputs, validates depende
 package provenance, retries timeouts once, preserves failure records, supports filtered runs, and
 merges only compatible prior results when `--resume` is used.
 
-The current implementation includes structured
-`no-resource-name-conflict` diagnostic capture and correlation with resolved resources and
-operations. The parameterized prompt below describes the controlled adaptation required for an
-arbitrary ARM lint rule, including rule-semantic fixtures and resource, operation, hybrid, or
-uncorrelated report modes. The CLI does not expose a generic `--rule` switch.
+The CLI supports the `no-resource-name-conflict` and `provider-or-resource-operation` rules,
+including structured diagnostics and correlation with resolved resources and operations. Operation
+reports include a compact executive summary with per-spec counts and links to detailed findings.
+The selected rule must be present in the installed ARM library. The parameterized prompt below
+describes the controlled adaptation required for other ARM lint rules, including rule-semantic
+fixtures and resource, operation, hybrid, or uncorrelated report modes; `--rule` is not a generic
+arbitrary-rule switch.
 
 Install dependencies from the repository root, then run the package checks:
 
@@ -46,6 +48,10 @@ node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js \
   --tool-source-commit reusable-arm-tools \
   --resume
 ```
+
+For an operation-rule report, select `--rule provider-or-resource-operation`. To regenerate its
+compact summary without compiling projects, use `--operation-summary` with the same
+`--report-directory`.
 
 See the [tool README](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/eng/tools/typespec-arm-resource-data/README.md)
 for provenance options, output details, and additional examples.

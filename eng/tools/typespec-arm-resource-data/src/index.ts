@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { runReports } from "./runner.ts";
+import { runReports, writeOperationSummary } from "./runner.ts";
 import { readWorkerRequest, runWorker } from "./worker.ts";
 
 const usage = `Usage: typespec-arm-resource-data [options]
@@ -12,6 +12,9 @@ Options:
   --concurrency <count>  Maximum concurrent project workers (default: 4).
   --timeout <seconds>    Per-project timeout in seconds (default: 300).
   --resume               Reuse outputs whose source, inputs, dependencies, tool, and hashes match.
+  --operation-summary    Write a compact SUMMARY.md from an existing operation-rule report.
+  --rule <code>          Fully-qualified rule code or supported short name
+                         (default: no-resource-name-conflict).
   --source-ref <ref>     Git ref used for source links and metadata (default: HEAD).
   --tool-source-commit <ref>
                          Git ref containing the report tool used for generation (default: HEAD).
@@ -22,7 +25,9 @@ Options:
   --arm-library-package-integrity <sri>
                          SHA-512 SRI integrity of the overridden ARM library package.
   --arm-library-package-sha256 <hash>
-                         SHA-256 of the overridden ARM library package.
+                         SHA-256 of the local or published ARM library package.
+  --arm-library-source-commit <sha>
+                         Declared source commit of a locally built ARM library package.
   --arm-library-pr <number>
                          Pull request that produced the overridden ARM library package.
   --arm-library-pr-head-sha <sha>
@@ -49,12 +54,15 @@ export async function main(): Promise<void> {
       concurrency: { type: "string", default: "4" },
       timeout: { type: "string", default: "300" },
       resume: { type: "boolean", default: false },
+      "operation-summary": { type: "boolean", default: false },
+      rule: { type: "string" },
       "source-ref": { type: "string", default: "HEAD" },
       "tool-source-commit": { type: "string", default: "HEAD" },
       "arm-library-package-url": { type: "string" },
       "arm-library-package-version": { type: "string" },
       "arm-library-package-integrity": { type: "string" },
       "arm-library-package-sha256": { type: "string" },
+      "arm-library-source-commit": { type: "string" },
       "arm-library-pr": { type: "string" },
       "arm-library-pr-head-sha": { type: "string" },
       "report-directory": { type: "string", default: "resource-data" },
@@ -67,6 +75,10 @@ export async function main(): Promise<void> {
     console.log(usage);
     return;
   }
+  if (parsed.values["operation-summary"]) {
+    await writeOperationSummary(resolve(parsed.values.root), parsed.values["report-directory"]);
+    return;
+  }
   const concurrency = Number(parsed.values.concurrency);
   const timeoutSeconds = Number(parsed.values.timeout);
   if (!Number.isSafeInteger(concurrency) || concurrency < 1) {
@@ -75,7 +87,7 @@ export async function main(): Promise<void> {
   if (!Number.isFinite(timeoutSeconds) || timeoutSeconds <= 0) {
     throw new Error("--timeout must be a positive number of seconds.");
   }
-  const provenanceValues = [
+  const publishedValues = [
     parsed.values["arm-library-package-url"],
     parsed.values["arm-library-package-version"],
     parsed.values["arm-library-package-integrity"],
@@ -83,9 +95,31 @@ export async function main(): Promise<void> {
     parsed.values["arm-library-pr"],
     parsed.values["arm-library-pr-head-sha"],
   ];
-  if (provenanceValues.some(Boolean) && !provenanceValues.every(Boolean)) {
+  const published = [
+    parsed.values["arm-library-package-url"],
+    parsed.values["arm-library-package-integrity"],
+    parsed.values["arm-library-pr"],
+    parsed.values["arm-library-pr-head-sha"],
+  ].some((value) => value !== undefined);
+  const local =
+    !published &&
+    (parsed.values["arm-library-package-version"] !== undefined ||
+      parsed.values["arm-library-package-sha256"] !== undefined);
+  if (published && !publishedValues.every(Boolean)) {
     throw new Error(
-      "All --arm-library-package-* and --arm-library-pr* options must be provided together.",
+      "Published package provenance requires URL, version, integrity, SHA-256, PR, and PR head SHA.",
+    );
+  }
+  if (
+    local &&
+    ![
+      parsed.values["arm-library-package-version"],
+      parsed.values["arm-library-package-sha256"],
+      parsed.values["arm-library-source-commit"],
+    ].every(Boolean)
+  ) {
+    throw new Error(
+      "Local package provenance requires --arm-library-package-version, --arm-library-package-sha256, and --arm-library-source-commit.",
     );
   }
   const pullRequest = Number(parsed.values["arm-library-pr"]);
@@ -98,8 +132,10 @@ export async function main(): Promise<void> {
     concurrency,
     timeoutMs: timeoutSeconds * 1000,
     resume: parsed.values.resume,
+    rule: parsed.values.rule,
     reportDirectory: parsed.values["report-directory"],
-    armLibraryProvenance: provenanceValues.every(Boolean)
+    armLibrarySourceCommit: parsed.values["arm-library-source-commit"],
+    armLibraryProvenance: published
       ? {
           packageUrl: parsed.values["arm-library-package-url"]!,
           packageVersion: parsed.values["arm-library-package-version"]!,
@@ -108,12 +144,20 @@ export async function main(): Promise<void> {
           pullRequest,
           prHeadSha: parsed.values["arm-library-pr-head-sha"]!,
         }
-      : undefined,
+      : local
+        ? {
+            kind: "local-package",
+            packageVersion: parsed.values["arm-library-package-version"]!,
+            packageSha256: parsed.values["arm-library-package-sha256"]!,
+            sourceCommit: parsed.values["arm-library-source-commit"]!,
+          }
+        : undefined,
   });
   if (
     manifest.projects.some(
       (project) =>
         project.status === "failed-compilation" ||
+        project.status === "failed-analysis" ||
         project.status === "timed-out" ||
         project.status === "blocked-rule-unavailable",
     )
