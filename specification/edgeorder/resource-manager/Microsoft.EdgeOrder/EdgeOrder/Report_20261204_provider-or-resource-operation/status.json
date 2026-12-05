@@ -1,0 +1,90 @@
+{
+  "service": "edgeorder",
+  "projectRoot": "specification/edgeorder/resource-manager/Microsoft.EdgeOrder/EdgeOrder",
+  "entrypoint": "specification/edgeorder/resource-manager/Microsoft.EdgeOrder/EdgeOrder/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8e8e976d905118afc4132737d6ffcadf000a1b3f",
+  "sourceLockHash": "f01b4875313e5450fa8d7bf29274f273c0e030ceab9904ab7f8e772dc71aa7d1",
+  "reportLockHash": "52e2cc7b38f3ab966f27b2a7d4321d7a14b0c74e4d09736f5cf138709f70300c",
+  "projectInputHash": "6f0f8fb8d06a771a4cc36c1ad1e6c2d8084bc7042fc9156cf3852885931cc35d",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "cf4c4220f5bbb6e3b7990cb5a0011bd533edfadd",
+  "toolSourceHash": "a25d396ea9de348b923815a81c6c090e54b38521df1e569b8332fee0a38713e6",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.74.0",
+    "packageSha256": "5bcadc24a38c73fbc5e018aac937039c4fd37472ffcbb0c9f9c956168158ce7a",
+    "sourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "ruleSourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261204_provider-or-resource-operation",
+  "status": "succeeded-findings",
+  "resourceCount": 4,
+  "operationCount": 15,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 1,
+  "targetDiagnostics": [
+    {
+      "findingId": "PORO-95D136C9BD991179",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+      "sourceFile": "specification/edgeorder/resource-manager/Microsoft.EdgeOrder/EdgeOrder/routes.tsp",
+      "line": 116,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/edgeorder/resource-manager/Microsoft.EdgeOrder/EdgeOrder/routes.tsp#L116",
+      "projectRoot": "specification/edgeorder/resource-manager/Microsoft.EdgeOrder/EdgeOrder",
+      "entrypoint": "specification/edgeorder/resource-manager/Microsoft.EdgeOrder/EdgeOrder/main.tsp",
+      "service": "edgeorder",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listByResourceGroup",
+        "qualifiedName": "Microsoft.EdgeOrder.OrdersOperationGroup.listByResourceGroup",
+        "interfaceName": "OrdersOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EdgeOrder/orders"
+      },
+      "diagnosticVariant": "unclassified",
+      "recommendation": {
+        "kind": "review-operation-classification",
+        "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EdgeOrder/orders`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "090db03db05f21bc1206eb628e89dcc91a28d0adc7f8e0d8ddb1522a393a0f81",
+    "operationsCsv": "0a37b438961e3185f7c4b7b8e9119e48a9a95ecd3759fb53e34f9e6f34019490",
+    "diagnosticsJson": "ee2c5e42640c6244d91c896612acf7eb9ad5e7544191377495224ecbbac4b176",
+    "readmeMd": "a0d1c1ad3ac6bf76e3677667aa95d310676dff628ce0f4ef5ddb30518ae5e823",
+    "statusJson": "003fda0050eea455fb3aef459854bfcc58027e82bcdd2f4f6ac7651fcc2e33c5"
+  }
+}

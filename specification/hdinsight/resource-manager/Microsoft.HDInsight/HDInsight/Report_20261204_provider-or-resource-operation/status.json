@@ -1,0 +1,92 @@
+{
+  "service": "hdinsight",
+  "projectRoot": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight",
+  "entrypoint": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8e8e976d905118afc4132737d6ffcadf000a1b3f",
+  "sourceLockHash": "f01b4875313e5450fa8d7bf29274f273c0e030ceab9904ab7f8e772dc71aa7d1",
+  "reportLockHash": "52e2cc7b38f3ab966f27b2a7d4321d7a14b0c74e4d09736f5cf138709f70300c",
+  "projectInputHash": "e9f5d353cb935aed94b16574889a5475a638040aad0bdcce7e2e21e33b8b56a3",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "cf4c4220f5bbb6e3b7990cb5a0011bd533edfadd",
+  "toolSourceHash": "a25d396ea9de348b923815a81c6c090e54b38521df1e569b8332fee0a38713e6",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.74.0",
+    "packageSha256": "5bcadc24a38c73fbc5e018aac937039c4fd37472ffcbb0c9f9c956168158ce7a",
+    "sourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "ruleSourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261204_provider-or-resource-operation",
+  "status": "succeeded-findings",
+  "resourceCount": 10,
+  "operationCount": 48,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 1,
+  "targetDiagnostics": [
+    {
+      "findingId": "PORO-4D0A0891559AA39F",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This read operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp",
+      "line": 60,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L60",
+      "projectRoot": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight",
+      "entrypoint": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/main.tsp",
+      "service": "hdinsight",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getAzureAsyncOperationStatus",
+        "qualifiedName": "Microsoft.HDInsight.LocationsOperationGroup.getAzureAsyncOperationStatus",
+        "interfaceName": "LocationsOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.HDInsight/locations/{location}/azureasyncoperations/{operationId}"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "read",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.HDInsight/locations/{location}/azureasyncoperations/{operationId}`.",
+          "The diagnostic describes a resource-shaped `read` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "c87aceb8e8c28a22a552d9913db494a0fd3643f22fdd015e4f0f8b5aebc73ffe",
+    "operationsCsv": "c41ac3c4fc19fb94b4f72fe299a0b48a11b2984a9896e382b7b05136ee003ed1",
+    "diagnosticsJson": "63fe1cda382069e931be9c8059c436a17ecbfa4fe9d1b094cf05e676cae96717",
+    "readmeMd": "adc6448cf6aff686610b38799a42239bfc1d6a1e8b0681934d9e373c8fdb5e9f",
+    "statusJson": "ff2fa2d7ce55d234daa17d0c86de2f86e363945a95042ff13c14a5b69bbe6491"
+  }
+}

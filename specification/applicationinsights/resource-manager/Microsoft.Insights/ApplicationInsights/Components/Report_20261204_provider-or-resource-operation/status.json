@@ -1,0 +1,351 @@
+{
+  "service": "applicationinsights",
+  "projectRoot": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components",
+  "entrypoint": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8e8e976d905118afc4132737d6ffcadf000a1b3f",
+  "sourceLockHash": "f01b4875313e5450fa8d7bf29274f273c0e030ceab9904ab7f8e772dc71aa7d1",
+  "reportLockHash": "52e2cc7b38f3ab966f27b2a7d4321d7a14b0c74e4d09736f5cf138709f70300c",
+  "projectInputHash": "539a24f32f200f8350307b3768b60c8542d4e6657a2d6bc2daba454d6f05f0f6",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "cf4c4220f5bbb6e3b7990cb5a0011bd533edfadd",
+  "toolSourceHash": "a25d396ea9de348b923815a81c6c090e54b38521df1e569b8332fee0a38713e6",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.74.0",
+    "packageSha256": "5bcadc24a38c73fbc5e018aac937039c4fd37472ffcbb0c9f9c956168158ce7a",
+    "sourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "ruleSourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261204_provider-or-resource-operation",
+  "status": "succeeded-findings",
+  "resourceCount": 0,
+  "operationCount": 0,
+  "diagnosticCount": 8,
+  "findingCount": 8,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 8,
+  "targetDiagnostics": [
+    {
+      "findingId": "PORO-D11B64D7878FBACF",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"ApplicationInsightsComponent\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp",
+      "line": 53,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L53",
+      "projectRoot": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components",
+      "entrypoint": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/main.tsp",
+      "service": "applicationinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "get",
+        "qualifiedName": "Components.ApplicationInsightsComponents.get",
+        "interfaceName": "ApplicationInsightsComponents",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "ApplicationInsightsComponent",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}`.",
+          "The diagnostic names the referenced model `ApplicationInsightsComponent`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-98336AA1F05B835E",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"ApplicationInsightsComponent\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp",
+      "line": 62,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L62",
+      "projectRoot": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components",
+      "entrypoint": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/main.tsp",
+      "service": "applicationinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "createOrUpdate",
+        "qualifiedName": "Components.ApplicationInsightsComponents.createOrUpdate",
+        "interfaceName": "ApplicationInsightsComponents",
+        "verb": "put",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "ApplicationInsightsComponent",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `PUT /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}`.",
+          "The diagnostic names the referenced model `ApplicationInsightsComponent`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-70BB7991FB85EF9D",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"ApplicationInsightsComponent\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp",
+      "line": 72,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L72",
+      "projectRoot": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components",
+      "entrypoint": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/main.tsp",
+      "service": "applicationinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "updateTags",
+        "qualifiedName": "Components.ApplicationInsightsComponents.updateTags",
+        "interfaceName": "ApplicationInsightsComponents",
+        "verb": "patch",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "ApplicationInsightsComponent",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `PATCH /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}`.",
+          "The diagnostic names the referenced model `ApplicationInsightsComponent`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-C454B9FD3902E6A8",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"ApplicationInsightsComponent\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp",
+      "line": 81,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L81",
+      "projectRoot": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components",
+      "entrypoint": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/main.tsp",
+      "service": "applicationinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "delete",
+        "qualifiedName": "Components.ApplicationInsightsComponents.delete",
+        "interfaceName": "ApplicationInsightsComponents",
+        "verb": "delete",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "ApplicationInsightsComponent",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `DELETE /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}`.",
+          "The diagnostic names the referenced model `ApplicationInsightsComponent`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-CFC9B60F3C7B2EB5",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"ApplicationInsightsComponent\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp",
+      "line": 89,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L89",
+      "projectRoot": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components",
+      "entrypoint": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/main.tsp",
+      "service": "applicationinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listByResourceGroup",
+        "qualifiedName": "Components.ApplicationInsightsComponents.listByResourceGroup",
+        "interfaceName": "ApplicationInsightsComponents",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "ApplicationInsightsComponent",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components`.",
+          "The diagnostic names the referenced model `ApplicationInsightsComponent`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-F356E20702407C06",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"ApplicationInsightsComponent\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp",
+      "line": 97,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L97",
+      "projectRoot": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components",
+      "entrypoint": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/main.tsp",
+      "service": "applicationinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "Components.ApplicationInsightsComponents.list",
+        "interfaceName": "ApplicationInsightsComponents",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Insights/components"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "ApplicationInsightsComponent",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.Insights/components`.",
+          "The diagnostic names the referenced model `ApplicationInsightsComponent`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-6E3D56441FAE972E",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"ApplicationInsightsComponent\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp",
+      "line": 110,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L110",
+      "projectRoot": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components",
+      "entrypoint": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/main.tsp",
+      "service": "applicationinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "purge",
+        "qualifiedName": "Components.ApplicationInsightsComponents.purge",
+        "interfaceName": "ApplicationInsightsComponents",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/purge"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "ApplicationInsightsComponent",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/purge`.",
+          "The diagnostic names the referenced model `ApplicationInsightsComponent`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `ApplicationInsightsComponent` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-4ECCEF9740AE162F",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This read operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp",
+      "line": 128,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L128",
+      "projectRoot": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components",
+      "entrypoint": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/main.tsp",
+      "service": "applicationinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getPurgeStatus",
+        "qualifiedName": "Components.ComponentPurgeStatusOperationGroup.getPurgeStatus",
+        "interfaceName": "ComponentPurgeStatusOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/operations/{purgeId}"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "read",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/operations/{purgeId}`.",
+          "The diagnostic describes a resource-shaped `read` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 8,
+    "total": 8
+  },
+  "outputHashes": {
+    "resourcesCsv": "825d55ebf57158a0ac04977364c42fe432868ffafd797e9aeafa924ce1ab5ef3",
+    "operationsCsv": "b69df47b5c3f957881616e6ef0cc718bb14c82237018a7291ff676d8d6ca0c4b",
+    "diagnosticsJson": "b7d866dcff7c0dd7c1352a1635cb2f8dabea95bc1bb5dd3632d5944525cce256",
+    "readmeMd": "b685eb4e2b2f2d940941f73bb3379396d10acb6e79421e6a9a2e541aed1fe160",
+    "statusJson": "b7beaf7ea41fc6100aafce131bd06ef3dd6f1f2736c7fab8109d889fc136102e"
+  }
+}

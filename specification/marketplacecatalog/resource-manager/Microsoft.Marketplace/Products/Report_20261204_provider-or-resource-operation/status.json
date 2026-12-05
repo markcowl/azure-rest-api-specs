@@ -1,0 +1,92 @@
+{
+  "service": "marketplacecatalog",
+  "projectRoot": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products",
+  "entrypoint": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8e8e976d905118afc4132737d6ffcadf000a1b3f",
+  "sourceLockHash": "f01b4875313e5450fa8d7bf29274f273c0e030ceab9904ab7f8e772dc71aa7d1",
+  "reportLockHash": "52e2cc7b38f3ab966f27b2a7d4321d7a14b0c74e4d09736f5cf138709f70300c",
+  "projectInputHash": "d8c8f8c089b2e21dfb2d3a847b2f0ca360a4ac7f2e847d0e92f062154d49b389",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "cf4c4220f5bbb6e3b7990cb5a0011bd533edfadd",
+  "toolSourceHash": "a25d396ea9de348b923815a81c6c090e54b38521df1e569b8332fee0a38713e6",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.74.0",
+    "packageSha256": "5bcadc24a38c73fbc5e018aac937039c4fd37472ffcbb0c9f9c956168158ce7a",
+    "sourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "ruleSourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261204_provider-or-resource-operation",
+  "status": "succeeded-findings",
+  "resourceCount": 6,
+  "operationCount": 4,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 1,
+  "targetDiagnostics": [
+    {
+      "findingId": "PORO-692C3C14CBED6F9E",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"ProductSummary\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp",
+      "line": 44,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L44",
+      "projectRoot": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products",
+      "entrypoint": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp",
+      "service": "marketplacecatalog",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listByTenant",
+        "qualifiedName": "Microsoft.Marketplace.ProductList.listByTenant",
+        "interfaceName": "ProductList",
+        "verb": "get",
+        "path": "/providers/Microsoft.Marketplace/products"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "ProductSummary",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `ProductSummary` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /providers/Microsoft.Marketplace/products`.",
+          "The diagnostic names the referenced model `ProductSummary`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `ProductSummary` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "1bc84c62303f4be28ae6db2461fc274648e573ada69e4f1b5a211346ebe97bf4",
+    "operationsCsv": "b38c3a219ca415c38ce3d79876a35d10871a494304de52f8a8979d61f0a73a19",
+    "diagnosticsJson": "d56de0fc286d063254f1be9c330909dfdb028755819f5ef2c9339c2f1d4d22e9",
+    "readmeMd": "ba13a64915d3aab742fe91f4bf5d962f446602f748a0b5777c462fcfc549f02a",
+    "statusJson": "16d7310d6be6dc2d2baedc82dd8089df18f97173b4d135b9ba0845e4765bad9f"
+  }
+}

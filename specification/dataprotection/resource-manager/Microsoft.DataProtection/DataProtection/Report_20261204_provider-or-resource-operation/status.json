@@ -1,0 +1,941 @@
+{
+  "service": "dataprotection",
+  "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+  "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8e8e976d905118afc4132737d6ffcadf000a1b3f",
+  "sourceLockHash": "f01b4875313e5450fa8d7bf29274f273c0e030ceab9904ab7f8e772dc71aa7d1",
+  "reportLockHash": "52e2cc7b38f3ab966f27b2a7d4321d7a14b0c74e4d09736f5cf138709f70300c",
+  "projectInputHash": "7e4992d2b39d0d353035ff968999b49a6b12dccec1c93de2cb9534c2c61c06cc",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "cf4c4220f5bbb6e3b7990cb5a0011bd533edfadd",
+  "toolSourceHash": "a25d396ea9de348b923815a81c6c090e54b38521df1e569b8332fee0a38713e6",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.74.0",
+    "packageSha256": "5bcadc24a38c73fbc5e018aac937039c4fd37472ffcbb0c9f9c956168158ce7a",
+    "sourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "ruleSourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261204_provider-or-resource-operation",
+  "status": "succeeded-findings",
+  "resourceCount": 17,
+  "operationCount": 62,
+  "diagnosticCount": 24,
+  "findingCount": 24,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 24,
+  "targetDiagnostics": [
+    {
+      "findingId": "PORO-F0480DD4EC33BBF2",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"OperationResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/CrossTenantVaultMappingResource.tsp",
+      "line": 583,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/CrossTenantVaultMappingResource.tsp#L583",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "get",
+        "qualifiedName": "Microsoft.DataProtection.BackupInstanceOperationStatusFromDppCrossTenantVault.get",
+        "interfaceName": "BackupInstanceOperationStatusFromDppCrossTenantVault",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/operationStatus/{operationId}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "OperationResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `OperationResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/operationStatus/{operationId}`.",
+          "The diagnostic names the referenced model `OperationResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `OperationResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-A86B566C296130F7",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"OperationJobExtendedInfo\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/CrossTenantVaultMappingResource.tsp",
+      "line": 655,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/CrossTenantVaultMappingResource.tsp#L655",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "get",
+        "qualifiedName": "Microsoft.DataProtection.BackupInstanceOperationResultFromDppCrossTenantVault.get",
+        "interfaceName": "BackupInstanceOperationResultFromDppCrossTenantVault",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/operationResults/{operationId}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "OperationJobExtendedInfo",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `OperationJobExtendedInfo` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/operationResults/{operationId}`.",
+          "The diagnostic names the referenced model `OperationJobExtendedInfo`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `OperationJobExtendedInfo` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-CBCA30B975A5F5B8",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"DppBaseResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp",
+      "line": 82,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L82",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getDefaultDeleteResourceGuardProxyRequestsObject",
+        "qualifiedName": "Microsoft.DataProtection.ResourceGuards.getDefaultDeleteResourceGuardProxyRequestsObject",
+        "interfaceName": "ResourceGuards",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/deleteResourceGuardProxyRequests/{requestName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "DppBaseResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/deleteResourceGuardProxyRequests/{requestName}`.",
+          "The diagnostic names the referenced model `DppBaseResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-0963E2FE19CC898E",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"DppBaseResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp",
+      "line": 91,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L91",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getDeleteResourceGuardProxyRequestsObjects",
+        "qualifiedName": "Microsoft.DataProtection.ResourceGuards.getDeleteResourceGuardProxyRequestsObjects",
+        "interfaceName": "ResourceGuards",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/deleteResourceGuardProxyRequests"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "DppBaseResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/deleteResourceGuardProxyRequests`.",
+          "The diagnostic names the referenced model `DppBaseResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-B31928197514A387",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"DppBaseResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp",
+      "line": 195,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L195",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getDefaultDisableSoftDeleteRequestsObject",
+        "qualifiedName": "Microsoft.DataProtection.DppBaseResourceOperationGroup.getDefaultDisableSoftDeleteRequestsObject",
+        "interfaceName": "DppBaseResourceOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/disableSoftDeleteRequests/{requestName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "DppBaseResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/disableSoftDeleteRequests/{requestName}`.",
+          "The diagnostic names the referenced model `DppBaseResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-A2BA82F47FB18550",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"DppBaseResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp",
+      "line": 204,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L204",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getDisableSoftDeleteRequestsObjects",
+        "qualifiedName": "Microsoft.DataProtection.DppBaseResourceOperationGroup.getDisableSoftDeleteRequestsObjects",
+        "interfaceName": "DppBaseResourceOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/disableSoftDeleteRequests"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "DppBaseResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/disableSoftDeleteRequests`.",
+          "The diagnostic names the referenced model `DppBaseResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-E6F49A57BDB71BED",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"DppBaseResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp",
+      "line": 212,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L212",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getDefaultUpdateProtectedItemRequestsObject",
+        "qualifiedName": "Microsoft.DataProtection.DppBaseResourceOperationGroup.getDefaultUpdateProtectedItemRequestsObject",
+        "interfaceName": "DppBaseResourceOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/updateProtectedItemRequests/{requestName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "DppBaseResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/updateProtectedItemRequests/{requestName}`.",
+          "The diagnostic names the referenced model `DppBaseResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-BF581B0B80566483",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"DppBaseResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp",
+      "line": 221,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L221",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getUpdateProtectedItemRequestsObjects",
+        "qualifiedName": "Microsoft.DataProtection.DppBaseResourceOperationGroup.getUpdateProtectedItemRequestsObjects",
+        "interfaceName": "DppBaseResourceOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/updateProtectedItemRequests"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "DppBaseResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/updateProtectedItemRequests`.",
+          "The diagnostic names the referenced model `DppBaseResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-D58FF9D3A85D09FD",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"DppBaseResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp",
+      "line": 230,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L230",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getDefaultUpdateProtectionPolicyRequestsObject",
+        "qualifiedName": "Microsoft.DataProtection.DppBaseResourceOperationGroup.getDefaultUpdateProtectionPolicyRequestsObject",
+        "interfaceName": "DppBaseResourceOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/updateProtectionPolicyRequests/{requestName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "DppBaseResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/updateProtectionPolicyRequests/{requestName}`.",
+          "The diagnostic names the referenced model `DppBaseResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-B79D79601D1E3DB3",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"DppBaseResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp",
+      "line": 239,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L239",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getUpdateProtectionPolicyRequestsObjects",
+        "qualifiedName": "Microsoft.DataProtection.DppBaseResourceOperationGroup.getUpdateProtectionPolicyRequestsObjects",
+        "interfaceName": "DppBaseResourceOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/updateProtectionPolicyRequests"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "DppBaseResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/updateProtectionPolicyRequests`.",
+          "The diagnostic names the referenced model `DppBaseResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-4C1233429B015250",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"DppBaseResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp",
+      "line": 248,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L248",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getDefaultDeleteProtectedItemRequestsObject",
+        "qualifiedName": "Microsoft.DataProtection.DppBaseResourceOperationGroup.getDefaultDeleteProtectedItemRequestsObject",
+        "interfaceName": "DppBaseResourceOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/deleteProtectedItemRequests/{requestName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "DppBaseResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/deleteProtectedItemRequests/{requestName}`.",
+          "The diagnostic names the referenced model `DppBaseResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-20A2D3CAF797001E",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"DppBaseResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp",
+      "line": 257,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L257",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getDeleteProtectedItemRequestsObjects",
+        "qualifiedName": "Microsoft.DataProtection.DppBaseResourceOperationGroup.getDeleteProtectedItemRequestsObjects",
+        "interfaceName": "DppBaseResourceOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/deleteProtectedItemRequests"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "DppBaseResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/deleteProtectedItemRequests`.",
+          "The diagnostic names the referenced model `DppBaseResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-42E74BB17D26ECFB",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"DppBaseResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp",
+      "line": 267,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L267",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getDefaultBackupSecurityPINRequestsObject",
+        "qualifiedName": "Microsoft.DataProtection.DppBaseResourceOperationGroup.getDefaultBackupSecurityPINRequestsObject",
+        "interfaceName": "DppBaseResourceOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/getBackupSecurityPINRequests/{requestName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "DppBaseResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/getBackupSecurityPINRequests/{requestName}`.",
+          "The diagnostic names the referenced model `DppBaseResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-6461BB08471B1125",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"DppBaseResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp",
+      "line": 277,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L277",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getBackupSecurityPINRequestsObjects",
+        "qualifiedName": "Microsoft.DataProtection.DppBaseResourceOperationGroup.getBackupSecurityPINRequestsObjects",
+        "interfaceName": "DppBaseResourceOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/getBackupSecurityPINRequests"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "DppBaseResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/resourceGuards/{resourceGuardsName}/getBackupSecurityPINRequests`.",
+          "The diagnostic names the referenced model `DppBaseResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `DppBaseResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-0431BCBD1C348F77",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This action operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp",
+      "line": 24,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L24",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "checkNameAvailability",
+        "qualifiedName": "Microsoft.DataProtection.BackupVaultsOperationGroup.checkNameAvailability",
+        "interfaceName": "BackupVaultsOperationGroup",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/checkNameAvailability"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "action",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceAction` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/checkNameAvailability`.",
+          "The diagnostic describes a resource-shaped `action` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceAction` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-F6497447863C96C1",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This read operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp",
+      "line": 50,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L50",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "get",
+        "qualifiedName": "Microsoft.DataProtection.OperationResultOperationGroup.get",
+        "interfaceName": "OperationResultOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.DataProtection/locations/{location}/operationResults/{operationId}"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "read",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.DataProtection/locations/{location}/operationResults/{operationId}`.",
+          "The diagnostic describes a resource-shaped `read` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-6FC44BE4B734525E",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This read operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp",
+      "line": 84,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L84",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "get",
+        "qualifiedName": "Microsoft.DataProtection.OperationStatusOperationGroup.get",
+        "interfaceName": "OperationStatusOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.DataProtection/locations/{location}/operationStatus/{operationId}"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "read",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.DataProtection/locations/{location}/operationStatus/{operationId}`.",
+          "The diagnostic describes a resource-shaped `read` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-0F7B0D017407C576",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This read operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp",
+      "line": 103,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L103",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "get",
+        "qualifiedName": "Microsoft.DataProtection.OperationStatusResourceGroupContextOperationGroup.get",
+        "interfaceName": "OperationStatusResourceGroupContextOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/operationStatus/{operationId}"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "read",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/operationStatus/{operationId}`.",
+          "The diagnostic describes a resource-shaped `read` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-990DD89994346AD6",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This action operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp",
+      "line": 137,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L137",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "triggerCrossRegionRestore",
+        "qualifiedName": "Microsoft.DataProtection.BackupInstancesOperationGroup.triggerCrossRegionRestore",
+        "interfaceName": "BackupInstancesOperationGroup",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/crossRegionRestore"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "action",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceAction` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/crossRegionRestore`.",
+          "The diagnostic describes a resource-shaped `action` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceAction` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-DF9817FF9314AA15",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This action operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp",
+      "line": 158,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L158",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "validateCrossRegionRestore",
+        "qualifiedName": "Microsoft.DataProtection.BackupInstancesOperationGroup.validateCrossRegionRestore",
+        "interfaceName": "BackupInstancesOperationGroup",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/validateCrossRegionRestore"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "action",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceAction` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/validateCrossRegionRestore`.",
+          "The diagnostic describes a resource-shaped `action` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceAction` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-2AE9255CEFECA744",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This action operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp",
+      "line": 183,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L183",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "Microsoft.DataProtection.FetchSecondaryRecoveryPointsOperationGroup.list",
+        "interfaceName": "FetchSecondaryRecoveryPointsOperationGroup",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchSecondaryRecoveryPoints"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "action",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceAction` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchSecondaryRecoveryPoints`.",
+          "The diagnostic describes a resource-shaped `action` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceAction` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-344881680BE108EB",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This action operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp",
+      "line": 218,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L218",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "get",
+        "qualifiedName": "Microsoft.DataProtection.FetchCrossRegionRestoreJobOperationGroup.get",
+        "interfaceName": "FetchCrossRegionRestoreJobOperationGroup",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJob"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "action",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceAction` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJob`.",
+          "The diagnostic describes a resource-shaped `action` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceAction` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-CFE583AA20D851AD",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This action operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp",
+      "line": 240,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L240",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "Microsoft.DataProtection.FetchCrossRegionRestoreJobsOperationGroup.list",
+        "interfaceName": "FetchCrossRegionRestoreJobsOperationGroup",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJobs"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "action",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceAction` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJobs`.",
+          "The diagnostic describes a resource-shaped `action` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceAction` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-B78E91BDA9EDB01D",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+      "sourceFile": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp",
+      "line": 269,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L269",
+      "projectRoot": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection",
+      "entrypoint": "specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/main.tsp",
+      "service": "dataprotection",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "Microsoft.DataProtection.BackupInstancesExtensionRoutingOperationGroup.list",
+        "interfaceName": "BackupInstancesExtensionRoutingOperationGroup",
+        "verb": "get",
+        "path": "/{resourceId}/providers/Microsoft.DataProtection/backupInstances"
+      },
+      "diagnosticVariant": "unclassified",
+      "recommendation": {
+        "kind": "review-operation-classification",
+        "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /{resourceId}/providers/Microsoft.DataProtection/backupInstances`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 24,
+    "total": 24
+  },
+  "outputHashes": {
+    "resourcesCsv": "44a57627f7d1a68f7ef09dc8248114aad1a31149aa697cef650ffcc1bd7fc825",
+    "operationsCsv": "ec78668d8a384d6a8d98c6b7d371b397a23aabb7a0192f37558f95c542425852",
+    "diagnosticsJson": "917d43f4d04ae3670327c08768e66907fc8361be74627a3c9f15c4f25a440fd4",
+    "readmeMd": "d6dd0c75da0ab8875d27d0047b879aebcf6824fbe107127662a40a8c57eef727",
+    "statusJson": "a97e5558174f3661d4dfd70e8661010bbbe4e3505965a003a71e1a00e58a5fb1"
+  }
+}

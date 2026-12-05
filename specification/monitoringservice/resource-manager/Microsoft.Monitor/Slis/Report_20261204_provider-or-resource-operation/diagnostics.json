@@ -1,0 +1,37 @@
+[
+  {
+    "findingId": "PORO-03B997B5F47995E5",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/monitoringservice/resource-manager/Microsoft.Monitor/Slis/signalPreview.tsp",
+    "line": 73,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/monitoringservice/resource-manager/Microsoft.Monitor/Slis/signalPreview.tsp#L73",
+    "projectRoot": "specification/monitoringservice/resource-manager/Microsoft.Monitor/Slis",
+    "entrypoint": "specification/monitoringservice/resource-manager/Microsoft.Monitor/Slis/main.tsp",
+    "service": "monitoringservice",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "sliSignalPreview",
+      "qualifiedName": "Microsoft.Monitor.SloView.sliSignalPreview",
+      "interfaceName": "SloView",
+      "verb": "post",
+      "path": "/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.Monitor/sliSignalPreview"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `POST /providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.Monitor/sliSignalPreview`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated."
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "findingId": "PORO-CDB951C5E9EC0C33",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "The resource \"QuotaRequestDetails\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+    "sourceFile": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Quota/QuotaRequestDetails.tsp",
+    "line": 76,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Quota/QuotaRequestDetails.tsp#L76",
+    "projectRoot": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Quota",
+    "entrypoint": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Quota/main.tsp",
+    "service": "reservations",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "get",
+      "qualifiedName": "Quota.QuotaRequestStatus.get",
+      "interfaceName": "QuotaRequestStatus",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Capacity/resourceProviders/{providerId}/locations/{location}/serviceLimitsRequests/{id}"
+    },
+    "diagnosticVariant": "unregistered-resource",
+    "referencedModelName": "QuotaRequestDetails",
+    "recommendation": {
+      "kind": "register-resource-model",
+      "text": "Review and register the exact referenced model `QuotaRequestDetails` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.Capacity/resourceProviders/{providerId}/locations/{location}/serviceLimitsRequests/{id}`.",
+        "The diagnostic names the referenced model `QuotaRequestDetails`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review and register the exact referenced model `QuotaRequestDetails` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-4F3442EE2A101BB3",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "The resource \"QuotaRequestDetails\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+    "sourceFile": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Quota/QuotaRequestDetails.tsp",
+    "line": 82,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Quota/QuotaRequestDetails.tsp#L82",
+    "projectRoot": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Quota",
+    "entrypoint": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Quota/main.tsp",
+    "service": "reservations",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "list",
+      "qualifiedName": "Quota.QuotaRequestStatus.list",
+      "interfaceName": "QuotaRequestStatus",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Capacity/resourceProviders/{providerId}/locations/{location}/serviceLimitsRequests"
+    },
+    "diagnosticVariant": "unregistered-resource",
+    "referencedModelName": "QuotaRequestDetails",
+    "recommendation": {
+      "kind": "register-resource-model",
+      "text": "Review and register the exact referenced model `QuotaRequestDetails` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.Capacity/resourceProviders/{providerId}/locations/{location}/serviceLimitsRequests`.",
+        "The diagnostic names the referenced model `QuotaRequestDetails`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review and register the exact referenced model `QuotaRequestDetails` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+  }
+]

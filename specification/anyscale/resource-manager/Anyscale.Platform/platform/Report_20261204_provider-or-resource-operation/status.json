@@ -1,0 +1,92 @@
+{
+  "service": "anyscale",
+  "projectRoot": "specification/anyscale/resource-manager/Anyscale.Platform/platform",
+  "entrypoint": "specification/anyscale/resource-manager/Anyscale.Platform/platform/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8e8e976d905118afc4132737d6ffcadf000a1b3f",
+  "sourceLockHash": "f01b4875313e5450fa8d7bf29274f273c0e030ceab9904ab7f8e772dc71aa7d1",
+  "reportLockHash": "52e2cc7b38f3ab966f27b2a7d4321d7a14b0c74e4d09736f5cf138709f70300c",
+  "projectInputHash": "28dde636958218bc85dcef4751098d3c6dff1d70a8f7e703c89c0d3b4e7a8d4c",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "cf4c4220f5bbb6e3b7990cb5a0011bd533edfadd",
+  "toolSourceHash": "a25d396ea9de348b923815a81c6c090e54b38521df1e569b8332fee0a38713e6",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.74.0",
+    "packageSha256": "5bcadc24a38c73fbc5e018aac937039c4fd37472ffcbb0c9f9c956168158ce7a",
+    "sourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "ruleSourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261204_provider-or-resource-operation",
+  "status": "succeeded-findings",
+  "resourceCount": 9,
+  "operationCount": 44,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 1,
+  "targetDiagnostics": [
+    {
+      "findingId": "PORO-C4AB249645BDA988",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This read operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/anyscale/resource-manager/Anyscale.Platform/platform/main.tsp",
+      "line": 40,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/anyscale/resource-manager/Anyscale.Platform/platform/main.tsp#L40",
+      "projectRoot": "specification/anyscale/resource-manager/Anyscale.Platform/platform",
+      "entrypoint": "specification/anyscale/resource-manager/Anyscale.Platform/platform/main.tsp",
+      "service": "anyscale",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "get",
+        "qualifiedName": "Anyscale.Platform.OperationStatuses.get",
+        "interfaceName": "OperationStatuses",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Anyscale.Platform/locations/{location}/operationStatuses/{operationId}"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "read",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Anyscale.Platform/locations/{location}/operationStatuses/{operationId}`.",
+          "The diagnostic describes a resource-shaped `read` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "21aed5dbcae5e152d684e4e36920851887701d992727b2c4d71d3e003b7d7977",
+    "operationsCsv": "42c8fe532cd56377d3f6c6e30d6bb9732a3754fe7e42ed42cab29878b4307294",
+    "diagnosticsJson": "7e55046d04ede63a6f32b3dcffeb0f3c16672f5154cba3cba380df46e898285c",
+    "readmeMd": "c7fee0161bb6d3b361445cff763ce083476c1544a6104dd397cf18b0b45e2ac3",
+    "statusJson": "efa4a8b9af231c9d352ef8e46a04f46ada993f7b4cbad69d870c1bc878392d22"
+  }
+}

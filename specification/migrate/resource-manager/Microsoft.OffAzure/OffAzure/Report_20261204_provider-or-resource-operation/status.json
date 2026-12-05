@@ -1,0 +1,388 @@
+{
+  "service": "migrate",
+  "projectRoot": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure",
+  "entrypoint": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8e8e976d905118afc4132737d6ffcadf000a1b3f",
+  "sourceLockHash": "f01b4875313e5450fa8d7bf29274f273c0e030ceab9904ab7f8e772dc71aa7d1",
+  "reportLockHash": "52e2cc7b38f3ab966f27b2a7d4321d7a14b0c74e4d09736f5cf138709f70300c",
+  "projectInputHash": "6eee022541075ec79ff099583c8e1655ba442f65706e4336d591923bcf0af9a5",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "cf4c4220f5bbb6e3b7990cb5a0011bd533edfadd",
+  "toolSourceHash": "a25d396ea9de348b923815a81c6c090e54b38521df1e569b8332fee0a38713e6",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.74.0",
+    "packageSha256": "5bcadc24a38c73fbc5e018aac937039c4fd37472ffcbb0c9f9c956168158ce7a",
+    "sourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "ruleSourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261204_provider-or-resource-operation",
+  "status": "succeeded-findings",
+  "resourceCount": 42,
+  "operationCount": 195,
+  "diagnosticCount": 9,
+  "findingCount": 9,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 9,
+  "targetDiagnostics": [
+    {
+      "findingId": "PORO-CA80F85903A026B5",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"ExportImportedMachinesJob\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ExportImportedMachinesJob.tsp",
+      "line": 61,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ExportImportedMachinesJob.tsp#L61",
+      "projectRoot": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure",
+      "entrypoint": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/main.tsp",
+      "service": "migrate",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getExportjob",
+        "qualifiedName": "Microsoft.OffAzure.ExportImportedMachinesJobs.getExportjob",
+        "interfaceName": "ExportImportedMachinesJobs",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/importSites/{siteName}/exportJobs/{jobName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "ExportImportedMachinesJob",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `ExportImportedMachinesJob` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/importSites/{siteName}/exportJobs/{jobName}`.",
+          "The diagnostic names the referenced model `ExportImportedMachinesJob`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `ExportImportedMachinesJob` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-A7F0859C384E39E0",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"ExportImportedMachinesJob\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ExportImportedMachinesJob.tsp",
+      "line": 67,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ExportImportedMachinesJob.tsp#L67",
+      "projectRoot": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure",
+      "entrypoint": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/main.tsp",
+      "service": "migrate",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listExportjobs",
+        "qualifiedName": "Microsoft.OffAzure.ExportImportedMachinesJobs.listExportjobs",
+        "interfaceName": "ExportImportedMachinesJobs",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/importSites/{siteName}/exportJobs"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "ExportImportedMachinesJob",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `ExportImportedMachinesJob` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/importSites/{siteName}/exportJobs`.",
+          "The diagnostic names the referenced model `ExportImportedMachinesJob`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `ExportImportedMachinesJob` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-852E18F57D895210",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"OperationStatus\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/HypervSite.tsp",
+      "line": 250,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/HypervSite.tsp#L250",
+      "projectRoot": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure",
+      "entrypoint": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/main.tsp",
+      "service": "migrate",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getHypervOperationsStatus",
+        "qualifiedName": "Microsoft.OffAzure.HypervSites.getHypervOperationsStatus",
+        "interfaceName": "HypervSites",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/hypervSites/{siteName}/operationsStatus/{operationStatusName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "OperationStatus",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `OperationStatus` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/hypervSites/{siteName}/operationsStatus/{operationStatusName}`.",
+          "The diagnostic names the referenced model `OperationStatus`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `OperationStatus` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-A46A21DB921880C7",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"ImportMachinesJob\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ImportMachinesJob.tsp",
+      "line": 61,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ImportMachinesJob.tsp#L61",
+      "projectRoot": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure",
+      "entrypoint": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/main.tsp",
+      "service": "migrate",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getImportjob",
+        "qualifiedName": "Microsoft.OffAzure.ImportMachinesJobs.getImportjob",
+        "interfaceName": "ImportMachinesJobs",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/importSites/{siteName}/importJobs/{jobName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "ImportMachinesJob",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `ImportMachinesJob` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/importSites/{siteName}/importJobs/{jobName}`.",
+          "The diagnostic names the referenced model `ImportMachinesJob`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `ImportMachinesJob` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-F9A4A453B0EEA420",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"ImportMachinesJob\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ImportMachinesJob.tsp",
+      "line": 67,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ImportMachinesJob.tsp#L67",
+      "projectRoot": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure",
+      "entrypoint": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/main.tsp",
+      "service": "migrate",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listImportjobs",
+        "qualifiedName": "Microsoft.OffAzure.ImportMachinesJobs.listImportjobs",
+        "interfaceName": "ImportMachinesJobs",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/importSites/{siteName}/importJobs"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "ImportMachinesJob",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `ImportMachinesJob` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/importSites/{siteName}/importJobs`.",
+          "The diagnostic names the referenced model `ImportMachinesJob`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `ImportMachinesJob` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-666BB34988DDF5ED",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"OperationStatus\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/MasterSite.tsp",
+      "line": 123,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/MasterSite.tsp#L123",
+      "projectRoot": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure",
+      "entrypoint": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/main.tsp",
+      "service": "migrate",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getVmwareOperationStatus",
+        "qualifiedName": "Microsoft.OffAzure.MasterSites.getVmwareOperationStatus",
+        "interfaceName": "MasterSites",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/masterSites/{siteName}/operationsStatus/{operationStatusName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "OperationStatus",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `OperationStatus` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/masterSites/{siteName}/operationsStatus/{operationStatusName}`.",
+          "The diagnostic names the referenced model `OperationStatus`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `OperationStatus` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-CDCED80CC8B9314A",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"OperationStatus\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ServerSiteResource.tsp",
+      "line": 267,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ServerSiteResource.tsp#L267",
+      "projectRoot": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure",
+      "entrypoint": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/main.tsp",
+      "service": "migrate",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getServerSiteOperationsStatus",
+        "qualifiedName": "Microsoft.OffAzure.ServerSiteResources.getServerSiteOperationsStatus",
+        "interfaceName": "ServerSiteResources",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/serverSites/{siteName}/operationsStatus/{operationStatusName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "OperationStatus",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `OperationStatus` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/serverSites/{siteName}/operationsStatus/{operationStatusName}`.",
+          "The diagnostic names the referenced model `OperationStatus`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `OperationStatus` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-B767C811EFE66783",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"OperationStatus\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/SqlSite.tsp",
+      "line": 180,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/SqlSite.tsp#L180",
+      "projectRoot": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure",
+      "entrypoint": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/main.tsp",
+      "service": "migrate",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getSqlOperationStatus",
+        "qualifiedName": "Microsoft.OffAzure.SqlSites.getSqlOperationStatus",
+        "interfaceName": "SqlSites",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/masterSites/{siteName}/sqlSites/{sqlSiteName}/operationsStatus/{operationStatusName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "OperationStatus",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `OperationStatus` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/masterSites/{siteName}/sqlSites/{sqlSiteName}/operationsStatus/{operationStatusName}`.",
+          "The diagnostic names the referenced model `OperationStatus`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `OperationStatus` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-85BDA5ED391BDF89",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"OperationStatus\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/VmwareSite.tsp",
+      "line": 238,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/VmwareSite.tsp#L238",
+      "projectRoot": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure",
+      "entrypoint": "specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/main.tsp",
+      "service": "migrate",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getVmwareOperationStatus",
+        "qualifiedName": "Microsoft.OffAzure.VmwareSites.getVmwareOperationStatus",
+        "interfaceName": "VmwareSites",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/vmwareSites/{siteName}/operationsStatus/{operationStatusName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "OperationStatus",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `OperationStatus` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OffAzure/vmwareSites/{siteName}/operationsStatus/{operationStatusName}`.",
+          "The diagnostic names the referenced model `OperationStatus`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `OperationStatus` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 9,
+    "total": 9
+  },
+  "outputHashes": {
+    "resourcesCsv": "4ccb51e15334e6f2e4b6292a5c6dab49953ed3b1fa6fc583cfc4fb3fef24a44a",
+    "operationsCsv": "190a5ecd71038ff133820f8e95a4e52119f2a962d1116a7ade0355ad00af4e6e",
+    "diagnosticsJson": "13a705206ddcb1e408f249a5e8c5d1b55d8338e68adb4387574017a062ee6dd9",
+    "readmeMd": "6a357124e6f232cd22e556db5d5725085482f8ed0d9cdaa4717238a8c2e6a482",
+    "statusJson": "9d74ff8bc3244b846ff360526d4a6e730203238b20d2cc451bf1be03ef6f3799"
+  }
+}

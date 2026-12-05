@@ -1,0 +1,92 @@
+{
+  "service": "computeschedule",
+  "projectRoot": "specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule",
+  "entrypoint": "specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8e8e976d905118afc4132737d6ffcadf000a1b3f",
+  "sourceLockHash": "f01b4875313e5450fa8d7bf29274f273c0e030ceab9904ab7f8e772dc71aa7d1",
+  "reportLockHash": "52e2cc7b38f3ab966f27b2a7d4321d7a14b0c74e4d09736f5cf138709f70300c",
+  "projectInputHash": "d201f303e5f48c326504e09df4bdad8fe762ba08ae9bee8c2b32e5adb00523e7",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "cf4c4220f5bbb6e3b7990cb5a0011bd533edfadd",
+  "toolSourceHash": "a25d396ea9de348b923815a81c6c090e54b38521df1e569b8332fee0a38713e6",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.74.0",
+    "packageSha256": "5bcadc24a38c73fbc5e018aac937039c4fd37472ffcbb0c9f9c956168158ce7a",
+    "sourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "ruleSourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261204_provider-or-resource-operation",
+  "status": "succeeded-findings",
+  "resourceCount": 2,
+  "operationCount": 18,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 1,
+  "targetDiagnostics": [
+    {
+      "findingId": "PORO-3C425572DA7C0FE6",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"OccurrenceResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule/occurrenceroutes.tsp",
+      "line": 27,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule/occurrenceroutes.tsp#L27",
+      "projectRoot": "specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule",
+      "entrypoint": "specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule/main.tsp",
+      "service": "computeschedule",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listResources",
+        "qualifiedName": "Microsoft.ComputeSchedule.Occurrences.listResources",
+        "interfaceName": "Occurrences",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ComputeSchedule/scheduledActions/{scheduledActionName}/occurrences/{occurrenceId}/resources"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "OccurrenceResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `OccurrenceResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ComputeSchedule/scheduledActions/{scheduledActionName}/occurrences/{occurrenceId}/resources`.",
+          "The diagnostic names the referenced model `OccurrenceResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `OccurrenceResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "6cca6e1361ef95d1712bea747b65bdea2b7c99780ce46cfc525229c3f203e777",
+    "operationsCsv": "bbf1167ad4b9d0229cac60a16967cc13a52650a6080e9eafcbdae76a5ba557ff",
+    "diagnosticsJson": "7ebae0fde6a81ece1d4690332024a239c4683c4c77145827e6771a2c6906f0ff",
+    "readmeMd": "30b95b28fe56a5da9accd6d8a35dced7e411524f9fb592dfca70ace82291bcf5",
+    "statusJson": "947549ecc02508fa8f75fa6d5ba7c336c3d847918f4833351a501f437dfcfdc2"
+  }
+}

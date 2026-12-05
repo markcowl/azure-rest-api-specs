@@ -1,0 +1,90 @@
+{
+  "service": "keyvault",
+  "projectRoot": "specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault",
+  "entrypoint": "specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8e8e976d905118afc4132737d6ffcadf000a1b3f",
+  "sourceLockHash": "f01b4875313e5450fa8d7bf29274f273c0e030ceab9904ab7f8e772dc71aa7d1",
+  "reportLockHash": "52e2cc7b38f3ab966f27b2a7d4321d7a14b0c74e4d09736f5cf138709f70300c",
+  "projectInputHash": "324676c7ca4784f594100397c3a4e1ad038b8acf66811efe0bdb6bca974515b5",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "cf4c4220f5bbb6e3b7990cb5a0011bd533edfadd",
+  "toolSourceHash": "a25d396ea9de348b923815a81c6c090e54b38521df1e569b8332fee0a38713e6",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.74.0",
+    "packageSha256": "5bcadc24a38c73fbc5e018aac937039c4fd37472ffcbb0c9f9c956168158ce7a",
+    "sourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "ruleSourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261204_provider-or-resource-operation",
+  "status": "succeeded-findings",
+  "resourceCount": 13,
+  "operationCount": 45,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 1,
+  "targetDiagnostics": [
+    {
+      "findingId": "PORO-1767F5E4D5BE56BB",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+      "sourceFile": "specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/routes.tsp",
+      "line": 42,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/routes.tsp#L42",
+      "projectRoot": "specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault",
+      "entrypoint": "specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/main.tsp",
+      "service": "keyvault",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "Microsoft.KeyVault.VaultsOperationGroup.list",
+        "interfaceName": "VaultsOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resources"
+      },
+      "diagnosticVariant": "unclassified",
+      "recommendation": {
+        "kind": "review-operation-classification",
+        "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resources`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "3829c3679a2644a126fa65a6e6e366752a9755059eef5f45dc289510f2ca4992",
+    "operationsCsv": "0c685ba4dc80a3247244c253bfc55beb4c53c96afb2e494a175ca65bef9e910e",
+    "diagnosticsJson": "7298752022f21ae8d521f3fbf75c41c66d451a182db592ea03f64449fdfec916",
+    "readmeMd": "71489f6549b18f5f2ad0df3c9c3abb20887745d7169790bb12b7717a7efc1cee",
+    "statusJson": "510cfdd4c9ce62ccfb5b44f5a8a14ec32765057812cc02a6c9c575fd5132e5e5"
+  }
+}

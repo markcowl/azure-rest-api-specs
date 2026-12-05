@@ -1,0 +1,247 @@
+[
+  {
+    "findingId": "PORO-057953479C053D76",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp",
+    "line": 37,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L37",
+    "projectRoot": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth",
+    "entrypoint": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/main.tsp",
+    "service": "resourcehealth",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "getByResource",
+      "qualifiedName": "Microsoft.ResourceHealth.AvailabilityStatuses.getByResource",
+      "interfaceName": "AvailabilityStatuses",
+      "verb": "get",
+      "path": "/{resourceUri}/providers/Microsoft.ResourceHealth/availabilityStatuses/current"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /{resourceUri}/providers/Microsoft.ResourceHealth/availabilityStatuses/current`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-EDB3DDFAE89A0C5A",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp",
+    "line": 65,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L65",
+    "projectRoot": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth",
+    "entrypoint": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/main.tsp",
+    "service": "resourcehealth",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listBySubscriptionId",
+      "qualifiedName": "Microsoft.ResourceHealth.AvailabilityStatuses.listBySubscriptionId",
+      "interfaceName": "AvailabilityStatuses",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/providers/Microsoft.ResourceHealth/availabilityStatuses"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.ResourceHealth/availabilityStatuses`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-0EFE94A5925EF537",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp",
+    "line": 90,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L90",
+    "projectRoot": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth",
+    "entrypoint": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/main.tsp",
+    "service": "resourcehealth",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "list",
+      "qualifiedName": "Microsoft.ResourceHealth.AvailabilityStatuses.list",
+      "interfaceName": "AvailabilityStatuses",
+      "verb": "get",
+      "path": "/{resourceUri}/providers/Microsoft.ResourceHealth/availabilityStatuses"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /{resourceUri}/providers/Microsoft.ResourceHealth/availabilityStatuses`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-ED09AEB4B7E583B1",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp",
+    "line": 118,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L118",
+    "projectRoot": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth",
+    "entrypoint": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/main.tsp",
+    "service": "resourcehealth",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listByResourceGroup",
+      "qualifiedName": "Microsoft.ResourceHealth.AvailabilityStatuses.listByResourceGroup",
+      "interfaceName": "AvailabilityStatuses",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ResourceHealth/availabilityStatuses"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ResourceHealth/availabilityStatuses`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-B47A6E5A4046A494",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp",
+    "line": 148,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L148",
+    "projectRoot": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth",
+    "entrypoint": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/main.tsp",
+    "service": "resourcehealth",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "getByResource",
+      "qualifiedName": "Microsoft.ResourceHealth.ChildAvailabilityStatuses.getByResource",
+      "interfaceName": "ChildAvailabilityStatuses",
+      "verb": "get",
+      "path": "/{resourceUri}/providers/Microsoft.ResourceHealth/childAvailabilityStatuses/current"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /{resourceUri}/providers/Microsoft.ResourceHealth/childAvailabilityStatuses/current`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-A0641665E3934A8E",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp",
+    "line": 176,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L176",
+    "projectRoot": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth",
+    "entrypoint": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/main.tsp",
+    "service": "resourcehealth",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "list",
+      "qualifiedName": "Microsoft.ResourceHealth.ChildAvailabilityStatuses.list",
+      "interfaceName": "ChildAvailabilityStatuses",
+      "verb": "get",
+      "path": "/{resourceUri}/providers/Microsoft.ResourceHealth/childAvailabilityStatuses"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /{resourceUri}/providers/Microsoft.ResourceHealth/childAvailabilityStatuses`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-B582670CA3F54A79",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/main.tsp",
+    "line": 65,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/main.tsp#L65",
+    "projectRoot": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth",
+    "entrypoint": "specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/main.tsp",
+    "service": "resourcehealth",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "list",
+      "qualifiedName": "Microsoft.ResourceHealth.Operations.list",
+      "interfaceName": "Operations",
+      "verb": "get",
+      "path": "/providers/Microsoft.ResourceHealth/operations"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.ResourceHealth/operations`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  }
+]

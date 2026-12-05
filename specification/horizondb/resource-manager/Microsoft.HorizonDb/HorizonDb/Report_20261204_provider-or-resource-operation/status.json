@@ -1,0 +1,203 @@
+{
+  "service": "horizondb",
+  "projectRoot": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb",
+  "entrypoint": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8e8e976d905118afc4132737d6ffcadf000a1b3f",
+  "sourceLockHash": "f01b4875313e5450fa8d7bf29274f273c0e030ceab9904ab7f8e772dc71aa7d1",
+  "reportLockHash": "52e2cc7b38f3ab966f27b2a7d4321d7a14b0c74e4d09736f5cf138709f70300c",
+  "projectInputHash": "bef487852a5bdd79ace5679563ddec0d908aeb7818605f617573f8ef21486d53",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "cf4c4220f5bbb6e3b7990cb5a0011bd533edfadd",
+  "toolSourceHash": "a25d396ea9de348b923815a81c6c090e54b38521df1e569b8332fee0a38713e6",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.74.0",
+    "packageSha256": "5bcadc24a38c73fbc5e018aac937039c4fd37472ffcbb0c9f9c956168158ce7a",
+    "sourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "ruleSourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261204_provider-or-resource-operation",
+  "status": "succeeded-findings",
+  "resourceCount": 20,
+  "operationCount": 76,
+  "diagnosticCount": 4,
+  "findingCount": 4,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 4,
+  "targetDiagnostics": [
+    {
+      "findingId": "PORO-DA074789C53FAE82",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"PrivateEndpointConnectionResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb/private-endpoint-connections.tsp",
+      "line": 14,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb/private-endpoint-connections.tsp#L14",
+      "projectRoot": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb",
+      "entrypoint": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb/main.tsp",
+      "service": "horizondb",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "get",
+        "qualifiedName": "Microsoft.HorizonDb.PrivateEndpointConnections.get",
+        "interfaceName": "PrivateEndpointConnections",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "PrivateEndpointConnectionResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `PrivateEndpointConnectionResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}`.",
+          "The diagnostic names the referenced model `PrivateEndpointConnectionResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `PrivateEndpointConnectionResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-0F78A0BFC6F1673B",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"PrivateEndpointConnectionResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb/private-endpoint-connections.tsp",
+      "line": 20,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb/private-endpoint-connections.tsp#L20",
+      "projectRoot": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb",
+      "entrypoint": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb/main.tsp",
+      "service": "horizondb",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "Microsoft.HorizonDb.PrivateEndpointConnections.list",
+        "interfaceName": "PrivateEndpointConnections",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "PrivateEndpointConnectionResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `PrivateEndpointConnectionResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections`.",
+          "The diagnostic names the referenced model `PrivateEndpointConnectionResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `PrivateEndpointConnectionResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-0F09BF608426EE6B",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"PrivateEndpointConnectionResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb/private-endpoint-connections.tsp",
+      "line": 27,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb/private-endpoint-connections.tsp#L27",
+      "projectRoot": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb",
+      "entrypoint": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb/main.tsp",
+      "service": "horizondb",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "approveOrReject",
+        "qualifiedName": "Microsoft.HorizonDb.PrivateEndpointConnections.approveOrReject",
+        "interfaceName": "PrivateEndpointConnections",
+        "verb": "put",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "PrivateEndpointConnectionResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `PrivateEndpointConnectionResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `PUT /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}`.",
+          "The diagnostic names the referenced model `PrivateEndpointConnectionResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `PrivateEndpointConnectionResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-B570CB6623D1A06E",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"PrivateEndpointConnectionResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb/private-endpoint-connections.tsp",
+      "line": 35,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb/private-endpoint-connections.tsp#L35",
+      "projectRoot": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb",
+      "entrypoint": "specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb/main.tsp",
+      "service": "horizondb",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "delete",
+        "qualifiedName": "Microsoft.HorizonDb.PrivateEndpointConnections.delete",
+        "interfaceName": "PrivateEndpointConnections",
+        "verb": "delete",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "PrivateEndpointConnectionResource",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `PrivateEndpointConnectionResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `DELETE /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}`.",
+          "The diagnostic names the referenced model `PrivateEndpointConnectionResource`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `PrivateEndpointConnectionResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 4,
+    "total": 4
+  },
+  "outputHashes": {
+    "resourcesCsv": "72062260ba03977d50c72143ce7a5f212ccfc32118da710c706ba5855e37805c",
+    "operationsCsv": "99c928fa8c860966ae9f72929f08ef0f46e643cba2b0d3faeb74d140b219c5d9",
+    "diagnosticsJson": "b47324ef966c337a1afc745933fc82d81e677c97d2e377583cf502c5207f171f",
+    "readmeMd": "fd1488ddd5d76866788ab6b3b1b256a5ca538d80140e1e9a37766db32b8d1e5e",
+    "statusJson": "2571d4b485f8e9116f8fdfcc340d2a1600537eeb863d1b77a4230591217d7d79"
+  }
+}

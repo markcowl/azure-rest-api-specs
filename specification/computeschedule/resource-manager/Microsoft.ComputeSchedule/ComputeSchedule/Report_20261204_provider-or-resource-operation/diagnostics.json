@@ -1,0 +1,39 @@
+[
+  {
+    "findingId": "PORO-3C425572DA7C0FE6",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "The resource \"OccurrenceResource\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+    "sourceFile": "specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule/occurrenceroutes.tsp",
+    "line": 27,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule/occurrenceroutes.tsp#L27",
+    "projectRoot": "specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule",
+    "entrypoint": "specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule/main.tsp",
+    "service": "computeschedule",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listResources",
+      "qualifiedName": "Microsoft.ComputeSchedule.Occurrences.listResources",
+      "interfaceName": "Occurrences",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ComputeSchedule/scheduledActions/{scheduledActionName}/occurrences/{occurrenceId}/resources"
+    },
+    "diagnosticVariant": "unregistered-resource",
+    "referencedModelName": "OccurrenceResource",
+    "recommendation": {
+      "kind": "register-resource-model",
+      "text": "Review and register the exact referenced model `OccurrenceResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ComputeSchedule/scheduledActions/{scheduledActionName}/occurrences/{occurrenceId}/resources`.",
+        "The diagnostic names the referenced model `OccurrenceResource`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review and register the exact referenced model `OccurrenceResource` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+  }
+]

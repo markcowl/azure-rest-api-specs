@@ -1,0 +1,562 @@
+[
+  {
+    "findingId": "PORO-1D14F24401EE0E75",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "line": 60,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp#L60",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "list",
+      "qualifiedName": "Microsoft.Resources.Operations.list",
+      "interfaceName": "Operations",
+      "verb": "get",
+      "path": "/providers/Microsoft.Resources/operations"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Resources/operations`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-ED299D6CB44579BE",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 23,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L23",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listAtTenantScope",
+      "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.listAtTenantScope",
+      "interfaceName": "ProvidersOperationGroup",
+      "verb": "get",
+      "path": "/providers"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-33B2C7D7CDA18ED1",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 37,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L37",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "unregister",
+      "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.unregister",
+      "interfaceName": "ProvidersOperationGroup",
+      "verb": "post",
+      "path": "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/unregister"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/unregister`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-A7E38C13925ACFF7",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 51,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L51",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "registerAtManagementGroupScope",
+      "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.registerAtManagementGroupScope",
+      "interfaceName": "ProvidersOperationGroup",
+      "verb": "post",
+      "path": "/providers/Microsoft.Management/managementGroups/{groupId}/providers/{resourceProviderNamespace}/register"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `POST /providers/Microsoft.Management/managementGroups/{groupId}/providers/{resourceProviderNamespace}/register`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-EB878909E2A940ED",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 71,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L71",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "providerPermissions",
+      "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.providerPermissions",
+      "interfaceName": "ProvidersOperationGroup",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/providerPermissions"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/providerPermissions`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-3D627B1821B9A642",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 85,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L85",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "register",
+      "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.register",
+      "interfaceName": "ProvidersOperationGroup",
+      "verb": "post",
+      "path": "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/register"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/register`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-A285E26C3C511BB3",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 107,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L107",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "list",
+      "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.list",
+      "interfaceName": "ProvidersOperationGroup",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/providers"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-BD2D56AD14549627",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 128,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L128",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "get",
+      "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.get",
+      "interfaceName": "ProvidersOperationGroup",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-2AC36320BF3F2381",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 152,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L152",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "getAtTenantScope",
+      "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.getAtTenantScope",
+      "interfaceName": "ProvidersOperationGroup",
+      "verb": "get",
+      "path": "/providers/{resourceProviderNamespace}"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/{resourceProviderNamespace}`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-B0D6C01ED180E74D",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 177,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L177",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "list",
+      "qualifiedName": "Microsoft.Resources.ProviderResourceTypesOperationGroup.list",
+      "interfaceName": "ProviderResourceTypesOperationGroup",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/resourceTypes"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/resourceTypes`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-F81A743BC41B81B9",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 200,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L200",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "list",
+      "qualifiedName": "Microsoft.Resources.ResourcesOperationGroup.list",
+      "interfaceName": "ResourcesOperationGroup",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/resources"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resources`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-9DFD0AFB6BB1BD5A",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 230,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L230",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "deleteValue",
+      "qualifiedName": "Microsoft.Resources.TagsOperationGroup.deleteValue",
+      "interfaceName": "TagsOperationGroup",
+      "verb": "delete",
+      "path": "/subscriptions/{subscriptionId}/tagNames/{tagName}/tagValues/{tagValue}"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceDelete` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `DELETE /subscriptions/{subscriptionId}/tagNames/{tagName}/tagValues/{tagValue}`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceDelete` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-7A209B15E079ED7E",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 258,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L258",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "createOrUpdateValue",
+      "qualifiedName": "Microsoft.Resources.TagsOperationGroup.createOrUpdateValue",
+      "interfaceName": "TagsOperationGroup",
+      "verb": "put",
+      "path": "/subscriptions/{subscriptionId}/tagNames/{tagName}/tagValues/{tagValue}"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceCreateOrUpdate` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `PUT /subscriptions/{subscriptionId}/tagNames/{tagName}/tagValues/{tagValue}`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceCreateOrUpdate` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-5AA076A5737B5B4B",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 289,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L289",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "createOrUpdate",
+      "qualifiedName": "Microsoft.Resources.TagsOperationGroup.createOrUpdate",
+      "interfaceName": "TagsOperationGroup",
+      "verb": "put",
+      "path": "/subscriptions/{subscriptionId}/tagNames/{tagName}"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceCreateOrUpdate` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `PUT /subscriptions/{subscriptionId}/tagNames/{tagName}`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceCreateOrUpdate` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-8A02E4FBB6F7CF80",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 314,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L314",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "delete",
+      "qualifiedName": "Microsoft.Resources.TagsOperationGroup.delete",
+      "interfaceName": "TagsOperationGroup",
+      "verb": "delete",
+      "path": "/subscriptions/{subscriptionId}/tagNames/{tagName}"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceDelete` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `DELETE /subscriptions/{subscriptionId}/tagNames/{tagName}`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceDelete` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-2D6086F0B1FF330A",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+    "line": 337,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L337",
+    "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+    "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+    "service": "resources",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "list",
+      "qualifiedName": "Microsoft.Resources.TagsOperationGroup.list",
+      "interfaceName": "TagsOperationGroup",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/tagNames"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/tagNames`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  }
+]

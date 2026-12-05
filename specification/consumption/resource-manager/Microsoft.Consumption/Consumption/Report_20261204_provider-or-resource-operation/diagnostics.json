@@ -1,0 +1,597 @@
+[
+  {
+    "findingId": "PORO-C798ED7C06F9F173",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 29,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L29",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "downloadByBillingAccountPeriod",
+      "qualifiedName": "Microsoft.Consumption.PriceSheetOperationGroup.downloadByBillingAccountPeriod",
+      "interfaceName": "PriceSheetOperationGroup",
+      "verb": "post",
+      "path": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingPeriods/{billingPeriodName}/providers/Microsoft.Consumption/pricesheets/download"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `POST /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingPeriods/{billingPeriodName}/providers/Microsoft.Consumption/pricesheets/download`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-6B730ADAD13E6DCE",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 227,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L227",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "getByBillingAccount",
+      "qualifiedName": "Microsoft.Consumption.BalancesOperationGroup.getByBillingAccount",
+      "interfaceName": "BalancesOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Consumption/balances"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Consumption/balances`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-F7E96DD4136C2286",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 256,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L256",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "getForBillingPeriodByBillingAccount",
+      "qualifiedName": "Microsoft.Consumption.BalancesOperationGroup.getForBillingPeriodByBillingAccount",
+      "interfaceName": "BalancesOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingPeriods/{billingPeriodName}/providers/Microsoft.Consumption/balances"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingPeriods/{billingPeriodName}/providers/Microsoft.Consumption/balances`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-DAA256C8B251E60B",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 297,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L297",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listByReservationOrder",
+      "qualifiedName": "Microsoft.Consumption.ReservationsSummariesOperationGroup.listByReservationOrder",
+      "interfaceName": "ReservationsSummariesOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Capacity/reservationorders/{reservationOrderId}/providers/Microsoft.Consumption/reservationSummaries"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Capacity/reservationorders/{reservationOrderId}/providers/Microsoft.Consumption/reservationSummaries`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-32AAE59CC8329390",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 339,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L339",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listByReservationOrderAndReservation",
+      "qualifiedName": "Microsoft.Consumption.ReservationsSummariesOperationGroup.listByReservationOrderAndReservation",
+      "interfaceName": "ReservationsSummariesOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Capacity/reservationorders/{reservationOrderId}/reservations/{reservationId}/providers/Microsoft.Consumption/reservationSummaries"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Capacity/reservationorders/{reservationOrderId}/reservations/{reservationId}/providers/Microsoft.Consumption/reservationSummaries`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-D9AFD459CC9A48E2",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 444,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L444",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listByReservationOrder",
+      "qualifiedName": "Microsoft.Consumption.ReservationsDetailsOperationGroup.listByReservationOrder",
+      "interfaceName": "ReservationsDetailsOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Capacity/reservationorders/{reservationOrderId}/providers/Microsoft.Consumption/reservationDetails"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Capacity/reservationorders/{reservationOrderId}/providers/Microsoft.Consumption/reservationDetails`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-E06E187CFDEC6E33",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 480,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L480",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listByReservationOrderAndReservation",
+      "qualifiedName": "Microsoft.Consumption.ReservationsDetailsOperationGroup.listByReservationOrderAndReservation",
+      "interfaceName": "ReservationsDetailsOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Capacity/reservationorders/{reservationOrderId}/reservations/{reservationId}/providers/Microsoft.Consumption/reservationDetails"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Capacity/reservationorders/{reservationOrderId}/reservations/{reservationId}/providers/Microsoft.Consumption/reservationDetails`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-E6674ACE7779C38E",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 594,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L594",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "get",
+      "qualifiedName": "Microsoft.Consumption.ReservationRecommendationDetailsOperationGroup.get",
+      "interfaceName": "ReservationRecommendationDetailsOperationGroup",
+      "verb": "get",
+      "path": "/{resourceScope}/providers/Microsoft.Consumption/reservationRecommendationDetails"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /{resourceScope}/providers/Microsoft.Consumption/reservationRecommendationDetails`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-D5939BC180701CC8",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 668,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L668",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "list",
+      "qualifiedName": "Microsoft.Consumption.ReservationTransactionsOperationGroup.list",
+      "interfaceName": "ReservationTransactionsOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Consumption/reservationTransactions"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Consumption/reservationTransactions`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-18BF047556E2831C",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 717,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L717",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listByBillingProfile",
+      "qualifiedName": "Microsoft.Consumption.ReservationTransactionsOperationGroup.listByBillingProfile",
+      "interfaceName": "ReservationTransactionsOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Consumption/reservationTransactions"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Consumption/reservationTransactions`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-2D4B549703FE9D44",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 763,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L763",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "getByManagementGroup",
+      "qualifiedName": "Microsoft.Consumption.AggregatedCostOperationGroup.getByManagementGroup",
+      "interfaceName": "AggregatedCostOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Consumption/aggregatedcost"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Consumption/aggregatedcost`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-F3D16DBC0DCA0059",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 798,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L798",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "getForBillingPeriodByManagementGroup",
+      "qualifiedName": "Microsoft.Consumption.AggregatedCostOperationGroup.getForBillingPeriodByManagementGroup",
+      "interfaceName": "AggregatedCostOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Billing/billingPeriods/{billingPeriodName}/providers/Microsoft.Consumption/aggregatedCost"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Billing/billingPeriods/{billingPeriodName}/providers/Microsoft.Consumption/aggregatedCost`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-BCD6C74FDAB1A583",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 843,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L843",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listByBillingProfile",
+      "qualifiedName": "Microsoft.Consumption.EventsOperationGroup.listByBillingProfile",
+      "interfaceName": "EventsOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Consumption/events"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Consumption/events`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-13BB18B01BD41AB6",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 893,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L893",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listByBillingAccount",
+      "qualifiedName": "Microsoft.Consumption.EventsOperationGroup.listByBillingAccount",
+      "interfaceName": "EventsOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Consumption/events"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Consumption/events`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-5DBDCAC44BE46244",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 933,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L933",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listByBillingProfile",
+      "qualifiedName": "Microsoft.Consumption.LotsOperationGroup.listByBillingProfile",
+      "interfaceName": "LotsOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Consumption/lots"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Consumption/lots`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-1005790725BE1053",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 971,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L971",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listByBillingAccount",
+      "qualifiedName": "Microsoft.Consumption.LotsOperationGroup.listByBillingAccount",
+      "interfaceName": "LotsOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Consumption/lots"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Consumption/lots`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-A89BFE4254DEB8BA",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 1007,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L1007",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listByCustomer",
+      "qualifiedName": "Microsoft.Consumption.LotsOperationGroup.listByCustomer",
+      "interfaceName": "LotsOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/customers/{customerId}/providers/Microsoft.Consumption/lots"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Billing/billingAccounts/{billingAccountId}/customers/{customerId}/providers/Microsoft.Consumption/lots`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  }
+]

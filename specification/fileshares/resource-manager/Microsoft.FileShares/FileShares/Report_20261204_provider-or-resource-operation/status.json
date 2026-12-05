@@ -1,0 +1,92 @@
+{
+  "service": "fileshares",
+  "projectRoot": "specification/fileshares/resource-manager/Microsoft.FileShares/FileShares",
+  "entrypoint": "specification/fileshares/resource-manager/Microsoft.FileShares/FileShares/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8e8e976d905118afc4132737d6ffcadf000a1b3f",
+  "sourceLockHash": "f01b4875313e5450fa8d7bf29274f273c0e030ceab9904ab7f8e772dc71aa7d1",
+  "reportLockHash": "52e2cc7b38f3ab966f27b2a7d4321d7a14b0c74e4d09736f5cf138709f70300c",
+  "projectInputHash": "d3e3fce934d2c477cc58d92027f3eef80931b1f2c83a26f58e0e70af9985d735",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "cf4c4220f5bbb6e3b7990cb5a0011bd533edfadd",
+  "toolSourceHash": "a25d396ea9de348b923815a81c6c090e54b38521df1e569b8332fee0a38713e6",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.74.0",
+    "packageSha256": "5bcadc24a38c73fbc5e018aac937039c4fd37472ffcbb0c9f9c956168158ce7a",
+    "sourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "ruleSourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261204_provider-or-resource-operation",
+  "status": "succeeded-findings",
+  "resourceCount": 4,
+  "operationCount": 19,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 1,
+  "targetDiagnostics": [
+    {
+      "findingId": "PORO-F26201AF89369F5C",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "The resource \"OperationListResult\" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.",
+      "sourceFile": "specification/fileshares/resource-manager/Microsoft.FileShares/FileShares/fileshares.tsp",
+      "line": 485,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/fileshares/resource-manager/Microsoft.FileShares/FileShares/fileshares.tsp#L485",
+      "projectRoot": "specification/fileshares/resource-manager/Microsoft.FileShares/FileShares",
+      "entrypoint": "specification/fileshares/resource-manager/Microsoft.FileShares/FileShares/main.tsp",
+      "service": "fileshares",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "Microsoft.FileShares.Operations.list",
+        "interfaceName": "Operations",
+        "verb": "get",
+        "path": "/providers/Microsoft.FileShares/operations"
+      },
+      "diagnosticVariant": "unregistered-resource",
+      "referencedModelName": "OperationListResult",
+      "recommendation": {
+        "kind": "register-resource-model",
+        "text": "Review and register the exact referenced model `OperationListResult` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /providers/Microsoft.FileShares/operations`.",
+          "The diagnostic names the referenced model `OperationListResult`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review and register the exact referenced model `OperationListResult` using an appropriate standard ARM resource model template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or a resource registration decorator. Retain the appropriate operation association and validate the resulting resource schema. `@Legacy.customAzureResource` alone does not register a model; adding `@providerOperation` does not fix an unregistered resource association. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "f12213452b91b50f7d4e2111b5652515380605df5b0948f2be5392f94024853e",
+    "operationsCsv": "0f310c8df4833e89b68bf3ac9eba58b852419367407d8f55360d1e9e8609d5e6",
+    "diagnosticsJson": "83452325980e8f602ed682c845c6214fb3e3f18be2d304c8719346126ade757b",
+    "readmeMd": "9210163ba0bf7a940a15a991ff21522d21fccb72c934affd17aa3f24a21ca87d",
+    "statusJson": "b8ac4037afbf60ad5603dd750c8769a722c175803125b95fc1fffc30c58c08e4"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "service": "saas",
+  "projectRoot": "specification/saas/resource-manager/Microsoft.SaaS/Saas",
+  "entrypoint": "specification/saas/resource-manager/Microsoft.SaaS/Saas/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8e8e976d905118afc4132737d6ffcadf000a1b3f",
+  "sourceLockHash": "f01b4875313e5450fa8d7bf29274f273c0e030ceab9904ab7f8e772dc71aa7d1",
+  "reportLockHash": "52e2cc7b38f3ab966f27b2a7d4321d7a14b0c74e4d09736f5cf138709f70300c",
+  "projectInputHash": "b828297ad518e740918617d25c5323adc5d2c0fd633319620037d175f9a4a834",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "cf4c4220f5bbb6e3b7990cb5a0011bd533edfadd",
+  "toolSourceHash": "a25d396ea9de348b923815a81c6c090e54b38521df1e569b8332fee0a38713e6",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.74.0",
+    "packageSha256": "5bcadc24a38c73fbc5e018aac937039c4fd37472ffcbb0c9f9c956168158ce7a",
+    "sourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "ruleSourceCommit": "7258d2c4b20b3213437edb14b42803dd32398a11",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261204_provider-or-resource-operation",
+  "status": "succeeded-findings",
+  "resourceCount": 2,
+  "operationCount": 14,
+  "diagnosticCount": 4,
+  "findingCount": 4,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 4,
+  "targetDiagnostics": [
+    {
+      "findingId": "PORO-D878DD8DF86682F9",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+      "sourceFile": "specification/saas/resource-manager/Microsoft.SaaS/Saas/subscriptionLevel.tsp",
+      "line": 67,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/saas/resource-manager/Microsoft.SaaS/Saas/subscriptionLevel.tsp#L67",
+      "projectRoot": "specification/saas/resource-manager/Microsoft.SaaS/Saas",
+      "entrypoint": "specification/saas/resource-manager/Microsoft.SaaS/Saas/main.tsp",
+      "service": "saas",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "validatePurchase",
+        "qualifiedName": "Microsoft.SaaS.SaasSubscriptionLevelGlobal.validatePurchase",
+        "interfaceName": "SaasSubscriptionLevelGlobal",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SaaS/validate"
+      },
+      "diagnosticVariant": "unclassified",
+      "recommendation": {
+        "kind": "review-operation-classification",
+        "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SaaS/validate`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-B9CAD3602299DCA9",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+      "sourceFile": "specification/saas/resource-manager/Microsoft.SaaS/Saas/subscriptionLevel.tsp",
+      "line": 80,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/saas/resource-manager/Microsoft.SaaS/Saas/subscriptionLevel.tsp#L80",
+      "projectRoot": "specification/saas/resource-manager/Microsoft.SaaS/Saas",
+      "entrypoint": "specification/saas/resource-manager/Microsoft.SaaS/Saas/main.tsp",
+      "service": "saas",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "validatePurchaseBySubscription",
+        "qualifiedName": "Microsoft.SaaS.SaasSubscriptionLevelGlobal.validatePurchaseBySubscription",
+        "interfaceName": "SaasSubscriptionLevelGlobal",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.SaaS/validate"
+      },
+      "diagnosticVariant": "unclassified",
+      "recommendation": {
+        "kind": "review-operation-classification",
+        "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/providers/Microsoft.SaaS/validate`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceAction` or a matching template with its registered model. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-FCD4F965B203E17C",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This read operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/saas/resource-manager/Microsoft.SaaS/Saas/tenantLevel.tsp",
+      "line": 64,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/saas/resource-manager/Microsoft.SaaS/Saas/tenantLevel.tsp#L64",
+      "projectRoot": "specification/saas/resource-manager/Microsoft.SaaS/Saas",
+      "entrypoint": "specification/saas/resource-manager/Microsoft.SaaS/Saas/main.tsp",
+      "service": "saas",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getTenantOperationStatus",
+        "qualifiedName": "Microsoft.SaaS.SaasOperationStatuses.getTenantOperationStatus",
+        "interfaceName": "SaasOperationStatuses",
+        "verb": "get",
+        "path": "/providers/Microsoft.SaaS/operationStatuses/{operationId}"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "read",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /providers/Microsoft.SaaS/operationStatuses/{operationId}`.",
+          "The diagnostic describes a resource-shaped `read` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "PORO-3BDD4A9FBD379EA1",
+      "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+      "severity": "warning",
+      "message": "This read operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+      "sourceFile": "specification/saas/resource-manager/Microsoft.SaaS/Saas/tenantLevel.tsp",
+      "line": 74,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/saas/resource-manager/Microsoft.SaaS/Saas/tenantLevel.tsp#L74",
+      "projectRoot": "specification/saas/resource-manager/Microsoft.SaaS/Saas",
+      "entrypoint": "specification/saas/resource-manager/Microsoft.SaaS/Saas/main.tsp",
+      "service": "saas",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getSubscriptionOperationStatus",
+        "qualifiedName": "Microsoft.SaaS.SaasOperationStatuses.getSubscriptionOperationStatus",
+        "interfaceName": "SaasOperationStatuses",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.SaaS/operationStatuses/{operationId}"
+      },
+      "diagnosticVariant": "missing-resource",
+      "inferredOperationKind": "read",
+      "recommendation": {
+        "kind": "associate-resource-operation",
+        "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.SaaS/operationStatuses/{operationId}`.",
+          "The diagnostic describes a resource-shaped `read` operation; this is a route heuristic, not proof of the operation's intended role.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 4,
+    "total": 4
+  },
+  "outputHashes": {
+    "resourcesCsv": "a51a978851ba3dfbe72973a49450ff0b1e8fd024734db9b0f4c8b74a2b6420ba",
+    "operationsCsv": "38fd4ea813890decbf482626c44936fd5b945c00e4035d2f706c6441db9f70ab",
+    "diagnosticsJson": "6d6c709892a000b46756d96d08a5e92f4382b0601c722e47fb7af4ae83d48039",
+    "readmeMd": "68dc516b2da4fdb0f0e4944056f9367678db5d92e883d289db93f88d5675bde9",
+    "statusJson": "4321aa4a13d12ae61355815932a94f837e8bd3d46d30568a49313bb89afea088"
+  }
+}

@@ -1,0 +1,220 @@
+[
+  {
+    "findingId": "PORO-BF1F568F02CF96C3",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp",
+    "line": 45,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L45",
+    "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess",
+    "entrypoint": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/main.tsp",
+    "service": "authorization",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "list",
+      "qualifiedName": "Microsoft.PrivilegedAccess.PrivilegedResources.list",
+      "interfaceName": "PrivilegedResources",
+      "verb": "get",
+      "path": "/providers/Microsoft.Authorization/privilegedResources"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Authorization/privilegedResources`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-0253D263AC0A097A",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+    "sourceFile": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp",
+    "line": 164,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L164",
+    "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess",
+    "entrypoint": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/main.tsp",
+    "service": "authorization",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listRelatedResources",
+      "qualifiedName": "Microsoft.PrivilegedAccess.PrivilegedResources.listRelatedResources",
+      "interfaceName": "PrivilegedResources",
+      "verb": "get",
+      "path": "/providers/Microsoft.Authorization/privilegedResources/{privilegedResourceId}/relatedResources"
+    },
+    "diagnosticVariant": "unclassified",
+    "recommendation": {
+      "kind": "review-operation-classification",
+      "text": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Authorization/privilegedResources/{privilegedResourceId}/relatedResources`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. Use `@providerOperation` or a standard provider template only for a genuine provider operation. If it belongs to a resource, use `@armResourceRead` or `@armResourceList` or a matching template with its registered model. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-CC3DFD467C4DDF44",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This list operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+    "sourceFile": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp",
+    "line": 199,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L199",
+    "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess",
+    "entrypoint": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/main.tsp",
+    "service": "authorization",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "list",
+      "qualifiedName": "Microsoft.PrivilegedAccess.PrivilegedResourceFavorites.list",
+      "interfaceName": "PrivilegedResourceFavorites",
+      "verb": "get",
+      "path": "/providers/Microsoft.Authorization/privilegedResourceFavorites"
+    },
+    "diagnosticVariant": "missing-resource",
+    "inferredOperationKind": "list",
+    "recommendation": {
+      "kind": "associate-resource-operation",
+      "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceList` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Authorization/privilegedResourceFavorites`.",
+        "The diagnostic describes a resource-shaped `list` operation; this is a route heuristic, not proof of the operation's intended role.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceList` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-F3C4327322AB66F9",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This read operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+    "sourceFile": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp",
+    "line": 211,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L211",
+    "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess",
+    "entrypoint": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/main.tsp",
+    "service": "authorization",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "get",
+      "qualifiedName": "Microsoft.PrivilegedAccess.PrivilegedResourceFavorites.get",
+      "interfaceName": "PrivilegedResourceFavorites",
+      "verb": "get",
+      "path": "/providers/Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}"
+    },
+    "diagnosticVariant": "missing-resource",
+    "inferredOperationKind": "read",
+    "recommendation": {
+      "kind": "associate-resource-operation",
+      "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}`.",
+        "The diagnostic describes a resource-shaped `read` operation; this is a route heuristic, not proof of the operation's intended role.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceRead` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-2F0972AB288A6926",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This createOrUpdate operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+    "sourceFile": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp",
+    "line": 236,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L236",
+    "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess",
+    "entrypoint": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/main.tsp",
+    "service": "authorization",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "createOrUpdate",
+      "qualifiedName": "Microsoft.PrivilegedAccess.PrivilegedResourceFavorites.createOrUpdate",
+      "interfaceName": "PrivilegedResourceFavorites",
+      "verb": "put",
+      "path": "/providers/Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}"
+    },
+    "diagnosticVariant": "missing-resource",
+    "inferredOperationKind": "createOrUpdate",
+    "recommendation": {
+      "kind": "associate-resource-operation",
+      "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceCreateOrUpdate` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `PUT /providers/Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}`.",
+        "The diagnostic describes a resource-shaped `createOrUpdate` operation; this is a route heuristic, not proof of the operation's intended role.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceCreateOrUpdate` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "PORO-716B0282FF92C496",
+    "code": "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation",
+    "severity": "warning",
+    "message": "This delete operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.",
+    "sourceFile": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp",
+    "line": 266,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L266",
+    "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess",
+    "entrypoint": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/main.tsp",
+    "service": "authorization",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "delete",
+      "qualifiedName": "Microsoft.PrivilegedAccess.PrivilegedResourceFavorites.delete",
+      "interfaceName": "PrivilegedResourceFavorites",
+      "verb": "delete",
+      "path": "/providers/Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}"
+    },
+    "diagnosticVariant": "missing-resource",
+    "inferredOperationKind": "delete",
+    "recommendation": {
+      "kind": "associate-resource-operation",
+      "text": "Review the operation's intended role. If it is a resource operation, use `@armResourceDelete` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `DELETE /providers/Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}`.",
+        "The diagnostic describes a resource-shaped `delete` operation; this is a route heuristic, not proof of the operation's intended role.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review the operation's intended role. If it is a resource operation, use `@armResourceDelete` or a matching template with its exact registered resource model; register that model if necessary. Only if it is genuinely provider-scoped, use `@providerOperation` or a standard provider operation template. The suggested remediation has not been validated."
+  }
+]
