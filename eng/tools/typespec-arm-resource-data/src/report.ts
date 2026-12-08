@@ -1,4 +1,11 @@
-import type { Diagnostic, DiagnosticTarget, Operation, Program, Type } from "@typespec/compiler";
+import type {
+  Diagnostic,
+  DiagnosticTarget,
+  Model,
+  Operation,
+  Program,
+  Type,
+} from "@typespec/compiler";
 import { formatDiagnostic, getSourceLocation, getTypeName, NoTarget } from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
 import type {
@@ -185,6 +192,7 @@ export interface ReportRows {
   resources: ResourceRow[];
   operations: OperationRow[];
   operationAssociations: Map<Operation, OperationAssociation[]>;
+  resourceModels: Map<ResourceRow, Model>;
 }
 
 export function collectRows(
@@ -219,7 +227,11 @@ export function collectRows(
       duplicateResourceError: false,
       duplicateResourceErrorAnalysis: "",
     };
-    return { row, operations: operationRows(resource, repositoryRoot, sourceSha) };
+    return {
+      row,
+      model: resource.type,
+      operations: operationRows(resource, repositoryRoot, sourceSha),
+    };
   });
 
   const rows = entries.map((entry) => entry.row);
@@ -254,7 +266,8 @@ export function collectRows(
       ),
   );
   void program;
-  return { resources: rows, operations, operationAssociations };
+  const resourceModels = new Map(entries.map(({ row, model }) => [row, model]));
+  return { resources: rows, operations, operationAssociations, resourceModels };
 }
 
 export function applyNameClashAnalysis(rows: ResourceRow[]): void {

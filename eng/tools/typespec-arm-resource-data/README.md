@@ -19,6 +19,7 @@ node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --se
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project Microsoft.Compute/Compute/Compute --concurrency 2
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --rule provider-or-resource-operation --report-directory Report_provider_operation
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --operation-summary --report-directory Report_provider_operation
+node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --operation-categories --report-directory Report_provider_operation --tool-source-commit reusable-arm-tools --resume
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --report-directory Report_20261105 --source-ref upstream/main --tool-source-commit HEAD
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --report-directory Report_20261106 --source-ref upstream/main --arm-library-package-url https://pkg.pr.new/example.tgz --arm-library-package-version 0.74.0-pr.123.456 --arm-library-package-integrity sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA== --arm-library-package-sha256 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef --arm-library-pr 123 --arm-library-pr-head-sha 0123456789abcdef0123456789abcdef01234567
 ```
@@ -32,6 +33,21 @@ Operation-rule reports also include a compact `SUMMARY.md` with per-spec diagnos
 links to detailed findings. `--operation-summary` regenerates it from an existing report after
 checking the manifest and recorded output hashes, without compiling projects. The summary is a
 presentation artifact and is not included in the manifest's aggregate output hashes.
+
+`--operation-categories` replaces the operation summary with a category key, totals, and links to
+per-project `CATEGORIES.md` files, and writes machine-readable `categories.json`. It preserves the
+original manifest, diagnostics, and detailed reports. It verifies those original outputs and
+recompiles candidate projects to assess registered resource ancestry and successful HTTP response
+bodies. `--resume` reuses successful semantic results only when source, dependencies, original
+outputs, and the actual tool source hash match; incomplete checks remain visible in the report.
+Use the same installed compiler and ARM package as the original run.
+
+Original rule diagnostics have exactly one category. The wrong-resource and wrong-operation-decorator
+categories are a separate, conservative audit of operations already associated with resources:
+they are potential issues, not additional rule diagnostics, and can overlap. Provider-operation
+candidates require a tenant or subscription provider route, GET or POST, no matching registered
+resource, and assessed successful responses that are neither resources nor resource lists.
+Uncertain cases remain in **Needs review**. These inferences are not exhaustive or validated fixes.
 
 The selected rule must be available in the installed ARM library. In particular, versions released
 before `provider-or-resource-operation` was added cannot analyze that rule; main-bearing projects
@@ -83,7 +99,7 @@ Operation-shape inference is heuristic: GET list inference requires a registered
 type; instance paths can be inferred without a registered model; singleton inference depends on
 registration; and explicit provider classification exempts path inference.
 `@Legacy.customAzureResource` alone does not register a model. Recommendations are conditional,
-require review, and are not validated fixes. Findings are never inferred from CSV rows.
+require review, and are not validated fixes. Rule diagnostics are never inferred from CSV rows.
 
 The manifest and executive summary identify incomplete coverage. Skipped, blocked, failed, and
 timed-out projects, projects outside a filtered run, and validation-inventory projects not discovered

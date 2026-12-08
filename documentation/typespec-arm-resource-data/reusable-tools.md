@@ -51,7 +51,12 @@ node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js \
 
 For an operation-rule report, select `--rule provider-or-resource-operation`. To regenerate its
 compact summary without compiling projects, use `--operation-summary` with the same
-`--report-directory`.
+`--report-directory`. To create a category key and grouped per-spec findings with recommended
+fixes, use `--operation-categories` with that directory and the original report's installed
+compiler and ARM package. Its semantic follow-up is resumable. Wrong-resource and wrong-decorator
+items are supplementary potential findings, not additional rule diagnostics; categories can
+overlap for the same operation. The original manifest, diagnostics, and detail reports remain
+unchanged.
 
 See the [tool README](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/eng/tools/typespec-arm-resource-data/README.md)
 for provenance options, output details, and additional examples.

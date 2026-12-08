@@ -1,5 +1,6 @@
 import {
   $linter,
+  getArmResources,
   resolveArmResources,
   type ResolvedResource,
 } from "@azure-tools/typespec-azure-resource-manager";
@@ -14,6 +15,7 @@ import {
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { assessResponse } from "../src/categories.ts";
 import {
   applyDuplicateResourceErrorAnalysis,
   applyNameClashAnalysis,
@@ -93,6 +95,14 @@ describe("report canonicalization", () => {
   interface Others {
     @armResourceRead(Custom) @get @route("/information") bad(): void;
   }
+  model UnregisteredArmResource extends Azure.ResourceManager.Foundations.Resource {}
+  model ProviderInfo { message: string; }
+  @get @route("/response-resource") op responseResource(): Widget;
+  @get @route("/response-list") op responseList(): Widget[];
+  @get @route("/response-unregistered") op responseUnregistered(): UnregisteredArmResource;
+  @get @route("/response-info") op responseInfo(): ProviderInfo;
+  @get @route("/response-unknown") op responseUnknown(): unknown;
+  @get @route("/response-void") op responseVoid(): void;
   @get @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/tasks/{id}") op first(@path subscriptionId: string, @path id: string): void; @get @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/reports/{id}") op second(@path subscriptionId: string, @path id: string): void;
   @get @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/ghosts") op possibleList(@path subscriptionId: string): void;
   `,
@@ -286,6 +296,36 @@ describe("report canonicalization", () => {
           finding.correlationReason?.includes("not an available semantic Operation"),
         ),
       ).toBe(true);
+    });
+
+    it("distinguishes resource and resource-list responses from provider and unknown responses", () => {
+      const namespace = program
+        .getGlobalNamespaceType()
+        .namespaces.get("Microsoft")
+        ?.namespaces.get("Test");
+      const registered = new Set(getArmResources(program).map((resource) => resource.typespecType));
+      const response = (name: string) => {
+        const operation = namespace?.operations.get(name);
+        if (!operation) throw new Error(`Missing fixture operation ${name}.`);
+        return assessResponse(program, operation, registered);
+      };
+      expect(response("responseResource")).toMatchObject({
+        kind: "resource",
+        resourceModels: [{ name: "Microsoft.Test.Widget", registered: true }],
+      });
+      expect(response("responseList")).toMatchObject({
+        kind: "resource-list",
+        resourceModels: [{ name: "Microsoft.Test.Widget", registered: true }],
+      });
+      expect(response("responseUnregistered")).toMatchObject({
+        kind: "resource",
+        resourceModels: [
+          { name: "Microsoft.Test.UnregisteredArmResource", registered: false, armBase: true },
+        ],
+      });
+      expect(response("responseInfo").kind).toBe("other");
+      expect(response("responseVoid").kind).toBe("other");
+      expect(response("responseUnknown").kind).toBe("unknown");
     });
   });
 

@@ -11,6 +11,17 @@ import {
   createSummary,
   operationSummaryMarker,
 } from "./aggregate.ts";
+import {
+  classifyProject,
+  createCategorizedSummary,
+  createCategoryProjectReadme,
+  needsSemanticCheck,
+  operationRowsFromCsv,
+  resourceRowsFromCsv,
+  type CategoryProject,
+  type CategoryReport,
+} from "./categories.ts";
+import type { CategoryWorkerRequest } from "./category-worker.ts";
 import { discoverProjects, filterProjects } from "./discovery.ts";
 import { atomicWriteFile, hashFiles, replaceDirectory } from "./io.ts";
 import { sha256 } from "./report.ts";
@@ -393,25 +404,35 @@ export async function runChild(
   timeoutMs: number,
   command = fileURLToPath(new URL("../cmd/typespec-arm-resource-data.js", import.meta.url)),
 ): Promise<ProjectResult> {
-  const scratch = join(
+  return runWorkerProcess(
     request.repositoryRoot,
-    "node_modules",
-    ".cache",
-    "typespec-arm-resource-data",
+    `${request.project.root}\0${request.reportDirectory}`,
+    request,
+    timeoutMs,
+    "--internal-worker",
+    command,
   );
+}
+
+async function runWorkerProcess<T>(
+  repositoryRoot: string,
+  cacheKey: string,
+  request: unknown,
+  timeoutMs: number,
+  mode: string,
+  command = fileURLToPath(new URL("../cmd/typespec-arm-resource-data.js", import.meta.url)),
+): Promise<T> {
+  const scratch = join(repositoryRoot, "node_modules", ".cache", "typespec-arm-resource-data");
   await mkdir(scratch, { recursive: true });
-  const id = createHash("sha256")
-    .update(`${request.project.root}\0${request.reportDirectory}`)
-    .digest("hex")
-    .slice(0, 16);
+  const id = createHash("sha256").update(cacheKey).digest("hex").slice(0, 16);
   const input = join(scratch, `${id}.request.json`);
   const output = join(scratch, `${id}.result.json`);
   await writeFile(input, JSON.stringify(request));
   try {
     await new Promise<void>((resolvePromise, reject) => {
       let timedOut = false;
-      const child = spawn(process.execPath, [command, "--internal-worker", input, output], {
-        cwd: request.repositoryRoot,
+      const child = spawn(process.execPath, [command, mode, input, output], {
+        cwd: repositoryRoot,
         stdio: ["ignore", "inherit", "inherit"],
       });
       const timer = setTimeout(() => {
@@ -433,7 +454,7 @@ export async function runChild(
         }
       });
     });
-    return JSON.parse(await readFile(output, "utf8")) as ProjectResult;
+    return JSON.parse(await readFile(output, "utf8")) as T;
   } finally {
     await rm(input, { force: true });
     await rm(output, { force: true });
@@ -635,6 +656,161 @@ export async function writeOperationSummary(
   const summary = createOperationExecutiveSummary(manifest);
   await validateGeneratedReport(root, manifest);
   await atomicWriteFile(join(directory, "SUMMARY.md"), summary);
+}
+
+export async function writeOperationCategories(
+  repositoryRoot: string,
+  reportDirectory: string,
+  options: { concurrency: number; timeoutMs: number; resume: boolean; toolSourceCommit: string },
+): Promise<CategoryReport> {
+  const root = resolve(repositoryRoot);
+  const report = validateReportDirectoryName(reportDirectory);
+  const directory = aggregateOutputDirectory(root, report);
+  const manifestContent = await readFile(join(directory, "manifest.json"), "utf8");
+  const manifest = JSON.parse(manifestContent) as Manifest;
+  if (
+    manifest.reportDirectory !== report ||
+    manifest.reportId !== report ||
+    manifest.analysis.ruleCode !== providerOrResourceRuleCode
+  ) {
+    throw new Error("The requested directory does not contain an operation-rule report.");
+  }
+  await validateGeneratedReport(root, manifest);
+  const [compilerVersion, armVersion, lock, toolSourceHash, toolSourceCommit] = await Promise.all([
+    packageVersion(root, "@typespec/compiler"),
+    packageVersion(root, "@azure-tools/typespec-azure-resource-manager"),
+    readFile(join(root, "pnpm-lock.yaml")),
+    reportToolSourceHash(),
+    gitSha(root, options.toolSourceCommit),
+  ]);
+  if (
+    compilerVersion !== manifest.compilerVersion ||
+    armVersion !== manifest.armLibraryVersion ||
+    sha256(lock) !== manifest.reportLockHash
+  ) {
+    throw new Error(
+      "Installed compiler, ARM library, or lockfile does not match the original report.",
+    );
+  }
+  if (!(await inspectTargetRule(armVersion, getRuleDefinition(providerOrResourceRuleCode)))) {
+    throw new Error("The installed ARM library does not contain the original operation rule.");
+  }
+  const { stdout: changed } = await execFileAsync(
+    "git",
+    ["diff", "--name-only", "-z", manifest.sourceSha, "--", "specification"],
+    { cwd: root, maxBuffer: 100 * 1024 * 1024 },
+  );
+  const { stdout: untracked } = await execFileAsync(
+    "git",
+    ["ls-files", "--others", "--exclude-standard", "-z", "--", "specification"],
+    { cwd: root, maxBuffer: 100 * 1024 * 1024 },
+  );
+  const changedInputs = [...changed.split("\0"), ...untracked.split("\0")].filter(
+    (path) => /\.(tsp|ya?ml|json)$/i.test(path) && !path.split("/").includes(report),
+  );
+  if (changedInputs.length > 0) {
+    throw new Error(
+      `TypeSpec inputs differ from the original source: ${changedInputs.slice(0, 10).join(", ")}`,
+    );
+  }
+  const inputs = await runPool(
+    manifest.projects,
+    Math.min(options.concurrency, 8),
+    async (project) => {
+      if (!project.outputHashes.resourcesCsv || !project.outputHashes.operationsCsv) {
+        return { project, resources: [], operations: [], targeted: false };
+      }
+      const output = projectOutputDirectory(root, project.projectRoot, report);
+      const [resources, operations] = await Promise.all([
+        readFile(join(output, "resources.csv"), "utf8").then(resourceRowsFromCsv),
+        readFile(join(output, "operations.csv"), "utf8").then(operationRowsFromCsv),
+      ]);
+      return {
+        project,
+        resources,
+        operations,
+        targeted: needsSemanticCheck(project, resources, operations),
+      };
+    },
+  );
+  const scratch = join(root, "node_modules", ".cache", "typespec-arm-resource-data", "categories");
+  await mkdir(scratch, { recursive: true });
+  const categorized = await runPool(inputs, options.concurrency, async (input) => {
+    const { project } = input;
+    if (!input.targeted) {
+      return classifyProject(project, [], [], new Map(), "not-targeted");
+    }
+    const cacheId = sha256(
+      JSON.stringify([
+        project.projectRoot,
+        project.sourceSha,
+        project.projectInputHash,
+        project.outputHashes,
+        manifest.reportLockHash,
+        compilerVersion,
+        armVersion,
+        toolSourceHash,
+      ]),
+    );
+    const cacheFile = join(scratch, `${cacheId}.json`);
+    if (options.resume) {
+      try {
+        const cached = JSON.parse(await readFile(cacheFile, "utf8")) as CategoryProject;
+        if (cached.projectRoot === project.projectRoot && cached.semanticCheck === "succeeded") {
+          console.log(`category-cached           ${project.projectRoot}`);
+          return cached;
+        }
+      } catch (error) {
+        if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
+      }
+    }
+    try {
+      const request: CategoryWorkerRequest = { repositoryRoot: root, project };
+      const result = await runWorkerProcess<CategoryProject>(
+        root,
+        `${project.projectRoot}\0${report}\0category`,
+        request,
+        options.timeoutMs,
+        "--internal-category-worker",
+      );
+      await atomicWriteFile(cacheFile, JSON.stringify(result));
+      console.log(`category-assessed         ${project.projectRoot}`);
+      return result;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`category-failed           ${project.projectRoot}: ${message}`);
+      return classifyProject(project, [], [], new Map(), "failed", message);
+    }
+  });
+  const categoryReport: CategoryReport = {
+    schemaVersion: 1,
+    sourceSha: manifest.sourceSha,
+    originalManifestSha256: sha256(manifestContent),
+    toolSourceCommit,
+    toolSourceHash,
+    generationTimestamp: new Date().toISOString(),
+    projects: categorized,
+  };
+  const projects = new Map(manifest.projects.map((project) => [project.projectRoot, project]));
+  for (const result of categorized) {
+    if (result.findings.length === 0) continue;
+    const project = projects.get(result.projectRoot);
+    if (!project) throw new Error(`Unknown categorized project ${result.projectRoot}.`);
+    const markdown = createCategoryProjectReadme(project, result);
+    result.outputHash = sha256(markdown);
+    await atomicWriteFile(
+      join(projectOutputDirectory(root, project.projectRoot, report), "CATEGORIES.md"),
+      markdown,
+    );
+  }
+  const summary = createCategorizedSummary(manifest, categoryReport);
+  await atomicWriteFile(
+    join(directory, "categories.json"),
+    `${JSON.stringify(categoryReport, null, 2)}\n`,
+  );
+  await atomicWriteFile(join(directory, "SUMMARY.md"), summary);
+  await validateGeneratedReport(root, manifest);
+  return categoryReport;
 }
 
 export async function runReports(options: RunOptions): Promise<Manifest> {

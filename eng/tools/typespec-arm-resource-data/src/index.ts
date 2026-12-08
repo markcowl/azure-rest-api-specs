@@ -1,7 +1,8 @@
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { runReports, writeOperationSummary } from "./runner.ts";
+import type { CategoryWorkerRequest } from "./category-worker.ts";
+import { runReports, writeOperationCategories, writeOperationSummary } from "./runner.ts";
 import { readWorkerRequest, runWorker } from "./worker.ts";
 
 const usage = `Usage: typespec-arm-resource-data [options]
@@ -13,6 +14,7 @@ Options:
   --timeout <seconds>    Per-project timeout in seconds (default: 300).
   --resume               Reuse outputs whose source, inputs, dependencies, tool, and hashes match.
   --operation-summary    Write a compact SUMMARY.md from an existing operation-rule report.
+  --operation-categories Classify an existing operation-rule report and write grouped findings.
   --rule <code>          Fully-qualified rule code or supported short name
                          (default: no-resource-name-conflict).
   --source-ref <ref>     Git ref used for source links and metadata (default: HEAD).
@@ -46,6 +48,13 @@ export async function main(): Promise<void> {
     await writeFile(args[2], JSON.stringify(result));
     return;
   }
+  if (args[0] === "--internal-category-worker") {
+    const { runCategoryWorker } = await import("./category-worker.ts");
+    const request = JSON.parse(await readFile(args[1], "utf8")) as CategoryWorkerRequest;
+    const result = await runCategoryWorker(request);
+    await writeFile(args[2], JSON.stringify(result));
+    return;
+  }
   const parsed = parseArgs({
     args,
     options: {
@@ -55,6 +64,7 @@ export async function main(): Promise<void> {
       timeout: { type: "string", default: "300" },
       resume: { type: "boolean", default: false },
       "operation-summary": { type: "boolean", default: false },
+      "operation-categories": { type: "boolean", default: false },
       rule: { type: "string" },
       "source-ref": { type: "string", default: "HEAD" },
       "tool-source-commit": { type: "string", default: "HEAD" },
@@ -75,6 +85,9 @@ export async function main(): Promise<void> {
     console.log(usage);
     return;
   }
+  if (parsed.values["operation-summary"] && parsed.values["operation-categories"]) {
+    throw new Error("--operation-summary and --operation-categories cannot be combined.");
+  }
   if (parsed.values["operation-summary"]) {
     await writeOperationSummary(resolve(parsed.values.root), parsed.values["report-directory"]);
     return;
@@ -86,6 +99,22 @@ export async function main(): Promise<void> {
   }
   if (!Number.isFinite(timeoutSeconds) || timeoutSeconds <= 0) {
     throw new Error("--timeout must be a positive number of seconds.");
+  }
+  if (parsed.values["operation-categories"]) {
+    const report = await writeOperationCategories(
+      resolve(parsed.values.root),
+      parsed.values["report-directory"],
+      {
+        concurrency,
+        timeoutMs: timeoutSeconds * 1000,
+        resume: parsed.values.resume,
+        toolSourceCommit: parsed.values["tool-source-commit"],
+      },
+    );
+    if (report.projects.some((project) => project.semanticCheck === "failed")) {
+      process.exitCode = 1;
+    }
+    return;
   }
   const publishedValues = [
     parsed.values["arm-library-package-url"],

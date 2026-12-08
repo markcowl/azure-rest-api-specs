@@ -5,6 +5,7 @@ import {
   createReadme,
   createSummary,
 } from "../src/aggregate.ts";
+import { classifyProject, createCategorizedSummary } from "../src/categories.ts";
 import {
   providerOrResourceRuleBehaviorCommit,
   providerOrResourceRuleCode,
@@ -177,6 +178,35 @@ function manifest(projects: ProjectResult[]): Manifest {
 }
 
 describe("Markdown aggregation", () => {
+  it("links categorized findings from both default and named aggregate locations", () => {
+    const original = result({
+      reportDirectory: "resource-data",
+      analysis: { ...analysis, ruleCode: providerOrResourceRuleCode },
+      targetDiagnostics: [{ ...finding, code: providerOrResourceRuleCode }],
+    });
+    const reportManifest = {
+      ...manifest([original]),
+      analysis: original.analysis,
+      reportDirectory: "resource-data",
+    };
+    const categorized = {
+      schemaVersion: 1 as const,
+      sourceSha: "abc",
+      originalManifestSha256: "manifest-hash",
+      toolSourceCommit: "tool",
+      toolSourceHash: "tool-hash",
+      generationTimestamp: "",
+      projects: [classifyProject(original, [], [], new Map(), "not-targeted")],
+    };
+    const suffix =
+      "specification/example/resource-manager/Microsoft.Example/Example/resource-data/CATEGORIES.md";
+    expect(createCategorizedSummary(reportManifest, categorized)).toContain(`../../${suffix}`);
+    reportManifest.reportDirectory = "Report_example";
+    expect(createCategorizedSummary(reportManifest, categorized)).toContain(
+      "../../../specification/example/resource-manager/Microsoft.Example/Example/Report_example/CATEGORIES.md",
+    );
+  });
+
   it("renders exactly one compact aggregate line per conflict with detail links", () => {
     const markdown = createReadme(manifest([result()]));
     const sections = [
