@@ -1,0 +1,27 @@
+# iotoperationsmq_0
+
+[← summary](../README.md) · [coverage](../coverage.md) · [issues](../issues.md)
+
+**Coverage:** ✅ Complete  
+**Spec service:** `iotoperationsmq`  
+**Bicep sources (log.out):** `specification/iotoperationsmq/resource-manager/Microsoft.IoTOperationsMQ/IoTOperationsMQ/readme.md`
+
+## Correlated TypeSpec projects
+
+| Project | Correlated by | Versions | Status |
+| --- | --- | --- | --- |
+| `specification/iotoperationsmq/resource-manager/Microsoft.IoTOperationsMQ/IoTOperationsMQ` | same-dir | 2023-10-04-preview | ok |
+
+## Versions
+
+- Bicep api-versions (1): 2023-10-04-preview
+- TypeSpec versions (1): 2023-10-04-preview
+- Compared: 2023-10-04-preview
+
+## Resource parity (compared versions)
+
+| Bicep resource-versions | Matched | Exact match | Bicep-only | TypeSpec-only |
+| --- | --- | --- | --- | --- |
+| 12 | 12 | 12 | 0 | 0 |
+
+_No findings._
