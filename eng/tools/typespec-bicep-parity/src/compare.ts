@@ -1,0 +1,574 @@
+import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import type { BicepResource } from "./bicep.ts";
+import type { InventoryFolder } from "./cli.ts";
+import type { ExtractedOperation, ExtractedProject, ExtractedResource } from "./extract-worker.ts";
+import { deriveScope, normalizeScopes, scopeNames } from "./scopes.ts";
+
+export type Coverage = "none" | "extract-failed" | "partial-version" | "partial-resource" | "complete";
+
+export interface Finding {
+  folder: string;
+  category: string;
+  severity: "blocker" | "major" | "minor" | "info";
+  type?: string;
+  versions: string[];
+  detail: string;
+  recommendation: string;
+  project?: string;
+}
+
+export interface FolderResult {
+  folder: string;
+  specService?: string;
+  sources: string[];
+  projects: { dir: string; how: string; error?: string; compileErrors: number; versions: string[] }[];
+  coverage: Coverage;
+  bicepVersions: string[];
+  typespecVersions: string[];
+  comparedVersions: string[];
+  typespecOnlySwaggerVersions: string[];
+  counts: {
+    bicepResources: number;
+    comparedResources: number;
+    matchedResources: number;
+    exactResources: number;
+    bicepOnly: number;
+    typespecOnly: number;
+  };
+  findings: Finding[];
+}
+
+export interface Findings {
+  folders: FolderResult[];
+  projects: Record<string, ExtractedProject>;
+}
+
+const envelope = new Set(["id", "name", "type", "apiversion", "systemdata"]);
+
+/** Resource type implied by an ARM instance path (keys of the trailing provider segments). */
+/** Operation identity ignoring path parameter names (resolveArmResources may report the model key name instead of the HTTP parameter name). */
+export function opKey(verb: string, path: string): string {
+  return `${verb}|${path.replace(/\{[^}]*\}/g, "{}")}`.toLowerCase();
+}
+
+export function pathToType(path: string): string | undefined {
+  const parts = path.split("/").filter(Boolean);
+  let index = -1;
+  for (let i = parts.length - 2; i >= 0; i--) {
+    if (parts[i].toLowerCase() === "providers" && !parts[i + 1].startsWith("{")) {
+      index = i;
+      break;
+    }
+  }
+  if (index < 0) return undefined;
+  const namespace = parts[index + 1];
+  const rest = parts.slice(index + 2);
+  const types: string[] = [];
+  for (let i = 0; i < rest.length; i += 2) types.push(rest[i]);
+  if (types.length === 0) return undefined;
+  return `${namespace}/${types.join("/")}`;
+}
+
+function scopesFor(operations: ExtractedOperation[], provider: string): { flags: number; unknown: string[] } {
+  let flags = 0;
+  const unknown: string[] = [];
+  for (const operation of operations) {
+    const derived = deriveScope(operation.path, provider);
+    if (derived.scope === undefined) unknown.push(derived.reason);
+    else flags |= derived.scope;
+  }
+  return { flags, unknown };
+}
+
+function lastSegment(path: string): string {
+  const parts = path.split("/").filter(Boolean);
+  return (parts.at(-1) ?? "").toLowerCase();
+}
+
+class FindingSet {
+  private map = new Map<string, Finding>();
+  private folder: string;
+  constructor(folder: string) {
+    this.folder = folder;
+  }
+  add(finding: Omit<Finding, "folder" | "versions">, version: string): void {
+    const key = `${finding.category}|${finding.type ?? ""}|${finding.detail}`;
+    const existing = this.map.get(key);
+    if (existing) {
+      if (!existing.versions.includes(version)) existing.versions.push(version);
+      return;
+    }
+    this.map.set(key, { ...finding, folder: this.folder, versions: [version] });
+  }
+  list(): Finding[] {
+    return [...this.map.values()].map((finding) => ({ ...finding, versions: finding.versions.sort() }));
+  }
+}
+
+function compareResource(
+  set: FindingSet,
+  version: string,
+  bicep: BicepResource,
+  ts: ExtractedResource,
+  project: string,
+): boolean {
+  let exact = true;
+  const type = bicep.type;
+  const operations = (kind: string) => ts.operations.filter((operation) => operation.kind === kind);
+  const reads = operations("read");
+  const puts = operations("createOrUpdate");
+  const patches = operations("update");
+  const readable = scopesFor(reads, ts.provider);
+  const writable = scopesFor(puts, ts.provider);
+  for (const reason of [...readable.unknown, ...writable.unknown]) {
+    exact = false;
+    set.add(
+      {
+        category: "scope.underivable",
+        severity: "major",
+        type,
+        project,
+        detail: reason,
+        recommendation:
+          "Model the resource with a standard ARM parent/scope (TenantResource, SubscriptionResource, ResourceGroup, Extension.ScopeParameter) so the instance path prefix maps to a Bicep scope.",
+      },
+      version,
+    );
+  }
+  const bicepReadable = normalizeScopes(bicep.readableScopes);
+  const bicepWritable = normalizeScopes(bicep.writableScopes);
+  const tsReadable = normalizeScopes(readable.flags);
+  const tsWritable = normalizeScopes(writable.flags);
+  if (bicepReadable !== tsReadable) {
+    exact = false;
+    set.add(
+      {
+        category: tsReadable === 0 ? "scope.readable-missing" : "scope.readable-mismatch",
+        severity: tsReadable === 0 ? "major" : "minor",
+        type,
+        project,
+        detail: `bicep readable=${scopeNames(bicepReadable)}; typespec read ops derive ${scopeNames(tsReadable)}`,
+        recommendation:
+          tsReadable === 0
+            ? "Add (or associate) the GET operation with the resource's ArmResourceOperations interface; it is currently not recognized as the resource read."
+            : "Declare the missing scoped GET operations (or the extra ones exist only in TypeSpec); align @parentResource/scope templates with the swagger paths.",
+      },
+      version,
+    );
+  }
+  if (bicepWritable !== tsWritable) {
+    exact = false;
+    const patchFlags = normalizeScopes(scopesFor(patches, ts.provider).flags);
+    const patchExplains = tsWritable === 0 && patchFlags === bicepWritable;
+    set.add(
+      {
+        category: patchExplains
+          ? "scope.writable-patch-only"
+          : tsWritable === 0
+            ? "scope.writable-missing"
+            : "scope.writable-mismatch",
+        severity: tsWritable === 0 && !patchExplains ? "major" : "minor",
+        type,
+        project,
+        detail: `bicep writable=${scopeNames(bicepWritable)}; typespec PUT ops derive ${scopeNames(tsWritable)}${patchFlags ? `, PATCH derives ${scopeNames(patchFlags)}` : ""}`,
+        recommendation: patchExplains
+          ? "Mapping rule: writable scopes = scopes of createOrUpdate OR update (PATCH-only resources are writable in Bicep's TypeSpec generator)."
+          : tsWritable === 0
+            ? "The PUT for this type is not attached to the resource (custom route or wrong interface). Use ArmResourceCreateOrReplace*/ArmResourceCreateOrUpdate* in the resource's interface."
+            : "Writable scopes differ; check scope-specific PUT routes that are missing from (or extra in) TypeSpec.",
+      },
+      version,
+    );
+  }
+  const tsLiterals = [...new Set([...(ts.singleton ?? []), ...ts.nameLiterals])]
+    .filter((value) => !value.startsWith("{"))
+    .map((value) => value.toLowerCase())
+    .sort();
+  const bicepLiterals = bicep.nameLiterals.map((value) => value.toLowerCase()).sort();
+  if (bicepLiterals.length > 0 && tsLiterals.length === 0) {
+    exact = false;
+    set.add(
+      {
+        category: "name.singleton-missing",
+        severity: "major",
+        type,
+        project,
+        detail: `bicep name is constrained to [${bicep.nameLiterals.join(", ")}]; typespec resource has no @singleton or literal name`,
+        recommendation:
+          'Use @singleton("default") (or a name union/enum with literal values) on the resource so the name can be emitted as a literal.',
+      },
+      version,
+    );
+  } else if (bicepLiterals.length > 0 && bicepLiterals.join() !== tsLiterals.join()) {
+    exact = false;
+    set.add(
+      {
+        category: "name.literal-mismatch",
+        severity: "minor",
+        type,
+        project,
+        detail: `bicep [${bicepLiterals.join(", ")}] vs typespec [${tsLiterals.join(", ")}]`,
+        recommendation: "Align singleton key/name literals with the swagger path enum.",
+      },
+      version,
+    );
+  } else if (bicepLiterals.length === 0 && tsLiterals.length > 0 && bicep.nameIsOpenString) {
+    set.add(
+      {
+        category: "name.literal-extra",
+        severity: "info",
+        type,
+        project,
+        detail: `typespec constrains name to [${tsLiterals.join(", ")}]; bicep accepts any string`,
+        recommendation: "Informational: TypeSpec is stricter than the swagger; Bicep will tighten on regeneration.",
+      },
+      version,
+    );
+  }
+  if (bicep.type !== ts.resourceType) {
+    set.add(
+      {
+        category: "name.type-casing",
+        severity: "minor",
+        type,
+        project,
+        detail: `bicep '${bicep.type}' vs typespec '${ts.resourceType}'`,
+        recommendation:
+          "Mapping: Bicep keys types case-insensitively and takes casing from the swagger path; align the @key/segment casing in TypeSpec with the published path.",
+      },
+      version,
+    );
+  }
+  // Bicep body = union of PUT request and GET response properties (autorest.bicep type-generator getObjectTypeProperties).
+  const put = bicepWritable !== 0 ? puts[0]?.request : undefined;
+  const model = {
+    name: ts.model.name,
+    properties: [...(put?.properties ?? []), ...ts.model.properties],
+    propertiesBag: [...new Set([...(put?.propertiesBag ?? []), ...ts.model.propertiesBag])],
+  };
+  const tsProps = new Set(model.properties.map((property) => property.name.toLowerCase()));
+  const bicepProps = new Set(bicep.bodyProperties.map((property) => property.name.toLowerCase()));
+  const missing = [...bicepProps].filter((name) => !envelope.has(name) && !tsProps.has(name));
+  const extra = [...tsProps].filter((name) => !envelope.has(name) && !bicepProps.has(name));
+  if (missing.length || extra.length) {
+    exact = false;
+    set.add(
+      {
+        category: "model.top-level-properties",
+        severity: "minor",
+        type,
+        project,
+        detail: `${missing.length ? `missing in typespec: ${missing.join(", ")}` : ""}${missing.length && extra.length ? "; " : ""}${extra.length ? `extra in typespec: ${extra.join(", ")}` : ""}`,
+        recommendation:
+          "Check envelope templates (ManagedServiceIdentityProperty, ResourceSkuProperty, EntityTag, ExtendedLocation, kind, zones) against the swagger resource definition.",
+      },
+      version,
+    );
+  }
+  const tsBag = new Set(model.propertiesBag.map((name) => name.toLowerCase()));
+  const bicepBag = new Set(bicep.propertiesBag.map((name) => name.toLowerCase()));
+  if (bicepBag.size > 0 || tsBag.size > 0) {
+    const bagMissing = [...bicepBag].filter((name) => !tsBag.has(name));
+    const bagExtra = [...tsBag].filter((name) => !bicepBag.has(name));
+    if (bagMissing.length || bagExtra.length) {
+      exact = false;
+      set.add(
+        {
+          category: "model.properties-bag",
+          severity: "minor",
+          type,
+          project,
+          detail: `${bagMissing.length ? `missing: ${bagMissing.slice(0, 12).join(", ")}${bagMissing.length > 12 ? "…" : ""}` : ""}${bagMissing.length && bagExtra.length ? "; " : ""}${bagExtra.length ? `extra: ${bagExtra.slice(0, 12).join(", ")}${bagExtra.length > 12 ? "…" : ""}` : ""}`,
+          recommendation:
+            "Properties-bag drift usually means a versioning decorator (@added/@removed) or a polymorphic bag; verify per-version projection.",
+        },
+        version,
+      );
+    }
+  }
+  return exact;
+}
+
+export async function compareAll(work: string): Promise<Findings> {
+  const inventory = JSON.parse(await readFile(join(work, "inventory.json"), "utf8")) as {
+    folders: InventoryFolder[];
+  };
+  const projects: Record<string, ExtractedProject> = {};
+  const loadProject = async (dir: string): Promise<ExtractedProject | undefined> => {
+    if (projects[dir]) return projects[dir];
+    const file = join(work, "extract", `${dir.replaceAll("/", "__")}.json`);
+    if (!existsSync(file)) return undefined;
+    projects[dir] = JSON.parse(await readFile(file, "utf8"));
+    return projects[dir];
+  };
+  const folders: FolderResult[] = [];
+  for (const entry of inventory.folders) {
+    const set = new FindingSet(entry.bicep.folder);
+    const bicepVersions = [...new Set(entry.bicep.versions.map((version) => version.apiVersion))].sort();
+    const result: FolderResult = {
+      folder: entry.bicep.folder,
+      specService: entry.correlation.specService,
+      sources: entry.correlation.sources,
+      projects: [],
+      coverage: "none",
+      bicepVersions,
+      typespecVersions: [],
+      comparedVersions: [],
+      typespecOnlySwaggerVersions: [],
+      counts: { bicepResources: 0, comparedResources: 0, matchedResources: 0, exactResources: 0, bicepOnly: 0, typespecOnly: 0 },
+      findings: [],
+    };
+    result.counts.bicepResources = entry.bicep.versions.reduce((sum, version) => sum + version.resources.length, 0);
+    const tsByVersion = new Map<string, { project: string; resources: ExtractedResource[]; providerOps: ExtractedOperation[] }[]>();
+    for (const link of entry.correlation.projects) {
+      const project = await loadProject(link.dir);
+      const versions = project?.versions.filter((version) => !version.error).map((version) => version.version) ?? [];
+      result.projects.push({
+        dir: link.dir,
+        how: link.how,
+        error: project ? project.error : "not extracted",
+        compileErrors: project?.compilerErrors.length ?? 0,
+        versions,
+      });
+      for (const version of project?.versions ?? []) {
+        if (version.error) continue;
+        const list = tsByVersion.get(version.version) ?? [];
+        list.push({ project: link.dir, resources: version.resources, providerOps: version.providerOperations });
+        tsByVersion.set(version.version, list);
+      }
+    }
+    result.typespecVersions = [...tsByVersion.keys()].sort();
+    result.typespecOnlySwaggerVersions = Object.entries(entry.swaggerVersions)
+      .filter(([, info]) => info.typespec)
+      .map(([version]) => version)
+      .sort();
+    if (entry.correlation.projects.length === 0) {
+      result.coverage = "none";
+      set.add(
+        {
+          category: "coverage.no-typespec",
+          severity: "blocker",
+          detail: `no ARM TypeSpec project correlates to ${entry.correlation.sources.join(", ") || "(no log.out sources)"}`,
+          recommendation: "Convert the swagger to TypeSpec (tsp-client convert) before Bicep can consume TypeSpec metadata.",
+        },
+        "*",
+      );
+      result.findings = set.list();
+      folders.push(result);
+      continue;
+    }
+    const dropped = new Map<string, { verb: string; path: string; name: string; interface?: string; project: string }>();
+    const notRecognized = new Set<string>();
+    for (const link of entry.correlation.projects) {
+      const project = projects[link.dir];
+      if (!project || project.error) continue;
+      const resolved = new Set<string>();
+      for (const version of project.versions) {
+        for (const resource of version.resources) for (const op of resource.operations) resolved.add(opKey(op.verb, op.path));
+        for (const op of version.providerOperations) resolved.add(opKey(op.verb, op.path));
+      }
+      for (const op of project.httpOperations ?? []) {
+        const key = opKey(op.verb, op.path);
+        if (resolved.has(key) || dropped.has(key)) continue;
+        dropped.set(key, { ...op, project: link.dir });
+      }
+    }
+    if (tsByVersion.size === 0) {
+      result.coverage = "extract-failed";
+      for (const project of result.projects) {
+        set.add(
+          {
+            category: "coverage.extract-failed",
+            severity: "blocker",
+            project: project.dir,
+            detail: `${project.dir}: ${(project.error ?? "no versions").slice(0, 300)}`,
+            recommendation: "Fix compile errors or the extraction failure so resolveArmResources can run.",
+          },
+          "*",
+        );
+      }
+      result.findings = set.list();
+      folders.push(result);
+      continue;
+    }
+    const missingVersions = bicepVersions.filter((version) => !tsByVersion.has(version));
+    result.comparedVersions = bicepVersions.filter((version) => tsByVersion.has(version));
+    if (missingVersions.length > 0) {
+      set.add(
+        {
+          category: "coverage.missing-versions",
+          severity: "info",
+          detail: `${missingVersions.length}/${bicepVersions.length} bicep api-versions have no TypeSpec version (${missingVersions.slice(-4).join(", ")}${missingVersions.length > 4 ? ", …" : ""})`,
+          recommendation:
+            "Older swagger-only versions stay on the autorest path; Bicep could consume TypeSpec for the versions it declares (hybrid generation).",
+        },
+        "*",
+      );
+    }
+    let resourceGap = false;
+    for (const version of result.comparedVersions) {
+      const tsEntries = tsByVersion.get(version)!;
+      const tsResources = new Map<string, { resource: ExtractedResource; project: string }>();
+      const pathTypes = new Map<string, string>();
+      for (const tsEntry of tsEntries) {
+        for (const resource of tsEntry.resources) {
+          const existing = tsResources.get(resource.resourceType.toLowerCase());
+          if (existing) {
+            // Same type at several scopes (e.g. subscription and resource group) is one Bicep resource.
+            existing.resource = { ...existing.resource, operations: [...existing.resource.operations, ...resource.operations] };
+          } else {
+            tsResources.set(resource.resourceType.toLowerCase(), { resource, project: tsEntry.project });
+          }
+          for (const operation of resource.operations) {
+            const t = pathToType(operation.path);
+            if (t && !pathTypes.has(t.toLowerCase())) pathTypes.set(t.toLowerCase(), `${operation.kind} ${operation.verb.toUpperCase()} ${operation.name} on ${resource.resourceType}`);
+          }
+        }
+        for (const operation of tsEntry.providerOps) {
+          const t = pathToType(operation.path);
+          if (t && !pathTypes.has(t.toLowerCase())) pathTypes.set(t.toLowerCase(), `provider operation ${operation.verb.toUpperCase()} ${operation.name}`);
+        }
+      }
+      for (const operation of dropped.values()) {
+        const t = pathToType(operation.path);
+        if (t && !pathTypes.has(t.toLowerCase())) pathTypes.set(t.toLowerCase(), `operation ${operation.verb.toUpperCase()} ${operation.name} dropped by resolveArmResources`);
+      }
+      const bicepResources = entry.bicep.versions
+        .filter((bicepVersion) => bicepVersion.apiVersion === version)
+        .flatMap((bicepVersion) => bicepVersion.resources);
+      const bicepTypes = new Set(bicepResources.map((resource) => resource.type.toLowerCase()));
+      for (const bicep of bicepResources) {
+        result.counts.comparedResources++;
+        const match = tsResources.get(bicep.type.toLowerCase());
+        if (!match) {
+          resourceGap = true;
+          result.counts.bicepOnly++;
+          const seenAs = pathTypes.get(bicep.type.toLowerCase());
+          set.add(
+            {
+              category: seenAs ? "resource.not-recognized" : "resource.missing-in-typespec",
+              severity: "blocker",
+              type: bicep.type,
+              detail: seenAs
+                ? `bicep resource has operations in TypeSpec (${seenAs}) but resolveArmResources does not return it as a resource`
+                : "bicep resource has no corresponding TypeSpec resource or operation path",
+              recommendation: seenAs
+                ? "Model the type as a resource (@armResourceOperations interface over a TrackedResource/ProxyResource/ExtensionResource) instead of custom routes or provider operations."
+                : "Check whether the swagger version contains paths that the TypeSpec conversion dropped, or whether the readme tag pulls in another spec file.",
+            },
+            version,
+          );
+          if (seenAs) notRecognized.add(bicep.type.toLowerCase());
+          continue;
+        }
+        result.counts.matchedResources++;
+        if (compareResource(set, version, bicep, match.resource, match.project)) result.counts.exactResources++;
+      }
+      for (const [key, { resource, project }] of tsResources) {
+        if (bicepTypes.has(key)) continue;
+        result.counts.typespecOnly++;
+        const kinds = new Set(resource.operations.map((operation) => operation.kind));
+        const hasLifecycle = ["read", "createOrUpdate", "update", "delete"].some((kind) => kinds.has(kind));
+        const parameterized =
+          resource.types.length === 0 || !resource.resourceType.includes(".") || resource.types.some((segment) => segment.includes("{"));
+        const category = parameterized
+          ? "resource.extra-parameterized"
+          : !kinds.has("read") && !kinds.has("createOrUpdate")
+            ? hasLifecycle
+              ? "resource.extra-no-get-put"
+              : "resource.extra-no-lifecycle"
+            : !kinds.has("createOrUpdate")
+              ? "resource.extra-read-only"
+              : "resource.extra-unexplained";
+        set.add(
+          {
+            category,
+            severity: category === "resource.extra-unexplained" ? "major" : category === "resource.extra-read-only" ? "minor" : "info",
+            type: resource.resourceType,
+            project,
+            detail: `typespec-only resource (${resource.kind}; ops: ${[...kinds].join(",") || "none"})`,
+            recommendation:
+              category === "resource.extra-parameterized"
+                ? "Filter: Bicep expands parameterized type segments to literal values and skips by-id paths with no literal type; expand enum values or exclude."
+                : category === "resource.extra-read-only"
+                  ? "Filter: Bicep emits a GET-only type only when the GET response schema is an ARM resource (x-ms-azure-resource). Operation-status / utility GETs modeled as resources should be excluded (or remodeled as non-resource operations)."
+                : category === "resource.extra-unexplained"
+                  ? "Resource has GET or PUT but Bicep doesn't emit it; check readme tag / bicep exclusions, or a type key mismatch."
+                  : "Filter rule: emit a Bicep resource only when it has a lifecycle GET or PUT (resolveArmResources creates synthetic resources from list/action paths).",
+          },
+          version,
+        );
+      }
+      // Resource functions
+      const bicepFunctions = entry.bicep.versions
+        .filter((bicepVersion) => bicepVersion.apiVersion === version)
+        .flatMap((bicepVersion) => bicepVersion.functions);
+      const tsFunctionNames = new Set<string>();
+      for (const tsEntry of tsEntries) {
+        for (const resource of tsEntry.resources) {
+          for (const operation of resource.operations) {
+            if (operation.verb.toLowerCase() === "post") tsFunctionNames.add(`${resource.resourceType.toLowerCase()}|${lastSegment(operation.path)}`);
+          }
+        }
+        for (const operation of tsEntry.providerOps) {
+          if (operation.verb.toLowerCase() !== "post") continue;
+          const t = pathToType(operation.path.split("/").slice(0, -1).join("/"));
+          tsFunctionNames.add(`${(t ?? "").toLowerCase()}|${lastSegment(operation.path)}`);
+          tsFunctionNames.add(`*|${lastSegment(operation.path)}`);
+        }
+      }
+      for (const fn of bicepFunctions) {
+        const key = `${fn.resourceType.toLowerCase()}|${fn.name.toLowerCase()}`;
+        if (!tsFunctionNames.has(key) && !tsFunctionNames.has(`*|${fn.name.toLowerCase()}`)) {
+          const viaDropped = [...dropped.values()].find(
+            (op) => op.verb.toLowerCase() === "post" && lastSegment(op.path) === fn.name.toLowerCase(),
+          );
+          if (viaDropped) continue; // reported once as library.operation-dropped
+          set.add(
+            {
+              category: "function.missing",
+              severity: "minor",
+              type: fn.resourceType,
+              detail: `bicep function ${fn.name} on ${fn.resourceType} has no POST action/list in TypeSpec resource operations`,
+              recommendation: "Attach the list* POST as an ArmResourceActionSync/ArmResourceListActionSync on the resource interface.",
+            },
+            version,
+          );
+        }
+      }
+    }
+    const droppedGroups = new Map<string, { category: string; type?: string; project: string; ops: string[] }>();
+    for (const op of dropped.values()) {
+      const type = pathToType(op.path);
+      if (type && notRecognized.has(type.toLowerCase())) continue; // covered by resource.not-recognized
+      const category = op.interface ? "operation.unassociated" : "library.operation-dropped";
+      const groupKey = `${category}|${(type ?? op.path).toLowerCase()}`;
+      const group = droppedGroups.get(groupKey) ?? { category, type, project: op.project, ops: [] };
+      group.ops.push(`${op.verb.toUpperCase()} ${op.interface ? `${op.interface}.` : ""}${op.name}`);
+      droppedGroups.set(groupKey, group);
+    }
+    for (const group of droppedGroups.values()) {
+      const unassociated = group.category === "operation.unassociated";
+      set.add(
+        {
+          category: group.category,
+          severity: "major",
+          project: group.project,
+          type: group.type,
+          detail: `${group.ops.length} operation(s) not returned by resolveArmResources: ${group.ops.slice(0, 4).join(", ")}${group.ops.length > 4 ? ", …" : ""}`,
+          recommendation: unassociated
+            ? "Interface operations whose path matches no resolved resource and that are not surfaced as provider operations. Typical causes: resource model extends a custom base (not TrackedResource/ProxyResource/ExtensionResource), or the op uses custom routes instead of ArmResource* templates."
+            : "typespec-azure: include operations declared outside interfaces in providerOperations (getResourceOperation requires operation.interface). Spec workaround: move the op into an interface.",
+        },
+        "*",
+      );
+    }
+    result.coverage = missingVersions.length > 0 ? "partial-version" : resourceGap ? "partial-resource" : "complete";
+    if (result.coverage === "partial-version" && resourceGap) result.coverage = "partial-resource";
+    result.findings = set.list();
+    folders.push(result);
+  }
+  return { folders, projects };
+}

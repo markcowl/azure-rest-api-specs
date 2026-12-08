@@ -1,0 +1,159 @@
+import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { readBicepInventory, type BicepFolder } from "./bicep.ts";
+import { correlate, readSpecInventory, swaggerVersions, type FolderCorrelation } from "./specs.ts";
+
+export interface InventoryFolder {
+  bicep: BicepFolder;
+  correlation: FolderCorrelation;
+  swaggerVersions: Record<string, { typespec: boolean }>;
+}
+
+const here = fileURLToPath(new URL(".", import.meta.url));
+
+async function writeJson(path: string, value: unknown): Promise<void> {
+  await writeFile(path, `${JSON.stringify(value, null, 1)}\n`);
+}
+
+async function inventory(options: { bicep: string; specs: string; work: string }): Promise<InventoryFolder[]> {
+  const bicep = await readBicepInventory(options.bicep);
+  const specs = readSpecInventory(options.specs);
+  const folders: InventoryFolder[] = bicep.map((folder) => {
+    const correlation = correlate(folder.sources, specs);
+    const versions: Record<string, { typespec: boolean }> = {};
+    for (const dir of correlation.sourceDirs) {
+      if (dir.endsWith(".yaml")) continue;
+      for (const [version, info] of swaggerVersions(options.specs, dir, specs)) {
+        versions[version] = { typespec: (versions[version]?.typespec ?? false) || info.typespec };
+      }
+    }
+    return { bicep: folder, correlation, swaggerVersions: versions };
+  });
+  await writeJson(join(options.work, "inventory.json"), {
+    projects: specs.projects,
+    folders,
+  });
+  console.log(
+    `inventory: ${folders.length} bicep folders, ${specs.projects.length} ARM TypeSpec projects, ` +
+      `${folders.filter((f) => f.correlation.projects.length > 0).length} folders correlated to a project`,
+  );
+  return folders;
+}
+
+async function runWorker(specs: string, project: string, outFile: string, timeoutMs: number): Promise<void> {
+  await new Promise<void>((resolvePromise) => {
+    const child = spawn(process.execPath, ["--max-old-space-size=8192", join(here, "extract-worker.ts"), specs, project, outFile], {
+      stdio: ["ignore", "ignore", "pipe"],
+    });
+    let stderr = "";
+    child.stderr.on("data", (chunk) => (stderr = (stderr + chunk).slice(-4000)));
+    const timer = setTimeout(() => child.kill(), timeoutMs);
+    child.on("exit", async (code, signal) => {
+      clearTimeout(timer);
+      if (!existsSync(outFile)) {
+        await writeJson(outFile, {
+          projectDir: project,
+          compilerErrors: [],
+          warningCount: 0,
+          serviceVersions: {},
+          providers: [],
+          versions: [],
+          httpOperations: [],
+          error: signal ? `worker killed (${signal}, timeout ${timeoutMs}ms)` : `worker exited ${code}: ${stderr.trim()}`,
+          durationMs: timeoutMs,
+        });
+      }
+      resolvePromise();
+    });
+  });
+}
+
+async function extract(options: {
+  specs: string;
+  work: string;
+  concurrency: number;
+  timeoutMs: number;
+  filter?: string;
+  force: boolean;
+}): Promise<void> {
+  const data = JSON.parse(await readFile(join(options.work, "inventory.json"), "utf8")) as {
+    folders: InventoryFolder[];
+  };
+  const projects = [
+    ...new Set(data.folders.flatMap((folder) => folder.correlation.projects.map((project) => project.dir))),
+  ]
+    .filter((project) => !options.filter || project.includes(options.filter))
+    .sort();
+  const outDir = join(options.work, "extract");
+  await mkdir(outDir, { recursive: true });
+  let next = 0;
+  let done = 0;
+  const workers = Array.from({ length: options.concurrency }, async () => {
+    while (next < projects.length) {
+      const project = projects[next++];
+      const outFile = join(outDir, `${project.replaceAll("/", "__")}.json`);
+      if (options.force || !existsSync(outFile)) await runWorker(options.specs, project, outFile, options.timeoutMs);
+      done++;
+      if (done % 10 === 0 || done === projects.length) console.log(`extract: ${done}/${projects.length}`);
+    }
+  });
+  await Promise.all(workers);
+}
+
+export async function main(argv = process.argv.slice(2)): Promise<void> {
+  const { positionals, values } = parseArgs({
+    args: argv,
+    allowPositionals: true,
+    options: {
+      bicep: { type: "string" },
+      specs: { type: "string" },
+      work: { type: "string" },
+      out: { type: "string" },
+      concurrency: { type: "string", default: "6" },
+      timeout: { type: "string", default: "300" },
+      filter: { type: "string" },
+      force: { type: "boolean", default: false },
+      date: { type: "string" },
+      history: { type: "string" },
+    },
+  });
+  const stage = positionals[0] ?? "all";
+  const work = resolve(values.work ?? "parity-work");
+  await mkdir(work, { recursive: true });
+  const specs = resolve(values.specs ?? ".");
+  if (stage === "inventory" || stage === "all") {
+    await inventory({ bicep: resolve(values.bicep ?? "../bicep-types-az"), specs, work });
+  }
+  if (stage === "extract" || stage === "all") {
+    await extract({
+      specs,
+      work,
+      concurrency: Number(values.concurrency),
+      timeoutMs: Number(values.timeout) * 1000,
+      filter: values.filter,
+      force: values.force,
+    });
+  }
+  if (stage === "compare" || stage === "report" || stage === "all") {
+    const { compareAll } = await import("./compare.ts");
+    const findings = await compareAll(work);
+    if (stage !== "compare") {
+      const { writeReport } = await import("./report.ts");
+      await writeReport(findings, {
+        out: resolve(values.out ?? join(work, "report")),
+        date: values.date ?? new Date().toISOString().slice(0, 10),
+        specs,
+        bicep: resolve(values.bicep ?? "../bicep-types-az"),
+        history: values.history ? resolve(values.history) : undefined,
+      });
+    }
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main();
+}

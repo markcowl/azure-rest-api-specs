@@ -61,6 +61,17 @@ unchanged.
 See the [tool README](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/eng/tools/typespec-arm-resource-data/README.md)
 for provenance options, output details, and additional examples.
 
+## TypeSpec ↔ Bicep type parity
+
+The
+[`typespec-bicep-parity` tool](https://github.com/markcowl/azure-rest-api-specs/tree/reusable-arm-tools/eng/tools/typespec-bicep-parity)
+compares `resolveArmResources` output for every resource-manager TypeSpec project with Bicep type
+data in `Azure/bicep-types-az` `generated/`. It covers folder correlation, TypeSpec coverage, the
+scope/name/body mapping, extra and missing resources, and resolver gaps. It writes an executive
+summary, per-spec issue pages, `burndown.csv`, an appendable `history.csv`, and a static dashboard.
+The [regeneration prompt](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/.github/prompts/generate-arm-bicep-parity-report.prompt.md)
+describes how to take a new snapshot.
+
 ## Reusable prompts
 
 - [Generate an arbitrary ARM linter-rule report](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/.github/prompts/generate-arm-linter-rule-report.prompt.md)
