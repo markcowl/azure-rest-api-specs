@@ -177,6 +177,9 @@ describe("operation categories", () => {
     expect(category("PORO-unregistered")).toBe("unregistered-resource");
     expect(category("PORO-unregisteredResponse")).toBe("unregistered-resource");
     expect(category("PORO-missingDecorator")).toBe("no-operation-decorator");
+    expect(
+      result.findings.find((finding) => finding.id === "PORO-missingDecorator")?.recommendation,
+    ).toContain("`@armResourceRead`");
     expect(category("PORO-provider")).toBe("provider-operation");
     for (const id of ["returnsResource", "returnsList", "unknownResponse"]) {
       expect(category(`PORO-${id}`)).toBe("needs-review");
@@ -187,6 +190,7 @@ describe("operation categories", () => {
       "wrong-operation-decorator",
     ]);
     expect(audits[0].id).toBe(audits[1].id);
+    expect(audits[1].recommendation).toContain("`@armResourceList`");
     const markdown = createCategoryProjectReadme(input, result);
     expect(markdown).toContain("## Wrong resource (1)");
     expect(markdown).toContain("## Wrong operation decorator (1)");

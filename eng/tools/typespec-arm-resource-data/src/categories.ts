@@ -67,14 +67,32 @@ interface RouteMatch {
   kind: "instance" | "collection" | "action";
 }
 
+type ExpectedOperationKind =
+  | "read"
+  | "createOrUpdate"
+  | "update"
+  | "delete"
+  | "checkExistence"
+  | "list";
+
 interface AuditMatch {
   operation: OperationRow;
   resource: ResourceRow;
   owner: ResourceRow;
-  expectedKind: string;
+  expectedKind: ExpectedOperationKind;
   wrongResource: boolean;
   wrongKind: boolean;
 }
+
+const operationDecorators: Record<ExpectedOperationKind | "action", string> = {
+  read: "@armResourceRead",
+  createOrUpdate: "@armResourceCreateOrUpdate",
+  update: "@armResourceUpdate",
+  delete: "@armResourceDelete",
+  checkExistence: "@armResourceCheckExistence",
+  list: "@armResourceList",
+  action: "@armResourceAction",
+};
 
 const categoryOrder: OperationCategory[] = [
   "unregistered-resource",
@@ -160,7 +178,7 @@ function hasResourcePrefix(path: string, resources: ResourceRow[]): boolean {
   });
 }
 
-function expectedKind(verb: string, kind: RouteMatch["kind"]): string | undefined {
+function expectedKind(verb: string, kind: RouteMatch["kind"]): ExpectedOperationKind | undefined {
   if (kind === "collection") return verb.toLowerCase() === "get" ? "list" : undefined;
   if (kind !== "instance") return undefined;
   return (
@@ -170,7 +188,7 @@ function expectedKind(verb: string, kind: RouteMatch["kind"]): string | undefine
       patch: "update",
       delete: "delete",
       head: "checkExistence",
-    } as Record<string, string>
+    } as Record<string, ExpectedOperationKind>
   )[verb.toLowerCase()];
 }
 
@@ -527,6 +545,12 @@ function diagnosticFinding(
     const matches = routeMatches(operation.path, operation.verb, resources);
     if (matches.length === 1) {
       const match = matches[0];
+      const expected =
+        expectedKind(operation.verb, match.kind) ??
+        (match.kind === "action" ? "action" : undefined);
+      const decorator = expected
+        ? `\`${operationDecorators[expected]}\``
+        : "the appropriate ARM resource operation decorator";
       return {
         ...base,
         category: "no-operation-decorator",
@@ -535,7 +559,7 @@ function diagnosticFinding(
           `Registered resource: ${match.resource.resourceDefinition || "source unavailable"}`,
         ],
         recommendation:
-          `Associate this operation with \`${match.resource.resourceName}\` using the appropriate ARM resource operation decorator or template. ` +
+          `Associate this operation with \`${match.resource.resourceName}\` using ${decorator} or a matching template. ` +
           "Confirm the intended lifecycle or action semantics before changing it.",
       };
     }
@@ -653,7 +677,7 @@ export function classifyProject(
         ...base,
         category: "wrong-operation-decorator",
         recommendation:
-          `Review the intended semantics and use the ARM \`${expected}\` operation decorator or corresponding template ` +
+          `Review the intended semantics and use \`${operationDecorators[expected]}\` or the corresponding template ` +
           `for \`${resource.resourceName}\` rather than the current \`${operation.operationKind}\` classification.`,
       });
     }
