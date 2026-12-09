@@ -1,6 +1,6 @@
 # API-neutral fix plan: `provider-or-resource-operation` findings
 
-Plan for fixing all findings in the [categorized report](https://github.com/markcowl/azure-rest-api-specs/blob/users/markcowl/arm-lint/report-provider-or-resource-operation-8e8e976d-20261204/documentation/typespec-arm-resource-data/Report_20261204_provider-or-resource-operation/SUMMARY.md) (source commit `8e8e976d`) without changing any service API. Covers 130 specs and 693 findings, grouped by priority tier (P0: latest api-version added on/after 2026-07-01; P1: 2026-01-01 - 2026-06-30; P2: earlier). Rule: [Azure/typespec-azure#6221](https://github.com/Azure/typespec-azure/pull/6221).
+Plan for fixing all findings in the [categorized report](https://github.com/markcowl/azure-rest-api-specs/blob/users/markcowl/arm-lint/report-provider-or-resource-operation-8e8e976d-20261204/documentation/typespec-arm-resource-data/Report_20261204_provider-or-resource-operation/SUMMARY.md) (source commit `8e8e976d`) without changing any service API. Covers 130 specs and 693 findings (667 rule diagnostics plus 26 supplementary-audit entries for 14 operations; some audit operations appear under two categories), grouped by priority tier (P0: latest api-version added on/after 2026-07-01; P1: 2026-01-01 - 2026-06-30; P2: earlier). Rule: [Azure/typespec-azure#6221](https://github.com/Azure/typespec-azure/pull/6221).
 
 Per-spec suggestions are generated heuristically from the findings, registered-resource inventories (`resources.csv`) and model declarations; every spec section lists the open questions that need an owner decision. Treat "Suggested fix" as a starting point, not a final change.
 
@@ -65,6 +65,7 @@ The rule could not determine the category from the route/response. Suggestion is
 ## Summary
 
 | Recipe | Operations |
+|---|---|
 | A | 237 |
 | B2 | 213 |
 | D | 80 |
