@@ -1,0 +1,68 @@
+# billing › Microsoft.Billing/Billing
+
+[← summary](../README.md) · [fix guide](../fix-guide.md)
+
+- **TypeSpec project:** [specification/billing/resource-manager/Microsoft.Billing/Billing](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing)
+- **Bicep folders:** `billing`
+- **Issues:** 3 · **estimated effort:** 10 h
+
+| Fix type | Issues | Effort |
+| --- | --- | --- |
+| [Register an unregistered resource](#register-resource) | 2 | 6 h |
+| [Deployment scopes differ](#scope) | 1 | 4 h |
+
+<a id="register-resource"></a>
+## Register an unregistered resource (2)
+
+<a id="register-resource-1"></a>
+#### 1. `Microsoft.Billing/billingAccounts/availableBalance`
+
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Bicep api-versions:** 2024-04-01
+- **Problem:** TypeSpec declares GET `getByBillingAccount` for `Microsoft.Billing/billingAccounts/availableBalance`, but as provider operations; resolveArmResources returns no resource of this type.
+- **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; set the segment to `availableBalance` (the default from the model name would be `availableBalances`); mark it `@singleton("default")`; add `@parentResource(BillingAccount)` (see registration details).
+- **Registration details:**
+  - Resource model: `Microsoft.Billing.AvailableBalance` ([Microsoft.Billing/Billing/AvailableBalance.tsp:31](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/AvailableBalance.tsp#L31))
+  - Base: ProxyResource; tenant scoped (`@tenantResource`)
+  - Type segment: Bicep needs `availableBalance`; the default from the model name is `availableBalances` → set `SegmentName = "availableBalance"`
+  - Name: literal `default` → `@singleton("default")`
+  - Parent: add `@parentResource(BillingAccount)` (`Microsoft.Billing/billingAccounts`, already registered)
+  - Bicep scopes: readable Tenant; writable None
+- **provider-or-resource-operation:** **Yes** — Yes, if resolved by registering the resource; set the segment to `availableBalance` (the default from the model name would be `availableBalances`); mark it `@singleton("default")`; add `@parentResource(BillingAccount)`.
+  - [PORO-1692D01C1C5B7F58](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/AvailableBalance.tsp#L55) `needs-review` on GET `getByBillingAccount`
+- **TypeSpec operations on this type's paths:**
+  - GET `/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/availableBalance/default` — `getByBillingAccount` ([Microsoft.Billing/Billing/AvailableBalance.tsp:55](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/AvailableBalance.tsp#L55)), resolved as provider operation
+- **Bicep:** [billing/microsoft.billing/2024-04-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/billing/microsoft.billing/2024-04-01/types.md)
+
+<a id="register-resource-2"></a>
+#### 2. `Microsoft.Billing/billingAccounts/billingProfiles/availableBalance`
+
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Bicep api-versions:** 2024-04-01
+- **Problem:** TypeSpec declares GET `getByBillingProfile` for `Microsoft.Billing/billingAccounts/billingProfiles/availableBalance`, but as provider operations; resolveArmResources returns no resource of this type.
+- **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; set the segment to `availableBalance` (the default from the model name would be `availableBalances`); mark it `@singleton("default")`; add `@parentResource(BillingProfile)` (see registration details).
+- **Registration details:**
+  - Resource model: `Microsoft.Billing.AvailableBalance` ([Microsoft.Billing/Billing/AvailableBalance.tsp:31](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/AvailableBalance.tsp#L31))
+  - Base: ProxyResource; tenant scoped (`@tenantResource`)
+  - Type segment: Bicep needs `availableBalance`; the default from the model name is `availableBalances` → set `SegmentName = "availableBalance"`
+  - Name: literal `default` → `@singleton("default")`
+  - Parent: add `@parentResource(BillingProfile)` (`Microsoft.Billing/billingAccounts/billingProfiles`, already registered)
+  - Bicep scopes: readable Tenant; writable None
+- **provider-or-resource-operation:** **Yes** — Yes, if resolved by registering the resource; set the segment to `availableBalance` (the default from the model name would be `availableBalances`); mark it `@singleton("default")`; add `@parentResource(BillingProfile)`.
+  - [PORO-2635EE266A6A4F95](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/AvailableBalance.tsp#L77) `needs-review` on GET `getByBillingProfile`
+- **TypeSpec operations on this type's paths:**
+  - GET `/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/availableBalance/default` — `getByBillingProfile` ([Microsoft.Billing/Billing/AvailableBalance.tsp:77](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/AvailableBalance.tsp#L77)), resolved as provider operation
+- **Bicep:** [billing/microsoft.billing/2024-04-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/billing/microsoft.billing/2024-04-01/types.md)
+
+<a id="scope"></a>
+## Deployment scopes differ (1)
+
+<a id="scope-3"></a>
+#### 3. `Microsoft.Billing/billingAccounts/billingProfiles/customers/policies`
+
+- **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · effort ≈ 4 h
+- **Bicep api-versions:** 2024-04-01
+- **Problem:** bicep writable=Tenant; typespec PUT ops derive None
+- **Fix:** Bicep deploys this resource but TypeSpec has no PUT attached to it. Attach the PUT (`ArmResourceCreateOrReplaceAsync<>` / `@armResourceCreateOrUpdate`) to the resource's interface.
+- **Sources:** [Microsoft.Billing/Billing/CustomerPolicy.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/CustomerPolicy.tsp#L14) · [Microsoft.Billing/Billing/CustomerPolicy.tsp:82](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/CustomerPolicy.tsp#L82)
+- **Bicep:** [billing/microsoft.billing/2024-04-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/billing/microsoft.billing/2024-04-01/types.md)
