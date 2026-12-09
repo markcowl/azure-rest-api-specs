@@ -30,6 +30,12 @@ it("captures real LRO mismatches, preserves unknown messages, and validates the 
       model Result { message: string; }
       @armResourceOperations interface Widgets {
         get is ArmResourceRead<Widget>;
+        create is ArmResourceCreateOrUpdateAsync<Widget,
+          LroHeaders = ArmAsyncOperationHeader<FinalResult = ${finalResult === "Result" ? "Widget" : "Result"}>>;
+        update is ArmResourcePatchAsync<Widget, {},
+          LroHeaders = ArmLroLocationHeader<FinalResult = ${finalResult === "Result" ? "Widget" : "Result"}>>;
+        delete is ArmResourceDeleteWithoutOkAsync<Widget,
+          LroHeaders = ArmLroLocationHeader<FinalResult = ${finalResult === "Result" ? "void" : "Widget"}>>;
         generate is ArmResourceActionAsync<Widget, void, Result,
           LroHeaders = ArmLroLocationHeader<FinalResult = ${finalResult}>>;
       }
@@ -39,7 +45,7 @@ it("captures real LRO mismatches, preserves unknown messages, and validates the 
     const program = await compile(NodeHost, entrypoint, options);
     expect(program.diagnostics.filter((diagnostic) => diagnostic.severity === "error")).toEqual([]);
     const raw = program.diagnostics.filter((diagnostic) => diagnostic.code === lroRuleCode);
-    expect(raw).toHaveLength(1);
+    expect(raw).toHaveLength(4);
     const rows = collectRows(
       program,
       resolveArmResources(program).resources ?? [],
@@ -55,15 +61,28 @@ it("captures real LRO mismatches, preserves unknown messages, and validates the 
       lroRuleCode,
       program,
     );
-    expect(findings).toHaveLength(1);
-    expect(findings[0]).toMatchObject({
+    expect(findings).toHaveLength(4);
+    const post = findings.find((finding) => finding.operation?.name === "generate");
+    expect(post).toMatchObject({
       diagnosticVariant: "default",
       correlationState: "matched",
       lro: { finalResult: "void", expectedResult: "Microsoft.Test.Result" },
     });
-    expect(findings[0].suggestedFix).toContain(
+    expect(post?.suggestedFix).toContain(
       "ArmLroLocationHeader<FinalResult = Microsoft.Test.Result>",
     );
+    expect(findings.find((finding) => finding.operation?.name === "create")).toMatchObject({
+      diagnosticVariant: "mismatchedPutOperation",
+      lro: { finalResult: "Microsoft.Test.Result", expectedResult: "Microsoft.Test.Widget" },
+    });
+    expect(findings.find((finding) => finding.operation?.name === "update")).toMatchObject({
+      diagnosticVariant: "mismatchedPatchOperation",
+      lro: { finalResult: "Microsoft.Test.Result", expectedResult: "Microsoft.Test.Widget" },
+    });
+    expect(findings.find((finding) => finding.operation?.name === "delete")).toMatchObject({
+      diagnosticVariant: "mismatchedDeleteOperation",
+      lro: { finalResult: "Microsoft.Test.Widget", expectedResult: "void" },
+    });
     expect(findings[0].sourceUrl).toContain(`/blob/${"a".repeat(40)}/`);
     const unknown = collectTargetDiagnostics(
       [{ ...raw[0], message: "future rule message", target: NoTarget }],
