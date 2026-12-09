@@ -1130,6 +1130,27 @@ importers:
         specifier: 'catalog:'
         version: 26.6.11
 
+  eng/tools/typespec-arm-resource-data:
+    dependencies:
+      '@azure-tools/specs-shared':
+        specifier: workspace:*
+        version: link:../../../.github/shared
+      '@azure-tools/typespec-azure-core':
+        specifier: 'catalog:'
+        version: 0.74.0(e046c65aaad41b3839d5e18f96ab72da)
+      '@azure-tools/typespec-azure-resource-manager':
+        specifier: 'catalog:'
+        version: 0.74.0(b557c7db0eb1de68ac901c1f7eec2278)
+      '@typespec/compiler':
+        specifier: 'catalog:'
+        version: 1.18.0(@types/node@26.6.11)
+      '@typespec/http':
+        specifier: 'catalog:'
+        version: 1.18.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.11)))
+      '@typespec/rest':
+        specifier: 'catalog:'
+        version: 0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@26.6.11))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@26.6.11))))
+
   eng/tools/typespec-migration-validation:
     dependencies:
       '@azure-tools/typespec-autorest':
