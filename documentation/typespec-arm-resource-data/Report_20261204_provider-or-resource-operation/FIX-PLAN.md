@@ -24,29 +24,36 @@ checkNameAvailability(...): CheckNameAvailabilityResponse | ErrorResponse;
 ### B - Unregistered resource model
 The operation already references the model (via a template or decorator) but the model is not registered, so `getArmResources` does not return it.
 
-- **B1 - Convert to a standard template** (`is ProxyResource<Props>` / `TrackedResource<Props>` + `...ResourceNameParameter<...>`). Cleanest, but only neutral when the shape matches exactly; `extends X` → `is X<>` typically changes `allOf` refs. Verify with recompile.
-- **B2 - Add a registration decorator to the existing model.** Keeps shape. Today the only decorators that register a non-template model are Private: `@Azure.ResourceManager.Private.armResourceInternal(Props)` and `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "segment", "keyName")`. `@customAzureResource` alone does **not** register.
+- **B1 - Register a shared local template.** The model already `is` a spec-local template (e.g. `ProxyResourceShared`). Add the registration decorator to the template once; all models using it register with no shape change.
+- **B2 - Register via a template that keeps the existing base.** Decorators do not flow through `extends`, but there is no need to change the base: declare a spec-local template that `extends` the current base and carries the registration decorator, then make the model `is` that template with its existing body. `allOf` still references the original base. (Putting the decorator directly on the model is equivalent for a single model.)
   ```tsp
   #suppress "@azure-tools/typespec-azure-core/no-private-usage" "Legacy resource registration"
-  @Azure.ResourceManager.Private.armResourceInternal(ConfigDataProperties)
+  @Azure.ResourceManager.Private.armResourceInternal(Properties)
+  model LegacyProxyResource<Properties extends {}> extends Foundations.ProxyResource {}
+
   @Azure.ResourceManager.Legacy.customAzureResource
-  model ConfigData extends Foundations.ProxyResource { ... }
+  model ConfigData is LegacyProxyResource<ConfigDataProperties> { ...existing body... }
   ```
-- **B2w - Writable `name`.** `armResourceInternal`, templates and `@armVirtualResource` seal `name` to read-only, adding `readOnly: true` to OpenAPI. Use `armResourceWithParameter`, which skips sealing.
-- **B3 - External/virtual resource.** Parent is owned by another RP or spec. Declare a stub and associate operations with it:
+- **B2w - Writable `name`.** `armResourceInternal`, the standard templates and `@armVirtualResource` seal `name` to read-only, adding `readOnly: true` to OpenAPI. Put `@Azure.ResourceManager.Private.armResourceWithParameter(Properties, "<segment>", "<keyName>")` on the template instead; it skips sealing. This is the pattern the library uses for `CommonTypes.NspConfigurationResource` (`lib/common-types/nsp-operations.tsp`) and the private endpoint/link templates.
+- **B3v - Parent in a different provider namespace.** Declare an `@armVirtualResource("Other.Namespace")` stub for the parent and register this spec's child with `@parentResource(Stub)`.
   ```tsp
   @armVirtualResource("Microsoft.Web")
   model Site { @key("siteName") @segment("sites") @path name: string; }
-  @armResourceAction(Site)
-  @post restart(...): ...;
   ```
-- **B4 - Shared common-types model** (NSP configuration, gallery shared/community). Register the local `is` model (B2) or, preferably, fix once in the library/common-types (L2).
+- **B3l - Parent in the same provider namespace, defined in another spec.** Do not use a virtual resource. Register the child/target model locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters; operations are associated with the registered model through `@legacyResourceOperation`.
+  ```tsp
+  alias AnnotationOps = Azure.ResourceManager.Legacy.LegacyOperations<
+    { ...ApiVersionParameter; ...SubscriptionIdParameter; ...ResourceGroupParameter; ...Azure.ResourceManager.Legacy.Provider; @path @segment("components") resourceName: string; },
+    { @path @segment("Annotations") annotationId: string; }
+  >;
+  ```
+- **B4 - Network security perimeter configuration.** Follow the [NSP sample](https://github.com/Azure/typespec-azure/blob/main/packages/samples/specs/resource-manager/resource-types/nsp/main.tsp): `model NspConfig is Azure.ResourceManager.NspConfiguration;` (registered, writable name preserved) with `Azure.ResourceManager.NspConfigurations<NspConfig>.Read/ListByParent<Parent>`; `reconcile` becomes an action on that model. `CommonTypes.NetworkSecurityPerimeterConfiguration` used directly as a response model is not registered.
 
 ### C - Missing operation decorator
 Resource is registered but the hand-written operation has no association. Add `@armResourceRead/CreateOrUpdate/Update/Delete/List/Action(R)` matching the route; no OpenAPI effect.
 
 ### D - Needs review
-The rule could not determine the category from the route/response. Suggestion is derived by matching the route against registered instance/collection paths; unmatched routes require an owner decision (register the resource, B3 virtual parent, or A).
+The rule could not determine the category from the route/response. Suggestion is derived by matching the route against registered instance/collection paths; unmatched routes require an owner decision (register the resource, B3l/B3v for parents owned by another spec, or A).
 
 ### E - Wrong resource / wrong lifecycle decorator, E0 - non-resource model referenced
 - **E**: re-point the decorator to the child resource (`@armResourceList(Child)` instead of `@armResourceAction(Parent)`), or the correct lifecycle (`@armResourceUpdate` for PATCH). Prefer changing the decorator over the template.
@@ -54,11 +61,11 @@ The rule could not determine the category from the route/response. Suggestion is
 
 ## Cross-cutting library questions
 
-- **L1 - Public legacy registration.** B2/B2w require Private decorators. Proposal: make `@Legacy.customAzureResource` register the resource (optionally with a `writableName` option to skip name sealing), or add a public `@Legacy.armResource(Props)`. This would turn most B2 fixes into a one-line, public change and should be decided before broad rollout.
-- **L2 - Common types.** Should `CommonTypes.NspConfigurationResource` / `NetworkSecurityPerimeterConfiguration` (and private endpoint/link templates) register themselves, avoiding per-spec work?
-- **L3 - `extends` templates.** `extends GenericResource`/`extends ProxyResource` silently skips registration. Should the rule (or a separate rule) flag this with a targeted message, or should registration flow through `extends`?
+- **L1 - Public legacy registration.** B1/B2/B2w require Private decorators on a spec-local template. Proposal: provide public library templates for the recurring shapes (see *Template opportunities* below), e.g. a legacy proxy/tracked template that `extends` the foundation base and registers, plus a writable-name variant built on `armResourceWithParameter` like `NspConfigurationResource`. Alternatively make `@Legacy.customAzureResource` register.
+- **L2 - NSP.** AppConfiguration uses `CommonTypes.NetworkSecurityPerimeterConfiguration` directly; Monitor already has a registered `NspConfigurationResource` model but its legacy operations return the common-types model. Moving to the NSP sample pattern may change response `$ref`s from common-types to a local definition: confirm whether that is acceptable or whether the library should offer an NSP operations template that keeps the common-types `$ref`.
+- **L3 - `extends` templates.** `extends GenericResource`/`extends ProxyResource` silently skips registration. Should the rule (or a separate rule) flag this with a targeted message pointing at the B2 template pattern?
 - **L4 - GET sub-views.** `use-operation-decorator` accepts `@armResourceAction` on GET. Confirm this is the preferred pattern for `/logs`, `/status`, `/keys`-style GETs versus `@providerOperation` or a singleton child resource.
-- **L5 - `@armVirtualResource` for external parents.** Confirm virtual-resource semantics (and SDK behavior) are appropriate for operations on resources owned by another spec (25 specs register no resources at all).
+- **L5 - Parents owned by another spec.** Same provider namespace → B3l (`LegacyOperations`/`RoutedOperations`); different namespace → B3v (`@armVirtualResource`). Confirm the SDK behavior of resources registered only through legacy routed operations in a spec that does not own the parent type.
 - **L6 - HEAD.** No lifecycle decorator for HEAD existence checks; confirm `@armResourceRead` vs `@armResourceAction`.
 - **L7 - SDK impact.** Registering previously unregistered resources changes ARM metadata consumed by mgmt SDK generators (resource/collection detection). Need SDK owner sign-off that this is acceptable or gated behind regeneration review.
 
@@ -67,18 +74,47 @@ The rule could not determine the category from the route/response. Suggestion is
 | Recipe | Operations |
 |---|---|
 | A | 237 |
-| B2 | 213 |
+| B2 | 183 |
 | D | 80 |
-| C | 38 |
-| B3 | 36 |
+| C | 43 |
+| B3l | 35 |
+| E | 34 |
 | B2w | 30 |
-| E | 26 |
+| B1 | 17 |
 | Q | 12 |
 | B4 | 12 |
 | E0 | 8 |
 | B | 1 |
+| B3v | 1 |
 
-Specs with open questions: 88 of 130.
+Specs with open questions: 87 of 130.
+
+## Template opportunities
+
+Specs where two or more unregistered models share the same base, so one spec-local registering template (B1/B2) fixes all of them. Shapes that recur across specs are candidates for a library template (L1).
+
+| Spec | Shared base | Models | Writable name |
+|---|---|---|---|
+| frontdoor/resource-manager/Microsoft.Network/FrontDoor | `Resource` | `Experiment`, `FrontDoor`, `WebApplicationFirewallPolicy` | no |
+| recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup | `Resource` | `ProtectableContainerResource`, `WorkloadProtectableItemResource`, `RPExtendedInfoResource` | no |
+| consumption/resource-manager/Microsoft.Consumption/Consumption | `Foundations.Resource` | `ReservationSummary`, `ReservationDetail`, `ReservationTransaction`, `ModernReservationTransaction` | no |
+| consumption/resource-manager/Microsoft.Consumption/Consumption | `Foundations.ProxyResource` | `EventSummary`, `LotSummary` | no |
+| compute/resource-manager/Microsoft.Compute/Compute/Compute | `SubResourceReadOnly` | `VirtualMachineScaleSetExtension`, `VirtualMachineScaleSetVMExtension` | yes (B2w) |
+| trafficmanager/resource-manager/Microsoft.Network/TrafficManager | `ProxyResource` | `Endpoint`, `HeatMapModel`, `TrafficManagerGeographicHierarchy`, `UserMetricsModel` | no |
+| sql/resource-manager/Microsoft.Sql/SQL | `ProxyResourceWithWritableName` | `FirewallRule`, `IPv6FirewallRule` | yes (B2w) |
+| solutions/resource-manager/Microsoft.Solutions/Solutions | `GenericResource` | `Application`, `ApplicationDefinition` | no |
+| migrate/resource-manager/Microsoft.OffAzure/OffAzure | `BaseResource` | `ExportImportedMachinesJob`, `ImportMachinesJob` | no |
+
+Bases shared across specs:
+
+| Base | Writable name | Specs | Models |
+|---|---|---|---|
+| `Foundations.ProxyResource` | no | 4 | 5 |
+| `Resource` | no | 3 | 7 |
+| `CommonTypes.Resource` | no | 2 | 2 |
+| `is ScheduledActionResource` | no | 2 | 2 |
+| `Foundations.Resource` | no | 2 | 5 |
+| `ProxyResource` | no | 2 | 5 |
 
 Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings); (2) land mechanical A and C fixes per spec; (3) B fixes with recompile + SDK diff review; (4) D/E items after owner answers.
 
@@ -93,12 +129,12 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`Experiment`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor/Experiment.tsp#L22) | extends:Resource,parentResource | 7 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`FrontDoor`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor/FrontDoor.tsp#L20) | extends:Resource | 7 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`FrontendEndpoint`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor/FrontendEndpoint.tsp#L22) | extends:BasicResourceWithSettableIDName,parentResource | 4 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-| [`Profile`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor/Profile.tsp#L20) | extends:ResourcewithSettableName | 7 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-| [`RulesEngine`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor/RulesEngine.tsp#L22) | extends:BasicResource,parentResource | 4 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`WebApplicationFirewallPolicy`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor/WebApplicationFirewallPolicy.tsp#L20) | extends:Resource | 6 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`Experiment`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor/Experiment.tsp#L22) | extends:Resource,parentResource | 7 | B2 | Register without changing the base: declare `model Experiment is <Template><Props> { ...existing body }` where the template `extends Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`FrontDoor`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor/FrontDoor.tsp#L20) | extends:Resource | 7 | B2 | Register without changing the base: declare `model FrontDoor is <Template><Props> { ...existing body }` where the template `extends Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`FrontendEndpoint`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor/FrontendEndpoint.tsp#L22) | extends:BasicResourceWithSettableIDName,parentResource | 4 | B2w | Register without changing the base: declare `model FrontendEndpoint is <Template><Props> { ...existing body }` where the template `extends BasicResourceWithSettableIDName` and carries `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) (`allOf` stays `BasicResourceWithSettableIDName`), or put `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) directly on the model. |
+| [`Profile`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor/Profile.tsp#L20) | extends:ResourcewithSettableName | 7 | B2w | Register without changing the base: declare `model Profile is <Template><Props> { ...existing body }` where the template `extends ResourcewithSettableName` and carries `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) (`allOf` stays `ResourcewithSettableName`), or put `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) directly on the model. |
+| [`RulesEngine`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor/RulesEngine.tsp#L22) | extends:BasicResource,parentResource | 4 | B2 | Register without changing the base: declare `model RulesEngine is <Template><Props> { ...existing body }` where the template `extends BasicResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `BasicResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`WebApplicationFirewallPolicy`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor/WebApplicationFirewallPolicy.tsp#L20) | extends:Resource | 6 | B2 | Register without changing the base: declare `model WebApplicationFirewallPolicy is <Template><Props> { ...existing body }` where the template `extends Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -142,15 +178,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- `Experiment` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- `FrontDoor` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- `FrontendEndpoint` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
-- `FrontendEndpoint` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- `Profile` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
-- `Profile` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- `RulesEngine` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- `WebApplicationFirewallPolicy` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup
 
@@ -162,9 +190,9 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
 | [`OperationStatus`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/models.tsp#L2270) | plain-model | 6 | E0 | `OperationStatus` is not a resource; the operation decorator/template likely references the wrong model. Point it at the real resource, or mark the operation `@providerOperation`. |
-| [`ProtectableContainerResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/models.tsp#L2997) | extends:Resource | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`WorkloadProtectableItemResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/models.tsp#L3224) | extends:Resource | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`RPExtendedInfoResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/models.tsp#L5881) | extends:Resource | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`ProtectableContainerResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/models.tsp#L2997) | extends:Resource | 1 | B2 | Register without changing the base: declare `model ProtectableContainerResource is <Template><Props> { ...existing body }` where the template `extends Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`WorkloadProtectableItemResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/models.tsp#L3224) | extends:Resource | 1 | B2 | Register without changing the base: declare `model WorkloadProtectableItemResource is <Template><Props> { ...existing body }` where the template `extends Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`RPExtendedInfoResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/models.tsp#L5881) | extends:Resource | 1 | B2 | Register without changing the base: declare `model RPExtendedInfoResource is <Template><Props> { ...existing body }` where the template `extends Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -207,11 +235,8 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 - Which resource does the operation using `OperationStatus` belong to (if any)?
 - `ProtectableContainerResource` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `ProtectableContainerResource` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - `WorkloadProtectableItemResource` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `WorkloadProtectableItemResource` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - `RPExtendedInfoResource` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `RPExtendedInfoResource` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - Are `/backupprotectionintents` items under `Vault` addressable child resources (GET by name)?
 - GET `/backupusagesummaries` on `Vault`: is it a singleton child resource, a read action, or a provider operation?
 - Are `/backupprotecteditems` items under `Vault` addressable child resources (GET by name)?
@@ -236,8 +261,8 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`BenefitRecommendationModel`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/models.tsp#L1477) | extends:BenefitResource | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`BenefitUtilizationSummary`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/models.tsp#L1684) | extends:CommonTypes.Resource | 4 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`BenefitRecommendationModel`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/models.tsp#L1477) | extends:BenefitResource | 1 | B2 | Register without changing the base: declare `model BenefitRecommendationModel is <Template><Props> { ...existing body }` where the template `extends BenefitResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `BenefitResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`BenefitUtilizationSummary`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/models.tsp#L1684) | extends:CommonTypes.Resource | 4 | B2 | Register without changing the base: declare `model BenefitUtilizationSummary is <Template><Props> { ...existing body }` where the template `extends CommonTypes.Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `CommonTypes.Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -258,7 +283,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 | Needs review | POST | [GenerateCostDetailsReportOperationGroup.createOperation](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/routes.tsp#L554) `[extension] Microsoft.CostManagement/generateCostDetailsReport` | A | RP-level action / name check with no owning resource instance; mark `@providerOperation` |
 | Needs review | POST | [GenerateDetailedCostReportOperationGroup.createOperation](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/routes.tsp#L588) `[extension] Microsoft.CostManagement/generateDetailedCostReport` | A | RP-level action / name check with no owning resource instance; mark `@providerOperation` |
 | Needs review | POST | [ForecastOperationGroup.usage](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/routes.tsp#L657) `[extension] Microsoft.CostManagement/forecast` | A | RP-level action / name check with no owning resource instance; mark `@providerOperation` |
-| Needs review | GET | [DimensionsOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/routes.tsp#L729) `[extension] Microsoft.CostManagement/dimensions` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
+| Needs review | GET | [DimensionsOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/routes.tsp#L729) `[extension] Microsoft.CostManagement/dimensions` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
 | Needs review | POST | [QueryOperationGroup.usage](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/routes.tsp#L833) `[extension] Microsoft.CostManagement/query` | A | RP-level action / name check with no owning resource instance; mark `@providerOperation` |
 | Needs review | POST | [GenerateReservationDetailsReportOperationGroup.byBillingAccountId](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/routes.tsp#L891) `[extension] Microsoft.CostManagement/generateReservationDetailsReport` | A | RP-level action / name check with no owning resource instance; mark `@providerOperation` |
 | Needs review | POST | [GenerateReservationDetailsReportOperationGroup.byBillingProfileId](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/routes.tsp#L936) `[extension] Microsoft.CostManagement/generateReservationDetailsReport` | A | RP-level action / name check with no owning resource instance; mark `@providerOperation` |
@@ -271,10 +296,8 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 **Open questions / uncertainty**
 
 - `BenefitRecommendationModel` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `BenefitRecommendationModel` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - `BenefitUtilizationSummary` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `BenefitUtilizationSummary` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- Are items returned by `dimensions` addressable as `{scope}/providers/Microsoft.CostManagement/dimensions/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
+- Is each item returned by `dimensions` individually addressable as `{scope}/providers/Microsoft.CostManagement/dimensions/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
 - Is `Microsoft.CostManagement/pricesheets` a real resource type owned by this spec? Decide between registering it and `@providerOperation`.
 
 ### dataprotection/resource-manager/Microsoft.DataProtection/DataProtection
@@ -287,8 +310,8 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
 | [`OperationResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/models.tsp#L1161) | plain-model | 1 | E0 | Plain model with no key/parent; likely not a resource. Fix the operation's resource reference or mark it `@providerOperation`. |
-| [`OperationJobExtendedInfo`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/models.tsp#L1134) | extends:OperationExtendedInfo | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`DppBaseResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L23) | extends:Foundations.ProxyResource,parentResource,nameParam | 12 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`OperationJobExtendedInfo`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/models.tsp#L1134) | extends:OperationExtendedInfo | 1 | B2 | Register without changing the base: declare `model OperationJobExtendedInfo is <Template><Props> { ...existing body }` where the template `extends OperationExtendedInfo` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `OperationExtendedInfo`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`DppBaseResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L23) | extends:Foundations.ProxyResource,parentResource,nameParam | 12 | B2 | Register without changing the base: declare `model DppBaseResource is <Template><Props> { ...existing body }` where the template `extends Foundations.ProxyResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Foundations.ProxyResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -317,15 +340,13 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 | Needs review | POST | [FetchSecondaryRecoveryPointsOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L183) `[resourceGroup] Microsoft.DataProtection/locations/{location}/fetchSecondaryRecoveryPoints` | A | Location-scoped operation; mark `@providerOperation` unless a location-based resource is modeled (`@locationResource`) |
 | Needs review | POST | [FetchCrossRegionRestoreJobOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L218) `[resourceGroup] Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJob` | A | Location-scoped operation; mark `@providerOperation` unless a location-based resource is modeled (`@locationResource`) |
 | Needs review | POST | [FetchCrossRegionRestoreJobsOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L240) `[resourceGroup] Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJobs` | A | Location-scoped operation; mark `@providerOperation` unless a location-based resource is modeled (`@locationResource`) |
-| Needs review | GET | [BackupInstancesExtensionRoutingOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L269) `[extension] Microsoft.DataProtection/backupInstances` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
+| Needs review | GET | [BackupInstancesExtensionRoutingOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/routes.tsp#L269) `[extension] Microsoft.DataProtection/backupInstances` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
 
 **Open questions / uncertainty**
 
 - Is `OperationResource` really an ARM resource? It has no key or `@parentResource`.
 - `OperationJobExtendedInfo` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `OperationJobExtendedInfo` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- `DppBaseResource` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- Are items returned by `backupInstances` addressable as `{scope}/providers/Microsoft.DataProtection/backupInstances/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
+- Is each item returned by `backupInstances` individually addressable as `{scope}/providers/Microsoft.DataProtection/backupInstances/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
 
 ### compute/resource-manager/Microsoft.Compute/Bulkactions
 
@@ -336,10 +357,9 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`VirtualMachine`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/launchBulkInstancesOperation.tsp#L208) | plain-model | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`ScheduledActionResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/recurringBulkActions.tsp#L435) | parentResource | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`OccurrenceResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/recurringBulkActions.tsp#L706) | is:ScheduledActionResource,parentResource | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| `Location` | not-found | 11 | Q | Locate declaration (common-types, `Azure.ResourceManager` library, or another spec) before choosing a recipe. |
+| [`VirtualMachine`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/launchBulkInstancesOperation.tsp#L208) | plain-model | 1 | B2 | Add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the model. |
+| [`ScheduledActionResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/recurringBulkActions.tsp#L435) | parentResource | 1 | B2 | Add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the model. |
+| [`OccurrenceResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/recurringBulkActions.tsp#L706) | is:ScheduledActionResource,parentResource | 1 | B1 | Add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the local `ScheduledActionResource` template that this model `is`; every model using the template registers with no shape change. |
 
 **Operations**
 
@@ -347,7 +367,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 |---|---|---|---|---|
 | Unregistered resource | GET | [LaunchBulkInstancesOperation.listVirtualMachines](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/launchBulkInstancesOperation.tsp#L414) `[resourceGroup] Microsoft.Compute/locations/{location}/launchBulkInstancesOperations/{name}/virtualMachines` | B2 | Register `VirtualMachine` (see model table) |
 | Unregistered resource | GET | [ScheduledActions.listResources](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/recurringBulkActions.tsp#L837) `[resourceGroup] Microsoft.Compute/scheduledActions/{scheduledActionName}/resources` | B2 | Register `ScheduledActionResource` (see model table) |
-| Unregistered resource | GET | [Occurrences.listResources](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/recurringBulkActions.tsp#L973) `[resourceGroup] Microsoft.Compute/scheduledActions/{scheduledActionName}/occurrences/{occurrenceId}/resources` | B2 | Register `OccurrenceResource` (see model table) |
+| Unregistered resource | GET | [Occurrences.listResources](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/recurringBulkActions.tsp#L973) `[resourceGroup] Microsoft.Compute/scheduledActions/{scheduledActionName}/occurrences/{occurrenceId}/resources` | B1 | Register `OccurrenceResource` (see model table) |
 | No operation decorator | POST | [VirtualMachineBulkOperations.bulkDeallocate](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/routes.tsp#L111) `[resourceGroup] Microsoft.Compute/locations/{location}/virtualMachinesBulkDeallocate` | C | Add `@armResourceAction(Location)` |
 | No operation decorator | POST | [VirtualMachineBulkOperations.bulkHibernate](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/routes.tsp#L126) `[resourceGroup] Microsoft.Compute/locations/{location}/virtualMachinesBulkHibernate` | C | Add `@armResourceAction(Location)` |
 | No operation decorator | POST | [VirtualMachineBulkOperations.bulkStart](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Bulkactions/routes.tsp#L142) `[resourceGroup] Microsoft.Compute/locations/{location}/virtualMachinesBulkStart` | C | Add `@armResourceAction(Location)` |
@@ -368,7 +388,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 - `ScheduledActionResource` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
 - `OccurrenceResource` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- Where is `Location` declared? If it lives outside this spec, define a local registered model (B2/B4) or use `@armVirtualResource` (B3).
 - Location-scoped route `locations/{location}/bulkCreate/asyncOperations/{asyncOperationId}` nests resource-like segments; confirm whether these are registered location-based resources.
 - Location-scoped route `locations/{location}/bulkCreateCustom/asyncOperations/{asyncOperationId}` nests resource-like segments; confirm whether these are registered location-based resources.
 - Location-scoped route `locations/{location}/launchBulkInstancesOperations/asyncOperations/{asyncOperationId}` nests resource-like segments; confirm whether these are registered location-based resources.
@@ -383,12 +402,12 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`ReservationSummary`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/models.tsp#L1096) | extends:Foundations.Resource | 2 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`ReservationDetail`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/models.tsp#L1226) | extends:Foundations.Resource | 2 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`ReservationTransaction`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/models.tsp#L1677) | extends:Foundations.Resource | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`ModernReservationTransaction`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/models.tsp#L1845) | extends:Foundations.Resource | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`EventSummary`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/models.tsp#L2335) | extends:Foundations.ProxyResource | 2 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`LotSummary`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/models.tsp#L2586) | extends:Foundations.ProxyResource | 3 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`ReservationSummary`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/models.tsp#L1096) | extends:Foundations.Resource | 2 | B2 | Register without changing the base: declare `model ReservationSummary is <Template><Props> { ...existing body }` where the template `extends Foundations.Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Foundations.Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`ReservationDetail`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/models.tsp#L1226) | extends:Foundations.Resource | 2 | B2 | Register without changing the base: declare `model ReservationDetail is <Template><Props> { ...existing body }` where the template `extends Foundations.Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Foundations.Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`ReservationTransaction`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/models.tsp#L1677) | extends:Foundations.Resource | 1 | B2 | Register without changing the base: declare `model ReservationTransaction is <Template><Props> { ...existing body }` where the template `extends Foundations.Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Foundations.Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`ModernReservationTransaction`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/models.tsp#L1845) | extends:Foundations.Resource | 1 | B2 | Register without changing the base: declare `model ModernReservationTransaction is <Template><Props> { ...existing body }` where the template `extends Foundations.Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Foundations.Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`EventSummary`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/models.tsp#L2335) | extends:Foundations.ProxyResource | 2 | B2 | Register without changing the base: declare `model EventSummary is <Template><Props> { ...existing body }` where the template `extends Foundations.ProxyResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Foundations.ProxyResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`LotSummary`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/models.tsp#L2586) | extends:Foundations.ProxyResource | 3 | B2 | Register without changing the base: declare `model LotSummary is <Template><Props> { ...existing body }` where the template `extends Foundations.ProxyResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Foundations.ProxyResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -405,32 +424,26 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 | Unregistered resource | GET | [LotsOperationGroup.listByBillingProfile](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L933) `[extension] Microsoft.Consumption/lots` | B2 | Register `LotSummary` (see model table); then add `@armResourceList(LotSummary)` |
 | Unregistered resource | GET | [LotsOperationGroup.listByBillingAccount](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L971) `[extension] Microsoft.Consumption/lots` | B2 | Register `LotSummary` (see model table); then add `@armResourceList(LotSummary)` |
 | Unregistered resource | GET | [LotsOperationGroup.listByCustomer](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L1007) `[extension] Microsoft.Consumption/lots` | B2 | Register `LotSummary` (see model table); then add `@armResourceList(LotSummary)` |
-| Needs review | POST | [PriceSheetOperationGroup.downloadByBillingAccountPeriod](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L29) `[extension] Microsoft.Consumption/pricesheets/download` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
-| Needs review | GET | [BalancesOperationGroup.getByBillingAccount](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L227) `[extension] Microsoft.Consumption/balances` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
-| Needs review | GET | [BalancesOperationGroup.getForBillingPeriodByBillingAccount](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L256) `[extension] Microsoft.Consumption/balances` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
-| Needs review | GET | [ReservationRecommendationDetailsOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L594) `[extension] Microsoft.Consumption/reservationRecommendationDetails` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
-| Needs review | GET | [AggregatedCostOperationGroup.getByManagementGroup](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L763) `[extension] Microsoft.Consumption/aggregatedcost` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
-| Needs review | GET | [AggregatedCostOperationGroup.getForBillingPeriodByManagementGroup](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L798) `[extension] Microsoft.Consumption/aggregatedCost` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
+| Needs review | POST | [PriceSheetOperationGroup.downloadByBillingAccountPeriod](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L29) `[extension] Microsoft.Consumption/pricesheets/download` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
+| Needs review | GET | [BalancesOperationGroup.getByBillingAccount](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L227) `[extension] Microsoft.Consumption/balances` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
+| Needs review | GET | [BalancesOperationGroup.getForBillingPeriodByBillingAccount](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L256) `[extension] Microsoft.Consumption/balances` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
+| Needs review | GET | [ReservationRecommendationDetailsOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L594) `[extension] Microsoft.Consumption/reservationRecommendationDetails` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
+| Needs review | GET | [AggregatedCostOperationGroup.getByManagementGroup](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L763) `[extension] Microsoft.Consumption/aggregatedcost` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
+| Needs review | GET | [AggregatedCostOperationGroup.getForBillingPeriodByManagementGroup](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L798) `[extension] Microsoft.Consumption/aggregatedCost` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
 
 **Open questions / uncertainty**
 
 - `ReservationSummary` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `ReservationSummary` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - `ReservationDetail` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `ReservationDetail` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - `ReservationTransaction` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `ReservationTransaction` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - `ModernReservationTransaction` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `ModernReservationTransaction` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - `EventSummary` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `EventSummary` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - `LotSummary` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `LotSummary` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- Are items returned by `pricesheets/download` addressable as `{scope}/providers/Microsoft.Consumption/pricesheets/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
-- Are items returned by `balances` addressable as `{scope}/providers/Microsoft.Consumption/balances/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
-- Are items returned by `reservationRecommendationDetails` addressable as `{scope}/providers/Microsoft.Consumption/reservationRecommendationDetails/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
-- Are items returned by `aggregatedcost` addressable as `{scope}/providers/Microsoft.Consumption/aggregatedcost/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
-- Are items returned by `aggregatedCost` addressable as `{scope}/providers/Microsoft.Consumption/aggregatedCost/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
+- Is each item returned by `pricesheets/download` individually addressable as `{scope}/providers/Microsoft.Consumption/pricesheets/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
+- Is each item returned by `balances` individually addressable as `{scope}/providers/Microsoft.Consumption/balances/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
+- Is each item returned by `reservationRecommendationDetails` individually addressable as `{scope}/providers/Microsoft.Consumption/reservationRecommendationDetails/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
+- Is each item returned by `aggregatedcost` individually addressable as `{scope}/providers/Microsoft.Consumption/aggregatedcost/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
+- Is each item returned by `aggregatedCost` individually addressable as `{scope}/providers/Microsoft.Consumption/aggregatedCost/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
 
 ### compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery
 
@@ -441,36 +454,36 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`CommunityGallery`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGallery.tsp#L20) | is:ProxyResourceCommunity,parentResource,scopeDecorator,nameParam | 1 | B2 | Add a registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template (applied via `is`, so it flows to all shared/community gallery models). |
-| [`CommunityGalleryImage`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGalleryImage.tsp#L20) | is:ProxyResourceCommunity,parentResource,nameParam | 2 | B2 | Add a registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template (applied via `is`, so it flows to all shared/community gallery models). |
-| [`CommunityGalleryImageVersion`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGalleryImageVersion.tsp#L20) | is:ProxyResourceCommunity,parentResource,nameParam | 2 | B2 | Add a registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template (applied via `is`, so it flows to all shared/community gallery models). |
+| [`CommunityGallery`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGallery.tsp#L20) | is:ProxyResourceCommunity,parentResource,scopeDecorator,nameParam | 1 | B1 | Add the registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template; every model that `is` the template then registers, with no shape change. |
+| [`CommunityGalleryImage`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGalleryImage.tsp#L20) | is:ProxyResourceCommunity,parentResource,nameParam | 2 | B1 | Add the registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template; every model that `is` the template then registers, with no shape change. |
+| [`CommunityGalleryImageVersion`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGalleryImageVersion.tsp#L20) | is:ProxyResourceCommunity,parentResource,nameParam | 2 | B1 | Add the registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template; every model that `is` the template then registers, with no shape change. |
 | [`GallerySoftDeletedResourceList`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/models.tsp#L1921) | is:Core.Page | 1 | E0 | `GallerySoftDeletedResourceList` is not a resource; the operation decorator/template likely references the wrong model. Point it at the real resource, or mark the operation `@providerOperation`. |
-| [`SharedGallery`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGallery.tsp#L20) | is:ProxyResourceShared,parentResource,scopeDecorator,nameParam | 2 | B2 | Add a registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template (applied via `is`, so it flows to all shared/community gallery models). |
-| [`SharedGalleryImage`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryImage.tsp#L20) | is:ProxyResourceShared,parentResource,nameParam | 2 | B2 | Add a registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template (applied via `is`, so it flows to all shared/community gallery models). |
-| [`SharedGalleryImageVersion`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryImageVersion.tsp#L20) | is:ProxyResourceShared,parentResource,nameParam | 2 | B2 | Add a registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template (applied via `is`, so it flows to all shared/community gallery models). |
-| [`SharedGalleryInvite`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryInvite.tsp#L23) | is:ProxyResourceShared,parentResource,scopeDecorator,nameParam | 2 | B2 | Add a registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template (applied via `is`, so it flows to all shared/community gallery models). |
-| [`TenantLevelSharedGalleryInvite`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/TenantLevelSharedGalleryInvite.tsp#L23) | is:ProxyResourceShared,parentResource,scopeDecorator,nameParam | 2 | B2 | Add a registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template (applied via `is`, so it flows to all shared/community gallery models). |
+| [`SharedGallery`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGallery.tsp#L20) | is:ProxyResourceShared,parentResource,scopeDecorator,nameParam | 2 | B1 | Add the registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template; every model that `is` the template then registers, with no shape change. |
+| [`SharedGalleryImage`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryImage.tsp#L20) | is:ProxyResourceShared,parentResource,nameParam | 2 | B1 | Add the registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template; every model that `is` the template then registers, with no shape change. |
+| [`SharedGalleryImageVersion`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryImageVersion.tsp#L20) | is:ProxyResourceShared,parentResource,nameParam | 2 | B1 | Add the registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template; every model that `is` the template then registers, with no shape change. |
+| [`SharedGalleryInvite`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryInvite.tsp#L23) | is:ProxyResourceShared,parentResource,scopeDecorator,nameParam | 2 | B1 | Add the registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template; every model that `is` the template then registers, with no shape change. |
+| [`TenantLevelSharedGalleryInvite`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/TenantLevelSharedGalleryInvite.tsp#L23) | is:ProxyResourceShared,parentResource,scopeDecorator,nameParam | 2 | B1 | Add the registration decorator to the local `ProxyResourceShared`/`ProxyResourceCommunity` template; every model that `is` the template then registers, with no shape change. |
 
 **Operations**
 
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
-| Unregistered resource | GET | [CommunityGalleries.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGallery.tsp#L34) `[subscription] Microsoft.Compute/locations/{location}/communityGalleries/{publicGalleryName}` | B2 | Register `CommunityGallery` (see model table); then add `@armResourceRead(CommunityGallery)` |
-| Unregistered resource | GET | [CommunityGalleryImages.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGalleryImage.tsp#L35) `[subscription] Microsoft.Compute/locations/{location}/communityGalleries/{publicGalleryName}/images/{galleryImageName}` | B2 | Register `CommunityGalleryImage` (see model table); then add `@armResourceRead(CommunityGalleryImage)` |
-| Unregistered resource | GET | [CommunityGalleryImages.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGalleryImage.tsp#L40) `[subscription] Microsoft.Compute/locations/{location}/communityGalleries/{publicGalleryName}/images` | B2 | Register `CommunityGalleryImage` (see model table); then add `@armResourceList(CommunityGalleryImage)` |
-| Unregistered resource | GET | [CommunityGalleryImageVersions.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGalleryImageVersion.tsp#L35) `[subscription] Microsoft.Compute/locations/{location}/communityGalleries/{publicGalleryName}/images/{galleryImageName}/versions/{galleryImageVersionName}` | B2 | Register `CommunityGalleryImageVersion` (see model table); then add `@armResourceRead(CommunityGalleryImageVersion)` |
-| Unregistered resource | GET | [CommunityGalleryImageVersions.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGalleryImageVersion.tsp#L40) `[subscription] Microsoft.Compute/locations/{location}/communityGalleries/{publicGalleryName}/images/{galleryImageName}/versions` | B2 | Register `CommunityGalleryImageVersion` (see model table); then add `@armResourceList(CommunityGalleryImageVersion)` |
+| Unregistered resource | GET | [CommunityGalleries.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGallery.tsp#L34) `[subscription] Microsoft.Compute/locations/{location}/communityGalleries/{publicGalleryName}` | B1 | Register `CommunityGallery` (see model table); then add `@armResourceRead(CommunityGallery)` |
+| Unregistered resource | GET | [CommunityGalleryImages.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGalleryImage.tsp#L35) `[subscription] Microsoft.Compute/locations/{location}/communityGalleries/{publicGalleryName}/images/{galleryImageName}` | B1 | Register `CommunityGalleryImage` (see model table); then add `@armResourceRead(CommunityGalleryImage)` |
+| Unregistered resource | GET | [CommunityGalleryImages.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGalleryImage.tsp#L40) `[subscription] Microsoft.Compute/locations/{location}/communityGalleries/{publicGalleryName}/images` | B1 | Register `CommunityGalleryImage` (see model table); then add `@armResourceList(CommunityGalleryImage)` |
+| Unregistered resource | GET | [CommunityGalleryImageVersions.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGalleryImageVersion.tsp#L35) `[subscription] Microsoft.Compute/locations/{location}/communityGalleries/{publicGalleryName}/images/{galleryImageName}/versions/{galleryImageVersionName}` | B1 | Register `CommunityGalleryImageVersion` (see model table); then add `@armResourceRead(CommunityGalleryImageVersion)` |
+| Unregistered resource | GET | [CommunityGalleryImageVersions.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/CommunityGalleryImageVersion.tsp#L40) `[subscription] Microsoft.Compute/locations/{location}/communityGalleries/{publicGalleryName}/images/{galleryImageName}/versions` | B1 | Register `CommunityGalleryImageVersion` (see model table); then add `@armResourceList(CommunityGalleryImageVersion)` |
 | Unregistered resource | GET | [Galleries.listByArtifactName](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/Gallery.tsp#L134) `[resourceGroup] Microsoft.Compute/galleries/{galleryName}/softdeletedartifacttypes/{artifactType}/artifacts/{artifactName}/versions` | E0 | Re-point to Child of `Gallery` (+5 segments): register the intermediate child resource with `@parentResource(Gallery)`, then decorate |
-| Unregistered resource | GET | [SharedGalleries.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGallery.tsp#L34) `[subscription] Microsoft.Compute/locations/{location}/sharedGalleries/{galleryUniqueName}` | B2 | Register `SharedGallery` (see model table); then add `@armResourceRead(SharedGallery)` |
-| Unregistered resource | GET | [SharedGalleries.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGallery.tsp#L42) `[subscription] Microsoft.Compute/locations/{location}/sharedGalleries` | B2 | Register `SharedGallery` (see model table); then add `@armResourceList(SharedGallery)` |
-| Unregistered resource | GET | [SharedGalleryImages.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryImage.tsp#L34) `[subscription] Microsoft.Compute/locations/{location}/sharedGalleries/{galleryUniqueName}/images/{galleryImageName}` | B2 | Register `SharedGalleryImage` (see model table); then add `@armResourceRead(SharedGalleryImage)` |
-| Unregistered resource | GET | [SharedGalleryImages.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryImage.tsp#L39) `[subscription] Microsoft.Compute/locations/{location}/sharedGalleries/{galleryUniqueName}/images` | B2 | Register `SharedGalleryImage` (see model table); then add `@armResourceList(SharedGalleryImage)` |
-| Unregistered resource | GET | [SharedGalleryImageVersions.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryImageVersion.tsp#L35) `[subscription] Microsoft.Compute/locations/{location}/sharedGalleries/{galleryUniqueName}/images/{galleryImageName}/versions/{galleryImageVersionName}` | B2 | Register `SharedGalleryImageVersion` (see model table); then add `@armResourceRead(SharedGalleryImageVersion)` |
-| Unregistered resource | GET | [SharedGalleryImageVersions.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryImageVersion.tsp#L40) `[subscription] Microsoft.Compute/locations/{location}/sharedGalleries/{galleryUniqueName}/images/{galleryImageName}/versions` | B2 | Register `SharedGalleryImageVersion` (see model table); then add `@armResourceList(SharedGalleryImageVersion)` |
-| Unregistered resource | POST | [SharedGalleryInvites.gallerySharingAccept](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryInvite.tsp#L43) `[subscription] Microsoft.Compute/locations/{location}/sharedGallerySubscriptions/{sharedGallerySubscriptionId}/sharedGalleries/{sharedGalleryName}/accept` | B2 | Register `SharedGalleryInvite` (see model table); then add `@armResourceAction(SharedGalleryInvite)` |
-| Unregistered resource | POST | [SharedGalleryInvites.gallerySharingReject](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryInvite.tsp#L61) `[subscription] Microsoft.Compute/locations/{location}/sharedGallerySubscriptions/{sharedGallerySubscriptionId}/sharedGalleries/{sharedGalleryName}/reject` | B2 | Register `SharedGalleryInvite` (see model table); then add `@armResourceAction(SharedGalleryInvite)` |
-| Unregistered resource | POST | [TenantLevelSharedGalleryInvites.tenantLevelGallerySharingAccept](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/TenantLevelSharedGalleryInvite.tsp#L43) `[tenant] Microsoft.Compute/locations/{location}/tenantLevelSharedGallerySubscriptions/{sharedGallerySubscriptionId}/sharedGalleries/{sharedGalleryName}/accept` | B2 | Register `TenantLevelSharedGalleryInvite` (see model table); then add `@armResourceAction(TenantLevelSharedGalleryInvite)` |
-| Unregistered resource | POST | [TenantLevelSharedGalleryInvites.tenantLevelGallerySharingReject](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/TenantLevelSharedGalleryInvite.tsp#L61) `[tenant] Microsoft.Compute/locations/{location}/tenantLevelSharedGallerySubscriptions/{sharedGallerySubscriptionId}/sharedGalleries/{sharedGalleryName}/reject` | B2 | Register `TenantLevelSharedGalleryInvite` (see model table); then add `@armResourceAction(TenantLevelSharedGalleryInvite)` |
+| Unregistered resource | GET | [SharedGalleries.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGallery.tsp#L34) `[subscription] Microsoft.Compute/locations/{location}/sharedGalleries/{galleryUniqueName}` | B1 | Register `SharedGallery` (see model table); then add `@armResourceRead(SharedGallery)` |
+| Unregistered resource | GET | [SharedGalleries.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGallery.tsp#L42) `[subscription] Microsoft.Compute/locations/{location}/sharedGalleries` | B1 | Register `SharedGallery` (see model table); then add `@armResourceList(SharedGallery)` |
+| Unregistered resource | GET | [SharedGalleryImages.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryImage.tsp#L34) `[subscription] Microsoft.Compute/locations/{location}/sharedGalleries/{galleryUniqueName}/images/{galleryImageName}` | B1 | Register `SharedGalleryImage` (see model table); then add `@armResourceRead(SharedGalleryImage)` |
+| Unregistered resource | GET | [SharedGalleryImages.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryImage.tsp#L39) `[subscription] Microsoft.Compute/locations/{location}/sharedGalleries/{galleryUniqueName}/images` | B1 | Register `SharedGalleryImage` (see model table); then add `@armResourceList(SharedGalleryImage)` |
+| Unregistered resource | GET | [SharedGalleryImageVersions.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryImageVersion.tsp#L35) `[subscription] Microsoft.Compute/locations/{location}/sharedGalleries/{galleryUniqueName}/images/{galleryImageName}/versions/{galleryImageVersionName}` | B1 | Register `SharedGalleryImageVersion` (see model table); then add `@armResourceRead(SharedGalleryImageVersion)` |
+| Unregistered resource | GET | [SharedGalleryImageVersions.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryImageVersion.tsp#L40) `[subscription] Microsoft.Compute/locations/{location}/sharedGalleries/{galleryUniqueName}/images/{galleryImageName}/versions` | B1 | Register `SharedGalleryImageVersion` (see model table); then add `@armResourceList(SharedGalleryImageVersion)` |
+| Unregistered resource | POST | [SharedGalleryInvites.gallerySharingAccept](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryInvite.tsp#L43) `[subscription] Microsoft.Compute/locations/{location}/sharedGallerySubscriptions/{sharedGallerySubscriptionId}/sharedGalleries/{sharedGalleryName}/accept` | B1 | Register `SharedGalleryInvite` (see model table); then add `@armResourceAction(SharedGalleryInvite)` |
+| Unregistered resource | POST | [SharedGalleryInvites.gallerySharingReject](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/SharedGalleryInvite.tsp#L61) `[subscription] Microsoft.Compute/locations/{location}/sharedGallerySubscriptions/{sharedGallerySubscriptionId}/sharedGalleries/{sharedGalleryName}/reject` | B1 | Register `SharedGalleryInvite` (see model table); then add `@armResourceAction(SharedGalleryInvite)` |
+| Unregistered resource | POST | [TenantLevelSharedGalleryInvites.tenantLevelGallerySharingAccept](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/TenantLevelSharedGalleryInvite.tsp#L43) `[tenant] Microsoft.Compute/locations/{location}/tenantLevelSharedGallerySubscriptions/{sharedGallerySubscriptionId}/sharedGalleries/{sharedGalleryName}/accept` | B1 | Register `TenantLevelSharedGalleryInvite` (see model table); then add `@armResourceAction(TenantLevelSharedGalleryInvite)` |
+| Unregistered resource | POST | [TenantLevelSharedGalleryInvites.tenantLevelGallerySharingReject](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/TenantLevelSharedGalleryInvite.tsp#L61) `[tenant] Microsoft.Compute/locations/{location}/tenantLevelSharedGallerySubscriptions/{sharedGallerySubscriptionId}/sharedGalleries/{sharedGalleryName}/reject` | B1 | Register `TenantLevelSharedGalleryInvite` (see model table); then add `@armResourceAction(TenantLevelSharedGalleryInvite)` |
 
 **Open questions / uncertainty**
 
@@ -482,14 +495,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 - Priority: **P0** · latest `2026-09-01-preview` (added 2026-11-17) · 16 findings (No operation decorator: 3, Needs review: 13) · registered resources: 59 · Has open questions
 - Findings: [CATEGORIES.md](https://github.com/markcowl/azure-rest-api-specs/blob/users/markcowl/arm-lint/report-provider-or-resource-operation-8e8e976d-20261204/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/Report_20261204_provider-or-resource-operation/CATEGORIES.md)
-
-**Resource models to fix**
-
-| Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
-|---|---|---|---|---|
-| [`DatabaseAccountGetResults`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/DatabaseAccountGetResults.tsp#L16) | is:ResourceManager.ProxyResource,nameParam | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`NotebookWorkspace`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/NotebookWorkspace.tsp#L18) | is:ResourceManager.ProxyResource,parentResource,nameParam | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`LocationGetResult`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/LocationGetResult.tsp#L17) | is:ResourceManager.ProxyResource,scopeDecorator,nameParam | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
 
 **Operations**
 
@@ -536,8 +541,8 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`VirtualMachineScaleSetExtension`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/VirtualMachineScaleSetExtension.tsp#L25) | customAzureResource,extends:SubResourceReadOnly,parentResource | 5 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-| [`VirtualMachineScaleSetVMExtension`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/VirtualMachineScaleSetVMExtension.tsp#L25) | customAzureResource,extends:SubResourceReadOnly,parentResource | 5 | B2 | Keep `@customAzureResource` and add a registration decorator (`@Azure.ResourceManager.Private.armResourceInternal(Props)`), or convert to a standard template if the shape is identical. |
+| [`VirtualMachineScaleSetExtension`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/VirtualMachineScaleSetExtension.tsp#L25) | customAzureResource,extends:SubResourceReadOnly,parentResource | 5 | B2w | Register without changing the base: declare `model VirtualMachineScaleSetExtension is <Template><Props> { ...existing body }` where the template `extends SubResourceReadOnly` and carries `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) (`allOf` stays `SubResourceReadOnly`), or put `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) directly on the model. Keep `@customAzureResource`. |
+| [`VirtualMachineScaleSetVMExtension`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/VirtualMachineScaleSetVMExtension.tsp#L25) | customAzureResource,extends:SubResourceReadOnly,parentResource | 5 | B2 | Register without changing the base: declare `model VirtualMachineScaleSetVMExtension is <Template><Props> { ...existing body }` where the template `extends SubResourceReadOnly` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `SubResourceReadOnly`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. Keep `@customAzureResource`. |
 
 **Operations**
 
@@ -561,7 +566,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- `VirtualMachineScaleSetExtension` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
 - `VirtualMachineScaleSetExtension` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
 - `VirtualMachineScaleSetVMExtension` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
 - Unregistered child type under `Location` (`/edgezones/{}/publishers/{}/artifacttypes/vmimage/offers/{}/skus/{}/versions/{}`); confirm whether it should be a registered resource.
@@ -577,11 +581,11 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`Endpoint`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/trafficmanager/resource-manager/Microsoft.Network/TrafficManager/Endpoint.tsp#L23) | extends:ProxyResource,parentResource | 4 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`HeatMapModel`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/trafficmanager/resource-manager/Microsoft.Network/TrafficManager/HeatMapModel.tsp#L21) | extends:ProxyResource,parentResource | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`Profile`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/trafficmanager/resource-manager/Microsoft.Network/TrafficManager/Profile.tsp#L21) | extends:TrackedResource | 6 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`TrafficManagerGeographicHierarchy`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/trafficmanager/resource-manager/Microsoft.Network/TrafficManager/TrafficManagerGeographicHierarchy.tsp#L20) | extends:ProxyResource,scopeDecorator | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`UserMetricsModel`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/trafficmanager/resource-manager/Microsoft.Network/TrafficManager/UserMetricsModel.tsp#L20) | extends:ProxyResource,scopeDecorator | 3 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`Endpoint`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/trafficmanager/resource-manager/Microsoft.Network/TrafficManager/Endpoint.tsp#L23) | extends:ProxyResource,parentResource | 4 | B2 | Register without changing the base: declare `model Endpoint is <Template><Props> { ...existing body }` where the template `extends ProxyResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `ProxyResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`HeatMapModel`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/trafficmanager/resource-manager/Microsoft.Network/TrafficManager/HeatMapModel.tsp#L21) | extends:ProxyResource,parentResource | 1 | B2 | Register without changing the base: declare `model HeatMapModel is <Template><Props> { ...existing body }` where the template `extends ProxyResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `ProxyResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`Profile`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/trafficmanager/resource-manager/Microsoft.Network/TrafficManager/Profile.tsp#L21) | extends:TrackedResource | 6 | B2 | Register without changing the base: declare `model Profile is <Template><Props> { ...existing body }` where the template `extends TrackedResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `TrackedResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`TrafficManagerGeographicHierarchy`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/trafficmanager/resource-manager/Microsoft.Network/TrafficManager/TrafficManagerGeographicHierarchy.tsp#L20) | extends:ProxyResource,scopeDecorator | 1 | B2 | Register without changing the base: declare `model TrafficManagerGeographicHierarchy is <Template><Props> { ...existing body }` where the template `extends ProxyResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `ProxyResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`UserMetricsModel`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/trafficmanager/resource-manager/Microsoft.Network/TrafficManager/UserMetricsModel.tsp#L20) | extends:ProxyResource,scopeDecorator | 3 | B2 | Register without changing the base: declare `model UserMetricsModel is <Template><Props> { ...existing body }` where the template `extends ProxyResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `ProxyResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -606,16 +610,11 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 **Open questions / uncertainty**
 
 - `Endpoint` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `Endpoint` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - `HeatMapModel` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `HeatMapModel` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - `Profile` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `Profile` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - `TrafficManagerGeographicHierarchy` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `TrafficManagerGeographicHierarchy` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - `UserMetricsModel` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `UserMetricsModel` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance
 
@@ -626,7 +625,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`ContainerGroup`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L22) | customAzureResource,extends:Foundations.ProxyResource,nameParam | 11 | B2 | Keep `@customAzureResource` and add a registration decorator (`@Azure.ResourceManager.Private.armResourceInternal(Props)`), or convert to a standard template if the shape is identical. |
+| [`ContainerGroup`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L22) | customAzureResource,extends:Foundations.ProxyResource,nameParam | 11 | B2 | Register without changing the base: declare `model ContainerGroup is <Template><Props> { ...existing body }` where the template `extends Foundations.ProxyResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Foundations.ProxyResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. Keep `@customAzureResource`. |
 
 **Operations**
 
@@ -643,11 +642,11 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 | Unregistered resource | GET | [ContainerGroups.listLogs](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L147) `[resourceGroup] Microsoft.ContainerInstance/containerGroups/{containerGroupName}/containers/{containerName}/logs` | B2 | Register `ContainerGroup` (see model table) |
 | Unregistered resource | POST | [ContainerGroups.executeCommand](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L179) `[resourceGroup] Microsoft.ContainerInstance/containerGroups/{containerGroupName}/containers/{containerName}/exec` | B2 | Register `ContainerGroup` (see model table) |
 | Unregistered resource | POST | [ContainerGroups.attach](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L198) `[resourceGroup] Microsoft.ContainerInstance/containerGroups/{containerGroupName}/containers/{containerName}/attach` | B2 | Register `ContainerGroup` (see model table) |
-| Needs review | DELETE | [SubnetServiceAssociationLinkOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/routes.tsp#L116) `[extension] Microsoft.ContainerInstance/serviceAssociationLinks/default` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
+| Needs review | DELETE | [SubnetServiceAssociationLinkOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/routes.tsp#L116) `[extension] Microsoft.ContainerInstance/serviceAssociationLinks/default` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
 
 **Open questions / uncertainty**
 
-- Are items returned by `serviceAssociationLinks/default` addressable as `{scope}/providers/Microsoft.ContainerInstance/serviceAssociationLinks/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
+- Is each item returned by `serviceAssociationLinks/default` individually addressable as `{scope}/providers/Microsoft.ContainerInstance/serviceAssociationLinks/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
 
 ### web/resource-manager/Microsoft.Web/AppService
 
@@ -725,9 +724,8 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`FirewallRule`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/sql/resource-manager/Microsoft.Sql/SQL/FirewallRule.tsp#L23) | extends:ProxyResourceWithWritableName,parentResource | 4 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-| [`IPv6FirewallRule`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/sql/resource-manager/Microsoft.Sql/SQL/IPv6FirewallRule.tsp#L24) | extends:ProxyResourceWithWritableName,parentResource | 4 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-| [`Database`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/sql/resource-manager/Microsoft.Sql/SQL/Database.tsp#L21) | is:ResourceManager.TrackedResource,parentResource,nameParam | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`FirewallRule`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/sql/resource-manager/Microsoft.Sql/SQL/FirewallRule.tsp#L23) | extends:ProxyResourceWithWritableName,parentResource | 4 | B2w | Register without changing the base: declare `model FirewallRule is <Template><Props> { ...existing body }` where the template `extends ProxyResourceWithWritableName` and carries `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) (`allOf` stays `ProxyResourceWithWritableName`), or put `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) directly on the model. |
+| [`IPv6FirewallRule`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/sql/resource-manager/Microsoft.Sql/SQL/IPv6FirewallRule.tsp#L24) | extends:ProxyResourceWithWritableName,parentResource | 4 | B2w | Register without changing the base: declare `model IPv6FirewallRule is <Template><Props> { ...existing body }` where the template `extends ProxyResourceWithWritableName` and carries `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) (`allOf` stays `ProxyResourceWithWritableName`), or put `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) directly on the model. |
 
 **Operations**
 
@@ -745,12 +743,8 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- `FirewallRule` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
 - `FirewallRule` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `FirewallRule` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- `IPv6FirewallRule` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
 - `IPv6FirewallRule` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `IPv6FirewallRule` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - GET `/readerendpoints` on `Database`: is it a singleton child resource, a read action, or a provider operation?
 
 ### applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components
@@ -762,7 +756,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`ApplicationInsightsComponent`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L23) | extends:ComponentsResource | 7 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`ApplicationInsightsComponent`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L23) | extends:ComponentsResource | 7 | B2 | Register without changing the base: declare `model ApplicationInsightsComponent is <Template><Props> { ...existing body }` where the template `extends ComponentsResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `ComponentsResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -779,9 +773,8 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- `ApplicationInsightsComponent` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - Unregistered child type under `ApplicationInsightsComponent` (`/operations/{}`); confirm whether it should be a registered resource.
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights
 
@@ -792,8 +785,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| `ExternalResourceActionResponse` | not-found | 1 | Q | Locate declaration (common-types, `Azure.ResourceManager` library, or another spec) before choosing a recipe. |
-| [`ThreatIntelligenceIndicatorModel`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/models.tsp#L7677) | extends:ThreatIntelligenceInformation,parentResource | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`ThreatIntelligenceIndicatorModel`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/models.tsp#L7677) | extends:ThreatIntelligenceInformation,parentResource | 1 | B2 | Register without changing the base: declare `model ThreatIntelligenceIndicatorModel is <Template><Props> { ...existing body }` where the template `extends ThreatIntelligenceInformation` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `ThreatIntelligenceInformation`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -810,9 +802,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- Where is `ExternalResourceActionResponse` declared? If it lives outside this spec, define a local registered model (B2/B4) or use `@armVirtualResource` (B3).
 - `ThreatIntelligenceIndicatorModel` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `ThreatIntelligenceIndicatorModel` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - Is `Microsoft.SecurityInsights/enrichment` a real resource type owned by this spec? Decide between registering it and `@providerOperation`.
 - Is `Microsoft.SecurityInsights/threatIntelligence` a real resource type owned by this spec? Decide between registering it and `@providerOperation`.
 
@@ -826,21 +816,21 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
 | Provider operation | GET | [Operations.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/main.tsp#L65) `[tenant] Microsoft.ResourceHealth/operations` | A | Add `@providerOperation` |
-| Needs review | GET | [AvailabilityStatuses.getByResource](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L37) `[extension] Microsoft.ResourceHealth/availabilityStatuses/current` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
+| Needs review | GET | [AvailabilityStatuses.getByResource](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L37) `[extension] Microsoft.ResourceHealth/availabilityStatuses/current` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
 | Needs review | GET | [AvailabilityStatuses.listBySubscriptionId](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L65) `[subscription] Microsoft.ResourceHealth/availabilityStatuses` | A | Likely `@providerOperation` |
-| Needs review | GET | [AvailabilityStatuses.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L90) `[extension] Microsoft.ResourceHealth/availabilityStatuses` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
+| Needs review | GET | [AvailabilityStatuses.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L90) `[extension] Microsoft.ResourceHealth/availabilityStatuses` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
 | Needs review | GET | [AvailabilityStatuses.listByResourceGroup](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L118) `[resourceGroup] Microsoft.ResourceHealth/availabilityStatuses` | D | No registered resource for `Microsoft.ResourceHealth/availabilityStatuses`: register it (recipe B, with `@parentResource` as needed) and decorate this operation, or mark `@providerOperation` |
-| Needs review | GET | [ChildAvailabilityStatuses.getByResource](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L148) `[extension] Microsoft.ResourceHealth/childAvailabilityStatuses/current` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
-| Needs review | GET | [ChildAvailabilityStatuses.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L176) `[extension] Microsoft.ResourceHealth/childAvailabilityStatuses` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
+| Needs review | GET | [ChildAvailabilityStatuses.getByResource](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L148) `[extension] Microsoft.ResourceHealth/childAvailabilityStatuses/current` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
+| Needs review | GET | [ChildAvailabilityStatuses.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L176) `[extension] Microsoft.ResourceHealth/childAvailabilityStatuses` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
 
 **Open questions / uncertainty**
 
-- Are items returned by `availabilityStatuses/current` addressable as `{scope}/providers/Microsoft.ResourceHealth/availabilityStatuses/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
+- Is each item returned by `availabilityStatuses/current` individually addressable as `{scope}/providers/Microsoft.ResourceHealth/availabilityStatuses/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
 - Confirm this is a provider-level operation (no owning resource).
-- Are items returned by `availabilityStatuses` addressable as `{scope}/providers/Microsoft.ResourceHealth/availabilityStatuses/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
+- Is each item returned by `availabilityStatuses` individually addressable as `{scope}/providers/Microsoft.ResourceHealth/availabilityStatuses/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
 - Is `Microsoft.ResourceHealth/availabilityStatuses` a real resource type owned by this spec? Decide between registering it and `@providerOperation`.
-- Are items returned by `childAvailabilityStatuses/current` addressable as `{scope}/providers/Microsoft.ResourceHealth/childAvailabilityStatuses/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
-- Are items returned by `childAvailabilityStatuses` addressable as `{scope}/providers/Microsoft.ResourceHealth/childAvailabilityStatuses/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
+- Is each item returned by `childAvailabilityStatuses/current` individually addressable as `{scope}/providers/Microsoft.ResourceHealth/childAvailabilityStatuses/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
+- Is each item returned by `childAvailabilityStatuses` individually addressable as `{scope}/providers/Microsoft.ResourceHealth/childAvailabilityStatuses/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
 
 ### authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess
 
@@ -852,15 +842,16 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
 | Provider operation | GET | [PrivilegedResources.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L45) `[tenant] Microsoft.Authorization/privilegedResources` | A | Add `@providerOperation` |
-| Needs review | GET | [PrivilegedResources.listRelatedResources](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L164) `[tenant] Microsoft.Authorization/privilegedResources/{privilegedResourceId}/relatedResources` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | GET | [PrivilegedResourceFavorites.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L199) `[tenant] Microsoft.Authorization/privilegedResourceFavorites` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | GET | [PrivilegedResourceFavorites.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L211) `[tenant] Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | PUT | [PrivilegedResourceFavorites.createOrUpdate](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L236) `[tenant] Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | DELETE | [PrivilegedResourceFavorites.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L266) `[tenant] Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
+| Needs review | GET | [PrivilegedResources.listRelatedResources](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L164) `[tenant] Microsoft.Authorization/privilegedResources/{privilegedResourceId}/relatedResources` | B3l | Parent `Microsoft.Authorization/privilegedResources` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | GET | [PrivilegedResourceFavorites.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L199) `[tenant] Microsoft.Authorization/privilegedResourceFavorites` | B3l | Parent `Microsoft.Authorization/privilegedResourceFavorites` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | GET | [PrivilegedResourceFavorites.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L211) `[tenant] Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}` | B3l | Parent `Microsoft.Authorization/privilegedResourceFavorites` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | PUT | [PrivilegedResourceFavorites.createOrUpdate](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L236) `[tenant] Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}` | B3l | Parent `Microsoft.Authorization/privilegedResourceFavorites` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | DELETE | [PrivilegedResourceFavorites.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/PrivilegedAccess/routes.tsp#L266) `[tenant] Microsoft.Authorization/privilegedResourceFavorites/{favoriteId}` | B3l | Parent `Microsoft.Authorization/privilegedResourceFavorites` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- Operation targets the `privilegedResourceFavorites` instance itself (no child type); confirm whether to model it as an action via a locally registered parent model in a legacy routed interface, or as `@providerOperation`.
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits
 
@@ -871,27 +862,26 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`ApplicableMacc`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/models.tsp#L2655) | extends:CommonTypes.ProxyResource | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`ApplicableMacc`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/models.tsp#L2655) | extends:CommonTypes.ProxyResource | 1 | B2 | Register without changing the base: declare `model ApplicableMacc is <Template><Props> { ...existing body }` where the template `extends CommonTypes.ProxyResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `CommonTypes.ProxyResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
 | Unregistered resource | GET | [ApplicableMaccsOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L170) `[extension] Microsoft.BillingBenefits/applicableMaccs` | B2 | Register `ApplicableMacc` (see model table); then add `@armResourceList(ApplicableMacc)` |
-| Needs review | GET | [DiscountsOperationGroup.scopeList](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L79) `[extension] Microsoft.BillingBenefits/applicableDiscounts` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
-| Needs review | GET | [ContributorsOperationGroup.listFromApplicableMacc](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L115) `[extension] microsoft.BillingBenefits/applicableContributors` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
-| Needs review | GET | [CreditsOperationGroup.listApplicable](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L200) `[extension] Microsoft.BillingBenefits/applicableCredits` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
-| Needs review | GET | [ConditionalCreditsOperationGroup.scopeList](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L219) `[extension] Microsoft.BillingBenefits/applicableConditionalCredits` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
-| Needs review | GET | [ConditionalCreditContributorsOperationGroup.listFromApplicableConditionalCredit](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L242) `[extension] microsoft.BillingBenefits/applicableContributors` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
+| Needs review | GET | [DiscountsOperationGroup.scopeList](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L79) `[extension] Microsoft.BillingBenefits/applicableDiscounts` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
+| Needs review | GET | [ContributorsOperationGroup.listFromApplicableMacc](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L115) `[extension] microsoft.BillingBenefits/applicableContributors` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
+| Needs review | GET | [CreditsOperationGroup.listApplicable](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L200) `[extension] Microsoft.BillingBenefits/applicableCredits` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
+| Needs review | GET | [ConditionalCreditsOperationGroup.scopeList](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L219) `[extension] Microsoft.BillingBenefits/applicableConditionalCredits` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
+| Needs review | GET | [ConditionalCreditContributorsOperationGroup.listFromApplicableConditionalCredit](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L242) `[extension] microsoft.BillingBenefits/applicableContributors` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
 
 **Open questions / uncertainty**
 
 - `ApplicableMacc` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `ApplicableMacc` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- Are items returned by `applicableDiscounts` addressable as `{scope}/providers/Microsoft.BillingBenefits/applicableDiscounts/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
-- Are items returned by `applicableContributors` addressable as `{scope}/providers/microsoft.BillingBenefits/applicableContributors/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
-- Are items returned by `applicableCredits` addressable as `{scope}/providers/Microsoft.BillingBenefits/applicableCredits/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
-- Are items returned by `applicableConditionalCredits` addressable as `{scope}/providers/Microsoft.BillingBenefits/applicableConditionalCredits/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
+- Is each item returned by `applicableDiscounts` individually addressable as `{scope}/providers/Microsoft.BillingBenefits/applicableDiscounts/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
+- Is each item returned by `applicableContributors` individually addressable as `{scope}/providers/microsoft.BillingBenefits/applicableContributors/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
+- Is each item returned by `applicableCredits` individually addressable as `{scope}/providers/Microsoft.BillingBenefits/applicableCredits/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
+- Is each item returned by `applicableConditionalCredits` individually addressable as `{scope}/providers/Microsoft.BillingBenefits/applicableConditionalCredits/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
 
 ### resources/resource-manager/Microsoft.Authorization/policy
 
@@ -942,7 +932,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`PrivateLinkResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/app/resource-manager/Microsoft.App/ContainerApps/models.tsp#L3416) | extends:CommonTypes.Resource | 3 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`PrivateLinkResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/app/resource-manager/Microsoft.App/ContainerApps/models.tsp#L3416) | extends:CommonTypes.Resource | 3 | B2 | Register without changing the base: declare `model PrivateLinkResource is <Template><Props> { ...existing body }` where the template `extends CommonTypes.Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `CommonTypes.Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -957,7 +947,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 **Open questions / uncertainty**
 
 - `PrivateLinkResource` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `PrivateLinkResource` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - Changing the associated resource/lifecycle may change SDK operation grouping (no OpenAPI change expected if templates are not swapped); confirm with SDK owners.
 
 ### desktopvirtualization/resource-manager/Microsoft.DesktopVirtualization/DesktopVirtualization
@@ -969,8 +958,8 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`SessionHostManagementProvisioningStatus`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/desktopvirtualization/resource-manager/Microsoft.DesktopVirtualization/DesktopVirtualization/SessionHostProvisioningStatus.tsp#L24) | parentResource,singleton | 1 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-| [`SessionHostManagementUpdateStatus`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/desktopvirtualization/resource-manager/Microsoft.DesktopVirtualization/DesktopVirtualization/SessionHostUpdateStatus.tsp#L24) | parentResource,singleton | 1 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
+| [`SessionHostManagementProvisioningStatus`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/desktopvirtualization/resource-manager/Microsoft.DesktopVirtualization/DesktopVirtualization/SessionHostProvisioningStatus.tsp#L24) | parentResource,singleton | 1 | B2w | Add `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) to the model. |
+| [`SessionHostManagementUpdateStatus`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/desktopvirtualization/resource-manager/Microsoft.DesktopVirtualization/DesktopVirtualization/SessionHostUpdateStatus.tsp#L24) | parentResource,singleton | 1 | B2w | Add `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) to the model. |
 
 **Operations**
 
@@ -984,9 +973,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- `SessionHostManagementProvisioningStatus` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
 - `SessionHostManagementProvisioningStatus` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `SessionHostManagementUpdateStatus` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
 - `SessionHostManagementUpdateStatus` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
 - Changing the associated resource/lifecycle may change SDK operation grouping (no OpenAPI change expected if templates are not swapped); confirm with SDK owners.
 
@@ -1000,7 +987,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
 | `ScopeParameter` | not-found | 2 | Q | Locate declaration (common-types, `Azure.ResourceManager` library, or another spec) before choosing a recipe. |
-| [`PrivateLinkResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/PrivateLinkResource.tsp#L23) | customAzureResource | 2 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
+| [`PrivateLinkResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/PrivateLinkResource.tsp#L23) | customAzureResource | 2 | B2w | Add `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) to the model (keep `@customAzureResource`, which does not register on its own). |
 | `SimpleResource` | not-found | 1 | Q | Locate declaration (common-types, `Azure.ResourceManager` library, or another spec) before choosing a recipe. |
 
 **Operations**
@@ -1015,10 +1002,9 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- Where is `ScopeParameter` declared? If it lives outside this spec, define a local registered model (B2/B4) or use `@armVirtualResource` (B3).
-- `PrivateLinkResource` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
+- Where is `ScopeParameter` declared? If it lives outside this spec, define a local registered model (B2/B4); for a parent owned by another spec use B3l (same provider namespace) or B3v (different namespace).
 - `PrivateLinkResource` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- Where is `SimpleResource` declared? If it lives outside this spec, define a local registered model (B2/B4) or use `@armVirtualResource` (B3).
+- Where is `SimpleResource` declared? If it lives outside this spec, define a local registered model (B2/B4); for a parent owned by another spec use B3l (same provider namespace) or B3v (different namespace).
 
 ### operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights
 
@@ -1029,7 +1015,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`DataSource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/DataSource.tsp#L25) | customAzureResource,parentResource | 4 | B2 | Keep `@customAzureResource` and add a registration decorator (`@Azure.ResourceManager.Private.armResourceInternal(Props)`), or convert to a standard template if the shape is identical. |
+| [`DataSource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/DataSource.tsp#L25) | customAzureResource,parentResource | 4 | B2 | Add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the model (keep `@customAzureResource`, which does not register on its own). |
 
 **Operations**
 
@@ -1054,7 +1040,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`ConfigData`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/advisor/resource-manager/Microsoft.Advisor/Advisor/models.tsp#L450) | extends:Foundations.Resource | 3 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`ConfigData`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/advisor/resource-manager/Microsoft.Advisor/Advisor/models.tsp#L450) | extends:Foundations.Resource | 3 | B2 | Register without changing the base: declare `model ConfigData is <Template><Props> { ...existing body }` where the template `extends Foundations.Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Foundations.Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -1068,7 +1054,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 **Open questions / uncertainty**
 
 - `ConfigData` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `ConfigData` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 
 ### horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb
 
@@ -1092,7 +1077,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- Where is `PrivateEndpointConnectionResource` declared? If it lives outside this spec, define a local registered model (B2/B4) or use `@armVirtualResource` (B3).
+- Where is `PrivateEndpointConnectionResource` declared? If it lives outside this spec, define a local registered model (B2/B4); for a parent owned by another spec use B3l (same provider namespace) or B3v (different namespace).
 
 ### network/resource-manager/Microsoft.Network/Network
 
@@ -1138,13 +1123,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 - Priority: **P0** · latest `2026-11-01` (added 2026-10-20) · 3 findings (Needs review: 1, No operation decorator: 2) · registered resources: 9 · Has open questions
 - Findings: [CATEGORIES.md](https://github.com/markcowl/azure-rest-api-specs/blob/users/markcowl/arm-lint/report-provider-or-resource-operation-8e8e976d-20261204/specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway/Report_20261204_provider-or-resource-operation/CATEGORIES.md)
 
-**Resource models to fix**
-
-| Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
-|---|---|---|---|---|
-| [`AiGatewayResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway/AIGateway.tsp#L85) | is:ResourceManager.TrackedResource,nameParam | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`AiGatewayWorkspaceResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway/AIGatewayWorkspace.tsp#L52) | is:ResourceManager.ProxyResource,parentResource,nameParam | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-
 **Operations**
 
 | Category | Verb | Route | Recipe | Suggested fix |
@@ -1174,7 +1152,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### cdn/resource-manager/Microsoft.Cdn/Cdn
 
@@ -1211,12 +1189,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 - Priority: **P0** · latest `2026-11-02-preview` (added 2026-09-10) · 3 findings (No operation decorator: 1, Provider operation: 2) · registered resources: 24 · Has open questions
 - Findings: [CATEGORIES.md](https://github.com/markcowl/azure-rest-api-specs/blob/users/markcowl/arm-lint/report-provider-or-resource-operation-8e8e976d-20261204/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/Report_20261204_provider-or-resource-operation/CATEGORIES.md)
 
-**Resource models to fix**
-
-| Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
-|---|---|---|---|---|
-| [`Namespace`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp#L18) | is:TrackedResource | 1 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-
 **Operations**
 
 | Category | Verb | Route | Recipe | Suggested fix |
@@ -1227,7 +1199,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- `Namespace` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
 - GET `/jobruns` on `Namespace`: is it a singleton child resource, a read action, or a provider operation?
 
 ### iothub/resource-manager/Microsoft.Devices/IoTHub
@@ -1240,7 +1211,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
 | [`GroupIdInformation`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/GroupIdInformation.tsp#L16) | plain-model | 2 | E0 | Plain model with no key/parent; likely not a resource. Fix the operation's resource reference or mark it `@providerOperation`. |
-| [`IotHubDescription`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L16) | is:ResourceManager.TrackedResource,nameParam | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
 
 **Operations**
 
@@ -1412,7 +1382,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- Where is `ResourceGroupLocationResource` declared? If it lives outside this spec, define a local registered model (B2/B4) or use `@armVirtualResource` (B3).
+- Where is `ResourceGroupLocationResource` declared? If it lives outside this spec, define a local registered model (B2/B4); for a parent owned by another spec use B3l (same provider namespace) or B3v (different namespace).
 
 ### chaos/resource-manager/Microsoft.Chaos/Chaos
 
@@ -1449,7 +1419,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### fileshares/resource-manager/Microsoft.FileShares/FileShares
 
@@ -1502,7 +1472,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices
 
@@ -1648,26 +1618,25 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`Database`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L26) | customAzureResource,parentResource | 13 | B2 | Keep `@customAzureResource` and add a registration decorator (`@Azure.ResourceManager.Private.armResourceInternal(Props)`), or convert to a standard template if the shape is identical. |
-| [`DataConnection`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/DataConnection.tsp#L26) | customAzureResource,parentResource | 5 | B2 | Keep `@customAzureResource` and add a registration decorator (`@Azure.ResourceManager.Private.armResourceInternal(Props)`), or convert to a standard template if the shape is identical. |
+| [`DataConnection`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/DataConnection.tsp#L26) | customAzureResource,parentResource | 5 | B2 | Add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the model (keep `@customAzureResource`, which does not register on its own). |
 
 **Operations**
 
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
-| Unregistered resource | GET | [Databases.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L53) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}` | B2 | Register `Database` (see model table) |
-| Unregistered resource | PUT | [Databases.createOrUpdate](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L61) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}` | B2 | Register `Database` (see model table) |
-| Unregistered resource | PATCH | [Databases.update](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L90) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}` | B2 | Register `Database` (see model table) |
-| Unregistered resource | DELETE | [Databases.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L121) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}` | B2 | Register `Database` (see model table) |
-| Unregistered resource | GET | [Databases.listByCluster](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L135) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases` | B2 | Register `Database` (see model table) |
-| Unregistered resource | POST | [Databases.listPrincipals](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L159) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/listPrincipals` | B2 | Register `Database` (see model table) |
-| Unregistered resource | POST | [Databases.addPrincipals](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L169) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/addPrincipals` | B2 | Register `Database` (see model table) |
-| Unregistered resource | POST | [Databases.removePrincipals](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L179) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/removePrincipals` | B2 | Register `Database` (see model table) |
-| Unregistered resource | POST | [Databases.inviteFollower](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L189) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/inviteFollower` | B2 | Register `Database` (see model table) |
-| Unregistered resource | POST | [Databases.checkNameAvailability](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L200) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/checkPrincipalAssignmentNameAvailability` | B2 | Register `Database` (see model table) |
-| Unregistered resource | POST | [Databases.scriptsCheckNameAvailability](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L210) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/scriptsCheckNameAvailability` | B2 | Register `Database` (see model table) |
-| Unregistered resource | POST | [Databases.dataConnectionValidation](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L222) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/dataConnectionValidation` | B2 | Register `Database` (see model table) |
-| Unregistered resource | POST | [Databases.dataConnectionsCheckNameAvailability](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L240) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/checkNameAvailability` | B2 | Register `Database` (see model table) |
+| Unregistered resource | GET | [Databases.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L53) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}` | C | `Database` is already registered; the operation is not associated with it through a resource operation decorator. Add `@armResourceRead(Database)` |
+| Unregistered resource | PUT | [Databases.createOrUpdate](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L61) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}` | C | `Database` is already registered; the operation is not associated with it through a resource operation decorator. Add `@armResourceCreateOrUpdate(Database)` |
+| Unregistered resource | PATCH | [Databases.update](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L90) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}` | C | `Database` is already registered; the operation is not associated with it through a resource operation decorator. Add `@armResourceUpdate(Database)` |
+| Unregistered resource | DELETE | [Databases.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L121) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}` | C | `Database` is already registered; the operation is not associated with it through a resource operation decorator. Add `@armResourceDelete(Database)` |
+| Unregistered resource | GET | [Databases.listByCluster](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L135) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases` | C | `Database` is already registered; the operation is not associated with it through a resource operation decorator. Add `@armResourceList(Database)` |
+| Unregistered resource | POST | [Databases.listPrincipals](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L159) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/listPrincipals` | E | `Database` is already registered; the operation is not associated with it through a resource operation decorator. Add `@armResourceAction(Database)` |
+| Unregistered resource | POST | [Databases.addPrincipals](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L169) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/addPrincipals` | E | `Database` is already registered; the operation is not associated with it through a resource operation decorator. Add `@armResourceAction(Database)` |
+| Unregistered resource | POST | [Databases.removePrincipals](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L179) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/removePrincipals` | E | `Database` is already registered; the operation is not associated with it through a resource operation decorator. Add `@armResourceAction(Database)` |
+| Unregistered resource | POST | [Databases.inviteFollower](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L189) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/inviteFollower` | E | `Database` is already registered; the operation is not associated with it through a resource operation decorator. Add `@armResourceAction(Database)` |
+| Unregistered resource | POST | [Databases.checkNameAvailability](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L200) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/checkPrincipalAssignmentNameAvailability` | E | `Database` is already registered; the operation is not associated with it through a resource operation decorator. Add `@armResourceAction(Database)` |
+| Unregistered resource | POST | [Databases.scriptsCheckNameAvailability](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L210) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/scriptsCheckNameAvailability` | E | `Database` is already registered; the operation is not associated with it through a resource operation decorator. Add `@armResourceAction(Database)` |
+| Unregistered resource | POST | [Databases.dataConnectionValidation](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L222) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/dataConnectionValidation` | E | `Database` is already registered; the operation is not associated with it through a resource operation decorator. Add `@armResourceAction(Database)` |
+| Unregistered resource | POST | [Databases.dataConnectionsCheckNameAvailability](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/Database.tsp#L240) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/checkNameAvailability` | E | `Database` is already registered; the operation is not associated with it through a resource operation decorator. Add `@armResourceAction(Database)` |
 | Unregistered resource | GET | [DataConnections.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/DataConnection.tsp#L52) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/dataConnections/{dataConnectionName}` | B2 | Register `DataConnection` (see model table) |
 | Unregistered resource | PUT | [DataConnections.createOrUpdate](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/DataConnection.tsp#L59) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/dataConnections/{dataConnectionName}` | B2 | Register `DataConnection` (see model table) |
 | Unregistered resource | PATCH | [DataConnections.update](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/azure-kusto/resource-manager/Microsoft.Kusto/Kusto/DataConnection.tsp#L81) `[resourceGroup] Microsoft.Kusto/clusters/{clusterName}/databases/{databaseName}/dataConnections/{dataConnectionName}` | B2 | Register `DataConnection` (see model table) |
@@ -1712,12 +1681,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 - Priority: **P1** · latest `2025-09-01-preview` (added 2026-04-21) · 8 findings (Needs review: 5, No operation decorator: 1, Provider operation: 2) · registered resources: 109 · Has open questions
 - Findings: [CATEGORIES.md](https://github.com/markcowl/azure-rest-api-specs/blob/users/markcowl/arm-lint/report-provider-or-resource-operation-8e8e976d-20261204/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/Report_20261204_provider-or-resource-operation/CATEGORIES.md)
 
-**Resource models to fix**
-
-| Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
-|---|---|---|---|---|
-| `ServiceApis` | not-found | 1 | Q | Locate declaration (common-types, `Azure.ResourceManager` library, or another spec) before choosing a recipe. |
-
 **Operations**
 
 | Category | Verb | Route | Recipe | Suggested fix |
@@ -1733,7 +1696,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- Where is `ServiceApis` declared? If it lives outside this spec, define a local registered model (B2/B4) or use `@armVirtualResource` (B3).
 - No dedicated HEAD lifecycle decorator; confirm `@armResourceRead` vs `@armResourceAction`.
 - Unregistered child type under `ApiManagementServiceResource` (`/apis/{}?export=true`); confirm whether it should be a registered resource.
 - Unregistered child type under `WorkspaceContract` (`/apis/{}?export=true`); confirm whether it should be a registered resource.
@@ -1743,12 +1705,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 - Priority: **P1** · latest `2025-10-01-preview` (added 2026-06-12) · 8 findings (Needs review: 7, No operation decorator: 1) · registered resources: 8 · Has open questions
 - Findings: [CATEGORIES.md](https://github.com/markcowl/azure-rest-api-specs/blob/users/markcowl/arm-lint/report-provider-or-resource-operation-8e8e976d-20261204/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/Report_20261204_provider-or-resource-operation/CATEGORIES.md)
 
-**Resource models to fix**
-
-| Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
-|---|---|---|---|---|
-| `MaintenanceGroupConfigurationAssignment` | not-found | 1 | Q | Locate declaration (common-types, `Azure.ResourceManager` library, or another spec) before choosing a recipe. |
-
 **Operations**
 
 | Category | Verb | Route | Recipe | Suggested fix |
@@ -1756,31 +1712,30 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 | No operation decorator | GET | [ConfigurationAssignmentForResourceGroupOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/routes.tsp#L202) `[extension] Microsoft.Maintenance/configurationAssignments` | C | Add `@armResourceList(MaintenanceGroupConfigurationAssignment)` |
 | Needs review | POST | [ScheduledEventOperationGroup.acknowledge](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/routes.tsp#L28) `[extension] Microsoft.Maintenance/scheduledevents/{scheduledEventId}/acknowledge` | D | No registered resource for `Microsoft.Maintenance/scheduledevents`: register it (recipe B, with `@parentResource` as needed) and decorate this operation, or mark `@providerOperation` |
 | Needs review | POST | [ScheduledEventOperationGroup.acknowledgeList](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/routes.tsp#L62) `[extension] Microsoft.Maintenance/scheduledevents` | A | RP-level action / name check with no owning resource instance; mark `@providerOperation` |
-| Needs review | PUT | [ApplyUpdatesOperationGroup.createOrUpdateParent](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/routes.tsp#L98) `[extension] Microsoft.Maintenance/applyUpdates/default` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
-| Needs review | PUT | [ApplyUpdatesOperationGroup.createOrUpdate](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/routes.tsp#L143) `[extension] Microsoft.Maintenance/applyUpdates/default` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
+| Needs review | PUT | [ApplyUpdatesOperationGroup.createOrUpdateParent](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/routes.tsp#L98) `[extension] Microsoft.Maintenance/applyUpdates/default` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
+| Needs review | PUT | [ApplyUpdatesOperationGroup.createOrUpdate](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/routes.tsp#L143) `[extension] Microsoft.Maintenance/applyUpdates/default` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
 | Needs review | GET | [ApplyUpdateForResourceGroupOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/routes.tsp#L183) `[resourceGroup] Microsoft.Maintenance/applyUpdates` | D | No registered resource for `Microsoft.Maintenance/applyUpdates`: register it (recipe B, with `@parentResource` as needed) and decorate this operation, or mark `@providerOperation` |
-| Needs review | GET | [UpdatesOperationGroup.listParent](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/routes.tsp#L239) `[extension] Microsoft.Maintenance/updates` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
-| Needs review | GET | [UpdatesOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/routes.tsp#L282) `[extension] Microsoft.Maintenance/updates` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
+| Needs review | GET | [UpdatesOperationGroup.listParent](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/routes.tsp#L239) `[extension] Microsoft.Maintenance/updates` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
+| Needs review | GET | [UpdatesOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/routes.tsp#L282) `[extension] Microsoft.Maintenance/updates` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
 
 **Open questions / uncertainty**
 
-- Where is `MaintenanceGroupConfigurationAssignment` declared? If it lives outside this spec, define a local registered model (B2/B4) or use `@armVirtualResource` (B3).
 - Is `Microsoft.Maintenance/scheduledevents` a real resource type owned by this spec? Decide between registering it and `@providerOperation`.
-- Are items returned by `applyUpdates/default` addressable as `{scope}/providers/Microsoft.Maintenance/applyUpdates/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
+- Is each item returned by `applyUpdates/default` individually addressable as `{scope}/providers/Microsoft.Maintenance/applyUpdates/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
 - Is `Microsoft.Maintenance/applyUpdates` a real resource type owned by this spec? Decide between registering it and `@providerOperation`.
-- Are items returned by `updates` addressable as `{scope}/providers/Microsoft.Maintenance/updates/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
+- Is each item returned by `updates` individually addressable as `{scope}/providers/Microsoft.Maintenance/updates/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
 
 ### appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration
 
-- Priority: **P1** · latest `2025-08-01-preview` (added 2026-04-21) · 5 findings (Unregistered resource: 5) · registered resources: 7 (+2 after recipe B) · Has open questions
+- Priority: **P1** · latest `2025-08-01-preview` (added 2026-04-21) · 5 findings (Unregistered resource: 5) · registered resources: 7 (+2 after recipe B) · Mechanical
 - Findings: [CATEGORIES.md](https://github.com/markcowl/azure-rest-api-specs/blob/users/markcowl/arm-lint/report-provider-or-resource-operation-8e8e976d-20261204/specification/appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration/Report_20261204_provider-or-resource-operation/CATEGORIES.md)
 
 **Resource models to fix**
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`NetworkSecurityPerimeterConfiguration`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration/NetworkSecurityPerimeterConfigurations.tsp#L16) | is:CommonTypes.NetworkSecurityPerimeterConfiguration,parentResource,nameParam | 3 | B4 | Common-types NSP configuration model is not registered. Add `@Azure.ResourceManager.Private.armResourceInternal(CommonTypes.NetworkSecurityPerimeterConfigurationProperties)` to the local `is` model (or adopt a library-provided registered NSP template if added). |
-| [`Snapshot`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration/Snapshot.tsp#L22) | is:Legacy.CustomAzureProxyResource,parentResource,nameParam | 2 | B2 | Keep `@customAzureResource` and add a registration decorator (`@Azure.ResourceManager.Private.armResourceInternal(Props)`), or convert to a standard template if the shape is identical. |
+| [`NetworkSecurityPerimeterConfiguration`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration/NetworkSecurityPerimeterConfigurations.tsp#L16) | is:CommonTypes.NetworkSecurityPerimeterConfiguration,parentResource,nameParam | 3 | B4 | Replace `is CommonTypes.NetworkSecurityPerimeterConfiguration` with `is Azure.ResourceManager.NspConfiguration` (registered via `armResourceWithParameter`, no name sealing) and use `Azure.ResourceManager.NspConfigurations<Model>` for `Read`/`ListByParent`, as in the NSP sample. Keep `reconcile` as an action on the NSP configuration resource. |
+| [`Snapshot`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration/Snapshot.tsp#L22) | is:Legacy.CustomAzureProxyResource,parentResource,nameParam | 2 | B2 | Add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the model (keep `@customAzureResource`, which does not register on its own). |
 
 **Operations**
 
@@ -1791,10 +1746,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 | Unregistered resource | POST | [NetworkSecurityPerimeterConfigurations.reconcile](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration/NetworkSecurityPerimeterConfigurations.tsp#L42) `[resourceGroup] Microsoft.AppConfiguration/configurationStores/{configStoreName}/networkSecurityPerimeterConfigurations/{networkSecurityPerimeterConfigurationName}/reconcile` | B4 | Register `NetworkSecurityPerimeterConfiguration` (see model table) |
 | Unregistered resource | GET | [Snapshots.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration/Snapshot.tsp#L40) `[resourceGroup] Microsoft.AppConfiguration/configurationStores/{configStoreName}/snapshots/{snapshotName}` | B2 | Register `Snapshot` (see model table) |
 | Unregistered resource | PUT | [Snapshots.create](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration/Snapshot.tsp#L45) `[resourceGroup] Microsoft.AppConfiguration/configurationStores/{configStoreName}/snapshots/{snapshotName}` | B2 | Register `Snapshot` (see model table) |
-
-**Open questions / uncertainty**
-
-- Library gap: should `CommonTypes.NspConfigurationResource` / `NetworkSecurityPerimeterConfiguration` register themselves (shared fix for all NSP specs)?
 
 ### recoveryservicesdatareplication/resource-manager/Microsoft.DataReplication/DataReplication
 
@@ -1820,7 +1771,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 **Open questions / uncertainty**
 
 - Is `DeploymentPreflightModel` really an ARM resource? It has no key or `@parentResource`.
-- Where is `ArmResponse` declared? If it lives outside this spec, define a local registered model (B2/B4) or use `@armVirtualResource` (B3).
+- Where is `ArmResponse` declared? If it lives outside this spec, define a local registered model (B2/B4); for a parent owned by another spec use B3l (same provider namespace) or B3v (different namespace).
 
 ### mysql/resource-manager/Microsoft.DBforMySQL/FlexibleServers
 
@@ -1881,7 +1832,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### servicefabric/resource-manager/Microsoft.ServiceFabric/ServiceFabric
 
@@ -1909,13 +1860,13 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`OccurrenceResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule/occurrencemodels.tsp#L73) | is:ScheduledActionResource,parentResource | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`OccurrenceResource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule/occurrencemodels.tsp#L73) | is:ScheduledActionResource,parentResource | 1 | B1 | Add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the local `ScheduledActionResource` template that this model `is`; every model using the template registers with no shape change. |
 
 **Operations**
 
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
-| Unregistered resource | GET | [Occurrences.listResources](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule/occurrenceroutes.tsp#L27) `[resourceGroup] Microsoft.ComputeSchedule/scheduledActions/{scheduledActionName}/occurrences/{occurrenceId}/resources` | B2 | Register `OccurrenceResource` (see model table) |
+| Unregistered resource | GET | [Occurrences.listResources](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule/occurrenceroutes.tsp#L27) `[resourceGroup] Microsoft.ComputeSchedule/scheduledActions/{scheduledActionName}/occurrences/{occurrenceId}/resources` | B1 | Register `OccurrenceResource` (see model table) |
 
 **Open questions / uncertainty**
 
@@ -1945,7 +1896,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### monitoringservice/resource-manager/Microsoft.Monitor/Slis
 
@@ -1982,7 +1933,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### redis/resource-manager/Microsoft.Cache/Redis
 
@@ -2017,9 +1968,9 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`Application`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/solutions/resource-manager/Microsoft.Solutions/Solutions/Application.tsp#L20) | extends:GenericResource | 10 | B2 | `extends GenericResource` does not register (decorators only flow through `is`). Add a registration decorator directly to the model; do not switch to `is` unless the OpenAPI `allOf` diff is acceptable. |
-| [`ApplicationDefinition`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/solutions/resource-manager/Microsoft.Solutions/Solutions/ApplicationDefinition.tsp#L20) | extends:GenericResource | 10 | B2 | `extends GenericResource` does not register (decorators only flow through `is`). Add a registration decorator directly to the model; do not switch to `is` unless the OpenAPI `allOf` diff is acceptable. |
-| [`JitRequestDefinition`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/solutions/resource-manager/Microsoft.Solutions/Solutions/JitRequestDefinition.tsp#L30) | extends:Resource | 6 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`Application`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/solutions/resource-manager/Microsoft.Solutions/Solutions/Application.tsp#L20) | extends:GenericResource | 10 | B2 | Register without changing the base: declare `model Application is <Template><Props> { ...existing body }` where the template `extends GenericResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `GenericResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`ApplicationDefinition`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/solutions/resource-manager/Microsoft.Solutions/Solutions/ApplicationDefinition.tsp#L20) | extends:GenericResource | 10 | B2 | Register without changing the base: declare `model ApplicationDefinition is <Template><Props> { ...existing body }` where the template `extends GenericResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `GenericResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
+| [`JitRequestDefinition`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/solutions/resource-manager/Microsoft.Solutions/Solutions/JitRequestDefinition.tsp#L30) | extends:Resource | 6 | B2 | Register without changing the base: declare `model JitRequestDefinition is <Template><Props> { ...existing body }` where the template `extends Resource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Resource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -2058,22 +2009,13 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- Changing `Application` from `extends` to `is GenericResource` would register it but may change emitted `allOf`; verify before choosing that option.
-- Changing `ApplicationDefinition` from `extends` to `is GenericResource` would register it but may change emitted `allOf`; verify before choosing that option.
-- `JitRequestDefinition` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - Core/ID-based routes (e.g. `/{resourceId}`, `/subscriptions/{id}/tagNames`) cannot be modeled as RP resources; confirm `@providerOperation` (or a rule exemption) is the intended outcome.
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi
 
 - Priority: **P2** · latest `2024-10-01` (added 2024-10-09) · 28 findings (Provider operation: 1, No operation decorator: 2, Needs review: 25) · registered resources: 8 · Has open questions
 - Findings: [CATEGORIES.md](https://github.com/markcowl/azure-rest-api-specs/blob/users/markcowl/arm-lint/report-provider-or-resource-operation-8e8e976d-20261204/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Report_20261204_provider-or-resource-operation/CATEGORIES.md)
-
-**Resource models to fix**
-
-| Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
-|---|---|---|---|---|
-| `PolicyRemediation` | not-found | 2 | Q | Locate declaration (common-types, `Azure.ResourceManager` library, or another spec) before choosing a recipe. |
 
 **Operations**
 
@@ -2110,7 +2052,6 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- Where is `PolicyRemediation` declared? If it lives outside this spec, define a local registered model (B2/B4) or use `@armVirtualResource` (B3).
 - Is `Microsoft.PolicyInsights/policyEvents` a real resource type owned by this spec? Decide between registering it and `@providerOperation`.
 - Is `Microsoft.PolicyInsights/policyStates` a real resource type owned by this spec? Decide between registering it and `@providerOperation`.
 - Confirm this is a provider-level operation (no owning resource).
@@ -2125,7 +2066,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`GuestConfigurationAssignment`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Assignments/GuestConfigurationAssignment.tsp#L18) | extends:ProxyResource | 25 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`GuestConfigurationAssignment`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Assignments/GuestConfigurationAssignment.tsp#L18) | extends:ProxyResource | 25 | B2 | Register without changing the base: declare `model GuestConfigurationAssignment is <Template><Props> { ...existing body }` where the template `extends ProxyResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `ProxyResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -2161,9 +2102,8 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 **Open questions / uncertainty**
 
 - `GuestConfigurationAssignment` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `GuestConfigurationAssignment` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - Is `Microsoft.GuestConfiguration/guestConfigurationAssignments` a real resource type owned by this spec? Decide between registering it and `@providerOperation`.
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs
 
@@ -2174,30 +2114,30 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
-| Needs review | GET | [AnnotationsOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L24) `[resourceGroup] Microsoft.Insights/components/{resourceName}/Annotations` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | PUT | [AnnotationsOperationGroup.create](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L53) `[resourceGroup] Microsoft.Insights/components/{resourceName}/Annotations` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | DELETE | [AnnotationsOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L80) `[resourceGroup] Microsoft.Insights/components/{resourceName}/Annotations/{annotationId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | GET | [AnnotationsOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L103) `[resourceGroup] Microsoft.Insights/components/{resourceName}/Annotations/{annotationId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | GET | [APIKeysOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L131) `[resourceGroup] Microsoft.Insights/components/{resourceName}/ApiKeys` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | POST | [APIKeysOperationGroup.create](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L148) `[resourceGroup] Microsoft.Insights/components/{resourceName}/ApiKeys` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | DELETE | [APIKeysOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L169) `[resourceGroup] Microsoft.Insights/components/{resourceName}/APIKeys/{keyId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | GET | [APIKeysOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L192) `[resourceGroup] Microsoft.Insights/components/{resourceName}/APIKeys/{keyId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | DELETE | [ExportConfigurationsOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L264) `[resourceGroup] Microsoft.Insights/components/{resourceName}/exportconfiguration/{exportId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | GET | [ExportConfigurationsOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L287) `[resourceGroup] Microsoft.Insights/components/{resourceName}/exportconfiguration/{exportId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | PUT | [ExportConfigurationsOperationGroup.update](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L310) `[resourceGroup] Microsoft.Insights/components/{resourceName}/exportconfiguration/{exportId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | GET | [ProactiveDetectionConfigurationsOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L455) `[resourceGroup] Microsoft.Insights/components/{resourceName}/ProactiveDetectionConfigs` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | GET | [ProactiveDetectionConfigurationsOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L477) `[resourceGroup] Microsoft.Insights/components/{resourceName}/ProactiveDetectionConfigs/{ConfigurationId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | PUT | [ProactiveDetectionConfigurationsOperationGroup.update](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L503) `[resourceGroup] Microsoft.Insights/components/{resourceName}/ProactiveDetectionConfigs/{ConfigurationId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | GET | [WorkItemConfigurationsOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L540) `[resourceGroup] Microsoft.Insights/components/{resourceName}/WorkItemConfigs` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | POST | [WorkItemConfigurationsOperationGroup.create](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L557) `[resourceGroup] Microsoft.Insights/components/{resourceName}/WorkItemConfigs` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | GET | [WorkItemConfigurationsOperationGroup.getDefault](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L578) `[resourceGroup] Microsoft.Insights/components/{resourceName}/DefaultWorkItemConfig` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | DELETE | [WorkItemConfigurationsOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L594) `[resourceGroup] Microsoft.Insights/components/{resourceName}/WorkItemConfigs/{workItemConfigId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | GET | [WorkItemConfigurationsOperationGroup.getItem](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L617) `[resourceGroup] Microsoft.Insights/components/{resourceName}/WorkItemConfigs/{workItemConfigId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | PATCH | [WorkItemConfigurationsOperationGroup.updateItem](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L641) `[resourceGroup] Microsoft.Insights/components/{resourceName}/WorkItemConfigs/{workItemConfigId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
+| Needs review | GET | [AnnotationsOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L24) `[resourceGroup] Microsoft.Insights/components/{resourceName}/Annotations` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | PUT | [AnnotationsOperationGroup.create](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L53) `[resourceGroup] Microsoft.Insights/components/{resourceName}/Annotations` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | DELETE | [AnnotationsOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L80) `[resourceGroup] Microsoft.Insights/components/{resourceName}/Annotations/{annotationId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | GET | [AnnotationsOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L103) `[resourceGroup] Microsoft.Insights/components/{resourceName}/Annotations/{annotationId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | GET | [APIKeysOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L131) `[resourceGroup] Microsoft.Insights/components/{resourceName}/ApiKeys` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | POST | [APIKeysOperationGroup.create](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L148) `[resourceGroup] Microsoft.Insights/components/{resourceName}/ApiKeys` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | DELETE | [APIKeysOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L169) `[resourceGroup] Microsoft.Insights/components/{resourceName}/APIKeys/{keyId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | GET | [APIKeysOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L192) `[resourceGroup] Microsoft.Insights/components/{resourceName}/APIKeys/{keyId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | DELETE | [ExportConfigurationsOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L264) `[resourceGroup] Microsoft.Insights/components/{resourceName}/exportconfiguration/{exportId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | GET | [ExportConfigurationsOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L287) `[resourceGroup] Microsoft.Insights/components/{resourceName}/exportconfiguration/{exportId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | PUT | [ExportConfigurationsOperationGroup.update](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L310) `[resourceGroup] Microsoft.Insights/components/{resourceName}/exportconfiguration/{exportId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | GET | [ProactiveDetectionConfigurationsOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L455) `[resourceGroup] Microsoft.Insights/components/{resourceName}/ProactiveDetectionConfigs` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | GET | [ProactiveDetectionConfigurationsOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L477) `[resourceGroup] Microsoft.Insights/components/{resourceName}/ProactiveDetectionConfigs/{ConfigurationId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | PUT | [ProactiveDetectionConfigurationsOperationGroup.update](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L503) `[resourceGroup] Microsoft.Insights/components/{resourceName}/ProactiveDetectionConfigs/{ConfigurationId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | GET | [WorkItemConfigurationsOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L540) `[resourceGroup] Microsoft.Insights/components/{resourceName}/WorkItemConfigs` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | POST | [WorkItemConfigurationsOperationGroup.create](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L557) `[resourceGroup] Microsoft.Insights/components/{resourceName}/WorkItemConfigs` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | GET | [WorkItemConfigurationsOperationGroup.getDefault](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L578) `[resourceGroup] Microsoft.Insights/components/{resourceName}/DefaultWorkItemConfig` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | DELETE | [WorkItemConfigurationsOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L594) `[resourceGroup] Microsoft.Insights/components/{resourceName}/WorkItemConfigs/{workItemConfigId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | GET | [WorkItemConfigurationsOperationGroup.getItem](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L617) `[resourceGroup] Microsoft.Insights/components/{resourceName}/WorkItemConfigs/{workItemConfigId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | PATCH | [WorkItemConfigurationsOperationGroup.updateItem](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L641) `[resourceGroup] Microsoft.Insights/components/{resourceName}/WorkItemConfigs/{workItemConfigId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### migrate/resource-manager/Microsoft.OffAzure/OffAzure
 
@@ -2208,9 +2148,9 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`ExportImportedMachinesJob`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ExportImportedMachinesJob.tsp#L22) | extends:BaseResource,parentResource,nameParam | 2 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`ExportImportedMachinesJob`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ExportImportedMachinesJob.tsp#L22) | extends:BaseResource,parentResource,nameParam | 2 | B2 | Register without changing the base: declare `model ExportImportedMachinesJob is <Template><Props> { ...existing body }` where the template `extends BaseResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `BaseResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 | [`OperationStatus`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/models.tsp#L3904) | plain-model | 5 | E0 | `OperationStatus` is not a resource; the operation decorator/template likely references the wrong model. Point it at the real resource, or mark the operation `@providerOperation`. |
-| [`ImportMachinesJob`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ImportMachinesJob.tsp#L22) | extends:BaseResource,parentResource,nameParam | 2 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`ImportMachinesJob`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure/ImportMachinesJob.tsp#L22) | extends:BaseResource,parentResource,nameParam | 2 | B2 | Register without changing the base: declare `model ImportMachinesJob is <Template><Props> { ...existing body }` where the template `extends BaseResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `BaseResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -2228,9 +2168,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- `ExportImportedMachinesJob` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - Which resource does the operation using `OperationStatus` belong to (if any)?
-- `ImportMachinesJob` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 
 ### monitor/resource-manager/Microsoft.Insights/Insights/NetworkSecurityPerimeterApi
 
@@ -2241,7 +2179,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`NetworkSecurityPerimeterConfiguration`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/monitor/resource-manager/Microsoft.Insights/Insights/NetworkSecurityPerimeterApi/NetworkSecurityPerimeterConfiguration.tsp#L16) | is:CommonTypes.NspConfigurationResource | 9 | B4 | Common-types NSP configuration model is not registered. Add `@Azure.ResourceManager.Private.armResourceInternal(CommonTypes.NetworkSecurityPerimeterConfigurationProperties)` to the local `is` model (or adopt a library-provided registered NSP template if added). |
+| [`NetworkSecurityPerimeterConfiguration`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/monitor/resource-manager/Microsoft.Insights/Insights/NetworkSecurityPerimeterApi/NetworkSecurityPerimeterConfiguration.tsp#L16) | is:CommonTypes.NspConfigurationResource | 9 | B4 | Already registered via `NspConfigurationResource`, but the operations reference `CommonTypes.NetworkSecurityPerimeterConfiguration` instead of this model. Use this model in the operations (ideally via `Azure.ResourceManager.NspConfigurations<Model>`, see the NSP sample). |
 
 **Operations**
 
@@ -2259,26 +2197,13 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- Library gap: should `CommonTypes.NspConfigurationResource` / `NetworkSecurityPerimeterConfiguration` register themselves (shared fix for all NSP specs)?
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- Pointing the NSP operations at local `NetworkSecurityPerimeterConfiguration` instead of `CommonTypes.NetworkSecurityPerimeterConfiguration` may change response `$ref`s from common-types to a local definition; verify the OpenAPI diff, and decide whether that change is acceptable if it is not neutral.
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### apicenter/resource-manager/Microsoft.ApiCenter/ApiCenter
 
 - Priority: **P2** · latest `2024-06-01-preview` (added 2024-11-11) · 8 findings (No operation decorator: 8) · registered resources: 10 · Has open questions
 - Findings: [CATEGORIES.md](https://github.com/markcowl/azure-rest-api-specs/blob/users/markcowl/arm-lint/report-provider-or-resource-operation-8e8e976d-20261204/specification/apicenter/resource-manager/Microsoft.ApiCenter/ApiCenter/Report_20261204_provider-or-resource-operation/CATEGORIES.md)
-
-**Resource models to fix**
-
-| Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
-|---|---|---|---|---|
-| [`Api`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/apicenter/resource-manager/Microsoft.ApiCenter/ApiCenter/Api.tsp#L14) | is:ProxyResource,parentResource | 1 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-| [`ApiDefinition`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/apicenter/resource-manager/Microsoft.ApiCenter/ApiCenter/ApiDefinition.tsp#L14) | is:ProxyResource,parentResource | 1 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-| [`ApiSource`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/apicenter/resource-manager/Microsoft.ApiCenter/ApiCenter/ApiSource.tsp#L17) | is:ProxyResource,parentResource | 1 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-| [`ApiVersion`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/apicenter/resource-manager/Microsoft.ApiCenter/ApiCenter/ApiVersion.tsp#L14) | is:ProxyResource,parentResource | 1 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-| [`Deployment`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/apicenter/resource-manager/Microsoft.ApiCenter/ApiCenter/Deployment.tsp#L14) | is:ProxyResource,parentResource | 1 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-| [`Environment`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/apicenter/resource-manager/Microsoft.ApiCenter/ApiCenter/Environment.tsp#L14) | is:ProxyResource,parentResource | 1 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-| [`MetadataSchema`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/apicenter/resource-manager/Microsoft.ApiCenter/ApiCenter/MetadataSchema.tsp#L14) | is:ProxyResource,parentResource | 1 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
-| [`Workspace`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/apicenter/resource-manager/Microsoft.ApiCenter/ApiCenter/Workspace.tsp#L14) | is:ProxyResource,parentResource | 1 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
 
 **Operations**
 
@@ -2295,28 +2220,12 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- `Api` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
-- `ApiDefinition` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
-- `ApiSource` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
-- `ApiVersion` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
-- `Deployment` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
-- `Environment` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
-- `MetadataSchema` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
-- `Workspace` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
 - No dedicated HEAD lifecycle decorator; confirm `@armResourceRead` vs `@armResourceAction`.
 
 ### healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis
 
 - Priority: **P2** · latest `2025-04-01-preview` (added 2025-06-18) · 8 findings (No operation decorator: 6, Provider operation: 2) · registered resources: 10 · Mechanical
 - Findings: [CATEGORIES.md](https://github.com/markcowl/azure-rest-api-specs/blob/users/markcowl/arm-lint/report-provider-or-resource-operation-8e8e976d-20261204/specification/healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis/Report_20261204_provider-or-resource-operation/CATEGORIES.md)
-
-**Resource models to fix**
-
-| Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
-|---|---|---|---|---|
-| [`DicomService`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis/DicomService.tsp#L18) | is:ResourceManager.ProxyResource,parentResource,nameParam | 2 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`FhirService`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis/FhirService.tsp#L18) | is:ResourceManager.ProxyResource,parentResource,nameParam | 2 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
-| [`IotConnector`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis/IotConnector.tsp#L18) | is:ResourceManager.ProxyResource,parentResource,nameParam | 2 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
 
 **Operations**
 
@@ -2340,7 +2249,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`WebTest`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp#L22) | extends:WebtestsResource | 6 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`WebTest`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp#L22) | extends:WebtestsResource | 6 | B2 | Register without changing the base: declare `model WebTest is <Template><Props> { ...existing body }` where the template `extends WebtestsResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `WebtestsResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -2356,9 +2265,8 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- `WebTest` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
 - Is `Microsoft.Insights/components` a real resource type owned by this spec? Decide between registering it and `@providerOperation`.
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### appcomplianceautomation/resource-manager/Microsoft.AppComplianceAutomation/AppComplianceAutomation
 
@@ -2391,14 +2299,14 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
-| Needs review | GET | [AnalyticsItemsOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/AnalyticsItems/routes.tsp#L20) `[resourceGroup] microsoft.insights/components/{resourceName}/{scopePath}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | GET | [AnalyticsItemsOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/AnalyticsItems/routes.tsp#L61) `[resourceGroup] microsoft.insights/components/{resourceName}/{scopePath}/item` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | PUT | [AnalyticsItemsOperationGroup.put](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/AnalyticsItems/routes.tsp#L95) `[resourceGroup] microsoft.insights/components/{resourceName}/{scopePath}/item` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | DELETE | [AnalyticsItemsOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/AnalyticsItems/routes.tsp#L129) `[resourceGroup] microsoft.insights/components/{resourceName}/{scopePath}/item` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
+| Needs review | GET | [AnalyticsItemsOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/AnalyticsItems/routes.tsp#L20) `[resourceGroup] microsoft.insights/components/{resourceName}/{scopePath}` | B3l | Parent `microsoft.insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | GET | [AnalyticsItemsOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/AnalyticsItems/routes.tsp#L61) `[resourceGroup] microsoft.insights/components/{resourceName}/{scopePath}/item` | B3l | Parent `microsoft.insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | PUT | [AnalyticsItemsOperationGroup.put](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/AnalyticsItems/routes.tsp#L95) `[resourceGroup] microsoft.insights/components/{resourceName}/{scopePath}/item` | B3l | Parent `microsoft.insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | DELETE | [AnalyticsItemsOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/AnalyticsItems/routes.tsp#L129) `[resourceGroup] microsoft.insights/components/{resourceName}/{scopePath}/item` | B3l | Parent `microsoft.insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Favorites
 
@@ -2409,14 +2317,14 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
-| Needs review | GET | [FavoritesOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Favorites/routes.tsp#L68) `[resourceGroup] Microsoft.Insights/components/{resourceName}/favorites/{favoriteId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | PUT | [FavoritesOperationGroup.add](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Favorites/routes.tsp#L91) `[resourceGroup] Microsoft.Insights/components/{resourceName}/favorites/{favoriteId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | PATCH | [FavoritesOperationGroup.update](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Favorites/routes.tsp#L121) `[resourceGroup] Microsoft.Insights/components/{resourceName}/favorites/{favoriteId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | DELETE | [FavoritesOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Favorites/routes.tsp#L150) `[resourceGroup] Microsoft.Insights/components/{resourceName}/favorites/{favoriteId}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
+| Needs review | GET | [FavoritesOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Favorites/routes.tsp#L68) `[resourceGroup] Microsoft.Insights/components/{resourceName}/favorites/{favoriteId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | PUT | [FavoritesOperationGroup.add](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Favorites/routes.tsp#L91) `[resourceGroup] Microsoft.Insights/components/{resourceName}/favorites/{favoriteId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | PATCH | [FavoritesOperationGroup.update](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Favorites/routes.tsp#L121) `[resourceGroup] Microsoft.Insights/components/{resourceName}/favorites/{favoriteId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
+| Needs review | DELETE | [FavoritesOperationGroup.delete](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Favorites/routes.tsp#L150) `[resourceGroup] Microsoft.Insights/components/{resourceName}/favorites/{favoriteId}` | B3l | Parent `Microsoft.Insights/components` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### billing/resource-manager/Microsoft.Billing/Billing
 
@@ -2469,7 +2377,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 **Open questions / uncertainty**
 
 - Core/ID-based routes (e.g. `/{resourceId}`, `/subscriptions/{id}/tagNames`) cannot be modeled as RP resources; confirm `@providerOperation` (or a rule exemption) is the intended outcome.
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### workloads/resource-manager/Microsoft.Workloads/SAPVirtualInstance
 
@@ -2493,7 +2401,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- Where is `SubscriptionLocationResource` declared? If it lives outside this spec, define a local registered model (B2/B4) or use `@armVirtualResource` (B3).
+- Where is `SubscriptionLocationResource` declared? If it lives outside this spec, define a local registered model (B2/B4); for a parent owned by another spec use B3l (same provider namespace) or B3v (different namespace).
 
 ### authorization/resource-manager/Microsoft.Authorization/Authorization/ProviderOperations
 
@@ -2504,7 +2412,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`ProviderOperationsMetadata`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/ProviderOperations/ProviderOperationsMetadata.tsp#L23) | extends:SettableResource,scopeDecorator | 2 | B2w | Model has a writable `name`. Standard registration seals `name` to read-only (OpenAPI change). Use `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<key>")`, which skips name sealing. |
+| [`ProviderOperationsMetadata`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/ProviderOperations/ProviderOperationsMetadata.tsp#L23) | extends:SettableResource,scopeDecorator | 2 | B2w | Register without changing the base: declare `model ProviderOperationsMetadata is <Template><Props> { ...existing body }` where the template `extends SettableResource` and carries `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) (`allOf` stays `SettableResource`), or put `@Azure.ResourceManager.Private.armResourceWithParameter(Props, "<segment>", "<keyName>")` (does not seal `name` to read-only) directly on the model. |
 
 **Operations**
 
@@ -2515,9 +2423,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- `ProviderOperationsMetadata` has a writable `name`; only a Private decorator avoids a `readOnly` change. Needs a public legacy registration decorator (library question L1).
-- `ProviderOperationsMetadata` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### automation/resource-manager/Microsoft.Automation/Automation
 
@@ -2584,12 +2490,12 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
-| Needs review | POST | [PolicyTrackedResourcesOperationGroup.listQueryResultsForManagementGroup](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyTrackedResourcesApi/routes.tsp#L21) `[extension] Microsoft.PolicyInsights/policyTrackedResources/{policyTrackedResourcesResource}/queryResults` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
-| Needs review | POST | [PolicyTrackedResourcesOperationGroup.listQueryResultsForResource](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyTrackedResourcesApi/routes.tsp#L137) `[extension] Microsoft.PolicyInsights/policyTrackedResources/{policyTrackedResourcesResource}/queryResults` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
+| Needs review | POST | [PolicyTrackedResourcesOperationGroup.listQueryResultsForManagementGroup](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyTrackedResourcesApi/routes.tsp#L21) `[extension] Microsoft.PolicyInsights/policyTrackedResources/{policyTrackedResourcesResource}/queryResults` | B3v | Parent `{managementGroupsNamespace}/managementGroups` is in a different provider namespace: declare an `@armVirtualResource("{managementGroupsNamespace}")` stub for it, register the `Microsoft.PolicyInsights` child with `@parentResource(Stub)`, and decorate this operation. |
+| Needs review | POST | [PolicyTrackedResourcesOperationGroup.listQueryResultsForResource](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyTrackedResourcesApi/routes.tsp#L137) `[extension] Microsoft.PolicyInsights/policyTrackedResources/{policyTrackedResourcesResource}/queryResults` | B3l | Parent `Microsoft.PolicyInsights/policyTrackedResources` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### reservations/resource-manager/Microsoft.Capacity/Reservations/Quota
 
@@ -2600,7 +2506,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`QuotaRequestDetails`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Quota/QuotaRequestDetails.tsp#L21) | customAzureResource,parentResource | 2 | B2 | Keep `@customAzureResource` and add a registration decorator (`@Azure.ResourceManager.Private.armResourceInternal(Props)`), or convert to a standard template if the shape is identical. |
+| [`QuotaRequestDetails`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Quota/QuotaRequestDetails.tsp#L21) | customAzureResource,parentResource | 2 | B2 | Add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the model (keep `@customAzureResource`, which does not register on its own). |
 
 **Operations**
 
@@ -2650,7 +2556,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`AscLocation`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/security/resource-manager/Microsoft.Security/Security/LocationsAPI/AscLocation.tsp#L26) | customAzureResource,scopeDecorator,nameParam | 2 | B2 | Keep `@customAzureResource` and add a registration decorator (`@Azure.ResourceManager.Private.armResourceInternal(Props)`), or convert to a standard template if the shape is identical. |
+| [`AscLocation`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/security/resource-manager/Microsoft.Security/Security/LocationsAPI/AscLocation.tsp#L26) | customAzureResource,scopeDecorator,nameParam | 2 | B2 | Add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the model (keep `@customAzureResource`, which does not register on its own). |
 
 **Operations**
 
@@ -2661,7 +2567,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### security/resource-manager/Microsoft.Security/Security/SecuritySolutionsAPI
 
@@ -2672,7 +2578,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`ExternalSecuritySolution`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/security/resource-manager/Microsoft.Security/Security/SecuritySolutionsAPI/ExternalSecuritySolution.tsp#L28) | customAzureResource,parentResource,nameParam | 2 | B2 | Keep `@customAzureResource` and add a registration decorator (`@Azure.ResourceManager.Private.armResourceInternal(Props)`), or convert to a standard template if the shape is identical. |
+| [`ExternalSecuritySolution`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/security/resource-manager/Microsoft.Security/Security/SecuritySolutionsAPI/ExternalSecuritySolution.tsp#L28) | customAzureResource,parentResource,nameParam | 2 | B2 | Add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the model (keep `@customAzureResource`, which does not register on its own). |
 
 **Operations**
 
@@ -2722,7 +2628,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### attestation/resource-manager/Microsoft.Attestation/Attestation
 
@@ -2765,11 +2671,11 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
-| Needs review | GET | [AlertOperationOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleManagementAlerts/routes.tsp#L47) `[extension] Microsoft.Authorization/roleManagementAlertOperations/{operationId}` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
+| Needs review | GET | [AlertOperationOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleManagementAlerts/routes.tsp#L47) `[extension] Microsoft.Authorization/roleManagementAlertOperations/{operationId}` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
 
 **Open questions / uncertainty**
 
-- Are items returned by `roleManagementAlertOperations/{operationId}` addressable as `{scope}/providers/Microsoft.Authorization/roleManagementAlertOperations/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
+- Is each item returned by `roleManagementAlertOperations/{operationId}` individually addressable as `{scope}/providers/Microsoft.Authorization/roleManagementAlertOperations/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
 
 ### botservice/resource-manager/Microsoft.BotService/BotService
 
@@ -2888,11 +2794,11 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
-| Needs review | GET | [AlertRuleIncidentsOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/monitor/resource-manager/Microsoft.Insights/Insights/AlertRulesIncidentsApi/routes.tsp#L28) `[resourceGroup] microsoft.insights/alertrules/{ruleName}/incidents/{incidentName}` | B3 | Parent is not defined/registered in this spec (likely owned by another spec). Add an `@armVirtualResource` stub for the parent and decorate with `@armResourceAction(Stub)`/lifecycle decorator, or `@providerOperation` |
+| Needs review | GET | [AlertRuleIncidentsOperationGroup.get](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/monitor/resource-manager/Microsoft.Insights/Insights/AlertRulesIncidentsApi/routes.tsp#L28) `[resourceGroup] microsoft.insights/alertrules/{ruleName}/incidents/{incidentName}` | B3l | Parent `microsoft.insights/alertrules` is in this spec's own provider namespace but defined in another spec: register the child/action target locally and expose operations through `Azure.ResourceManager.Legacy.LegacyOperations<ParentParameters, ResourceTypeParameter>` (or `RoutedOperations` for static routes), passing the parent's path parameters so no parent model is needed here. |
 
 **Open questions / uncertainty**
 
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### monitor/resource-manager/Microsoft.Insights/Insights/MetricsApi
 
@@ -2903,12 +2809,12 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
-| Needs review | GET | [MetricNamespacesOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/monitor/resource-manager/Microsoft.Insights/Insights/MetricsApi/routes.tsp#L87) `[extension] microsoft.insights/metricNamespaces` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
+| Needs review | GET | [MetricNamespacesOperationGroup.list](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/monitor/resource-manager/Microsoft.Insights/Insights/MetricsApi/routes.tsp#L87) `[extension] microsoft.insights/metricNamespaces` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
 
 **Open questions / uncertainty**
 
-- Are items returned by `metricNamespaces` addressable as `{scope}/providers/microsoft.insights/metricNamespaces/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- Is each item returned by `metricNamespaces` individually addressable as `{scope}/providers/microsoft.insights/metricNamespaces/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### monitor/resource-manager/Microsoft.Insights/Insights/PrivateLinkScopesApi
 
@@ -2930,7 +2836,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Model | Current shape | Ops | Recipe | Suggested API-neutral fix |
 |---|---|---|---|---|
-| [`Policy`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/purviewpolicy/resource-manager/Microsoft.Purview/PurviewPolicy/policy.tsp#L74) | extends:Foundations.ProxyResource,scopeDecorator | 1 | B2 | Convert to `is ProxyResource<Props>`/`TrackedResource<Props>` + `...ResourceNameParameter` if the shape is identical; otherwise add `@Azure.ResourceManager.Private.armResourceInternal(Props)` to the existing model. |
+| [`Policy`](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/purviewpolicy/resource-manager/Microsoft.Purview/PurviewPolicy/policy.tsp#L74) | extends:Foundations.ProxyResource,scopeDecorator | 1 | B2 | Register without changing the base: declare `model Policy is <Template><Props> { ...existing body }` where the template `extends Foundations.ProxyResource` and carries `@Azure.ResourceManager.Private.armResourceInternal(Props)` (`allOf` stays `Foundations.ProxyResource`), or put `@Azure.ResourceManager.Private.armResourceInternal(Props)` directly on the model. |
 
 **Operations**
 
@@ -2941,8 +2847,7 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 **Open questions / uncertainty**
 
 - `Policy` has no `@key`/`@segment` name property; registration requires one. Adding `...ResourceNameParameter` may change the emitted `name` property - verify.
-- `Policy` uses `extends`; converting to `is` template changes `allOf` refs - prefer the decorator option for neutrality.
-- This spec registers **no** resources. Decide whether it owns any resource types (register them) or extends another spec's resources (`@armVirtualResource`).
+- This spec registers **no** resources. Decide whether it owns any resource types (register them locally). For parents owned by another spec: same provider namespace → `Legacy.LegacyOperations`/`RoutedOperations` with the parent's path parameters; different provider namespace → `@armVirtualResource` stub.
 
 ### security/resource-manager/Microsoft.Security/Security/AlertsAPI
 
@@ -3006,8 +2911,8 @@ Suggested sequencing: (1) settle L1/L2 (they change the recipe for ~300 findings
 
 | Category | Verb | Route | Recipe | Suggested fix |
 |---|---|---|---|---|
-| Needs review | GET | [LinkersOperationGroup.listDaprConfigurations](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/servicelinker/resource-manager/Microsoft.ServiceLinker/ServiceLinker/routes.tsp#L23) `[extension] Microsoft.ServiceLinker/daprConfigurations` | A | Extension-scope query over an arbitrary `{scope}`; mark `@providerOperation` unless items are addressable extension resources (then register with `ExtensionResource<>`/`@extensionResource`) |
+| Needs review | GET | [LinkersOperationGroup.listDaprConfigurations](https://github.com/Azure/azure-rest-api-specs/blob/8e8e976d905118afc4132737d6ffcadf000a1b3f/specification/servicelinker/resource-manager/Microsoft.ServiceLinker/ServiceLinker/routes.tsp#L23) `[extension] Microsoft.ServiceLinker/daprConfigurations` | A | List over an arbitrary extension scope (`{scope}`/`{resourceUri}` prefix, or under another RP's resource) with no item instance path in this spec; mark `@providerOperation` unless the items are addressable extension resources (then register with `ExtensionResource<>`) |
 
 **Open questions / uncertainty**
 
-- Are items returned by `daprConfigurations` addressable as `{scope}/providers/Microsoft.ServiceLinker/daprConfigurations/{name}`? If yes, register an extension resource; otherwise `@providerOperation`.
+- Is each item returned by `daprConfigurations` individually addressable as `{scope}/providers/Microsoft.ServiceLinker/daprConfigurations/{name}`? If yes, it is an extension resource to register; otherwise `@providerOperation`.
