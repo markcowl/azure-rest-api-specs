@@ -105,9 +105,16 @@ export function parseTypesJson(
     if (entry.$type === "ResourceType") {
       const [type, apiVersion] = String(entry.name).split("@");
       const body = resolveObject(types, entry.body as Ref);
-      const properties = objectProperties(body);
-      const shape = nameShape(types, properties.name?.type);
-      const bag = resolveObject(types, properties.properties?.type);
+      // Discriminated bodies: union the variant properties; a `name` discriminator constrains the name to the variant keys.
+      const variants =
+        body?.$type === "DiscriminatedObjectType"
+          ? Object.entries((body.elements ?? {}) as Record<string, Ref>).map(([key, ref]) => ({ key, props: objectProperties(resolveObject(types, ref)) }))
+          : [];
+      const properties = Object.assign({}, objectProperties(body), ...variants.map((variant) => variant.props));
+      const nameDiscriminated = body?.$type === "DiscriminatedObjectType" && body.discriminator === "name";
+      const shape = nameDiscriminated ? { literals: variants.map((variant) => variant.key), open: false } : nameShape(types, properties.name?.type);
+      const bagRefs = [properties.properties?.type, ...variants.map((variant) => variant.props.properties?.type)];
+      const bagKeys = new Set(bagRefs.flatMap((ref) => Object.keys(objectProperties(resolveObject(types, ref)))));
       resources.push({
         type,
         apiVersion,
@@ -116,9 +123,9 @@ export function parseTypesJson(
         nameLiterals: shape.literals.sort(),
         nameIsOpenString: shape.open,
         bodyProperties: Object.entries(properties)
-          .map(([name, value]) => ({ name, flags: value.flags }))
+          .map(([name, value]) => ({ name, flags: (value as any).flags }))
           .sort((a, b) => a.name.localeCompare(b.name)),
-        propertiesBag: Object.keys(objectProperties(bag)).sort(),
+        propertiesBag: [...bagKeys].sort(),
         status: activeRefs.has(`${file}#/${index}`) ? "active" : "shadowed",
       });
     } else if (entry.$type === "ResourceFunctionType") {

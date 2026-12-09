@@ -119,6 +119,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
       force: { type: "boolean", default: false },
       date: { type: "string" },
       history: { type: "string" },
+      lint: { type: "string" },
     },
   });
   const stage = positionals[0] ?? "all";
@@ -149,6 +150,8 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
         specs,
         bicep: resolve(values.bicep ?? "../bicep-types-az"),
         history: values.history ? resolve(values.history) : undefined,
+        work,
+        lint: values.lint ? resolve(values.lint) : undefined,
       });
     }
   }

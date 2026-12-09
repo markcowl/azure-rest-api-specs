@@ -7,8 +7,8 @@ Generate a dated TypeSpec ↔ Bicep type parity snapshot with the
 and the dashboard.
 
 This is an assessment task. Do not edit service specs or the tool's categories while taking a
-snapshot. If a finding looks like a false positive, record it under "Known tool limitations" in
-`analysis.md` and open a follow-up instead.
+snapshot. If a finding looks like a false positive, record it in `methodology.md` under
+known limitations and open a follow-up for the tool instead.
 
 ## Inputs and defaults
 
@@ -20,27 +20,26 @@ snapshot. If a finding looks like a false positive, record it under "Known tool 
 | Report branch | `users/<login>/bicep-parity/report-<yyyyMMdd>` in the user's fork |
 | History file | `documentation/typespec-bicep-parity/history.csv` on the `bicep-parity-reports` branch |
 | Concurrency / timeout | 8 / 600 seconds |
+| Lint report | the latest `provider-or-resource-operation` report `categories.json` (generate one with the shared lint tooling if none matches the specs commit) |
 
 ## Steps
 
 1. Create a worktree of azure-rest-api-specs at the specs commit, and run `npx pnpm install` using the
    user's configured npm registry. Create or update the bicep-types-az clone.
 2. Run the tool:
-   `node eng/tools/typespec-bicep-parity/cmd/typespec-bicep-parity.js all --bicep <bicep> --specs <specs> --work <work> --out <report> --date <yyyy-MM-dd> --history <history.csv>`.
+   `node eng/tools/typespec-bicep-parity/cmd/typespec-bicep-parity.js all --bicep <bicep> --specs <specs> --work <work> --out <report> --date <yyyy-MM-dd> --history <history.csv> --lint <categories.json>`.
 3. Count extract failures (`extract/*.json` with `error`). Retry them once with
    `extract --filter <dir> --force --timeout 1200`, then run `report` again.
 4. Sanity-check the results:
-   - Compare the totals in `metrics.json` with the previous snapshot.
-   - Investigate any category that changed by more than 20% before publishing.
-5. Write `analysis.md` from the previous snapshot's template:
-   - Answer Q1–Q6 with numbers.
-   - List blockers and the ranked issue list, and note deltas since the last snapshot.
-   - Link to `README.md`, `issues.md`, `patterns.md`, and the per-spec pages rather than duplicating
-     them.
-6. Commit the report and `history.csv` to the report branch, and copy `dashboard/` to the
-   `gh-pages`/dashboard location. Record the bicep-types-az commit, the specs commit, and the tool
-   commit, all of which are in `manifest.json`.
-7. Publish a short summary:
-   - Headline coverage and blocker counts.
-   - Burndown delta.
-   - Links to the README, analysis, and dashboard.
+   - Compare the README totals (specs, issues, effort, lint Yes/Unknown) and `burndown.csv` with the
+     previous snapshot. Investigate any fix type that changed by more than 20% before publishing.
+   - Spot-check at least one issue for each fix type: the source links resolve to the declaration,
+     the registration details (segment, key, parent) match the model, and no text is truncated.
+5. Commit the report directory and `history.csv` to the report branch, removing files from earlier
+   snapshot layouts. Copy `dashboard/` to the dashboard location. Record the bicep-types-az, specs,
+   and tool commits, all of which are in `manifest.json`.
+6. Publish a short summary:
+   - The number of specs needing TypeSpec changes, the issue count, and the effort.
+   - The lint Yes/Unknown counts and the hard items.
+   - The burndown delta.
+   - Links to the README, the fix guide, and the dashboard.

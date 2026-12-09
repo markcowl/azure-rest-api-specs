@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { parseTypesJson } from "../src/bicep.ts";
-import { pathToType } from "../src/compare.ts";
+import { functionOwner, pathToType } from "../src/compare.ts";
+import { typePattern } from "../src/worklist.ts";
 import { AllScopes, deriveScope, normalizeScopes, parseLogSources, Scope } from "../src/scopes.ts";
 import { correlate, parseAutorestOutputRoot } from "../src/specs.ts";
 
@@ -75,4 +76,17 @@ test("parseTypesJson extracts scopes, singleton names and active status", () => 
   assert.equal(parsed.resources[0].nameIsOpenString, false);
   assert.deepEqual(parsed.resources[0].propertiesBag, ["enabled"]);
   assert.equal(parsed.resources[0].status, "active");
+});
+
+test("typePattern matches parameterized type segments case-insensitively", () => {
+  const pattern = typePattern("Microsoft.Network/dnsZones/{recordType}");
+  assert.ok(pattern.test("Microsoft.Network/dnszones/A"));
+  assert.ok(!pattern.test("Microsoft.Network/dnsZones/A/extra"));
+  assert.ok(!pattern.test("Microsoft.Network/dnsZonesX"));
+});
+
+test("functionOwner returns the parent resource type or the provider namespace", () => {
+  const rg = "/subscriptions/{s}/resourceGroups/{rg}/providers";
+  assert.equal(functionOwner(`${rg}/Microsoft.Web/sites/{name}/config/{cfg}/list`), "Microsoft.Web/sites/config");
+  assert.equal(functionOwner(`/subscriptions/{s}/providers/Microsoft.Advisor/predict`), "Microsoft.Advisor");
 });

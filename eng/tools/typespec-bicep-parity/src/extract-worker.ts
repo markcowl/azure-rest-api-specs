@@ -38,6 +38,9 @@ export interface ExtractedOperation {
   requestModel?: string;
   responseModel?: string;
   request?: ExtractedModel;
+  /** Spec-relative `path#Lline` of the operation declaration. */
+  source?: string;
+  interface?: string;
 }
 
 export interface ExtractedResource {
@@ -51,6 +54,8 @@ export interface ExtractedResource {
   model: ExtractedModel;
   nameLiterals: string[];
   operations: ExtractedOperation[];
+  /** Spec-relative `path#Lline` of the resource model declaration. */
+  source?: string;
 }
 
 export interface ExtractedVersion {
@@ -69,7 +74,15 @@ export interface ExtractedProject {
   providers: string[];
   versions: ExtractedVersion[];
   /** Every HTTP operation in the (unprojected) program, to detect operations resolveArmResources drops. */
-  httpOperations: { verb: string; path: string; name: string; interface?: string }[];
+  httpOperations: {
+    verb: string;
+    path: string;
+    name: string;
+    interface?: string;
+    source?: string;
+    responseModel?: string;
+    responseModelSource?: string;
+  }[];
   error?: string;
   durationMs: number;
 }
@@ -157,9 +170,41 @@ async function main(): Promise<void> {
       }
       return undefined;
     };
+    const specsAbs = resolve(specsRoot);
+    // Location of the first declaration (type, then its interface/namespace) that lives in the specs repo, not a library.
+    const sourceOf = (...types: any[]): string | undefined => {
+      for (const type of types) {
+        const node = type?.node;
+        if (!node) continue;
+        try {
+          const location = compiler.getSourceLocation(node);
+          const file = resolve(location.file.path);
+          const rel = relative(specsAbs, file).replaceAll("\\", "/");
+          if (rel.startsWith("..") || rel.includes("node_modules/")) continue;
+          const line = location.file.getLineAndCharacterOfPosition(location.pos).line + 1;
+          return `${rel}#L${line}`;
+        } catch {
+          continue;
+        }
+      }
+      return undefined;
+    };
+    const successBody = (httpOperation: any): any => {
+      for (const response of httpOperation.responses ?? []) {
+        const codes = response.statusCodes;
+        const success =
+          typeof codes === "number" ? codes >= 200 && codes < 300 : codes !== "*" && codes.start < 300 && codes.end >= 200;
+        if (!success) continue;
+        for (const content of response.responses ?? []) if (content.body?.type) return content.body.type;
+      }
+      return undefined;
+    };
     const describeOperation = (operation: any, kind: string): ExtractedOperation => {
       const bodyType = operation.httpOperation?.parameters?.body?.type;
+      const op = operation.operation ?? operation.httpOperation?.operation;
       return {
+        source: sourceOf(op, op?.sourceOperation, op?.interface),
+        interface: op?.interface?.name,
         kind,
         name: operation.name,
         verb: operation.httpOperation.verb,
@@ -205,6 +250,7 @@ async function main(): Promise<void> {
           model: describeModel(resource.type) ?? { name: "?", properties: [], propertiesBag: [] },
           nameLiterals: nameLiterals(resource.type),
           operations,
+          source: sourceOf(resource.type),
         };
       }),
       providerOperations: (provider.providerOperations ?? []).map((operation: any) =>
@@ -240,11 +286,15 @@ async function main(): Promise<void> {
       for (const service of httpServices) {
         for (const operation of service.operations) {
           if (!isEverAvailable(operation.operation)) continue;
+          const body = successBody(operation);
           result.httpOperations.push({
             verb: operation.verb,
             path: operation.path,
             name: operation.operation.name,
             interface: operation.operation.interface?.name,
+            source: sourceOf(operation.operation, operation.operation.sourceOperation, operation.operation.interface),
+            responseModel: body ? compiler.getTypeName(body) : undefined,
+            responseModelSource: body ? sourceOf(body) : undefined,
           });
         }
       }

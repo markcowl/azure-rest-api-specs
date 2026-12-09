@@ -67,8 +67,11 @@ The
 [`typespec-bicep-parity` tool](https://github.com/markcowl/azure-rest-api-specs/tree/reusable-arm-tools/eng/tools/typespec-bicep-parity)
 compares `resolveArmResources` output for every resource-manager TypeSpec project with Bicep type
 data in `Azure/bicep-types-az` `generated/`. It covers folder correlation, TypeSpec coverage, the
-scope/name/body mapping, extra and missing resources, and resolver gaps. It writes an executive
-summary, per-spec issue pages, `burndown.csv`, an appendable `history.csv`, and a static dashboard.
+scope/name/body mapping, extra and missing resources, and resolver gaps. Each difference is classified
+as a TypeSpec fix (with a fix type, an effort estimate, and source links), out of scope, a Bicep
+generator rule, or no Bicep impact. Issues are correlated with `provider-or-resource-operation` lint
+violations (verdict Yes or Unknown). It writes an executive summary, a fix guide, per-spec issue pages,
+`burndown.csv`, an appendable `history.csv`, and a static dashboard.
 The [regeneration prompt](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/.github/prompts/generate-arm-bicep-parity-report.prompt.md)
 describes how to take a new snapshot.
 
