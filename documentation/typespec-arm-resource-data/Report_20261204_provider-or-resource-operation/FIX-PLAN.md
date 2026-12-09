@@ -61,13 +61,29 @@ The rule could not determine the category from the route/response. Suggestion is
 
 ## Cross-cutting library questions
 
-- **L1 - Public legacy registration.** B1/B2/B2w require Private decorators on a spec-local template. Proposal: provide public library templates for the recurring shapes (see *Template opportunities* below), e.g. a legacy proxy/tracked template that `extends` the foundation base and registers, plus a writable-name variant built on `armResourceWithParameter` like `NspConfigurationResource`. Alternatively make `@Legacy.customAzureResource` register.
+- **L1 - Public legacy registration.** B1/B2/B2w require Private decorators on a spec-local template. See *Proposed library additions* below and [Azure/typespec-azure#6295](https://github.com/Azure/typespec-azure/issues/6295).
 - **L2 - NSP.** AppConfiguration uses `CommonTypes.NetworkSecurityPerimeterConfiguration` directly; Monitor already has a registered `NspConfigurationResource` model but its legacy operations return the common-types model. Moving to the NSP sample pattern may change response `$ref`s from common-types to a local definition: confirm whether that is acceptable or whether the library should offer an NSP operations template that keeps the common-types `$ref`.
 - **L3 - `extends` templates.** `extends GenericResource`/`extends ProxyResource` silently skips registration. Should the rule (or a separate rule) flag this with a targeted message pointing at the B2 template pattern?
 - **L4 - GET sub-views.** `use-operation-decorator` accepts `@armResourceAction` on GET. Confirm this is the preferred pattern for `/logs`, `/status`, `/keys`-style GETs versus `@providerOperation` or a singleton child resource.
 - **L5 - Parents owned by another spec.** Same provider namespace → B3l (`LegacyOperations`/`RoutedOperations`); different namespace → B3v (`@armVirtualResource`). Confirm the SDK behavior of resources registered only through legacy routed operations in a spec that does not own the parent type.
 - **L6 - HEAD.** No lifecycle decorator for HEAD existence checks; confirm `@armResourceRead` vs `@armResourceAction`.
 - **L7 - SDK impact.** Registering previously unregistered resources changes ARM metadata consumed by mgmt SDK generators (resource/collection detection). Need SDK owner sign-off that this is acceptable or gated behind regeneration review.
+
+## Proposed library additions
+
+Tracked in [Azure/typespec-azure#6295](https://github.com/Azure/typespec-azure/issues/6295). Both a decorator and templates are needed. TypeSpec cannot `extends` a template parameter (`model Reg<B extends {}> extends B` fails with `extend-model`), so no single library template covers every base. The decorator handles the long tail; templates make the common bases a one-line change.
+
+| # | Addition | Purpose | Evidence |
+|---|---|---|---|
+| 1 | `@Legacy.armResourceRegistration(properties, { segment?, keyName?, sealName? })` | Public, emit-neutral wrapper over `armResourceInternal` / `armResourceWithParameter`; usable on a model or a spec-local `extends` template; no `no-private-usage` suppression | All B1/B2/B2w (64 models, 29+ specs) |
+| 2 | `Legacy.RegisteredProxyResource<Properties, ...>` | `extends` `Foundations.ProxyResource` / common-types `ProxyResource` and registers; `allOf` unchanged | 6 specs, 10 models |
+| 3 | `Legacy.RegisteredResource<Properties, ...>` | Same for `Foundations.Resource` / common-types `Resource` | 7 specs, 14 models |
+| 4 | `Legacy.RegisteredTrackedResource<Properties, ...>` | Same for `Foundations.TrackedResource` / common-types `TrackedResource` | Converted tracked resources |
+| 5 | Writable-name variants of 2-4 (or a `WritableName` template parameter) | Registers without sealing `name` (like `NspConfigurationResource`) | B2w: 9 models |
+| 6 | NSP operations option that keeps the common-types `$ref` | Lets Monitor/AppConfiguration use registered NSP models API-neutrally | L2 |
+| 7 | Optional diagnostic for unregistered `extends` / `@customAzureResource` models used by resource operations | Points authors at #1-#5 | L3 |
+
+Open questions are listed in the issue: whether templates own `properties`, naming and namespace (`Legacy` vs `Azure.ResourceManager`), and whether templates ship in the library or only in documentation.
 
 ## Summary
 
