@@ -2,7 +2,7 @@
 
 Specs `7008c2cc8b` (the commit bicep-types-az was generated from) · bicep-types-az `c2045617c3`
 
-**Read next:** [analysis & recommendations](analysis.md) · [❌ no-TypeSpec folders](no-typespec.md) · [coverage by folder](coverage.md) · [issues by category](issues.md) · [patterns & lint proposals](patterns.md) · [metadata contract](metadata-contract.md) · [dashboard](dashboard/index.html)
+**Read next:** [analysis & recommendations](analysis.md) · [provider-operation rule crosswalk](rule-crosswalk.csv) · [❌ no-TypeSpec folders](no-typespec.md) · [coverage by folder](coverage.md) · [issues by category](issues.md) · [patterns & lint proposals](patterns.md) · [metadata contract](metadata-contract.md) · [dashboard](dashboard/index.html)
 
 ## Headline numbers
 

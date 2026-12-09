@@ -79,18 +79,34 @@ The per-folder correlation (projects ↔ versions ↔ resource counts) is in [co
 
 ## Q5 — Encoding gaps
 
-> ⚠️ The request referenced "resource encoding gaps as outlined here:" without a link. This report uses the gaps found empirically. Please share the reference so the categories can be mapped to it.
+The linked reference is the [provider-or-resource-operation report from 2026-12-04](https://github.com/markcowl/azure-rest-api-specs/blob/605dee8e86cb25caa7849f0e9d6868f2bb5453f5/documentation/typespec-arm-resource-data/Report_20261204_provider-or-resource-operation/SUMMARY.md). Its lint snapshot used specs commit `8e8e976d`; the run below reuses the same PR #6221 rule build (`7258d2c4`) against the Bicep-pinned specs commit `7008c2cc`.
 
 | Gap | Findings | Owner | Fills metadata? |
 | --- | --- | --- | --- |
-| Model extends a custom base, not an ARM resource template (e.g. ApplicationInsights `WebTest extends WebtestsResource`) → resource never registered | most of `resource.not-recognized` (78) and part of `operation.unassociated` (254) | spec | ✅ yes — switch to `TrackedResource<>`/`ProxyResource<>` |
+| Model extends a custom base, not an ARM resource template (e.g. ApplicationInsights `WebTest extends WebtestsResource`) → resource never registered | a subset of `resource.not-recognized` (78); see the [rule crosswalk](rule-crosswalk.csv) because action/provider cases are broader parity mismatches | spec | ✅ yes — switch to `TrackedResource<>`/`ProxyResource<>` where the route is a true resource |
 | Interface-less (namespace-level) operations are dropped by `getResourceOperation` (requires `operation.interface`) | `library.operation-dropped` 53 (web 14, resourcegraph 4, …) | **library** (typespec-azure) | ✅ yes for provider actions; none are Bicep resources, so this is low risk |
 | Operations on an interface whose `@armResourceOperations` target doesn't resolve (apimanagement HEAD `getEntityTag` ×48, Kusto polymorphic databases) | `operation.unassociated` | spec + library | partial — HEAD ops are irrelevant to Bicep; polymorphic resources need library support |
 | Resource absent from TypeSpec | `resource.missing-in-typespec` 86 (compute_1 25, security 25, dns 13, privatedns 8) | spec | ✅ |
 | Singleton/enum name only in op `Parameters` | `name.singleton-missing` 15 (sql_1 10) | spec | ✅ — `ResourceNameParameter<…, Type = Enum>` |
 | `list*` actions not identified as functions | `function.missing` 108 | contract/library | needs rule or decorator |
 
-**Would filling these resolve all missing-metadata issues?** For the 9,583 compared resource-versions: yes. After the spec fixes and the library fix for interface-less ops, the remaining differences are model-level (`model.*`, 69 findings), which are real shape differences between the swagger and the TypeSpec (e.g. `web` polymorphic config, envelope-only proxies). The 138 no-TypeSpec folders are a conversion backlog, not a metadata gap.
+**Would filling these resolve all missing-metadata issues?** No, not by themselves. Correct registration and operation association address important resource-coverage gaps, but parity also has model shape differences (`model.*`, 69 findings), 108 missing function mappings, 23 scope findings, name-key differences, 170 missing API versions, and 138 folders with no TypeSpec. These need separate fixes or checks; the Bicep-only and TypeSpec-only resource filters also need to remain explicit.
+
+## Cross-check: provider-or-resource-operation rule (PR #6221)
+
+The shared linter tool was run against specs commit `7008c2cc8b5b77327e48462429d2091e4ce22425` using the exact ARM package tarball from the PR #6221 report (SHA-256 `5bcadc24a38c73fbc5e018aac937039c4fd37472ffcbb0c9f9c956168158ce7a`, source commit `7258d2c4b20b3213437edb14b42803dd32398a11`). It found **666 diagnostics in 124 projects**, including **305 `unregistered-resource`** diagnostics; 0 projects failed or timed out.
+
+The parity report has 78 `resource.not-recognized` findings. A first-pass join by spec project and normalized provider/type path gives:
+
+| Join result | Findings | Meaning |
+| --- | ---: | --- |
+| `unregistered-resource` diagnostic on a matching route | 42 | Direct rule-category hit |
+| Different diagnostic category on a matching route | 11 | Mostly `needs-review`; this is not a confirmed registration fix |
+| No route-matched diagnostic | 25 | Candidate coverage gaps, not yet proven rule defects |
+
+Breakdown of the 25 unmatched findings: 16 are action operations attached to a parent resource, 7 are operations `resolveArmResources` drops, and 2 are provider operations. The 11 alternate-category matches are 10 provider-operation cases and 1 action case. This matters because the parity category is broader than a true unregistered resource: Bicep can emit a child type for an action route, while the TypeSpec model intentionally treats it as an action on its parent.
+
+**Conclusion:** the rule catches many unregistered-resource cases, but this comparison does **not** establish that it catches every true unregistered resource. Do not count the 36 non-direct matches as 36 confirmed rule bugs either. The join is by project and normalized type path, not exact semantic operation identity; review the [78-row crosswalk](rule-crosswalk.csv), especially the `needs-review` and no-match rows. To prove completeness, extend the parity extraction to retain operation identity/verb/path for each missing Bicep type, then require every resource-shaped GET/PUT/PATCH with an unregistered ARM model to have the rule diagnostic. Keep valid provider operations and parent-resource actions as explicit negative fixtures.
 
 ## Q6 — Name differences
 
@@ -106,7 +122,7 @@ The per-folder correlation (projects ↔ versions ↔ resource counts) is in [co
 
 **Blockers or hard problems:**
 1. **No TypeSpec for 138 folders / 77 services.** This is the largest gap, and the conversion backlog drives it.
-2. **Resources that never register (`resource.not-recognized`, 78, 34 folders).** A custom base model or an unresolvable interface target means the type is unknown, so there is no types.json entry. The fix is per spec and is mechanical in most cases.
+2. **Potentially unregistered resources (`resource.not-recognized`, 78, 34 folders).** This is a broad parity category, not 78 proven registration defects: the rule cross-check finds 42 direct `unregistered-resource` hits, 11 other route diagnostics, and 25 without a route-matched diagnostic. Review the crosswalk to separate true resource-registration fixes from parent actions/provider operations and resolver gaps.
 3. **Library drops interface-less operations (53 / 27 folders).** One fix in `typespec-azure-resource-manager` (`getResourceOperation`) resolves all of them. File it upstream.
 4. **Resources absent from TypeSpec (86, 9 folders).** Conversion completeness: compute_1 and security account for 50 of them.
 5. **Polymorphic resources** (Kusto databases, `web` config variants). The library model of discriminated resources is unclear; this needs a design decision.
@@ -129,6 +145,22 @@ Detailed per-pattern evidence is in [patterns.md](patterns.md).
 | Stop suppressing `arm-custom-resource-usage-discourage` when the model has GET+PUT | custom-base resources | most not-recognized |
 | CI parity gate: run `typespec-bicep-parity extract --filter <project>` on PRs touching ARM TypeSpec and fail on new blockers vs. baseline | all regressions | — |
 | `arm-resource-version-coverage` (informational): list Bicep api-versions absent from TypeSpec | missing-versions | 170 |
+
+## Beyond this rule: other fixes and Bicep-specific opportunities
+
+`provider-or-resource-operation` is an operation-classification rule, not a complete Bicep type-parity validator. It cannot alone detect API-version coverage, Bicep generator inclusion/filter behavior, scope/name derivation, or property-level shape drift. The 666-rule-diagnostic snapshot also leaves 237 operations in `needs-review`, which merits a separate ambiguity-reduction effort.
+
+| Gap outside the rule | Evidence in this snapshot | Recommended check or change |
+| --- | --- | --- |
+| No TypeSpec / incomplete version coverage | 138 folders have no TypeSpec; 170 Bicep api-versions are absent from TypeSpec | Add a parity CI job against the generated Bicep corpus; report conversions and old swagger-only versions separately rather than treating them as resolver failures. |
+| TypeSpec resource missing or invisible to `resolveArmResources` | 86 resources missing from TypeSpec; 254 interface operations unassociated; 53 operations dropped by the library | Add a resolver-accounting check that maps every HTTP operation to a resource, provider operation, action, or explicit exclusion. Keep this separate from the provider/resource rule so library omissions are visible. |
+| Body and property metadata mismatch | 37 `properties`-bag and 32 top-level-property findings; ReadOnly/WriteOnly/Required flags are not yet compared | Add a property-level parity check for PUT-request ∪ GET-response bodies, `properties` bags, discriminator variants, and visibility flags. |
+| Name metadata mismatch | 15 singleton-name gaps, 14 stricter TypeSpec literals, 2 literal mismatches, 1 casing difference | Lint that resource-key name metadata agrees with operation `Parameters` overrides; make the Bicep generator report when it widens an enum or loses a singleton constraint. |
+| Scope metadata mismatch | 9 writable missing, 5 readable missing, 5 readable mismatch, 2 writable mismatch, 1 PATCH-only, 1 underivable | Add scope-derivation fixtures and explicitly include PATCH in writable-scope derivation. |
+| Resource-function metadata | 108 `list*` functions are not attached | Add an explicit function/action marker or a lint rule validating the Bicep `list*` mapping; avoid relying only on a name prefix. |
+| TypeSpec-only resource filtering | 402 no-lifecycle, 135 GET-only, 3 parameterized, 20 unexplained resource-versions | Preserve the clear filters (no lifecycle, GET-only without an ARM-resource response, parameterized/by-id types). Investigate the 20 unexplained cases before broadening filters. |
+
+**Bicep generator improvements worth considering:** emit source-operation provenance and a reason for each included/excluded type; surface a warning when a Bicep resource-shaped path has no registered TypeSpec resource; and support explicit TypeSpec metadata for singleton names, functions, and resource visibility. Preserve the observed body union and discriminator behavior. These are incremental reporting/metadata improvements; the current evidence does not justify changing Bicep's resource inclusion rules globally.
 
 ## Plans
 
