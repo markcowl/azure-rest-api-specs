@@ -23,9 +23,13 @@ export async function isArmProject(
     Object.keys(rules?.enable ?? {}).some((rule) =>
       rule.startsWith("@azure-tools/typespec-azure-resource-manager/"),
     ) ||
-    (await readFile(resolve(repositoryRoot, entrypoint), "utf8")).includes(
-      '"@azure-tools/typespec-azure-resource-manager"',
-    )
+    (await readFile(resolve(repositoryRoot, entrypoint), "utf8").then(
+      (source) => source.includes('"@azure-tools/typespec-azure-resource-manager"'),
+      (error: unknown) => {
+        if (error instanceof Error && "code" in error && error.code === "ENOENT") return false;
+        throw error;
+      },
+    ))
   );
 }
 
