@@ -1,0 +1,200 @@
+{
+  "service": "recoveryservicesbackup",
+  "projectRoot": "specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup",
+  "entrypoint": "specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "6f14a20f3e9bfac7ec26b15208d5f0aa0f5112e95540b0321b7b38493d355466",
+  "projectInputHash": "e783d3e6b17b16e5d6a8ac0d1c9b12391951db0e73ffa85bdb57dadc4d50ec11",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "36d4c122cbb8204791e9a3c21307eabdec8620cc",
+  "toolSourceHash": "3d38b2d2583a8998fc023a772f9390b580011d108940b8960bd918b29d7cc8ee",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+    "ruleSourceCommit": "3ca9cfcd3f84aa567a879c8f018d229a02aef56c",
+    "sourceCommitEvidence": "rule-baseline",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261209_lro-response-mismatch",
+  "status": "succeeded-findings",
+  "resourceCount": 34,
+  "operationCount": 77,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "ProtectedItemResource"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "LRO-2D43B18B27986831",
+      "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+      "severity": "warning",
+      "message": "The final result type of a long-running POST operation does not match the response. Specify the FinalResult in the LroHeaders parameter to match the response type. For example: 'LroHeaders = ArmLroLocationHeader<FinalResult = ResponseType>'.",
+      "sourceFile": "specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/ProtectedItemResource.tsp",
+      "line": 116,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/ProtectedItemResource.tsp#L116",
+      "projectRoot": "specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup",
+      "entrypoint": "specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/main.tsp",
+      "service": "recoveryservicesbackup",
+      "resourceName": "ProtectedItemResource",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.recoveryservices/vaults/backupfabrics/protectioncontainers/protecteditems|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupfabrics/{}/protectioncontainers/{}/protecteditems/{}",
+          "resourceType": "Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}",
+          "resourceName": "ProtectedItemResource",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/ProtectedItemResource.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/ProtectedItemResource.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupfabrics/{}/protectioncontainers/{}/protecteditems/{}/configuresourcescan",
+              "operationName": "execute",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/configureSourceScan",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/ProtectedItemResource.tsp#L111",
+              "operationQualifiedName": "Microsoft.RecoveryServices.ConfigureSourceScan.execute",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.recoveryservices/vaults/backupfabrics/protectioncontainers/protecteditems|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupfabrics/{}/protectioncontainers/{}/protecteditems/{}",
+              "resourceType": "Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}",
+              "resourceName": "ProtectedItemResource"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupfabrics/{}/protectioncontainers/{}/protecteditems/{}/recoverypointsrecommendedformove",
+              "operationName": "list",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/recoveryPointsRecommendedForMove",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/ProtectedItemResource.tsp#L128",
+              "operationQualifiedName": "Microsoft.RecoveryServices.RecoveryPointsRecommendedForMove.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.recoveryservices/vaults/backupfabrics/protectioncontainers/protecteditems|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupfabrics/{}/protectioncontainers/{}/protecteditems/{}",
+              "resourceType": "Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}",
+              "resourceName": "ProtectedItemResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupfabrics/{}/protectioncontainers/{}/protecteditems/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/ProtectedItemResource.tsp#L43",
+              "operationQualifiedName": "Microsoft.RecoveryServices.ProtectedItems.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.recoveryservices/vaults/backupfabrics/protectioncontainers/protecteditems|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupfabrics/{}/protectioncontainers/{}/protecteditems/{}",
+              "resourceType": "Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}",
+              "resourceName": "ProtectedItemResource"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupfabrics/{}/protectioncontainers/{}/protecteditems/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/ProtectedItemResource.tsp#L58",
+              "operationQualifiedName": "Microsoft.RecoveryServices.ProtectedItems.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.recoveryservices/vaults/backupfabrics/protectioncontainers/protecteditems|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupfabrics/{}/protectioncontainers/{}/protecteditems/{}",
+              "resourceType": "Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}",
+              "resourceName": "ProtectedItemResource"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupfabrics/{}/protectioncontainers/{}/protecteditems/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/ProtectedItemResource.tsp#L77",
+              "operationQualifiedName": "Microsoft.RecoveryServices.ProtectedItems.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.recoveryservices/vaults/backupfabrics/protectioncontainers/protecteditems|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupfabrics/{}/protectioncontainers/{}/protecteditems/{}",
+              "resourceType": "Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}",
+              "resourceName": "ProtectedItemResource"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupfabrics/{}/protectioncontainers/{}/protecteditems/{}/backup",
+              "operationName": "trigger",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/backup",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/ProtectedItemResource.tsp#L94",
+              "operationQualifiedName": "Microsoft.RecoveryServices.Backups.trigger",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.recoveryservices/vaults/backupfabrics/protectioncontainers/protecteditems|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupfabrics/{}/protectioncontainers/{}/protecteditems/{}",
+              "resourceType": "Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/protectedItems",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}",
+              "resourceName": "ProtectedItemResource"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "execute",
+        "qualifiedName": "Microsoft.RecoveryServices.ConfigureSourceScan.execute",
+        "interfaceName": "ConfigureSourceScan",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/configureSourceScan"
+      },
+      "diagnosticVariant": "default",
+      "recommendation": {
+        "kind": "align-lro-final-result",
+        "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.RecoveryServices.OperationStatus` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.RecoveryServices.OperationStatus>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+        "evidence": [
+          "Resolved LRO final result: `void`.",
+          "HTTP responses: `200: Microsoft.RecoveryServices.OperationStatus`, `202: void`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+          "Rule-expected result: `Microsoft.RecoveryServices.OperationStatus`."
+        ]
+      },
+      "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.RecoveryServices.OperationStatus` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.RecoveryServices.OperationStatus>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "lro": {
+        "finalResult": "void",
+        "expectedResult": "Microsoft.RecoveryServices.OperationStatus",
+        "responses": [
+          {
+            "status": "200",
+            "body": "Microsoft.RecoveryServices.OperationStatus"
+          },
+          {
+            "status": "202",
+            "body": "void"
+          },
+          {
+            "status": "*",
+            "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+          }
+        ],
+        "declaration": "/**\n   * Configures source scan for a protected item. This is an asynchronous operation. To know the status of the\n   * operation, call GetProtectedItemOperationResult API.\n   */\n  @action(\"configureSourceScan\")\n  execute is ArmResourceActionAsync<\n    ProtectedItemResource,\n    ProtectedItemConfigureSourceScanRequest,\n    OperationStatus,\n    LroHeaders = ArmAsyncOperationHeader &\n      ArmLroLocationHeader &\n      Azure.Core.Foundations.RetryAfterHeader\n  >"
+      }
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "0a23023e8a57bec1c576709c6910090f2b7c7f337b549ae18bb2bea4a0bede4e",
+    "operationsCsv": "05dd6a11573a7124e70a556f52552075e03796c4deb07df7e1730871931bc840",
+    "diagnosticsJson": "a3396bcbbe8eb2e5fd7f126228323dfcac937fc6ce5ec87ebf10212ca0f7b1f0",
+    "readmeMd": "c358a96de9245a5df4312d36a3746239789235df97e1c7e267254fd150a24d84",
+    "statusJson": "c8a84126fb3440be66f12bbeaaf63196c6b74a3d56eb71868c2180378337d617"
+  }
+}

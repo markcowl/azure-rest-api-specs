@@ -1,0 +1,362 @@
+{
+  "service": "iothub",
+  "projectRoot": "specification/iothub/resource-manager/Microsoft.Devices/IoTHub",
+  "entrypoint": "specification/iothub/resource-manager/Microsoft.Devices/IoTHub/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "6f14a20f3e9bfac7ec26b15208d5f0aa0f5112e95540b0321b7b38493d355466",
+  "projectInputHash": "d85615c06e73ad4ee9f8ac717315f378a7fe77ead805afea8adfa234bb5011f8",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "36d4c122cbb8204791e9a3c21307eabdec8620cc",
+  "toolSourceHash": "3d38b2d2583a8998fc023a772f9390b580011d108940b8960bd918b29d7cc8ee",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+    "ruleSourceCommit": "3ca9cfcd3f84aa567a879c8f018d229a02aef56c",
+    "sourceCommitEvidence": "rule-baseline",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261209_lro-response-mismatch",
+  "status": "succeeded-findings",
+  "resourceCount": 7,
+  "operationCount": 32,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "IotHubDescription"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "LRO-307746EE5D6CA528",
+      "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+      "severity": "warning",
+      "message": "The final result type of operation delete does not match the resource type. Please use standard Async templates or set the FinalResult type in the 202 response to void.",
+      "sourceFile": "specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp",
+      "line": 115,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L115",
+      "projectRoot": "specification/iothub/resource-manager/Microsoft.Devices/IoTHub",
+      "entrypoint": "specification/iothub/resource-manager/Microsoft.Devices/IoTHub/main.tsp",
+      "service": "iothub",
+      "resourceName": "IotHubDescription",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+          "resourceType": "Microsoft.Devices/IotHubs",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+          "resourceName": "IotHubDescription",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L108",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L127",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.devices/iothubs",
+              "operationName": "listBySubscription",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Devices/IotHubs",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L137",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.listBySubscription",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}/skus",
+              "operationName": "getValidSkus",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/skus",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L147",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.getValidSkus",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}/jobs",
+              "operationName": "listJobs",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/jobs",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L162",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.listJobs",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}/quotametrics",
+              "operationName": "getQuotaMetrics",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/quotaMetrics",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L197",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.getQuotaMetrics",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}/routingendpointshealth",
+              "operationName": "getEndpointHealth",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{iotHubName}/routingEndpointsHealth",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L212",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.getEndpointHealth",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}/routing/routes/$testall",
+              "operationName": "testAllRoutes",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{iotHubName}/routing/routes/$testall",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L227",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.testAllRoutes",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}/routing/routes/$testnew",
+              "operationName": "testRoute",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{iotHubName}/routing/routes/$testnew",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L240",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.testRoute",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}/listkeys",
+              "operationName": "listKeys",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/listkeys",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L253",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.listKeys",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}/iothubkeys/{}/listkeys",
+              "operationName": "getKeysForKeyName",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/IotHubKeys/{keyName}/listkeys",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L267",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.getKeysForKeyName",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}/exportdevices",
+              "operationName": "exportDevices",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/exportDevices",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L288",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.exportDevices",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}/importdevices",
+              "operationName": "importDevices",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/importDevices",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L300",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.importDevices",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}/failover",
+              "operationName": "manualFailover",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{iotHubName}/failover",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L312",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.manualFailover",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L62",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L69",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L91",
+              "operationQualifiedName": "Microsoft.Devices.IotHubDescriptions.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/iothubs|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/iothubs/{}",
+              "resourceType": "Microsoft.Devices/IotHubs",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+              "resourceName": "IotHubDescription"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "delete",
+        "qualifiedName": "Microsoft.Devices.IotHubDescriptions.delete",
+        "interfaceName": "IotHubDescriptions",
+        "verb": "delete",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}"
+      },
+      "diagnosticVariant": "mismatchedDeleteOperation",
+      "recommendation": {
+        "kind": "align-lro-final-result",
+        "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `void` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = void>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+        "evidence": [
+          "Resolved LRO final result: `Microsoft.Devices.IotHubDescription`.",
+          "HTTP responses: `200: Microsoft.Devices.IotHubDescription`, `202: Microsoft.Devices.IotHubDescription`, `204: void`, `404: Microsoft.Devices.ErrorDetails`, `*: Microsoft.Devices.ErrorDetails`.",
+          "Rule-expected result: `void`."
+        ]
+      },
+      "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `void` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = void>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "lro": {
+        "finalResult": "Microsoft.Devices.IotHubDescription",
+        "expectedResult": "void",
+        "responses": [
+          {
+            "status": "200",
+            "body": "Microsoft.Devices.IotHubDescription"
+          },
+          {
+            "status": "202",
+            "body": "Microsoft.Devices.IotHubDescription"
+          },
+          {
+            "status": "204",
+            "body": "void"
+          },
+          {
+            "status": "404",
+            "body": "Microsoft.Devices.ErrorDetails"
+          },
+          {
+            "status": "*",
+            "body": "Microsoft.Devices.ErrorDetails"
+          }
+        ],
+        "declaration": "/**\n   * Delete an IoT hub.\n   */\n  #suppress \"@azure-tools/typespec-azure-resource-manager/no-response-body\" \"The published API returns the deleted resource in the body of the synchronous (200) delete response; retained to preserve backward compatibility.\"\n  #suppress \"@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes\" \"Delete response codes match the published API contract and are retained for backward compatibility.\"\n  @summary(\"Delete an IoT hub\")\n  @tag(\"DELETE\")\n  delete is ArmResourceDeleteWithoutOkAsync<\n    IotHubDescription,\n    Response =\n      | ArmResponse<IotHubDescription>\n      | (ArmAcceptedLroResponse<LroHeaders = ArmCombinedLroHeaders<FinalResult = IotHubDescription> &\n          Azure.Core.Foundations.RetryAfterHeader> &\n          Body<IotHubDescription>)\n      | ArmDeletedNoContentResponse\n      | (NotFoundResponse & Body<ErrorDetails>),\n    Error = ErrorDetails\n  >"
+      }
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "5794a771731435670579b0eee01029e2cf2322e9d69fea419556d2c3b7f786c0",
+    "operationsCsv": "750417e5a0a26dab2ee47e6804e894e12505daa90d99212d593d7798ed5044c8",
+    "diagnosticsJson": "e8e5036a5d3b2d87758b33603090f19480cfdb64834e1ed4d04c281d8e1b211d",
+    "readmeMd": "07882d05a92b37384fbf788ef9cf8c91ec6eaccc54d1bd996d7dce057304328d",
+    "statusJson": "84d82f2abeaa2df2d9a6bf270fa642ac56a2347b2ce5438e4ad3c3efe2e3a544"
+  }
+}

@@ -1,0 +1,109 @@
+[
+  {
+    "findingId": "LRO-3674C54378141ED1",
+    "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+    "severity": "warning",
+    "message": "The final result type of operation create does not match the resource type. Please use standard Async templates or set the FinalResult type in the 201 response.",
+    "sourceFile": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp",
+    "line": 279,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L279",
+    "projectRoot": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight",
+    "entrypoint": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/main.tsp",
+    "service": "hdinsight",
+    "resourceName": "Cluster",
+    "conflictingInstancePaths": [],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.hdinsight/clusters/extensions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hdinsight/clusters/{}/extensions/{}",
+        "resourceType": "Microsoft.HDInsight/clusters/extensions",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}",
+        "resourceName": "Cluster",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/Cluster.tsp#L13",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/Cluster.tsp#L13",
+        "operations": [
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hdinsight/clusters/{}/extensions/{}",
+            "operationName": "create",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L274",
+            "operationQualifiedName": "Microsoft.HDInsight.Extensions.create",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.hdinsight/clusters/extensions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hdinsight/clusters/{}/extensions/{}",
+            "resourceType": "Microsoft.HDInsight/clusters/extensions",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}",
+            "resourceName": "Cluster"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hdinsight/clusters/{}/extensions/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L295",
+            "operationQualifiedName": "Microsoft.HDInsight.Extensions.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.hdinsight/clusters/extensions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hdinsight/clusters/{}/extensions/{}",
+            "resourceType": "Microsoft.HDInsight/clusters/extensions",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}",
+            "resourceName": "Cluster"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hdinsight/clusters/{}/extensions/{}",
+            "operationName": "delete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}",
+            "operationKind": "delete",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L313",
+            "operationQualifiedName": "Microsoft.HDInsight.Extensions.delete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.hdinsight/clusters/extensions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.hdinsight/clusters/{}/extensions/{}",
+            "resourceType": "Microsoft.HDInsight/clusters/extensions",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}",
+            "resourceName": "Cluster"
+          }
+        ]
+      }
+    ],
+    "operation": {
+      "name": "create",
+      "qualifiedName": "Microsoft.HDInsight.Extensions.create",
+      "interfaceName": "Extensions",
+      "verb": "put",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}"
+    },
+    "diagnosticVariant": "mismatchedPutOperation",
+    "recommendation": {
+      "kind": "align-lro-final-result",
+      "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.HDInsight.Cluster` in the 201 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.HDInsight.Cluster>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "evidence": [
+        "Resolved LRO final result: `void`.",
+        "HTTP responses: `202: void`, `200: void`, `*: Microsoft.HDInsight.ErrorResponse`.",
+        "Rule-expected result: `Microsoft.HDInsight.Cluster`."
+      ]
+    },
+    "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.HDInsight.Cluster` in the 201 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.HDInsight.Cluster>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+    "lro": {
+      "finalResult": "void",
+      "expectedResult": "Microsoft.HDInsight.Cluster",
+      "responses": [
+        {
+          "status": "202",
+          "body": "void"
+        },
+        {
+          "status": "200",
+          "body": "void"
+        },
+        {
+          "status": "*",
+          "body": "Microsoft.HDInsight.ErrorResponse"
+        }
+      ],
+      "declaration": "/**\n   * Creates an HDInsight cluster extension.\n   */\n  #suppress \"@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes\" \"FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details\"\n  #suppress \"@azure-tools/typespec-azure-resource-manager/no-response-body\" \"FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details\"\n  create is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<\n    Cluster,\n    Request = Extension,\n    Parameters = {\n      /**\n       * The name of the cluster extension.\n       */\n      @path\n      @segment(\"extensions\")\n      @key\n      extensionName: string;\n    },\n    Response = ArmAcceptedLroResponse | OkResponse,\n    Error = ErrorResponse\n  >"
+    }
+  }
+]

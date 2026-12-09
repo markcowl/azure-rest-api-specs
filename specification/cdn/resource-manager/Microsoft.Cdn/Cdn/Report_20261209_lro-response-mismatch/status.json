@@ -1,0 +1,901 @@
+{
+  "service": "cdn",
+  "projectRoot": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn",
+  "entrypoint": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "6f14a20f3e9bfac7ec26b15208d5f0aa0f5112e95540b0321b7b38493d355466",
+  "projectInputHash": "33fea5a6c4f80952f2bee3991b8590cb20f26604e35f934f5a0f6367f8d0a555",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "36d4c122cbb8204791e9a3c21307eabdec8620cc",
+  "toolSourceHash": "3d38b2d2583a8998fc023a772f9390b580011d108940b8960bd918b29d7cc8ee",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+    "ruleSourceCommit": "3ca9cfcd3f84aa567a879c8f018d229a02aef56c",
+    "sourceCommitEvidence": "rule-baseline",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261209_lro-response-mismatch",
+  "status": "succeeded-findings",
+  "resourceCount": 20,
+  "operationCount": 133,
+  "diagnosticCount": 6,
+  "findingCount": 6,
+  "affectedLogicalNames": [
+    "CustomDomain",
+    "DeploymentVersion",
+    "KeyGroup",
+    "KnowledgeSource",
+    "ProfileAgent"
+  ],
+  "correlatedResourceCount": 5,
+  "matchedDiagnosticCount": 6,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "LRO-655742A5EDAECAE6",
+      "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+      "severity": "warning",
+      "message": "The final result type of operation delete does not match the resource type. Please use standard Async templates or set the FinalResult type in the 202 response to void.",
+      "sourceFile": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn/CustomDomain.tsp",
+      "line": 63,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/CustomDomain.tsp#L63",
+      "projectRoot": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn",
+      "entrypoint": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn/main.tsp",
+      "service": "cdn",
+      "resourceName": "CustomDomain",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.cdn/profiles/endpoints/customdomains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/endpoints/{}/customdomains/{}",
+          "resourceType": "Microsoft.Cdn/profiles/endpoints/customDomains",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}",
+          "resourceName": "CustomDomain",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/CustomDomain.tsp#L14",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/CustomDomain.tsp#L14",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/endpoints/{}/customdomains/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/CustomDomain.tsp#L30",
+              "operationQualifiedName": "Microsoft.Cdn.CustomDomains.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/endpoints/customdomains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/endpoints/{}/customdomains/{}",
+              "resourceType": "Microsoft.Cdn/profiles/endpoints/customDomains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}",
+              "resourceName": "CustomDomain"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/endpoints/{}/customdomains/{}",
+              "operationName": "create",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/CustomDomain.tsp#L35",
+              "operationQualifiedName": "Microsoft.Cdn.CustomDomains.create",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/endpoints/customdomains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/endpoints/{}/customdomains/{}",
+              "resourceType": "Microsoft.Cdn/profiles/endpoints/customDomains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}",
+              "resourceName": "CustomDomain"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/endpoints/{}/customdomains/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/CustomDomain.tsp#L58",
+              "operationQualifiedName": "Microsoft.Cdn.CustomDomains.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/endpoints/customdomains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/endpoints/{}/customdomains/{}",
+              "resourceType": "Microsoft.Cdn/profiles/endpoints/customDomains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}",
+              "resourceName": "CustomDomain"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/endpoints/{}/customdomains",
+              "operationName": "listByEndpoint",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/CustomDomain.tsp#L74",
+              "operationQualifiedName": "Microsoft.Cdn.CustomDomains.listByEndpoint",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/endpoints/customdomains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/endpoints/{}/customdomains/{}",
+              "resourceType": "Microsoft.Cdn/profiles/endpoints/customDomains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}",
+              "resourceName": "CustomDomain"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/endpoints/{}/customdomains/{}/disablecustomhttps",
+              "operationName": "disableCustomHttps",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}/disableCustomHttps",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/CustomDomain.tsp#L80",
+              "operationQualifiedName": "Microsoft.Cdn.CustomDomains.disableCustomHttps",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/endpoints/customdomains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/endpoints/{}/customdomains/{}",
+              "resourceType": "Microsoft.Cdn/profiles/endpoints/customDomains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}",
+              "resourceName": "CustomDomain"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/endpoints/{}/customdomains/{}/enablecustomhttps",
+              "operationName": "enableCustomHttps",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}/enableCustomHttps",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/CustomDomain.tsp#L95",
+              "operationQualifiedName": "Microsoft.Cdn.CustomDomains.enableCustomHttps",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/endpoints/customdomains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/endpoints/{}/customdomains/{}",
+              "resourceType": "Microsoft.Cdn/profiles/endpoints/customDomains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}",
+              "resourceName": "CustomDomain"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "delete",
+        "qualifiedName": "Microsoft.Cdn.CustomDomains.delete",
+        "interfaceName": "CustomDomains",
+        "verb": "delete",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}"
+      },
+      "diagnosticVariant": "mismatchedDeleteOperation",
+      "recommendation": {
+        "kind": "align-lro-final-result",
+        "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `void` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = void>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+        "evidence": [
+          "Resolved LRO final result: `Microsoft.Cdn.CustomDomain`.",
+          "HTTP responses: `200: void`, `202: Microsoft.Cdn.CustomDomain`, `204: void`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+          "Rule-expected result: `void`."
+        ]
+      },
+      "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `void` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = void>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "lro": {
+        "finalResult": "Microsoft.Cdn.CustomDomain",
+        "expectedResult": "void",
+        "responses": [
+          {
+            "status": "200",
+            "body": "void"
+          },
+          {
+            "status": "202",
+            "body": "Microsoft.Cdn.CustomDomain"
+          },
+          {
+            "status": "204",
+            "body": "void"
+          },
+          {
+            "status": "*",
+            "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+          }
+        ],
+        "declaration": "/**\n   * Deletes an existing custom domain within an endpoint.\n   */\n  #suppress \"@azure-tools/typespec-azure-resource-manager/no-response-body\" \"FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details\"\n  #suppress \"@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes\" \"FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details\"\n  delete is ArmResourceDeleteWithoutOkAsync<\n    CustomDomain,\n    Response =\n      | ArmDeletedResponse\n      | (ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = CustomDomain>> & {\n          @bodyRoot\n          _: CustomDomain;\n        })\n      | ArmDeletedNoContentResponse\n  >"
+      }
+    },
+    {
+      "findingId": "LRO-969C21C61A732EFF",
+      "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+      "severity": "warning",
+      "message": "The final result type of a long-running POST operation does not match the response. Specify the FinalResult in the LroHeaders parameter to match the response type. For example: 'LroHeaders = ArmLroLocationHeader<FinalResult = ResponseType>'.",
+      "sourceFile": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn/DeploymentVersion.tsp",
+      "line": 58,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/DeploymentVersion.tsp#L58",
+      "projectRoot": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn",
+      "entrypoint": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn/main.tsp",
+      "service": "cdn",
+      "resourceName": "DeploymentVersion",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.cdn/profiles/deploymentversions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/deploymentversions/{}",
+          "resourceType": "Microsoft.Cdn/profiles/deploymentVersions",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/deploymentVersions/{versionName}",
+          "resourceName": "DeploymentVersion",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/DeploymentVersion.tsp#L16",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/DeploymentVersion.tsp#L16",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/deploymentversions/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/deploymentVersions/{versionName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/DeploymentVersion.tsp#L36",
+              "operationQualifiedName": "Microsoft.Cdn.DeploymentVersions.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/deploymentversions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/deploymentversions/{}",
+              "resourceType": "Microsoft.Cdn/profiles/deploymentVersions",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/deploymentVersions/{versionName}",
+              "resourceName": "DeploymentVersion"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/deploymentversions/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/deploymentVersions/{versionName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/DeploymentVersion.tsp#L41",
+              "operationQualifiedName": "Microsoft.Cdn.DeploymentVersions.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/deploymentversions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/deploymentversions/{}",
+              "resourceType": "Microsoft.Cdn/profiles/deploymentVersions",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/deploymentVersions/{versionName}",
+              "resourceName": "DeploymentVersion"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/deploymentversions",
+              "operationName": "listByProfile",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/deploymentVersions",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/DeploymentVersion.tsp#L50",
+              "operationQualifiedName": "Microsoft.Cdn.DeploymentVersions.listByProfile",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/deploymentversions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/deploymentversions/{}",
+              "resourceType": "Microsoft.Cdn/profiles/deploymentVersions",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/deploymentVersions/{versionName}",
+              "resourceName": "DeploymentVersion"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/deploymentversions/{}/approve",
+              "operationName": "approve",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/deploymentVersions/{versionName}/approve",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/DeploymentVersion.tsp#L55",
+              "operationQualifiedName": "Microsoft.Cdn.DeploymentVersions.approve",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/deploymentversions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/deploymentversions/{}",
+              "resourceType": "Microsoft.Cdn/profiles/deploymentVersions",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/deploymentVersions/{versionName}",
+              "resourceName": "DeploymentVersion"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/deploymentversions/{}/compare",
+              "operationName": "compare",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/deploymentVersions/{versionName}/compare",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/DeploymentVersion.tsp#L65",
+              "operationQualifiedName": "Microsoft.Cdn.DeploymentVersions.compare",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/deploymentversions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/deploymentversions/{}",
+              "resourceType": "Microsoft.Cdn/profiles/deploymentVersions",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/deploymentVersions/{versionName}",
+              "resourceName": "DeploymentVersion"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "approve",
+        "qualifiedName": "Microsoft.Cdn.DeploymentVersions.approve",
+        "interfaceName": "DeploymentVersions",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/deploymentVersions/{versionName}/approve"
+      },
+      "diagnosticVariant": "default",
+      "recommendation": {
+        "kind": "align-lro-final-result",
+        "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.Cdn.DeploymentVersion` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.Cdn.DeploymentVersion>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+        "evidence": [
+          "Resolved LRO final result: `void`.",
+          "HTTP responses: `202: void`, `200: Microsoft.Cdn.DeploymentVersion`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+          "Rule-expected result: `Microsoft.Cdn.DeploymentVersion`."
+        ]
+      },
+      "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.Cdn.DeploymentVersion` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.Cdn.DeploymentVersion>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "lro": {
+        "finalResult": "void",
+        "expectedResult": "Microsoft.Cdn.DeploymentVersion",
+        "responses": [
+          {
+            "status": "202",
+            "body": "void"
+          },
+          {
+            "status": "200",
+            "body": "Microsoft.Cdn.DeploymentVersion"
+          },
+          {
+            "status": "*",
+            "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+          }
+        ],
+        "declaration": "/**\n   * Approve the deployment of the version\n   */\n  approve is ArmResourceActionAsync<\n    DeploymentVersion,\n    void,\n    ArmResponse<DeploymentVersion>,\n    LroHeaders = ArmLroLocationHeader\n  >"
+      }
+    },
+    {
+      "findingId": "LRO-2B0CBB9DB96E0BA6",
+      "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+      "severity": "warning",
+      "message": "The final result type of operation createUpdate does not match the resource type. Please use standard Async templates or set the FinalResult type in the 201 response.",
+      "sourceFile": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp",
+      "line": 60,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L60",
+      "projectRoot": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn",
+      "entrypoint": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn/main.tsp",
+      "service": "cdn",
+      "resourceName": "KeyGroup",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.cdn/profiles/keygroups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+          "resourceType": "Microsoft.Cdn/profiles/keyGroups",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+          "resourceName": "KeyGroup",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L16",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L16",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L50",
+              "operationQualifiedName": "Microsoft.Cdn.KeyGroups.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/keygroups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "resourceType": "Microsoft.Cdn/profiles/keyGroups",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "resourceName": "KeyGroup"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "operationName": "createUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L55",
+              "operationQualifiedName": "Microsoft.Cdn.KeyGroups.createUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/keygroups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "resourceType": "Microsoft.Cdn/profiles/keyGroups",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "resourceName": "KeyGroup"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L69",
+              "operationQualifiedName": "Microsoft.Cdn.KeyGroups.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/keygroups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "resourceType": "Microsoft.Cdn/profiles/keyGroups",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "resourceName": "KeyGroup"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L83",
+              "operationQualifiedName": "Microsoft.Cdn.KeyGroups.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/keygroups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "resourceType": "Microsoft.Cdn/profiles/keyGroups",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "resourceName": "KeyGroup"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups",
+              "operationName": "listByProfile",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L93",
+              "operationQualifiedName": "Microsoft.Cdn.KeyGroups.listByProfile",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/keygroups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "resourceType": "Microsoft.Cdn/profiles/keyGroups",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "resourceName": "KeyGroup"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "createUpdate",
+        "qualifiedName": "Microsoft.Cdn.KeyGroups.createUpdate",
+        "interfaceName": "KeyGroups",
+        "verb": "put",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}"
+      },
+      "diagnosticVariant": "mismatchedPutOperation",
+      "recommendation": {
+        "kind": "align-lro-final-result",
+        "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.Cdn.KeyGroup` in the 201 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.Cdn.KeyGroup>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+        "evidence": [
+          "Resolved LRO final result: `void`.",
+          "HTTP responses: `200: Microsoft.Cdn.KeyGroup`, `201: Microsoft.Cdn.KeyGroup`, `202: Microsoft.Cdn.KeyGroup`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+          "Rule-expected result: `Microsoft.Cdn.KeyGroup`."
+        ]
+      },
+      "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.Cdn.KeyGroup` in the 201 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.Cdn.KeyGroup>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "lro": {
+        "finalResult": "void",
+        "expectedResult": "Microsoft.Cdn.KeyGroup",
+        "responses": [
+          {
+            "status": "200",
+            "body": "Microsoft.Cdn.KeyGroup"
+          },
+          {
+            "status": "201",
+            "body": "Microsoft.Cdn.KeyGroup"
+          },
+          {
+            "status": "202",
+            "body": "Microsoft.Cdn.KeyGroup"
+          },
+          {
+            "status": "*",
+            "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+          }
+        ],
+        "declaration": "/**\n   * Creates or updates a new KeyGroup within the specified profile.\n   */\n  #suppress \"@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes\" \"For backward compatibility\"\n  #suppress \"@azure-tools/typespec-azure-resource-manager/no-response-body\" \"For backward compatibility\"\n  createUpdate is ArmResourceCreateOrReplaceAsync<\n    KeyGroup,\n    Response =\n      | ArmResourceUpdatedResponse<KeyGroup>\n      | ArmResourceCreatedResponse<KeyGroup>\n      | (ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader> &\n          KeyGroupAcceptedBody)\n  >"
+      }
+    },
+    {
+      "findingId": "LRO-ADF3974A0E41EEBB",
+      "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+      "severity": "warning",
+      "message": "The final result type of operation update does not match the resource type. Please use standard Async templates or set the FinalResult type in the 202 response.",
+      "sourceFile": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp",
+      "line": 74,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L74",
+      "projectRoot": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn",
+      "entrypoint": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn/main.tsp",
+      "service": "cdn",
+      "resourceName": "KeyGroup",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.cdn/profiles/keygroups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+          "resourceType": "Microsoft.Cdn/profiles/keyGroups",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+          "resourceName": "KeyGroup",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L16",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L16",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L50",
+              "operationQualifiedName": "Microsoft.Cdn.KeyGroups.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/keygroups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "resourceType": "Microsoft.Cdn/profiles/keyGroups",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "resourceName": "KeyGroup"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "operationName": "createUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L55",
+              "operationQualifiedName": "Microsoft.Cdn.KeyGroups.createUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/keygroups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "resourceType": "Microsoft.Cdn/profiles/keyGroups",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "resourceName": "KeyGroup"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L69",
+              "operationQualifiedName": "Microsoft.Cdn.KeyGroups.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/keygroups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "resourceType": "Microsoft.Cdn/profiles/keyGroups",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "resourceName": "KeyGroup"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L83",
+              "operationQualifiedName": "Microsoft.Cdn.KeyGroups.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/keygroups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "resourceType": "Microsoft.Cdn/profiles/keyGroups",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "resourceName": "KeyGroup"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups",
+              "operationName": "listByProfile",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KeyGroup.tsp#L93",
+              "operationQualifiedName": "Microsoft.Cdn.KeyGroups.listByProfile",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/keygroups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/keygroups/{}",
+              "resourceType": "Microsoft.Cdn/profiles/keyGroups",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}",
+              "resourceName": "KeyGroup"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "update",
+        "qualifiedName": "Microsoft.Cdn.KeyGroups.update",
+        "interfaceName": "KeyGroups",
+        "verb": "patch",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/keyGroups/{keyGroupName}"
+      },
+      "diagnosticVariant": "mismatchedPatchOperation",
+      "recommendation": {
+        "kind": "align-lro-final-result",
+        "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.Cdn.KeyGroup` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.Cdn.KeyGroup>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+        "evidence": [
+          "Resolved LRO final result: `void`.",
+          "HTTP responses: `200: Microsoft.Cdn.KeyGroup`, `202: Microsoft.Cdn.KeyGroup`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+          "Rule-expected result: `Microsoft.Cdn.KeyGroup`."
+        ]
+      },
+      "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.Cdn.KeyGroup` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.Cdn.KeyGroup>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "lro": {
+        "finalResult": "void",
+        "expectedResult": "Microsoft.Cdn.KeyGroup",
+        "responses": [
+          {
+            "status": "200",
+            "body": "Microsoft.Cdn.KeyGroup"
+          },
+          {
+            "status": "202",
+            "body": "Microsoft.Cdn.KeyGroup"
+          },
+          {
+            "status": "*",
+            "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+          }
+        ],
+        "declaration": "/**\n   * Updates an existing KeyGroup within the specified profile.\n   */\n  #suppress \"@azure-tools/typespec-azure-resource-manager/no-response-body\" \"For backward compatibility\"\n  @patch(#{ implicitOptionality: false })\n  update is ArmCustomPatchAsync<\n    KeyGroup,\n    PatchModel = KeyGroupUpdatePropertiesParameters,\n    Response =\n      | ArmResponse<KeyGroup>\n      | (ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader> &\n          KeyGroupAcceptedBody)\n  >"
+      }
+    },
+    {
+      "findingId": "LRO-FB09B8F3156E0BE0",
+      "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+      "severity": "warning",
+      "message": "The final result type of operation update does not match the resource type. Please use standard Async templates or set the FinalResult type in the 202 response.",
+      "sourceFile": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KnowledgeSource.tsp",
+      "line": 75,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KnowledgeSource.tsp#L75",
+      "projectRoot": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn",
+      "entrypoint": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn/main.tsp",
+      "service": "cdn",
+      "resourceName": "KnowledgeSource",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.cdn/webagents/knowledgesources|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{}",
+          "resourceType": "Microsoft.Cdn/webAgents/knowledgeSources",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources/{knowledgeSourceName}",
+          "resourceName": "KnowledgeSource",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KnowledgeSource.tsp#L16",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KnowledgeSource.tsp#L16",
+          "operations": [
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{}/purge",
+              "operationName": "purge",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources/{knowledgeSourceName}/purge",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KnowledgeSource.tsp#L104",
+              "operationQualifiedName": "Microsoft.Cdn.KnowledgeSources.purge",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/webagents/knowledgesources|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{}",
+              "resourceType": "Microsoft.Cdn/webAgents/knowledgeSources",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources/{knowledgeSourceName}",
+              "resourceName": "KnowledgeSource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources/{knowledgeSourceName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KnowledgeSource.tsp#L51",
+              "operationQualifiedName": "Microsoft.Cdn.KnowledgeSources.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/webagents/knowledgesources|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{}",
+              "resourceType": "Microsoft.Cdn/webAgents/knowledgeSources",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources/{knowledgeSourceName}",
+              "resourceName": "KnowledgeSource"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources/{knowledgeSourceName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KnowledgeSource.tsp#L56",
+              "operationQualifiedName": "Microsoft.Cdn.KnowledgeSources.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/webagents/knowledgesources|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{}",
+              "resourceType": "Microsoft.Cdn/webAgents/knowledgeSources",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources/{knowledgeSourceName}",
+              "resourceName": "KnowledgeSource"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources/{knowledgeSourceName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KnowledgeSource.tsp#L70",
+              "operationQualifiedName": "Microsoft.Cdn.KnowledgeSources.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/webagents/knowledgesources|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{}",
+              "resourceType": "Microsoft.Cdn/webAgents/knowledgeSources",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources/{knowledgeSourceName}",
+              "resourceName": "KnowledgeSource"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources/{knowledgeSourceName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KnowledgeSource.tsp#L84",
+              "operationQualifiedName": "Microsoft.Cdn.KnowledgeSources.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/webagents/knowledgesources|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{}",
+              "resourceType": "Microsoft.Cdn/webAgents/knowledgeSources",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources/{knowledgeSourceName}",
+              "resourceName": "KnowledgeSource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources",
+              "operationName": "listByWebAgent",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/KnowledgeSource.tsp#L96",
+              "operationQualifiedName": "Microsoft.Cdn.KnowledgeSources.listByWebAgent",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/webagents/knowledgesources|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{}",
+              "resourceType": "Microsoft.Cdn/webAgents/knowledgeSources",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources/{knowledgeSourceName}",
+              "resourceName": "KnowledgeSource"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "update",
+        "qualifiedName": "Microsoft.Cdn.KnowledgeSources.update",
+        "interfaceName": "KnowledgeSources",
+        "verb": "patch",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/webAgents/{webAgentName}/knowledgeSources/{knowledgeSourceName}"
+      },
+      "diagnosticVariant": "mismatchedPatchOperation",
+      "recommendation": {
+        "kind": "align-lro-final-result",
+        "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.Cdn.KnowledgeSource` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.Cdn.KnowledgeSource>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+        "evidence": [
+          "Resolved LRO final result: `void`.",
+          "HTTP responses: `200: Microsoft.Cdn.KnowledgeSource`, `202: Microsoft.Cdn.KnowledgeSource`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+          "Rule-expected result: `Microsoft.Cdn.KnowledgeSource`."
+        ]
+      },
+      "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.Cdn.KnowledgeSource` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.Cdn.KnowledgeSource>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "lro": {
+        "finalResult": "void",
+        "expectedResult": "Microsoft.Cdn.KnowledgeSource",
+        "responses": [
+          {
+            "status": "200",
+            "body": "Microsoft.Cdn.KnowledgeSource"
+          },
+          {
+            "status": "202",
+            "body": "Microsoft.Cdn.KnowledgeSource"
+          },
+          {
+            "status": "*",
+            "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+          }
+        ],
+        "declaration": "/**\n   * Updates an existing knowledge source with the specified name within a web agent.\n   */\n  #suppress \"@azure-tools/typespec-azure-resource-manager/no-response-body\" \"For backward compatibility\"\n  @patch(#{ implicitOptionality: false })\n  update is ArmCustomPatchAsync<\n    KnowledgeSource,\n    PatchModel = KnowledgeSourceUpdateParameters,\n    Response =\n      | ArmResponse<KnowledgeSource>\n      | (ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader> &\n          KnowledgeSourceAcceptedBody)\n  >"
+      }
+    },
+    {
+      "findingId": "LRO-7C871AF1AC817B80",
+      "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+      "severity": "warning",
+      "message": "The final result type of operation update does not match the resource type. Please use standard Async templates or set the FinalResult type in the 202 response.",
+      "sourceFile": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn/ProfileAgent.tsp",
+      "line": 75,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/ProfileAgent.tsp#L75",
+      "projectRoot": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn",
+      "entrypoint": "specification/cdn/resource-manager/Microsoft.Cdn/Cdn/main.tsp",
+      "service": "cdn",
+      "resourceName": "ProfileAgent",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.cdn/profiles/agents|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/agents/{}",
+          "resourceType": "Microsoft.Cdn/profiles/agents",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/agents/{agentName}",
+          "resourceName": "ProfileAgent",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/ProfileAgent.tsp#L16",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/ProfileAgent.tsp#L16",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/agents/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/agents/{agentName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/ProfileAgent.tsp#L51",
+              "operationQualifiedName": "Microsoft.Cdn.ProfileAgents.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/agents|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/agents/{}",
+              "resourceType": "Microsoft.Cdn/profiles/agents",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/agents/{agentName}",
+              "resourceName": "ProfileAgent"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/agents/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/agents/{agentName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/ProfileAgent.tsp#L56",
+              "operationQualifiedName": "Microsoft.Cdn.ProfileAgents.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/agents|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/agents/{}",
+              "resourceType": "Microsoft.Cdn/profiles/agents",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/agents/{agentName}",
+              "resourceName": "ProfileAgent"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/agents/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/agents/{agentName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/ProfileAgent.tsp#L70",
+              "operationQualifiedName": "Microsoft.Cdn.ProfileAgents.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/agents|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/agents/{}",
+              "resourceType": "Microsoft.Cdn/profiles/agents",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/agents/{agentName}",
+              "resourceName": "ProfileAgent"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/agents/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/agents/{agentName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/ProfileAgent.tsp#L84",
+              "operationQualifiedName": "Microsoft.Cdn.ProfileAgents.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/agents|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/agents/{}",
+              "resourceType": "Microsoft.Cdn/profiles/agents",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/agents/{agentName}",
+              "resourceName": "ProfileAgent"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/agents",
+              "operationName": "listByProfile",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/agents",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cdn/resource-manager/Microsoft.Cdn/Cdn/ProfileAgent.tsp#L96",
+              "operationQualifiedName": "Microsoft.Cdn.ProfileAgents.listByProfile",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cdn/profiles/agents|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/agents/{}",
+              "resourceType": "Microsoft.Cdn/profiles/agents",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/agents/{agentName}",
+              "resourceName": "ProfileAgent"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "update",
+        "qualifiedName": "Microsoft.Cdn.ProfileAgents.update",
+        "interfaceName": "ProfileAgents",
+        "verb": "patch",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/agents/{agentName}"
+      },
+      "diagnosticVariant": "mismatchedPatchOperation",
+      "recommendation": {
+        "kind": "align-lro-final-result",
+        "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.Cdn.ProfileAgent` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.Cdn.ProfileAgent>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+        "evidence": [
+          "Resolved LRO final result: `void`.",
+          "HTTP responses: `200: Microsoft.Cdn.ProfileAgent`, `202: Microsoft.Cdn.ProfileAgent`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+          "Rule-expected result: `Microsoft.Cdn.ProfileAgent`."
+        ]
+      },
+      "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.Cdn.ProfileAgent` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.Cdn.ProfileAgent>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "lro": {
+        "finalResult": "void",
+        "expectedResult": "Microsoft.Cdn.ProfileAgent",
+        "responses": [
+          {
+            "status": "200",
+            "body": "Microsoft.Cdn.ProfileAgent"
+          },
+          {
+            "status": "202",
+            "body": "Microsoft.Cdn.ProfileAgent"
+          },
+          {
+            "status": "*",
+            "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+          }
+        ],
+        "declaration": "/**\n   * Updates an existing agent link (web agent association) within a CDN profile.\n   */\n  #suppress \"@azure-tools/typespec-azure-resource-manager/no-response-body\" \"FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details\"\n  @patch(#{ implicitOptionality: false })\n  update is ArmCustomPatchAsync<\n    ProfileAgent,\n    PatchModel = ProfileAgentUpdateParameters,\n    Response =\n      | ArmResponse<ProfileAgent>\n      | (ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader> &\n          ProfileAgentAcceptedBody)\n  >"
+      }
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 6,
+    "total": 6
+  },
+  "outputHashes": {
+    "resourcesCsv": "69326bcac0016e1b4441f979747213d5ede0f8762de6167e3dccbdf46b5e70fa",
+    "operationsCsv": "d8f776f5858990a4697a2c03315578dffe26bf1995e30e220f7335bb64b8ace0",
+    "diagnosticsJson": "2ff17c15308d9dcc4a660f124ac70e858fb4ef4d1faf268f22279b8b2ec8ba60",
+    "readmeMd": "6bdc084726f638e16ad4df7b3a902ed202637631adbc67f5793fd3635ed27d7a",
+    "statusJson": "b8378e947e9c05b5a953e4f4d4dd2a09a866a66c4b5bc83021fc6111f75598c0"
+  }
+}

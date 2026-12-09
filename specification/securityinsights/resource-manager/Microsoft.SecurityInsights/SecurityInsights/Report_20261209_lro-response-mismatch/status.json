@@ -1,0 +1,294 @@
+{
+  "service": "securityinsights",
+  "projectRoot": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights",
+  "entrypoint": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "6f14a20f3e9bfac7ec26b15208d5f0aa0f5112e95540b0321b7b38493d355466",
+  "projectInputHash": "ff42ad9b2198f9e76b0f110b86336fe07f4d2dbdc0f0e46a2d75eb7d50ebec02",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "36d4c122cbb8204791e9a3c21307eabdec8620cc",
+  "toolSourceHash": "3d38b2d2583a8998fc023a772f9390b580011d108940b8960bd918b29d7cc8ee",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+    "ruleSourceCommit": "3ca9cfcd3f84aa567a879c8f018d229a02aef56c",
+    "sourceCommitEvidence": "rule-baseline",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261209_lro-response-mismatch",
+  "status": "succeeded-findings",
+  "resourceCount": 43,
+  "operationCount": 161,
+  "diagnosticCount": 2,
+  "findingCount": 2,
+  "affectedLogicalNames": [
+    "ExternalResourceFileImport",
+    "ExternalResourceWatchlist"
+  ],
+  "correlatedResourceCount": 2,
+  "matchedDiagnosticCount": 2,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "LRO-0FF56E0CD1A73B8A",
+      "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+      "severity": "warning",
+      "message": "The final result type of operation delete does not match the resource type. Please use standard Async templates or set the FinalResult type in the 202 response to void.",
+      "sourceFile": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/FileImport.tsp",
+      "line": 46,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/FileImport.tsp#L46",
+      "projectRoot": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights",
+      "entrypoint": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/main.tsp",
+      "service": "securityinsights",
+      "resourceName": "ExternalResourceFileImport",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.securityinsights/fileimports|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/fileimports/{}",
+          "resourceType": "Microsoft.SecurityInsights/fileImports",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/fileImports/{fileImportId}",
+          "resourceName": "ExternalResourceFileImport",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/FileImport.tsp#L14",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/FileImport.tsp#L14",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/fileimports/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/fileImports/{fileImportId}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/FileImport.tsp#L28",
+              "operationQualifiedName": "Microsoft.SecurityInsights.FileImports.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.securityinsights/fileimports|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/fileimports/{}",
+              "resourceType": "Microsoft.SecurityInsights/fileImports",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/fileImports/{fileImportId}",
+              "resourceName": "ExternalResourceFileImport"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/fileimports/{}",
+              "operationName": "create",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/fileImports/{fileImportId}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/FileImport.tsp#L33",
+              "operationQualifiedName": "Microsoft.SecurityInsights.FileImports.create",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.securityinsights/fileimports|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/fileimports/{}",
+              "resourceType": "Microsoft.SecurityInsights/fileImports",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/fileImports/{fileImportId}",
+              "resourceName": "ExternalResourceFileImport"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/fileimports/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/fileImports/{fileImportId}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/FileImport.tsp#L41",
+              "operationQualifiedName": "Microsoft.SecurityInsights.FileImports.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.securityinsights/fileimports|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/fileimports/{}",
+              "resourceType": "Microsoft.SecurityInsights/fileImports",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/fileImports/{fileImportId}",
+              "resourceName": "ExternalResourceFileImport"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/fileimports",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/fileImports",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/FileImport.tsp#L57",
+              "operationQualifiedName": "Microsoft.SecurityInsights.FileImports.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.securityinsights/fileimports|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/fileimports/{}",
+              "resourceType": "Microsoft.SecurityInsights/fileImports",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/fileImports/{fileImportId}",
+              "resourceName": "ExternalResourceFileImport"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "delete",
+        "qualifiedName": "Microsoft.SecurityInsights.FileImports.delete",
+        "interfaceName": "FileImports",
+        "verb": "delete",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/fileImports/{fileImportId}"
+      },
+      "diagnosticVariant": "mismatchedDeleteOperation",
+      "recommendation": {
+        "kind": "align-lro-final-result",
+        "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `void` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = void>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+        "evidence": [
+          "Resolved LRO final result: `Microsoft.SecurityInsights.FileImport`.",
+          "HTTP responses: `202: Microsoft.SecurityInsights.FileImport`, `204: void`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+          "Rule-expected result: `void`."
+        ]
+      },
+      "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `void` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = void>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "lro": {
+        "finalResult": "Microsoft.SecurityInsights.FileImport",
+        "expectedResult": "void",
+        "responses": [
+          {
+            "status": "202",
+            "body": "Microsoft.SecurityInsights.FileImport"
+          },
+          {
+            "status": "204",
+            "body": "void"
+          },
+          {
+            "status": "*",
+            "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+          }
+        ],
+        "declaration": "/**\n   * Delete the file import.\n   */\n  #suppress \"@azure-tools/typespec-azure-resource-manager/no-response-body\" \"FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details\"\n  #suppress \"@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes\" \"FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details\"\n  delete is Extension.DeleteWithoutOkAsync<\n    workspaceExternalResource,\n    FileImport,\n    Response =\n      | (ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = FileImport>> & {\n          @bodyRoot\n          _: FileImport;\n        })\n      | ArmDeletedNoContentResponse\n  >"
+      }
+    },
+    {
+      "findingId": "LRO-898F417D3D767604",
+      "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+      "severity": "warning",
+      "message": "The final result type of operation delete does not match the resource type. Please use standard Async templates or set the FinalResult type in the 202 response to void.",
+      "sourceFile": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/Watchlist.tsp",
+      "line": 54,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/Watchlist.tsp#L54",
+      "projectRoot": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights",
+      "entrypoint": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/main.tsp",
+      "service": "securityinsights",
+      "resourceName": "ExternalResourceWatchlist",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.securityinsights/watchlists|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/watchlists/{}",
+          "resourceType": "Microsoft.SecurityInsights/watchlists",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}",
+          "resourceName": "ExternalResourceWatchlist",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/Watchlist.tsp#L14",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/Watchlist.tsp#L14",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/watchlists/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/Watchlist.tsp#L34",
+              "operationQualifiedName": "Microsoft.SecurityInsights.Watchlists.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.securityinsights/watchlists|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/watchlists/{}",
+              "resourceType": "Microsoft.SecurityInsights/watchlists",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}",
+              "resourceName": "ExternalResourceWatchlist"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/watchlists/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/Watchlist.tsp#L39",
+              "operationQualifiedName": "Microsoft.SecurityInsights.Watchlists.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.securityinsights/watchlists|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/watchlists/{}",
+              "resourceType": "Microsoft.SecurityInsights/watchlists",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}",
+              "resourceName": "ExternalResourceWatchlist"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/watchlists/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/Watchlist.tsp#L49",
+              "operationQualifiedName": "Microsoft.SecurityInsights.Watchlists.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.securityinsights/watchlists|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/watchlists/{}",
+              "resourceType": "Microsoft.SecurityInsights/watchlists",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}",
+              "resourceName": "ExternalResourceWatchlist"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/watchlists",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/Watchlist.tsp#L61",
+              "operationQualifiedName": "Microsoft.SecurityInsights.Watchlists.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.securityinsights/watchlists|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/providers/microsoft.securityinsights/watchlists/{}",
+              "resourceType": "Microsoft.SecurityInsights/watchlists",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}",
+              "resourceName": "ExternalResourceWatchlist"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "delete",
+        "qualifiedName": "Microsoft.SecurityInsights.Watchlists.delete",
+        "interfaceName": "Watchlists",
+        "verb": "delete",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}"
+      },
+      "diagnosticVariant": "mismatchedDeleteOperation",
+      "recommendation": {
+        "kind": "align-lro-final-result",
+        "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `void` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = void>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+        "evidence": [
+          "Resolved LRO final result: `Microsoft.SecurityInsights.Watchlist`.",
+          "HTTP responses: `202: void`, `204: void`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+          "Rule-expected result: `void`."
+        ]
+      },
+      "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `void` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = void>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "lro": {
+        "finalResult": "Microsoft.SecurityInsights.Watchlist",
+        "expectedResult": "void",
+        "responses": [
+          {
+            "status": "202",
+            "body": "void"
+          },
+          {
+            "status": "204",
+            "body": "void"
+          },
+          {
+            "status": "*",
+            "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+          }
+        ],
+        "declaration": "/**\n   * Delete a watchlist.\n   */\n  #suppress \"@azure-tools/typespec-azure-resource-manager/lro-location-header\" \"FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details\"\n  @Azure.Core.useFinalStateVia(\"azure-async-operation\")\n  delete is Extension.DeleteWithoutOkAsync<\n    OperationalInsights,\n    Watchlist,\n    LroHeaders = ArmCombinedLroHeaders<FinalResult = Watchlist>,\n    Error = ErrorResponse\n  >"
+      }
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 2,
+    "total": 2
+  },
+  "outputHashes": {
+    "resourcesCsv": "9e5547b6a69d9fbc0ac37f5c6b48834f0ce74ea821d01463202f47c77e3d4676",
+    "operationsCsv": "1529fbe2cb99b927fe8754e4f0edf2ab569cd12eaf58270a9a985bc8203156a6",
+    "diagnosticsJson": "45a2ea56530302bba81961d0675cb3f59cd435cf09a2848208d23c1a88b530f5",
+    "readmeMd": "9ec8bb52f94eafc36c605775189641253959e93339ba21c6626866d370dbc078",
+    "statusJson": "91858138fcb61995a8c673a8615e39b3cf22beace92bf0a5874562c2599317f3"
+  }
+}

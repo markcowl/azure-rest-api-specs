@@ -1,0 +1,668 @@
+[
+  {
+    "findingId": "LRO-016B82ECAE564038",
+    "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+    "severity": "warning",
+    "message": "The final result type of a long-running POST operation does not match the response. Specify the FinalResult in the LroHeaders parameter to match the response type. For example: 'LroHeaders = ArmLroLocationHeader<FinalResult = ResponseType>'.",
+    "sourceFile": "specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/groups.tsp",
+    "line": 136,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/groups.tsp#L136",
+    "projectRoot": "specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry",
+    "entrypoint": "specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/main.tsp",
+    "service": "deviceregistry",
+    "resourceName": "Group",
+    "conflictingInstancePaths": [],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.deviceregistry/namespaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}",
+        "resourceType": "Microsoft.DeviceRegistry/namespaces/groups",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}",
+        "resourceName": "Group",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/groups.tsp#L17",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/groups.tsp#L17",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/groups.tsp#L118",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Groups.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}",
+            "resourceName": "Group"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}",
+            "operationName": "createOrReplace",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/groups.tsp#L119",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Groups.createOrReplace",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}",
+            "resourceName": "Group"
+          },
+          {
+            "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}",
+            "operationName": "update",
+            "operationVerb": "patch",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}",
+            "operationKind": "update",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/groups.tsp#L123",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Groups.update",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}",
+            "resourceName": "Group"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}",
+            "operationName": "delete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}",
+            "operationKind": "delete",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/groups.tsp#L130",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Groups.delete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}",
+            "resourceName": "Group"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups",
+            "operationName": "listByNamespace",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/groups.tsp#L131",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Groups.listByNamespace",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}",
+            "resourceName": "Group"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}/refreshmembers",
+            "operationName": "refreshMembers",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}/refreshMembers",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/groups.tsp#L133",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Groups.refreshMembers",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}",
+            "resourceName": "Group"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}/countmembers",
+            "operationName": "countMembers",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}/countMembers",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/groups.tsp#L142",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Groups.countMembers",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}",
+            "resourceName": "Group"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}/listmembers",
+            "operationName": "listMembers",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}/listMembers",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/groups.tsp#L145",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Groups.listMembers",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/groups/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}",
+            "resourceName": "Group"
+          }
+        ]
+      }
+    ],
+    "operation": {
+      "name": "refreshMembers",
+      "qualifiedName": "Microsoft.DeviceRegistry.Groups.refreshMembers",
+      "interfaceName": "Groups",
+      "verb": "post",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/groups/{groupName}/refreshMembers"
+    },
+    "diagnosticVariant": "default",
+    "recommendation": {
+      "kind": "align-lro-final-result",
+      "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `void` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = void>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "evidence": [
+        "Resolved LRO final result: `Microsoft.DeviceRegistry.RefreshGroupMembersResult`.",
+        "HTTP responses: `202: void`, `204: void`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+        "Rule-expected result: `void`."
+      ]
+    },
+    "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `void` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = void>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+    "lro": {
+      "finalResult": "Microsoft.DeviceRegistry.RefreshGroupMembersResult",
+      "expectedResult": "void",
+      "responses": [
+        {
+          "status": "202",
+          "body": "void"
+        },
+        {
+          "status": "204",
+          "body": "void"
+        },
+        {
+          "status": "*",
+          "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+        }
+      ],
+      "declaration": "#suppress \"@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes\" \"The final response has no content, so 204 is returned.\"\n  @doc(\"Refreshes the members of this group.\")\n  @useFinalStateVia(\"azure-async-operation\")\n  refreshMembers is ArmResourceActionNoContentAsync<\n    Resource = Group,\n    Request = void,\n    LroHeaders = RefreshMembersLroHeaders\n  >"
+    }
+  },
+  {
+    "findingId": "LRO-92995C2C85EEA031",
+    "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+    "severity": "warning",
+    "message": "The final result type of a long-running POST operation does not match the response. Specify the FinalResult in the LroHeaders parameter to match the response type. For example: 'LroHeaders = ArmLroLocationHeader<FinalResult = ResponseType>'.",
+    "sourceFile": "specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp",
+    "line": 679,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp#L679",
+    "projectRoot": "specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry",
+    "entrypoint": "specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/main.tsp",
+    "service": "deviceregistry",
+    "resourceName": "Namespace",
+    "conflictingInstancePaths": [],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.deviceregistry/namespaces|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+        "resourceType": "Microsoft.DeviceRegistry/namespaces",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+        "resourceName": "Namespace",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp#L16",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp#L16",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp#L661",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Namespaces.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+            "resourceName": "Namespace"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+            "operationName": "createOrReplace",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp#L662",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Namespaces.createOrReplace",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+            "resourceName": "Namespace"
+          },
+          {
+            "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+            "operationName": "update",
+            "operationVerb": "patch",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+            "operationKind": "update",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp#L666",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Namespaces.update",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+            "resourceName": "Namespace"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+            "operationName": "delete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+            "operationKind": "delete",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp#L673",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Namespaces.delete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+            "resourceName": "Namespace"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces",
+            "operationName": "listByResourceGroup",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp#L674",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Namespaces.listByResourceGroup",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+            "resourceName": "Namespace"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.deviceregistry/namespaces",
+            "operationName": "listBySubscription",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.DeviceRegistry/namespaces",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp#L675",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Namespaces.listBySubscription",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+            "resourceName": "Namespace"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/migrate",
+            "operationName": "migrate",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/migrate",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp#L677",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Namespaces.migrate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+            "resourceName": "Namespace"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/generatereport",
+            "operationName": "generateReport",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/generateReport",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp#L688",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Namespaces.generateReport",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+            "resourceName": "Namespace"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/getlatestreport",
+            "operationName": "getLatestReport",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/getLatestReport",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/namespaces.tsp#L700",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.Namespaces.getLatestReport",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}",
+            "resourceName": "Namespace"
+          }
+        ]
+      }
+    ],
+    "operation": {
+      "name": "migrate",
+      "qualifiedName": "Microsoft.DeviceRegistry.Namespaces.migrate",
+      "interfaceName": "Namespaces",
+      "verb": "post",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/migrate"
+    },
+    "diagnosticVariant": "default",
+    "recommendation": {
+      "kind": "align-lro-final-result",
+      "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.DeviceRegistry.NamespaceMigrateResponse` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.DeviceRegistry.NamespaceMigrateResponse>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "evidence": [
+        "Resolved LRO final result: `void`.",
+        "HTTP responses: `200: Microsoft.DeviceRegistry.NamespaceMigrateResponse`, `202: void`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+        "Rule-expected result: `Microsoft.DeviceRegistry.NamespaceMigrateResponse`."
+      ]
+    },
+    "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.DeviceRegistry.NamespaceMigrateResponse` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.DeviceRegistry.NamespaceMigrateResponse>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+    "lro": {
+      "finalResult": "void",
+      "expectedResult": "Microsoft.DeviceRegistry.NamespaceMigrateResponse",
+      "responses": [
+        {
+          "status": "200",
+          "body": "Microsoft.DeviceRegistry.NamespaceMigrateResponse"
+        },
+        {
+          "status": "202",
+          "body": "void"
+        },
+        {
+          "status": "*",
+          "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+        }
+      ],
+      "declaration": "@doc(\"Migrate the resources into Namespace\")\n  @added(Versions.v2025_10_01)\n  migrate is ArmResourceActionAsync<\n    Namespace,\n    NamespaceMigrateRequest,\n    NamespaceMigrateResponse,\n    LroHeaders = ArmAsyncOperationHeader &\n      ArmLroLocationHeader &\n      Azure.Core.Foundations.RetryAfterHeader\n  >"
+    }
+  },
+  {
+    "findingId": "LRO-F72808F043A1B442",
+    "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+    "severity": "warning",
+    "message": "The final result type of a long-running POST operation does not match the response. Specify the FinalResult in the LroHeaders parameter to match the response type. For example: 'LroHeaders = ArmLroLocationHeader<FinalResult = ResponseType>'.",
+    "sourceFile": "specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_assets.tsp",
+    "line": 115,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_assets.tsp#L115",
+    "projectRoot": "specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry",
+    "entrypoint": "specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/main.tsp",
+    "service": "deviceregistry",
+    "resourceName": "NamespaceAsset",
+    "conflictingInstancePaths": [],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.deviceregistry/namespaces/assets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{}",
+        "resourceType": "Microsoft.DeviceRegistry/namespaces/assets",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}",
+        "resourceName": "NamespaceAsset",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_assets.tsp#L18",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_assets.tsp#L18",
+        "operations": [
+          {
+            "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{}",
+            "operationName": "update",
+            "operationVerb": "patch",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}",
+            "operationKind": "update",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_assets.tsp#L103",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.NamespaceAssets.update",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/assets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/assets",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}",
+            "resourceName": "NamespaceAsset"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{}",
+            "operationName": "delete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}",
+            "operationKind": "delete",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_assets.tsp#L110",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.NamespaceAssets.delete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/assets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/assets",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}",
+            "resourceName": "NamespaceAsset"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets",
+            "operationName": "listByNamespace",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_assets.tsp#L111",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.NamespaceAssets.listByNamespace",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/assets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/assets",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}",
+            "resourceName": "NamespaceAsset"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{}/executeaction",
+            "operationName": "executeAction",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}/executeAction",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_assets.tsp#L113",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.NamespaceAssets.executeAction",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/assets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/assets",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}",
+            "resourceName": "NamespaceAsset"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_assets.tsp#L98",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.NamespaceAssets.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/assets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/assets",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}",
+            "resourceName": "NamespaceAsset"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{}",
+            "operationName": "createOrReplace",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_assets.tsp#L99",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.NamespaceAssets.createOrReplace",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/assets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/assets",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}",
+            "resourceName": "NamespaceAsset"
+          }
+        ]
+      }
+    ],
+    "operation": {
+      "name": "executeAction",
+      "qualifiedName": "Microsoft.DeviceRegistry.NamespaceAssets.executeAction",
+      "interfaceName": "NamespaceAssets",
+      "verb": "post",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}/executeAction"
+    },
+    "diagnosticVariant": "default",
+    "recommendation": {
+      "kind": "align-lro-final-result",
+      "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.DeviceRegistry.NamespaceAssetExecuteActionResponse` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.DeviceRegistry.NamespaceAssetExecuteActionResponse>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "evidence": [
+        "Resolved LRO final result: `void`.",
+        "HTTP responses: `200: Microsoft.DeviceRegistry.NamespaceAssetExecuteActionResponse`, `202: void`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+        "Rule-expected result: `Microsoft.DeviceRegistry.NamespaceAssetExecuteActionResponse`."
+      ]
+    },
+    "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.DeviceRegistry.NamespaceAssetExecuteActionResponse` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.DeviceRegistry.NamespaceAssetExecuteActionResponse>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+    "lro": {
+      "finalResult": "void",
+      "expectedResult": "Microsoft.DeviceRegistry.NamespaceAssetExecuteActionResponse",
+      "responses": [
+        {
+          "status": "200",
+          "body": "Microsoft.DeviceRegistry.NamespaceAssetExecuteActionResponse"
+        },
+        {
+          "status": "202",
+          "body": "void"
+        },
+        {
+          "status": "*",
+          "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+        }
+      ],
+      "declaration": "@doc(\"A long-running resource action.\")\n  @added(Versions.v2026_04_01)\n  executeAction is ArmResourceActionAsync<\n    NamespaceAsset,\n    NamespaceAssetExecuteActionRequest,\n    NamespaceAssetExecuteActionResponse,\n    LroHeaders = ArmAsyncOperationHeader &\n      ArmLroLocationHeader &\n      Azure.Core.Foundations.RetryAfterHeader\n  >"
+    }
+  },
+  {
+    "findingId": "LRO-5FD4614A721B89C8",
+    "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+    "severity": "warning",
+    "message": "The final result type of a long-running POST operation does not match the response. Specify the FinalResult in the LroHeaders parameter to match the response type. For example: 'LroHeaders = ArmLroLocationHeader<FinalResult = ResponseType>'.",
+    "sourceFile": "specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_devices.tsp",
+    "line": 99,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_devices.tsp#L99",
+    "projectRoot": "specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry",
+    "entrypoint": "specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/main.tsp",
+    "service": "deviceregistry",
+    "resourceName": "NamespaceDevice",
+    "conflictingInstancePaths": [],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.deviceregistry/namespaces/devices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/devices/{}",
+        "resourceType": "Microsoft.DeviceRegistry/namespaces/devices",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}",
+        "resourceName": "NamespaceDevice",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_devices.tsp#L16",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_devices.tsp#L16",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/devices/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_devices.tsp#L78",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.NamespaceDevices.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/devices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/devices/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/devices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}",
+            "resourceName": "NamespaceDevice"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/devices/{}",
+            "operationName": "createOrReplace",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_devices.tsp#L79",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.NamespaceDevices.createOrReplace",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/devices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/devices/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/devices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}",
+            "resourceName": "NamespaceDevice"
+          },
+          {
+            "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/devices/{}",
+            "operationName": "update",
+            "operationVerb": "patch",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}",
+            "operationKind": "update",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_devices.tsp#L83",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.NamespaceDevices.update",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/devices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/devices/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/devices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}",
+            "resourceName": "NamespaceDevice"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/devices/{}",
+            "operationName": "delete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}",
+            "operationKind": "delete",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_devices.tsp#L92",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.NamespaceDevices.delete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/devices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/devices/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/devices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}",
+            "resourceName": "NamespaceDevice"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/devices",
+            "operationName": "listByNamespace",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_devices.tsp#L93",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.NamespaceDevices.listByNamespace",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/devices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/devices/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/devices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}",
+            "resourceName": "NamespaceDevice"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/devices/{}/revoke",
+            "operationName": "revoke",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}/revoke",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/ns_devices.tsp#L96",
+            "operationQualifiedName": "Microsoft.DeviceRegistry.NamespaceDevices.revoke",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.deviceregistry/namespaces/devices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/devices/{}",
+            "resourceType": "Microsoft.DeviceRegistry/namespaces/devices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}",
+            "resourceName": "NamespaceDevice"
+          }
+        ]
+      }
+    ],
+    "operation": {
+      "name": "revoke",
+      "qualifiedName": "Microsoft.DeviceRegistry.NamespaceDevices.revoke",
+      "interfaceName": "NamespaceDevices",
+      "verb": "post",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}/revoke"
+    },
+    "diagnosticVariant": "default",
+    "recommendation": {
+      "kind": "align-lro-final-result",
+      "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.DeviceRegistry.DeviceCredentialsRevokeResponse` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.DeviceRegistry.DeviceCredentialsRevokeResponse>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "evidence": [
+        "Resolved LRO final result: `void`.",
+        "HTTP responses: `200: Microsoft.DeviceRegistry.DeviceCredentialsRevokeResponse`, `202: void`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+        "Rule-expected result: `Microsoft.DeviceRegistry.DeviceCredentialsRevokeResponse`."
+      ]
+    },
+    "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `Microsoft.DeviceRegistry.DeviceCredentialsRevokeResponse` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = Microsoft.DeviceRegistry.DeviceCredentialsRevokeResponse>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+    "lro": {
+      "finalResult": "void",
+      "expectedResult": "Microsoft.DeviceRegistry.DeviceCredentialsRevokeResponse",
+      "responses": [
+        {
+          "status": "200",
+          "body": "Microsoft.DeviceRegistry.DeviceCredentialsRevokeResponse"
+        },
+        {
+          "status": "202",
+          "body": "void"
+        },
+        {
+          "status": "*",
+          "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+        }
+      ],
+      "declaration": "@doc(\"A long-running resource action.\")\n  @added(Versions.v2026_03_01_preview)\n  @removed(Versions.v2026_04_01)\n  revoke is ArmResourceActionAsync<\n    NamespaceDevice,\n    DeviceCredentialsRevokeRequest,\n    DeviceCredentialsRevokeResponse,\n    LroHeaders = ArmAsyncOperationHeader &\n      ArmLroLocationHeader &\n      Azure.Core.Foundations.RetryAfterHeader\n  >"
+    }
+  }
+]

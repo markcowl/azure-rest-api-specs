@@ -1,0 +1,176 @@
+{
+  "service": "operationalinsights",
+  "projectRoot": "specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights",
+  "entrypoint": "specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "6f14a20f3e9bfac7ec26b15208d5f0aa0f5112e95540b0321b7b38493d355466",
+  "projectInputHash": "8eb1ddf6ac9c5cebe66d0b5dd29103904b8734bf0e9a4589c8cea83fe7eca1ef",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "36d4c122cbb8204791e9a3c21307eabdec8620cc",
+  "toolSourceHash": "3d38b2d2583a8998fc023a772f9390b580011d108940b8960bd918b29d7cc8ee",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+    "ruleSourceCommit": "3ca9cfcd3f84aa567a879c8f018d229a02aef56c",
+    "sourceCommitEvidence": "rule-baseline",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261209_lro-response-mismatch",
+  "status": "succeeded-findings",
+  "resourceCount": 13,
+  "operationCount": 73,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "LinkedService"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "LRO-93CFCACBD0E55588",
+      "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+      "severity": "warning",
+      "message": "The final result type of operation delete does not match the resource type. Please use standard Async templates or set the FinalResult type in the 202 response to void.",
+      "sourceFile": "specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/LinkedService.tsp",
+      "line": 66,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/LinkedService.tsp#L66",
+      "projectRoot": "specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights",
+      "entrypoint": "specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/main.tsp",
+      "service": "operationalinsights",
+      "resourceName": "LinkedService",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.operationalinsights/workspaces/linkedservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/linkedservices/{}",
+          "resourceType": "Microsoft.OperationalInsights/workspaces/linkedServices",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/linkedServices/{linkedServiceName}",
+          "resourceName": "LinkedService",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/LinkedService.tsp#L14",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/LinkedService.tsp#L14",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/linkedservices/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/linkedServices/{linkedServiceName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/LinkedService.tsp#L40",
+              "operationQualifiedName": "Microsoft.OperationalInsights.LinkedServices.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.operationalinsights/workspaces/linkedservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/linkedservices/{}",
+              "resourceType": "Microsoft.OperationalInsights/workspaces/linkedServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/linkedServices/{linkedServiceName}",
+              "resourceName": "LinkedService"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/linkedservices/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/linkedServices/{linkedServiceName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/LinkedService.tsp#L45",
+              "operationQualifiedName": "Microsoft.OperationalInsights.LinkedServices.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.operationalinsights/workspaces/linkedservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/linkedservices/{}",
+              "resourceType": "Microsoft.OperationalInsights/workspaces/linkedServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/linkedServices/{linkedServiceName}",
+              "resourceName": "LinkedService"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/linkedservices/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/linkedServices/{linkedServiceName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/LinkedService.tsp#L61",
+              "operationQualifiedName": "Microsoft.OperationalInsights.LinkedServices.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.operationalinsights/workspaces/linkedservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/linkedservices/{}",
+              "resourceType": "Microsoft.OperationalInsights/workspaces/linkedServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/linkedServices/{linkedServiceName}",
+              "resourceName": "LinkedService"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/linkedservices",
+              "operationName": "listByWorkspace",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/linkedServices",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/LinkedService.tsp#L75",
+              "operationQualifiedName": "Microsoft.OperationalInsights.LinkedServices.listByWorkspace",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.operationalinsights/workspaces/linkedservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/linkedservices/{}",
+              "resourceType": "Microsoft.OperationalInsights/workspaces/linkedServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/linkedServices/{linkedServiceName}",
+              "resourceName": "LinkedService"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "delete",
+        "qualifiedName": "Microsoft.OperationalInsights.LinkedServices.delete",
+        "interfaceName": "LinkedServices",
+        "verb": "delete",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/linkedServices/{linkedServiceName}"
+      },
+      "diagnosticVariant": "mismatchedDeleteOperation",
+      "recommendation": {
+        "kind": "align-lro-final-result",
+        "text": "Preserve the HTTP response contract and existing polling headers. Set the final result to `void` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = void>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+        "evidence": [
+          "Resolved LRO final result: `Microsoft.OperationalInsights.LinkedService`.",
+          "HTTP responses: `200: Microsoft.OperationalInsights.LinkedService`, `202: void`, `204: void`, `*: Azure.ResourceManager.CommonTypes.ErrorResponse`.",
+          "Rule-expected result: `void`."
+        ]
+      },
+      "suggestedFix": "Preserve the HTTP response contract and existing polling headers. Set the final result to `void` in the 202 LRO response metadata, preferably through the standard async template. For an existing location-header override, use `ArmLroLocationHeader<FinalResult = void>` within the existing `LroHeaders` expression; retain other header intersections. For a low-level response, configure the corresponding accepted/created response header metadata instead of adding an unsupported template argument. Confirm this matches the service's final polling payload, compare emitted OpenAPI and generated SDK poller results, and recompile. This is a suggested, not applied or service-validated, fix.",
+      "lro": {
+        "finalResult": "Microsoft.OperationalInsights.LinkedService",
+        "expectedResult": "void",
+        "responses": [
+          {
+            "status": "200",
+            "body": "Microsoft.OperationalInsights.LinkedService"
+          },
+          {
+            "status": "202",
+            "body": "void"
+          },
+          {
+            "status": "204",
+            "body": "void"
+          },
+          {
+            "status": "*",
+            "body": "Azure.ResourceManager.CommonTypes.ErrorResponse"
+          }
+        ],
+        "declaration": "/**\n   * Deletes a linked service instance.\n   */\n  #suppress \"@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes\" \"FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details\"\n  #suppress \"@azure-tools/typespec-azure-resource-manager/no-response-body\" \"Existing DELETE 200 response body is retained for backward compatibility.\"\n  delete is ArmResourceDeleteWithoutOkAsync<\n    LinkedService,\n    Response =\n      | ArmResponse<LinkedService>\n      | ArmDeleteAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = LinkedService> &\n          Azure.Core.Foundations.RetryAfterHeader>\n      | ArmDeletedNoContentResponse\n  >"
+      }
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "de139da3531593264e017adcd5e2fc8b803bde939714422b0e2a98ed3d151d2c",
+    "operationsCsv": "61acb6de6e0e20903748b465ee52d9b430d339284e0536a6778275905c499593",
+    "diagnosticsJson": "5ab5bc99bc5c6205bea7a8b25fa1285c03c2d230f8c3ed1a3f22e4de71a2f641",
+    "readmeMd": "1ddc7b47dcd6636af3a9080037f0ac979c3eae17ac826ce28cf4be376f572033",
+    "statusJson": "d1fcd3c9c6bedebb7b72af0e27001a3984fc776634dee6af2d30b498b1cb0851"
+  }
+}

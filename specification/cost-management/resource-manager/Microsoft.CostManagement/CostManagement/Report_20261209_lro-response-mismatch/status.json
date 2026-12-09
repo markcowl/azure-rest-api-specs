@@ -1,0 +1,107 @@
+{
+  "service": "cost-management",
+  "projectRoot": "specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement",
+  "entrypoint": "specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "6f14a20f3e9bfac7ec26b15208d5f0aa0f5112e95540b0321b7b38493d355466",
+  "projectInputHash": "ee44d222f9f0df7260b30a4b236f6d574518f8e17c7cb5027d5808ece51f61d1",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "36d4c122cbb8204791e9a3c21307eabdec8620cc",
+  "toolSourceHash": "3d38b2d2583a8998fc023a772f9390b580011d108940b8960bd918b29d7cc8ee",
+  "compilerVersion": "1.18.0",
+  "armLibraryVersion": "0.74.0",
+  "rulesetVersion": "0.74.0",
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+    "ruleSourceCommit": "3ca9cfcd3f84aa567a879c8f018d229a02aef56c",
+    "sourceCommitEvidence": "rule-baseline",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261209_lro-response-mismatch",
+  "status": "succeeded-findings",
+  "resourceCount": 15,
+  "operationCount": 45,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 1,
+  "targetDiagnostics": [
+    {
+      "findingId": "LRO-FBB9B6479C065A2F",
+      "code": "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch",
+      "severity": "warning",
+      "message": "A POST operation should not contain both a 204 (NoContent) response and a 200 (OK) response with a non-empty body.",
+      "sourceFile": "specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/routes.tsp",
+      "line": 554,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/cdd63e29d74ae5f887e0fa430dcd7cd6481bd9f5/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/routes.tsp#L554",
+      "projectRoot": "specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement",
+      "entrypoint": "specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/main.tsp",
+      "service": "cost-management",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "createOperation",
+        "qualifiedName": "Microsoft.CostManagement.GenerateCostDetailsReportOperationGroup.createOperation",
+        "interfaceName": "GenerateCostDetailsReportOperationGroup",
+        "verb": "post",
+        "path": "/{scope}/providers/Microsoft.CostManagement/generateCostDetailsReport"
+      },
+      "diagnosticVariant": "conflictingResponses",
+      "recommendation": {
+        "kind": "review-conflicting-responses",
+        "text": "Confirm the service's shipped POST response contract. Keep either the body-bearing 200 response or the 204 response only if that matches runtime behavior; then align the LRO final result with that response. Do not remove a shipped response solely to silence the rule. If both responses are intentional, treat this as a policy/rule review blocker before changing the contract. Suggested fix requires service-owner confirmation and has not been applied.",
+        "evidence": [
+          "Resolved LRO final result: `Microsoft.CostManagement.CostDetailsOperationResults`.",
+          "HTTP responses: `200: Microsoft.CostManagement.CostDetailsOperationResults`, `202: void`, `204: void`, `*: Microsoft.CostManagement.GenerateCostDetailsReportErrorResponse`."
+        ]
+      },
+      "suggestedFix": "Confirm the service's shipped POST response contract. Keep either the body-bearing 200 response or the 204 response only if that matches runtime behavior; then align the LRO final result with that response. Do not remove a shipped response solely to silence the rule. If both responses are intentional, treat this as a policy/rule review blocker before changing the contract. Suggested fix requires service-owner confirmation and has not been applied.",
+      "lro": {
+        "finalResult": "Microsoft.CostManagement.CostDetailsOperationResults",
+        "expectedResult": null,
+        "responses": [
+          {
+            "status": "200",
+            "body": "Microsoft.CostManagement.CostDetailsOperationResults"
+          },
+          {
+            "status": "202",
+            "body": "void"
+          },
+          {
+            "status": "204",
+            "body": "void"
+          },
+          {
+            "status": "*",
+            "body": "Microsoft.CostManagement.GenerateCostDetailsReportErrorResponse"
+          }
+        ],
+        "declaration": "/**\n   * This API is the replacement for all previously release Usage Details APIs. Request to generate a cost details report for the provided date range, billing period (Only enterprise customers) or Invoice Id asynchronously at a certain scope. The initial call to request a report will return a 202 with a 'Location' and 'Retry-After' header. The 'Location' header will provide the endpoint to poll to get the result of the report generation. The 'Retry-After' provides the duration to wait before polling for the generated report. A call to poll the report operation will provide a 202 response with a 'Location' header if the operation is still in progress. Once the report generation operation completes, the polling endpoint will provide a 200 response along with details on the report blob(s) that are available for download. The details on the file(s) available for download will be available in the polling response body. To Understand cost details (formerly known as usage details) fields found in files ,see https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/understand-usage-details-fields\n   */\n  #suppress \"@azure-tools/typespec-azure-core/no-openapi\" \"FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details\"\n  @operationId(\"GenerateCostDetailsReport_CreateOperation\")\n  @post\n  @autoRoute\n  @action(\"generateCostDetailsReport\")\n  @externalDocs(\"https://docs.microsoft.com/en-us/rest/api/costmanagement/\")\n  createOperation(\n    ...ApiVersionParameter,\n\n    /**\n     * The ARM Resource ID for subscription, billing account, or other billing scopes.Currently Resource Group and Management Group are not supported. For details, see https://aka.ms/costmgmt/scopes.\n     */\n    @path(#{ allowReserved: true })\n    scope: string,\n\n    ...Azure.ResourceManager.Legacy.Provider,\n\n    /**\n     * Parameters supplied to the Create cost details operation.\n     */\n    @bodyRoot\n    parameters: GenerateCostDetailsReportRequestDefinition,\n  ):\n    | ArmResponse<CostDetailsOperationResults>\n    | ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = CostDetailsOperationResults>>\n    | NoContentResponse\n    | GenerateCostDetailsReportErrorResponse"
+      }
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "5c20857b5778f391c9861e1ffca2e6f979c0a8c8a0e1499d5a8a524bce304677",
+    "operationsCsv": "0254edb2c81b7bf8059bf3f5f819de0bce956681dacdbf1bfead56a14b8d3875",
+    "diagnosticsJson": "a62def355cae70fd878ee78f6c577b116bbbd4dbdcb2a26a6bec5bb85f830263",
+    "readmeMd": "2373d4f8763de6be93f45c0e9939ec7a0235244fe8175de8a2a7305313a213bb",
+    "statusJson": "16a8dd10785a982c90176b877af60210342df32fc9c6cc60ae061bd2dd3faffc"
+  }
+}
