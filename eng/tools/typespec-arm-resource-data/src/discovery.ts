@@ -1,9 +1,33 @@
 import { execFile } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { NodeHost, resolveCompilerOptions } from "@typespec/compiler";
 import { dirname, relative, resolve, sep } from "node:path";
 import { promisify } from "node:util";
 import type { ProjectInventory } from "./types.ts";
 
 const execFileAsync = promisify(execFile);
+
+export async function isArmProject(
+  repositoryRoot: string,
+  root: string,
+  entrypoint: string,
+): Promise<boolean> {
+  if (root.replaceAll("\\", "/").includes("/resource-manager/")) return true;
+  const [options] = await resolveCompilerOptions(NodeHost, {
+    entrypoint: resolve(repositoryRoot, entrypoint),
+    cwd: resolve(repositoryRoot, root),
+  });
+  const rules = options.linterRuleSet;
+  return (
+    (rules?.extends ?? []).some((profile) => profile.endsWith("/resource-manager")) ||
+    Object.keys(rules?.enable ?? {}).some((rule) =>
+      rule.startsWith("@azure-tools/typespec-azure-resource-manager/"),
+    ) ||
+    (await readFile(resolve(repositoryRoot, entrypoint), "utf8")).includes(
+      '"@azure-tools/typespec-azure-resource-manager"',
+    )
+  );
+}
 
 export async function discoverProjects(repositoryRoot: string): Promise<ProjectInventory[]> {
   const { stdout } = await execFileAsync(
@@ -25,9 +49,7 @@ export async function discoverProjects(repositoryRoot: string): Promise<ProjectI
   );
   const projects: ProjectInventory[] = [];
   for (const normalized of [...tracked].filter((path) => path.endsWith("/tspconfig.yaml")).sort()) {
-    const match = /^specification\/([^/]+)\/resource-manager\/.+\/tspconfig\.yaml$/.exec(
-      normalized,
-    );
+    const match = /^specification\/([^/]+)\/.+\/tspconfig\.yaml$/.exec(normalized);
     if (!match) continue;
     const absoluteRoot = dirname(resolve(repositoryRoot, normalized));
     const root = relative(repositoryRoot, absoluteRoot).split(sep).join("/");
@@ -36,6 +58,7 @@ export async function discoverProjects(repositoryRoot: string): Promise<ProjectI
     const hasMain = tracked.has(main);
     const hasClient = tracked.has(client);
     if (!hasMain && !hasClient) continue;
+    if (!(await isArmProject(repositoryRoot, root, hasMain ? main : client))) continue;
     projects.push({
       service: match[1],
       root,

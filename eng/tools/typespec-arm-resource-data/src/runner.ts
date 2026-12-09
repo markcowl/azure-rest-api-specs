@@ -22,7 +22,7 @@ import {
   type CategoryReport,
 } from "./categories.ts";
 import type { CategoryWorkerRequest } from "./category-worker.ts";
-import { discoverProjects, filterProjects } from "./discovery.ts";
+import { discoverProjects, filterProjects, isArmProject } from "./discovery.ts";
 import { atomicWriteFile, hashFiles, replaceDirectory } from "./io.ts";
 import { sha256 } from "./report.ts";
 import {
@@ -546,7 +546,18 @@ async function reconcileInventory(
   const configuredRelative = configured.map((path) =>
     relative(repositoryRoot, path).split(sep).join("/"),
   );
-  const configuredArm = configuredRelative.filter((path) => path.includes("/resource-manager/"));
+  const configuredArm: string[] = [];
+  for (const root of configuredRelative) {
+    const entrypoint = await stat(join(repositoryRoot, root, "main.tsp")).then(
+      () => `${root}/main.tsp`,
+      (error: unknown) => {
+        if (error instanceof Error && "code" in error && error.code === "ENOENT")
+          return `${root}/client.tsp`;
+        throw error;
+      },
+    );
+    if (await isArmProject(repositoryRoot, root, entrypoint)) configuredArm.push(root);
+  }
   const discovered = new Set(inventory.map((project) => project.root));
   const configuredSet = new Set(configuredArm);
   const missing = configuredArm.filter((path) => !discovered.has(path));

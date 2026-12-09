@@ -15,6 +15,22 @@ afterEach(async () => {
 });
 
 describe("project discovery", () => {
+  it("includes ARM projects outside resource-manager folders without including data-plane projects", async () => {
+    const root = await mkdtemp(join(import.meta.dirname, "layout-discovery-"));
+    folders.push(root);
+    for (const [service, content] of [
+      ["arm", 'import "@azure-tools/typespec-azure-resource-manager";'],
+      ["data", ""],
+    ]) {
+      const directory = join(root, "specification", service, "Service");
+      await mkdir(directory, { recursive: true });
+      await writeFile(join(directory, "tspconfig.yaml"), "");
+      await writeFile(join(directory, "main.tsp"), content);
+    }
+    await execFileAsync("git", ["init"], { cwd: root });
+    await execFileAsync("git", ["add", "."], { cwd: root });
+    expect((await discoverProjects(root)).map((project) => project.service)).toEqual(["arm"]);
+  });
   it("uses tracked tspconfig files and classifies main and client-only roots", async () => {
     const root = await mkdtemp(join(import.meta.dirname, "discovery-"));
     folders.push(root);
