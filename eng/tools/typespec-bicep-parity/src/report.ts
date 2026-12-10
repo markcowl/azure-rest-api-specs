@@ -267,7 +267,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
   const encodingKind = (issue: Issue): "resource" | "operation" | "library" | undefined =>
     issue.fixType === "fixed-by-registration" || !isEncoding(issue)
       ? undefined
-      : bucketOf(issue) === "library"
+      : verdictOf(issue) !== "encoding"
         ? "library"
         : operationFixes.has(issue.fixType)
           ? "operation"
@@ -283,17 +283,17 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
   const dash = (n: number) => (n ? String(n) : "—");
   const breakdownRows = fileCategories.map((c) => {
     const behind = issuesBehind(filesIn(c));
-    return [`[${fileCategoryTitle[c]}](breakdown.md#${c})`, fileCount(c), folderCount(c), dash(behind.resource), dash(behind.operation)];
+    return [`[${fileCategoryTitle[c]}](breakdown.md#${c})`, fileCount(c), folderCount(c), dash(behind.resource), dash(behind.operation), dash(behind.library)];
   });
   const totalBehind = issuesBehind([...fileCategory.keys()]);
   const breakdownTable = table(
-    ["Category", "types.json files", "Folders", "Resource issues", "Operation issues"],
-    [...breakdownRows, ["**Total**", `**${fileCategory.size}**`, `**${folderCategory.size}**`, `**${totalBehind.resource}**`, `**${totalBehind.operation}**`]],
+    ["Category", "types.json files", "Folders", "Resource encoding", "Operation encoding", "Other (library, design, breaking, not in TypeSpec)"],
+    [...breakdownRows, ["**Total**", `**${fileCategory.size}**`, `**${folderCategory.size}**`, `**${totalBehind.resource}**`, `**${totalBehind.operation}**`, `**${totalBehind.library}**`]],
   );
   const encBehind = issuesBehind(filesIn("encoding"));
   const comparedFile = new Set(folders.flatMap((folder) => (typesFiles.get(folder.folder) ?? []).filter((f) => folder.comparedVersions.includes(f.version)).map((f) => f.file)));
   const encodingAtTypeSpec = [...fileCategory].filter(([file, c]) => c === "encoding" && comparedFile.has(file)).length;
-  const encodingNote = `The ${fileCount("encoding")} encoding-issue files trace to **${encBehind.resource} resource and ${encBehind.operation} operation encoding issues** in ${encBehind.specs} TypeSpec projects${encBehind.library ? ` (plus ${plural(encBehind.library, "library issue")})` : ""}: each issue is one TypeSpec fix that repeats across every api-version generated from it. ${encodingAtTypeSpec} of the files are api-versions TypeSpec describes; the other ${fileCount("encoding") - encodingAtTypeSpec} predate TypeSpec in folders whose TypeSpec api-versions have issues (or where TypeSpec registers no resources, counted as one resource issue per folder). Resource issues: registration, name, scope, properties, versioning, parameterized type. Operation issues: list functions, operations on the wrong model or resource type, action versioning.`;
+  const encodingNote = `The ${fileCount("encoding")} encoding-issue files trace to **${encBehind.resource} resource and ${encBehind.operation} operation encoding issues** in ${encBehind.specs} TypeSpec projects${encBehind.library ? `, plus ${encBehind.library} issues whose [verdict](README.md#verdicts) is not encoding (library bug, design, breaking change, or not in TypeSpec)` : ""}: each issue is one TypeSpec fix that repeats across every api-version generated from it. ${encodingAtTypeSpec} of the files are api-versions TypeSpec describes; the other ${fileCount("encoding") - encodingAtTypeSpec} predate TypeSpec in folders whose TypeSpec api-versions have issues (or where TypeSpec registers no resources, counted as one resource issue per folder). Resource issues: registration, name, scope, properties, versioning, parameterized type. Operation issues: list functions, operations on the wrong model or resource type, action versioning. The [verdict](README.md#verdicts) encoding count also includes ${issues.filter((i) => verdictOf(i) === "encoding").length - totalBehind.resource - totalBehind.operation} encoding issues on TypeSpec-only resources, which touch no Bicep file.`;
 
   // ---------- per-issue rendering ----------
   const opLine = (op: OpRef) =>
