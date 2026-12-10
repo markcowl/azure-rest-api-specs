@@ -40,6 +40,13 @@ export interface BicepFolder {
   folder: string;
   partition: "standard" | "tsp" | "legacy";
   sources: string[];
+  /**
+   * For `<base>_<n>` folders: the readme the generator's naming rule points at (index n of the
+   * path-sorted `resource-manager` readmes under `specification/<base>` at the pinned specs commit).
+   */
+  indexedSource?: string;
+  /** `log`: log.out agrees with the index; `index`: no log.out, sources taken from the index; `stale`: the index no longer matches (readme moved/removed since generation). */
+  sourceCheck?: "log" | "index" | "stale";
   versions: BicepVersion[];
 }
 
@@ -114,7 +121,14 @@ export function parseTypesJson(
       const nameDiscriminated = body?.$type === "DiscriminatedObjectType" && body.discriminator === "name";
       const shape = nameDiscriminated ? { literals: variants.map((variant) => variant.key), open: false } : nameShape(types, properties.name?.type);
       const bagRefs = [properties.properties?.type, ...variants.map((variant) => variant.props.properties?.type)];
-      const bagKeys = new Set(bagRefs.flatMap((ref) => Object.keys(objectProperties(resolveObject(types, ref)))));
+      const bagKeys = new Set(
+        bagRefs.flatMap((ref) => {
+          const bag = resolveObject(types, ref);
+          // A discriminated `properties` bag: union the variants, matching the TypeSpec extractor.
+          const variantBags = bag?.$type === "DiscriminatedObjectType" ? Object.values((bag.elements ?? {}) as Record<string, Ref>).map((r) => resolveObject(types, r)) : [];
+          return [bag, ...variantBags].flatMap((b) => Object.keys(objectProperties(b)));
+        }),
+      );
       resources.push({
         type,
         apiVersion,
@@ -184,7 +198,7 @@ async function readFolder(
   return { folder, partition, sources, versions };
 }
 
-export async function readBicepInventory(bicepRoot: string): Promise<BicepFolder[]> {
+export async function readBicepInventory(bicepRoot: string, specsRoot?: string): Promise<BicepFolder[]> {
   const generated = join(bicepRoot, "generated");
   const activeRefs = await loadActiveRefs(generated);
   const folders: BicepFolder[] = [];
@@ -205,5 +219,55 @@ export async function readBicepInventory(bicepRoot: string): Promise<BicepFolder
     }
     folders.push(await readFolder(generated, name, "standard", activeRefs));
   }
+  if (specsRoot) await checkIndexedSources(folders, specsRoot);
   return folders;
 }
+
+/**
+ * bicep-types-az names a folder `<base>_<n>` when `specification/<base>` has several
+ * `resource-manager` readmes; n is the readme's index in case-insensitive path order
+ * (bicep-types-az src/generator/src/pathData.ts). Use that to cross-check or fill `sources`.
+ */
+async function checkIndexedSources(folders: BicepFolder[], specsRoot: string): Promise<void> {
+  const specification = join(specsRoot, "specification");
+  let specDirs: string[];
+  try {
+    specDirs = await readdir(specification);
+  } catch {
+    return;
+  }
+  const readmeCache = new Map<string, string[]>();
+  for (const folder of folders) {
+    if (folder.partition !== "standard") continue;
+    const match = /^(.*)_(\d+)$/.exec(folder.folder);
+    if (!match) continue;
+    const dir = specDirs.find((d) => lower(d) === match[1]);
+    let readmes: string[] = [];
+    if (dir) {
+      if (!readmeCache.has(dir)) {
+        const found: string[] = [];
+        await collectReadmes(join(specification, dir), `specification/${dir}`, found);
+        readmeCache.set(dir, found.sort((a, b) => (lower(a) < lower(b) ? -1 : lower(a) > lower(b) ? 1 : 0)));
+      }
+      readmes = readmeCache.get(dir)!;
+    }
+    folder.indexedSource = readmes[Number(match[2])];
+    if (folder.sources.length === 0 && folder.indexedSource) {
+      folder.sources = [folder.indexedSource];
+      folder.sourceCheck = "index";
+    } else {
+      folder.sourceCheck = folder.sources.some((s) => lower(s) === lower(folder.indexedSource ?? "")) ? "log" : "stale";
+    }
+  }
+}
+
+async function collectReadmes(dir: string, rel: string, out: string[]): Promise<void> {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (entry.name !== "node_modules") await collectReadmes(join(dir, entry.name), `${rel}/${entry.name}`, out);
+    } else if (lower(entry.name) === "readme.md" && rel.split("/").includes("resource-manager")) {
+      out.push(`${rel}/${entry.name}`);
+    }
+  }
+}
+const lower = (s: string) => s.toLowerCase();

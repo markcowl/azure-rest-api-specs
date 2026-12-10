@@ -12,16 +12,21 @@ classified into exactly one bucket:
 
 | Bucket | Meaning |
 | --- | --- |
-| 🔧 Needs a TypeSpec change | An existing spec must change (for example, register a resource). Each issue has a fix type, an effort estimate, a specific fix, and source links. |
-| ⏸ Out of scope | No TypeSpec exists for the folder, or the Bicep api-version is not in the owning TypeSpec project. |
-| ⚙️ Bicep generator rule | The metadata is sufficient; the Bicep generator needs a mapping or filter rule. |
+| 🔧 TypeSpec encoding changes | An existing spec must change, API-neutrally (for example, register a resource). One PR per spec. Each issue has a fix type, a complexity (simple / moderate / complex), a specific fix, its relation to `provider-or-resource-operation` (PORO), and source links. |
+| 📚 Library changes | The spec is correct; `resolveArmResources` must change (for example, versioned resolution drops a resource whose model lives outside the service namespace). |
+| ⚙️ Bicep emitter changes | The metadata is sufficient; a Bicep emitter needs a mapping or filter rule. |
+| ⏸ Missing APIs | No TypeSpec for the folder, Bicep api-versions TypeSpec doesn't describe, or resources only in hand-written swagger. |
 | ℹ️ No Bicep impact | Operations the resolver drops where Bicep has no resource or function. |
 
+The report does not estimate effort in time; complexity indicates review difficulty. It also reports
+the folders and folder+api-version pairs that are **ready now** (no TypeSpec, library or missing-API
+issue).
+
 When a `provider-or-resource-operation` lint report (`categories.json`) is supplied with `--lint`, every
-issue that has a related violation shows the violation link and a verdict. **Yes** means that fixing the
-violation as described (segment, key, parent, singleton, or operation template) resolves the issue.
-**Unknown** means a violation is related but the effect can't be determined (for example, the response
-model is already registered as another type).
+TypeSpec issue gets a PORO relation: **fixed by PORO** (resolving the linked violation as described —
+segment, key, parent, singleton — resolves the issue), **related** (a violation exists but its effect
+is unknown), **rule gap** (the unregistered-resource pattern, not flagged by the rule), or
+**Bicep-specific**. Every violation is also accounted for in reverse by its effect on the Bicep types.
 
 ## How it works
 
@@ -39,11 +44,11 @@ model is already registered as another type).
 3. **compare** (`src/compare.ts`): applies the TypeSpec→Bicep mapping (scopes from the operation
    kind plus the pre-`providers` instance path, names from `@key`/`@singleton`, the body from the PUT
    request and GET response, functions from POST `list*` actions) and emits raw findings.
-4. **classify** (`src/worklist.ts`): turns findings into deduplicated issues with a fix type, effort,
+4. **classify** (`src/worklist.ts`): turns findings into deduplicated issues with a fix type, bucket, complexity,
    TypeSpec-specific fix text, registration details (required segment/key/parent compared with what
-   the model declares), source links, and the lint verdict. Fix-type guidance is in `src/guide.ts`.
+   the model declares), source links, the lint verdict and PORO relation. Fix-type guidance is in `src/guide.ts`.
 5. **report** (`src/report.ts`): writes `README.md` (executive summary), `fix-guide.md`,
-   `specs/<spec>.md` (one page per spec with every issue), `lint-correlation.md`, `generator.md`,
+   `specs/<spec>.md` (one page per spec with every issue), `lint-correlation.md` and `poro/<project>.md` (PORO correlation), `emitter.md`,
    `coverage.md`, `prevention.md` (proposed lint rules and checks), `methodology.md`, `worklist.json`,
    `findings.json`, `burndown.csv`, `manifest.json`, an appendable `history.csv`, and a static
    `dashboard/index.html`.

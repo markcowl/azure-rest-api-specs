@@ -7,6 +7,8 @@ export interface TspProject {
   dir: string;
   /** Autorest output roots (posix, relative to specs root) parsed from tspconfig. */
   outputRoots: string[];
+  /** ARM provider namespace declared in main.tsp (`@armProviderNamespace`), if found. */
+  providerNamespace?: string;
 }
 
 export interface SpecInventory {
@@ -67,7 +69,11 @@ export function readSpecInventory(specsRoot: string): SpecInventory {
     const content = readFileSync(join(specsRoot, config), "utf8");
     if (!/typespec-azure-resource-manager|resource-manager/i.test(content + dir)) continue;
     const outputRoot = parseAutorestOutputRoot(content, dir);
-    projects.push({ dir, outputRoots: outputRoot ? [outputRoot] : [] });
+    projects.push({
+      dir,
+      outputRoots: outputRoot ? [outputRoot] : [],
+      providerNamespace: readProviderNamespace(join(specsRoot, dir, "main.tsp")) ?? dir.split("/").find((part) => /^Microsoft\./i.test(part)),
+    });
   }
   // TypeSpec version coverage is derived from compiled projects; scanning swagger
   // for x-typespec-generated is too slow on the full repo.
@@ -75,6 +81,11 @@ export function readSpecInventory(specsRoot: string): SpecInventory {
   const swaggerFiles = lines(git(specsRoot, ["ls-files", "specification/*/stable/*.json", "specification/*/preview/*.json"]))
     .filter((file) => !file.includes("/examples/"));
   return { projects, typespecGeneratedSwagger: new Set(generated), swaggerFiles };
+}
+
+export function readProviderNamespace(mainTsp: string): string | undefined {
+  const match = /@armProviderNamespace(?:\(\s*"([^"]+)"\s*\))?[\s\S]*?\bnamespace\s+([\w.]+)/.exec(readFileSync(mainTsp, "utf8"));
+  return match ? (match[1] ?? match[2]) : undefined;
 }
 
 function isWithin(child: string, parent: string): boolean {
@@ -85,7 +96,7 @@ export interface FolderCorrelation {
   sources: string[];
   sourceDirs: string[];
   specService?: string;
-  projects: { dir: string; how: "same-dir" | "descendant" | "output-dir" | "tsp-source" }[];
+  projects: { dir: string; how: "same-dir" | "descendant" | "output-dir" | "tsp-source" | "namespace" }[];
 }
 
 /** Correlate the spec sources of one Bicep folder to ARM TypeSpec projects. */

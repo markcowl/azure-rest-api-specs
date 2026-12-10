@@ -41,6 +41,26 @@ export interface ExtractedOperation {
   /** Spec-relative `path#Lline` of the operation declaration. */
   source?: string;
   interface?: string;
+  /** ARM operation decorators applied (directly or through a template), e.g. `armResourceRead`. */
+  armDecorators?: string[];
+}
+
+export interface ExtractedHttpOperation {
+  verb: string;
+  path: string;
+  name: string;
+  interface?: string;
+  source?: string;
+  responseModel?: string;
+  responseModelSource?: string;
+  /** ARM operation decorators applied (directly or through a template), e.g. `armResourceRead`. */
+  armDecorators: string[];
+  /** Resource model named by the ARM operation decorator. */
+  armResource?: string;
+  /** The containing interface has `@armResourceOperations`. */
+  armInterface: boolean;
+  /** Service api-versions in which the operation (and its interface) is available; absent when unversioned. */
+  availableIn?: string[];
 }
 
 export interface ExtractedResource {
@@ -74,15 +94,14 @@ export interface ExtractedProject {
   providers: string[];
   versions: ExtractedVersion[];
   /** Every HTTP operation in the (unprojected) program, to detect operations resolveArmResources drops. */
-  httpOperations: {
-    verb: string;
-    path: string;
-    name: string;
-    interface?: string;
-    source?: string;
-    responseModel?: string;
-    responseModelSource?: string;
-  }[];
+  httpOperations: ExtractedHttpOperation[];
+  /** Models registered as ARM resources (`@armResource...`/resource base templates), by type name. */
+  registeredModels?: string[];
+  /**
+   * Resources the unversioned resolveArmResources call returns that no versioned call returns,
+   * although the resource model is available in some version (a library-side projection drop).
+   */
+  unversionedOnly: { resourceType: string; namespace: string; model: string; source?: string }[];
   error?: string;
   durationMs: number;
 }
@@ -99,6 +118,7 @@ async function main(): Promise<void> {
     providers: [],
     versions: [],
     httpOperations: [],
+    unversionedOnly: [],
     durationMs: 0,
   };
   try {
@@ -131,29 +151,45 @@ async function main(): Promise<void> {
         return property.name;
       }
     };
+    // Body properties as the OpenAPI emitter (and so Bicep) sees them: no `never`-typed or @path properties.
+    const isPath = (property: any) => (property.decorators ?? []).some((d: any) => d.decorator?.name === "$path");
+    const bodyProperties = (type: any): any[] =>
+      [...compiler.walkPropertiesInherited(type)].filter((property: any) => property.type?.kind !== "Intrinsic" || property.type.name !== "never").filter((property: any) => !isPath(property));
+    // A discriminated model is the union of its variants (Bicep emits a DiscriminatedObjectType and the comparison flattens it).
+    const variants = (type: any): any[] => {
+      const all = [type];
+      for (let i = 0; i < all.length; i++) for (const derived of all[i].derivedModels ?? []) if (!all.includes(derived)) all.push(derived);
+      return all;
+    };
+    const discriminatorOf = (type: any): string | undefined => {
+      try {
+        return compiler.getDiscriminator(program, type)?.propertyName;
+      } catch {
+        return undefined;
+      }
+    };
     const describeModel = (type: any): ExtractedModel | undefined => {
       if (!type || type.kind !== "Model") return undefined;
-      const properties: ExtractedProperty[] = [];
-      for (const property of compiler.walkPropertiesInherited(type)) {
-        properties.push({ name: encodedName(property), optional: property.optional });
-      }
-      const bag = properties.find((property) => property.name === "properties");
-      let propertiesBag: string[] = [];
-      if (bag) {
-        const bagProperty = [...compiler.walkPropertiesInherited(type)].find(
-          (property: any) => encodedName(property) === "properties",
-        );
-        const bagType = bagProperty?.type;
-        if (bagType?.kind === "Model") {
-          propertiesBag = [...compiler.walkPropertiesInherited(bagType)]
-            .map((property: any) => encodedName(property))
-            .sort();
+      const models = discriminatorOf(type) ? variants(type) : [type];
+      const properties = new Map<string, ExtractedProperty>();
+      const bag = new Set<string>();
+      for (const model of models) {
+        for (const property of bodyProperties(model)) {
+          const name = encodedName(property);
+          if (!properties.has(name)) properties.set(name, { name, optional: property.optional });
+          if (name !== "properties" || property.type?.kind !== "Model") continue;
+          const bagModels = discriminatorOf(property.type) ? variants(property.type) : [property.type];
+          const bagDiscriminator = discriminatorOf(property.type);
+          if (bagDiscriminator) bag.add(bagDiscriminator);
+          for (const bagModel of bagModels) for (const bagProperty of bodyProperties(bagModel)) bag.add(encodedName(bagProperty));
         }
       }
+      const discriminator = discriminatorOf(type);
+      if (discriminator && !properties.has(discriminator)) properties.set(discriminator, { name: discriminator, optional: false });
       return {
         name: compiler.getTypeName(type),
-        properties: properties.sort((a, b) => a.name.localeCompare(b.name)),
-        propertiesBag,
+        properties: [...properties.values()].sort((a, b) => a.name.localeCompare(b.name)),
+        propertiesBag: [...bag].sort(),
       };
     };
     const responseModel = (operation: any): string | undefined => {
@@ -199,10 +235,15 @@ async function main(): Promise<void> {
       }
       return undefined;
     };
+    const decoratorName = (application: any): string =>
+      String(application.definition?.name ?? application.decorator?.name ?? "").replace(/^[@$]/, "");
+    const armDecoratorsOf = (op: any): any[] =>
+      (op?.decorators ?? []).filter((application: any) => /^arm(Resource|Provider|Operation)/.test(decoratorName(application)) && decoratorName(application) !== "armResourceOperations");
     const describeOperation = (operation: any, kind: string): ExtractedOperation => {
       const bodyType = operation.httpOperation?.parameters?.body?.type;
       const op = operation.operation ?? operation.httpOperation?.operation;
       return {
+        armDecorators: [...new Set(armDecoratorsOf(op).map(decoratorName))],
         source: sourceOf(op, op?.sourceOperation, op?.interface),
         interface: op?.interface?.name,
         kind,
@@ -281,12 +322,38 @@ async function main(): Promise<void> {
       return keys.some((key) => maps.every((map) => ["Added", "Available"].includes(String(map.get(key) ?? "Available"))));
     };
     const unversioned = arm.resolveArmResources(program);
+    const versionValues = new Map<string, string>();
+    for (const namespace of services) {
+      for (const version of versioning.getVersions(program, namespace)[1]?.getVersions() ?? []) {
+        versionValues.set(String(version.name), String(version.value));
+      }
+    }
+    const availableIn = (operation: any): string[] | undefined => {
+      const maps = [operation, operation.interface]
+        .filter(Boolean)
+        .map((type: any) => versioning.getAvailabilityMap?.(program, type))
+        .filter(Boolean) as Map<string, string>[];
+      if (versionValues.size === 0) return undefined;
+      return [...versionValues]
+        .filter(([name]) => maps.every((map) => ["Added", "Available"].includes(String(map.get(name) ?? "Available"))))
+        .map(([, value]) => value);
+    };
+    const registered = new Set<string>();
+    for (const resource of unversioned.resources ?? []) registered.add(compiler.getTypeName(resource.type));
+    try {
+      for (const resource of arm.getArmResources?.(program) ?? []) registered.add(compiler.getTypeName(resource.typespecType));
+    } catch {
+      // Older libraries do not export getArmResources.
+    }
+    result.registeredModels = [...registered].sort();
     try {
       const [httpServices] = http.getAllHttpServices(program);
       for (const service of httpServices) {
         for (const operation of service.operations) {
           if (!isEverAvailable(operation.operation)) continue;
           const body = successBody(operation);
+          const decorators = armDecoratorsOf(operation.operation);
+          const resourceArg = decorators.map((application: any) => application.args?.[0]?.value).find((value: any) => value?.kind === "Model");
           result.httpOperations.push({
             verb: operation.verb,
             path: operation.path,
@@ -295,6 +362,10 @@ async function main(): Promise<void> {
             source: sourceOf(operation.operation, operation.operation.sourceOperation, operation.operation.interface),
             responseModel: body ? compiler.getTypeName(body) : undefined,
             responseModelSource: body ? sourceOf(body) : undefined,
+            armDecorators: [...new Set<string>(decorators.map(decoratorName))],
+            armResource: resourceArg ? compiler.getTypeName(resourceArg) : undefined,
+            armInterface: (operation.operation.interface?.decorators ?? []).some((application: any) => decoratorName(application) === "armResourceOperations"),
+            availableIn: availableIn(operation.operation),
           });
         }
       }
@@ -320,6 +391,19 @@ async function main(): Promise<void> {
           resources: [],
           providerOperations: [],
           error: error instanceof Error ? error.message : String(error),
+        });
+      }
+    }
+    if (byVersion.size > 0) {
+      const versioned = new Set(result.versions.flatMap((v) => v.resources.map((r) => r.resourceType.toLowerCase())));
+      for (const resource of unversioned.resources ?? []) {
+        const type = `${resource.resourceType.provider ?? resource.providerNamespace}/${resource.resourceType.types.join("/")}`;
+        if (versioned.has(type.toLowerCase()) || !isEverAvailable(resource.type)) continue;
+        result.unversionedOnly.push({
+          resourceType: type,
+          namespace: resource.type.namespace ? compiler.getNamespaceFullName(resource.type.namespace) : "",
+          model: compiler.getTypeName(resource.type),
+          source: sourceOf(resource.type),
         });
       }
     }

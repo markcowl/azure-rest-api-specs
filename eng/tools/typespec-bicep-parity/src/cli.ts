@@ -20,7 +20,7 @@ async function writeJson(path: string, value: unknown): Promise<void> {
 }
 
 async function inventory(options: { bicep: string; specs: string; work: string }): Promise<InventoryFolder[]> {
-  const bicep = await readBicepInventory(options.bicep);
+  const bicep = await readBicepInventory(options.bicep, options.specs);
   const specs = readSpecInventory(options.specs);
   const folders: InventoryFolder[] = bicep.map((folder) => {
     const correlation = correlate(folder.sources, specs);
@@ -33,6 +33,16 @@ async function inventory(options: { bicep: string; specs: string; work: string }
     }
     return { bicep: folder, correlation, swaggerVersions: versions };
   });
+  // Fallback: a folder with no source-path correlation is matched to TypeSpec projects that no
+  // other folder claimed and whose provider namespace equals one of the folder's providers.
+  const claimed = new Set(folders.flatMap((f) => f.correlation.projects.map((p) => p.dir)));
+  for (const folder of folders) {
+    if (folder.correlation.projects.length) continue;
+    const providers = new Set(folder.bicep.versions.map((v) => v.provider.toLowerCase()));
+    folder.correlation.projects = specs.projects
+      .filter((p) => !claimed.has(p.dir) && p.providerNamespace && providers.has(p.providerNamespace.toLowerCase()))
+      .map((p) => ({ dir: p.dir, how: "namespace" as const }));
+  }
   await writeJson(join(options.work, "inventory.json"), {
     projects: specs.projects,
     folders,

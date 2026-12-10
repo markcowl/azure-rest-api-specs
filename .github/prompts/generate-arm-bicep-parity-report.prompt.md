@@ -31,7 +31,7 @@ known limitations and open a follow-up for the tool instead.
 3. Count extract failures (`extract/*.json` with `error`). Retry them once with
    `extract --filter <dir> --force --timeout 1200`, then run `report` again.
 4. Sanity-check the results:
-   - Compare the README totals (specs, issues, effort, lint Yes/Unknown) and `burndown.csv` with the
+   - Compare the README totals (specs, issues, PORO relation counts, ready folders/pairs) and `burndown.csv` with the
      previous snapshot. Investigate any fix type that changed by more than 20% before publishing.
    - Spot-check at least one issue for each fix type: the source links resolve to the declaration,
      the registration details (segment, key, parent) match the model, and no text is truncated.
@@ -39,7 +39,7 @@ known limitations and open a follow-up for the tool instead.
    snapshot layouts. Copy `dashboard/` to the dashboard location. Record the bicep-types-az, specs,
    and tool commits, all of which are in `manifest.json`.
 6. Publish a short summary:
-   - The number of specs needing TypeSpec changes, the issue count, and the effort.
-   - The lint Yes/Unknown counts and the hard items.
+   - The number of specs needing TypeSpec changes, the issue count, and the complexity mix.
+   - The PORO relation counts (fixed / related / rule gap / Bicep-specific), ready-now folders and pairs, and the blockers.
    - The burndown delta.
    - Links to the README, the fix guide, and the dashboard.

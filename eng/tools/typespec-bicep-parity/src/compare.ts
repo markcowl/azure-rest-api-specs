@@ -44,6 +44,11 @@ export interface FolderResult {
   folder: string;
   specService?: string;
   sources: string[];
+  /** See BicepFolder.sourceCheck / indexedSource. */
+  sourceCheck?: "log" | "index" | "stale";
+  indexedSource?: string;
+  /** Bicep folder holds only log.out (no types generated); excluded from all counts. */
+  empty?: boolean;
   projects: { dir: string; how: string; error?: string; compileErrors: number; versions: string[] }[];
   coverage: Coverage;
   bicepVersions: string[];
@@ -308,7 +313,11 @@ function compareResource(
     );
   }
   // Bicep body = union of PUT request and GET response properties (autorest.bicep type-generator getObjectTypeProperties).
-  const put = bicepWritable !== 0 ? puts[0]?.request : undefined;
+  // Bicep merges the PUT bodies of every scope the type is written at.
+  const requests = bicepWritable !== 0 ? puts.map((op) => op.request).filter((request) => request !== undefined) : [];
+  const put = requests.length
+    ? { properties: requests.flatMap((request) => request.properties), propertiesBag: [...new Set(requests.flatMap((request) => request.propertiesBag))] }
+    : undefined;
   const bicepHasBody = bicep.bodyProperties.some((property) => !envelope.has(property.name.toLowerCase()));
   if (!bicepHasBody && reads.length === 0 && !put && ts.model.properties.some((property) => !envelope.has(property.name.toLowerCase()))) {
     add(
@@ -393,6 +402,8 @@ export async function compareAll(work: string): Promise<Findings> {
       folder: entry.bicep.folder,
       specService: entry.correlation.specService,
       sources: entry.correlation.sources,
+      sourceCheck: entry.bicep.sourceCheck,
+      indexedSource: entry.bicep.indexedSource,
       projects: [],
       coverage: "none",
       bicepVersions,
@@ -426,6 +437,13 @@ export async function compareAll(work: string): Promise<Findings> {
       .filter(([, info]) => info.typespec)
       .map(([version]) => version)
       .sort();
+    if (bicepVersions.length === 0) {
+      // log.out only: Bicep generated no types from this readme, so there is nothing to compare.
+      result.coverage = "none";
+      result.empty = true;
+      folders.push(result);
+      continue;
+    }
     if (entry.correlation.projects.length === 0) {
       result.coverage = "none";
       set.add(
@@ -500,6 +518,8 @@ export async function compareAll(work: string): Promise<Findings> {
       const pathTypes = new Map<string, string>();
       for (const tsEntry of tsEntries) {
         for (const resource of tsEntry.resources) {
+          // Bicep generates only from operations, so an operation-less entry is never compared or merged.
+          if (resource.operations.length === 0) continue;
           const existing = tsResources.get(resource.resourceType.toLowerCase());
           if (existing) {
             // Same type at several scopes (e.g. subscription and resource group), or several singletons

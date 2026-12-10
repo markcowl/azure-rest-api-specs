@@ -1,9 +1,24 @@
 import { execFileSync } from "node:child_process";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Findings, FolderResult, OpRef } from "./compare.ts";
+import { causeInfo, consultTitles, diagnose, verdictTitles, verdicts, type Cause, type Consult, type Verdict } from "./diagnose.ts";
 import { guides } from "./guide.ts";
-import { classify, fixTypes, type Bucket, type Issue, type Worklist } from "./worklist.ts";
+
+const issueLink = (url: string) => `[${url.replace(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/issues\//, "$1#")}](${url})`;
+import {
+  buckets,
+  classify,
+  fixTypes,
+  type Bucket,
+  type Complexity,
+  type Issue,
+  type PoroAccount,
+  type PoroEffect,
+  type PoroRelation,
+  type Worklist,
+} from "./worklist.ts";
 
 export interface ReportOptions {
   out: string;
@@ -15,15 +30,18 @@ export interface ReportOptions {
   lint?: string;
   /** CSV appended with one row per snapshot; the dashboard renders it as a burndown. */
   history?: string;
+  /** Tracking-issue URLs by fix type, merged over the built-in defaults. */
+  tracking?: Record<string, string>;
 }
 
-const historyHeader = "date,specsCommit,specsToFix,typespecIssues,estHours,hardIssues,noTypeSpecFolders,foldersCorrelated,folders";
+const historyHeader =
+  "date,specsCommit,specsToFix,typespecIssues,poroCovered,needsConsultation,readyFolders,readyPairs,comparedPairs,noTypeSpecFolders,foldersCorrelated,folders,filesMatched,filesMatchedLater,filesEncoding,filesMissingResources,filesNoOverlap,filesNoTypeSpec,files,encodingResourceIssues,encodingOperationIssues";
 
 async function appendHistory(file: string, row: string[]): Promise<string[][]> {
   let lines: string[];
   try {
     lines = (await readFile(file, "utf8")).split(/\r?\n/).filter(Boolean);
-    if (lines[0] !== historyHeader) lines = [historyHeader];
+    if (lines[0] !== historyHeader) lines = lines[0]?.split(",").length === historyHeader.split(",").length ? [historyHeader, ...lines.slice(1)] : [historyHeader];
   } catch {
     lines = [historyHeader];
   }
@@ -52,27 +70,66 @@ function table(headers: string[], rows: (string | number)[][]): string {
 const slug = (spec: string) => spec.replace(/^specification\//, "").replace(/^\(bicep\) /, "bicep__").replaceAll("/", "__");
 const specLabel = (spec: string) => spec.replace(/^specification\//, "").replace("/resource-manager/", " › ");
 const anchor = (id: string) => id.replace(/[^a-z0-9-]/gi, "").toLowerCase();
-const hours = (h: number) => (h >= 16 ? `${(h / 8).toFixed(1)} d` : `${h} h`);
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const bucketTitle: Record<Bucket, string> = {
-  typespec: "🔧 Needs a TypeSpec change",
-  "out-of-scope": "⏸ Out of scope for TypeSpec fixes",
-  generator: "⚙️ Bicep generator rule (no spec change)",
+  typespec: "🔧 TypeSpec encoding changes",
+  library: "📚 Library changes",
+  emitter: "⚙️ Bicep emitter changes",
+  missing: "⏸ Missing APIs (not covered by TypeSpec)",
   "no-bicep-impact": "ℹ️ No Bicep impact",
 };
 const bucketMeaning: Record<Bucket, string> = {
-  typespec: "An existing TypeSpec spec must change before it can generate the same Bicep types.",
-  "out-of-scope": "No TypeSpec exists for the folder, or the Bicep api-version predates the TypeSpec conversion. Bicep keeps generating these from swagger.",
-  generator: "The metadata is sufficient; the Bicep generator needs a mapping or filter rule.",
+  typespec: "An existing TypeSpec spec must change (API-neutral) before it can generate the same Bicep types. One PR per spec.",
+  library: "The specs are correct; `resolveArmResources` (typespec-azure-resource-manager) must change.",
+  emitter: "The metadata is sufficient; a Bicep emitter built on `resolveArmResources` needs a mapping or filter rule. No spec change.",
+  missing: "TypeSpec does not describe the API: no TypeSpec project, Bicep api-versions older than the TypeSpec conversion, or a resource still only in hand-written swagger. Bicep keeps generating these from swagger until TypeSpec covers them.",
   "no-bicep-impact": "Operations the resolver drops where Bicep has no resource or function. Listed for completeness only.",
+};
+const bucketLink: Record<Bucket, string> = {
+  typespec: "#typespec-encoding-changes",
+  library: "#library-changes",
+  emitter: "emitter.md",
+  missing: "coverage.md",
+  "no-bicep-impact": "emitter.md#no-bicep-impact",
+};
+const complexityLabel: Record<Complexity, string> = { simple: "🟢 simple", moderate: "🟡 moderate", complex: "🔴 complex", none: "—" };
+const complexityRank: Record<Complexity, number> = { none: 0, simple: 1, moderate: 2, complex: 3 };
+const poroLabel: Record<PoroRelation, string> = {
+  covered: "✅ fixed by resolving a PORO violation",
+  related: "❔ related PORO violation, effect unknown",
+  "rule-gap": "🕳 PORO pattern, not flagged (rule gap)",
+  "bicep-specific": "🅱 Bicep-specific (outside PORO)",
+};
+const poroMeaning: Record<PoroRelation, string> = {
+  covered: "Resolving the linked `provider-or-resource-operation` (PORO) violation the way the rule recommends fixes the Bicep issue. The issue details say whether the default type segment/key match Bicep or must be set.",
+  related: "A PORO violation exists on the same resource type, but resolving it may not be sufficient (or the fix is not the registration the rule suggests).",
+  "rule-gap": "The issue is the pattern PORO targets (GET/PUT of a resource not attached to a registered resource), but the rule did not flag it, usually because the operation uses an ARM action template with a GET/PUT verb. Fix as an unregistered resource.",
+  "bicep-specific": "Outside PORO's scope (names, scopes, versions, models, list functions without a violation). Needed only for Bicep parity.",
+};
+const effectLabel: Record<PoroEffect, string> = {
+  "fixes-issue": "Fixes a Bicep issue",
+  "related-issue": "Related to a Bicep issue (effect unknown)",
+  "bicep-unaffected": "No change to Bicep types",
+  "no-bicep-type": "Type/function not in Bicep",
+  "project-not-in-bicep": "Project not in any Bicep folder",
+};
+const rootCauseText: Record<string, [string, string]> = {
+  "discriminated-resource": ["Polymorphic (`@discriminator`) resource body: Bicep emits variants; the comparison used the base model only.", "emitter"],
+  "empty-properties-bag": ["TypeSpec declares an empty `properties` bag that Bicep omits.", "emitter"],
+  "wrong-model-association": ["The operation is attached to another resource's model, so the resolver reports that model's body.", "typespec"],
+  "bicep-uses-handwritten-swagger": ["Bicep for that api-version is generated from a hand-written swagger, not the TypeSpec output.", "missing"],
+  "readonly-or-visibility-mapping": ["Read-only / visibility properties that Bicep includes or drops differently.", "emitter"],
+  "versioning-drift": ["Property added/removed in a different api-version in TypeSpec than in the swagger Bicep used.", "typespec"],
+  "comparison-bug": ["Bicep builds the body from operation request/response bodies (e.g. PUT-only when GET has no body), not the declared resource model.", "emitter"],
+  other: ["Library phantom resource entries or one type with different schemas per scope; see each issue.", "library / emitter"],
 };
 
 export async function writeReport(findings: Findings, options: ReportOptions): Promise<void> {
   const out = options.out;
-  await rm(join(out, "specs"), { recursive: true, force: true });
-  await mkdir(join(out, "specs"), { recursive: true });
-  await mkdir(join(out, "dashboard"), { recursive: true });
+  for (const dir of ["specs", "poro"]) await rm(join(out, dir), { recursive: true, force: true });
+  for (const dir of ["specs", "poro", "dashboard"]) await mkdir(join(out, dir), { recursive: true });
+  await rm(join(out, "generator.md"), { force: true });
   const specsCommit = head(options.specs);
   const bicepCommit = head(options.bicep);
   const manifest = { date: options.date, specsCommit, bicepTypesCommit: bicepCommit, tool: "eng/tools/typespec-bicep-parity", lint: options.lint ? "provider-or-resource-operation (Azure/typespec-azure#6221)" : undefined };
@@ -87,29 +144,177 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
   };
 
   const worklist: Worklist = classify(findings, { specs: options.specs, work: options.work, lint: options.lint });
+  diagnose(worklist, findings, { specs: options.specs, tracking: options.tracking });
   const issues = worklist.issues;
+  const verdictOf = (issue: Issue): Verdict => issue.diagnosis?.verdict ?? "research";
   const bucketOf = (issue: Issue) => fixTypes[issue.fixType].bucket;
-  const tsIssues = issues.filter((issue) => bucketOf(issue) === "typespec");
+  const complexityOf = (issue: Issue) => fixTypes[issue.fixType].complexity;
+  const inBucket = (bucket: Bucket) => issues.filter((issue) => bucketOf(issue) === bucket);
+  const tsIssues = inBucket("typespec");
   const bySpec = new Map<string, Issue[]>();
   for (const issue of tsIssues) bySpec.set(issue.spec, [...(bySpec.get(issue.spec) ?? []), issue]);
-  const effort = (list: Issue[]) => list.reduce((sum, issue) => sum + fixTypes[issue.fixType].hours, 0);
-  const specRows = [...bySpec].sort((a, b) => effort(b[1]) - effort(a[1]) || a[0].localeCompare(b[0]));
+  const maxComplexity = (list: Issue[]): Complexity =>
+    list.reduce<Complexity>((max, issue) => (complexityRank[complexityOf(issue)] > complexityRank[max] ? complexityOf(issue) : max), "none");
+  const workIssues = (list: Issue[]) => list.filter((issue) => complexityOf(issue) !== "none");
+  const poroCount = (list: Issue[], relation: PoroRelation) => list.filter((issue) => issue.poro === relation).length;
+  const specRows = [...bySpec].sort(
+    (a, b) => complexityRank[maxComplexity(b[1])] - complexityRank[maxComplexity(a[1])] || workIssues(b[1]).length - workIssues(a[1]).length || a[0].localeCompare(b[0]),
+  );
   const foldersBySpec = new Map<string, Set<string>>();
   for (const folder of findings.folders)
     for (const project of folder.projects) foldersBySpec.set(project.dir, (foldersBySpec.get(project.dir) ?? new Set()).add(folder.folder));
   const fixOrder = Object.values(fixTypes).map((fix) => fix.id);
-  const hard = tsIssues.filter((issue) => fixTypes[issue.fixType].hard);
+  const consults: Consult[] = ["breaking-change", "library", "service-team"];
+  const consultIssues = (c: Consult) => issues.filter((issue) => issue.diagnosis?.consult === c);
+  const needsConsultation = issues.filter((issue) => issue.diagnosis?.consult);
+
+  // ---------- ready now ----------
+  const allFolders = [...findings.folders].sort((a, b) => a.folder.localeCompare(b.folder));
+  const emptyFolders = allFolders.filter((folder) => folder.empty);
+  const folders = allFolders.filter((folder) => !folder.empty);
+  const none = folders.filter((folder) => folder.projects.length === 0);
+  const blocking = (bucketsToCount: Bucket[]) => issues.filter((issue) => bucketsToCount.includes(bucketOf(issue)));
+  const hits = (issue: Issue, folder: string, version?: string) =>
+    issue.folders.includes(folder) && (!version || !issue.versions.length || issue.versions.includes(version));
+  const readiness = (bucketsToCount: Bucket[]) => {
+    const list = blocking(bucketsToCount);
+    const readyFolders = folders.filter((folder) => folder.projects.length && !list.some((issue) => hits(issue, folder.folder)));
+    let pairs = 0;
+    let readyPairs = 0;
+    for (const folder of folders)
+      for (const version of folder.comparedVersions) {
+        pairs++;
+        if (!list.some((issue) => issue.fixType !== "version-not-in-typespec" && hits(issue, folder.folder, version))) readyPairs++;
+      }
+    return { readyFolders, pairs, readyPairs };
+  };
+  const readySpec = readiness(["typespec", "library", "missing"]);
+  const readyAll = readiness(["typespec", "library", "emitter", "missing"]);
+  const allPairs = folders.reduce((sum, folder) => sum + folder.bicepVersions.length, 0);
+
+  // ---------- types.json breakdown: every Bicep types.json in exactly one category ----------
+  const fileCategories = ["matched", "matched-later", "encoding", "missing-apis", "no-overlap", "no-typespec"] as const;
+  type FileCategory = (typeof fileCategories)[number];
+  const fileCategoryTitle: Record<FileCategory, string> = {
+    "matched": "✅ Matched",
+    "matched-later": "✅ Matched at later versions",
+    "encoding": "🔧 TypeSpec encoding issue",
+    "missing-apis": "➕ TypeSpec missing resources",
+    "no-overlap": "❔ No api-version in common",
+    "no-typespec": "⛔ No TypeSpec",
+  };
+  const fileCategoryMeaning: Record<FileCategory, string> = {
+    "matched": "TypeSpec has this api-version and its `resolveArmResources` metadata produces the same types (possibly needing a generic [emitter rule](emitter.md)).",
+    "matched-later": "api-version predates TypeSpec (swagger-only); every api-version TypeSpec does describe in this folder is matched.",
+    "encoding": "A TypeSpec encoding or library issue touches this file, or (for api-versions that predate TypeSpec) a later api-version in the folder. Includes folders where TypeSpec registers no resources.",
+    "missing-apis": "TypeSpec has the api-version but some resources are not in it (defined elsewhere, or only in hand-written swagger), and no encoding issue applies.",
+    "no-overlap": "The folder has TypeSpec, but none of TypeSpec's api-versions is in Bicep yet, so nothing can be compared.",
+    "no-typespec": "No TypeSpec project for the folder.",
+  };
+  const encodingBuckets = new Set<Bucket>(["typespec", "library"]);
+  const missingFixes = new Set(["add-resource", "version-not-in-owning-project", "handwritten-swagger"]);
+  const typesFiles = new Map<string, { version: string; file: string }[]>();
+  for (const folder of folders) {
+    const list: { version: string; file: string }[] = [];
+    const root = join(options.bicep, "generated", folder.folder);
+    for (const namespace of await readdir(root, { withFileTypes: true }).catch(() => []))
+      if (namespace.isDirectory())
+        for (const version of await readdir(join(root, namespace.name), { withFileTypes: true }).catch(() => []))
+          if (version.isDirectory() && existsSync(join(root, namespace.name, version.name, "types.json")))
+            list.push({ version: version.name, file: `${folder.folder}/${namespace.name}/${version.name}/types.json` });
+    typesFiles.set(folder.folder, list.sort((a, b) => a.file.localeCompare(b.file)));
+  }
+  const fileIssues = new Map<string, Issue[]>();
+  for (const issue of issues) {
+    const encoding = encodingBuckets.has(bucketOf(issue)) || issue.fixType === "swagger-fallback";
+    if (!encoding && !missingFixes.has(issue.fixType)) continue;
+    const targets = issue.bicepFiles.length
+      ? issue.bicepFiles
+      : issue.folders.flatMap((folder) => (typesFiles.get(folder) ?? []).filter((f) => !issue.versions.length || issue.versions.includes(f.version)).map((f) => f.file));
+    for (const file of new Set(targets)) fileIssues.set(file, [...(fileIssues.get(file) ?? []), issue]);
+  }
+  const isEncoding = (issue: Issue) => encodingBuckets.has(bucketOf(issue)) || issue.fixType === "swagger-fallback";
+  const fileCategory = new Map<string, FileCategory>();
+  const folderCategory = new Map<string, FileCategory>();
+  for (const folder of folders) {
+    const files = typesFiles.get(folder.folder) ?? [];
+    const compared = new Set(folder.comparedVersions);
+    const direct = (file: string): FileCategory => {
+      const list = fileIssues.get(file) ?? [];
+      return list.some(isEncoding) ? "encoding" : list.length ? "missing-apis" : "matched";
+    };
+    const comparedCats = files.filter((f) => compared.has(f.version)).map((f) => direct(f.file));
+    const fallback = issues.some((issue) => issue.fixType === "swagger-fallback" && issue.folders.includes(folder.folder));
+    const laterState: FileCategory = fallback || comparedCats.includes("encoding")
+      ? "encoding"
+      : comparedCats.includes("missing-apis")
+        ? "missing-apis"
+        : comparedCats.length
+          ? "matched-later"
+          : "no-overlap";
+    for (const f of files)
+      fileCategory.set(f.file, !folder.projects.length ? "no-typespec" : compared.has(f.version) && !fallback ? direct(f.file) : laterState);
+    const cats = new Set(files.map((f) => fileCategory.get(f.file)!));
+    folderCategory.set(
+      folder.folder,
+      (["no-typespec", "encoding", "missing-apis", "no-overlap", "matched-later", "matched"] as FileCategory[]).find((c) => cats.has(c)) ?? (folder.projects.length ? "no-overlap" : "no-typespec"),
+    );
+  }
+  const fileCount = (c: FileCategory) => [...fileCategory.values()].filter((v) => v === c).length;
+  const folderCount = (c: FileCategory) => [...folderCategory.values()].filter((v) => v === c).length;
+  // Distinct encoding issues behind a set of files: one TypeSpec fix usually shows up in every api-version generated from it.
+  const operationFixes = new Set(["list-function", "wrong-resource-type", "wrong-model", "function-versioning"]);
+  const encodingKind = (issue: Issue): "resource" | "operation" | "library" | undefined =>
+    issue.fixType === "fixed-by-registration" || !isEncoding(issue)
+      ? undefined
+      : bucketOf(issue) === "library"
+        ? "library"
+        : operationFixes.has(issue.fixType)
+          ? "operation"
+          : "resource";
+  const issuesBehind = (files: string[]) => {
+    const set = new Set<Issue>();
+    for (const file of files) for (const issue of fileIssues.get(file) ?? []) if (encodingKind(issue)) set.add(issue);
+    const list = [...set];
+    const n = (kind: string) => list.filter((issue) => encodingKind(issue) === kind).length;
+    return { resource: n("resource"), operation: n("operation"), library: n("library"), specs: new Set(list.map((issue) => issue.spec)).size };
+  };
+  const filesIn = (c: FileCategory) => [...fileCategory].filter(([, v]) => v === c).map(([file]) => file);
+  const dash = (n: number) => (n ? String(n) : "—");
+  const breakdownRows = fileCategories.map((c) => {
+    const behind = issuesBehind(filesIn(c));
+    return [`[${fileCategoryTitle[c]}](breakdown.md#${c})`, fileCount(c), folderCount(c), dash(behind.resource), dash(behind.operation)];
+  });
+  const totalBehind = issuesBehind([...fileCategory.keys()]);
+  const breakdownTable = table(
+    ["Category", "types.json files", "Folders", "Resource issues", "Operation issues"],
+    [...breakdownRows, ["**Total**", `**${fileCategory.size}**`, `**${folderCategory.size}**`, `**${totalBehind.resource}**`, `**${totalBehind.operation}**`]],
+  );
+  const encBehind = issuesBehind(filesIn("encoding"));
+  const comparedFile = new Set(folders.flatMap((folder) => (typesFiles.get(folder.folder) ?? []).filter((f) => folder.comparedVersions.includes(f.version)).map((f) => f.file)));
+  const encodingAtTypeSpec = [...fileCategory].filter(([file, c]) => c === "encoding" && comparedFile.has(file)).length;
+  const encodingNote = `The ${fileCount("encoding")} encoding-issue files trace to **${encBehind.resource} resource and ${encBehind.operation} operation encoding issues** in ${encBehind.specs} TypeSpec projects${encBehind.library ? ` (plus ${plural(encBehind.library, "library issue")})` : ""}: each issue is one TypeSpec fix that repeats across every api-version generated from it. ${encodingAtTypeSpec} of the files are api-versions TypeSpec describes; the other ${fileCount("encoding") - encodingAtTypeSpec} predate TypeSpec in folders whose TypeSpec api-versions have issues (or where TypeSpec registers no resources, counted as one resource issue per folder). Resource issues: registration, name, scope, properties, versioning, parameterized type. Operation issues: list functions, operations on the wrong model or resource type, action versioning.`;
 
   // ---------- per-issue rendering ----------
   const opLine = (op: OpRef) =>
     `${op.verb.toUpperCase()} \`${op.path}\` — \`${op.name}\`${op.source ? ` (${srcLink(op.source)})` : ""}, resolved as ${op.resolvedAs === "provider" ? "provider operation" : op.resolvedAs === "dropped" ? "**not in resolver output**" : `\`${op.resolvedAs.slice(9)}\``}`;
   function issueBlock(issue: Issue, index: number): string[] {
     const lines: string[] = [];
-    const title = issue.bicepType ? `\`${issue.bicepType}\`` : fixTypes[issue.fixType].title;
+    const fix = fixTypes[issue.fixType];
+    const title = issue.bicepType ? `\`${issue.bicepType}\`` : fix.title;
     lines.push(`<a id="${anchor(`${issue.fixType}-${index}`)}"></a>`, `#### ${index}. ${title}`, "");
-    lines.push(`- **Fix type:** [${fixTypes[issue.fixType].title}](../fix-guide.md#${anchor(issue.fixType)}) · effort ≈ ${hours(fixTypes[issue.fixType].hours)}`);
+    lines.push(`- **Fix type:** [${fix.title}](../fix-guide.md#${anchor(issue.fixType)}) · size ${complexityLabel[fix.complexity]}`);
+    const d = issue.diagnosis;
+    if (d) {
+      lines.push(
+        `- **Verdict:** ${verdictTitles[d.verdict]} — ${d.reason}${d.cause ? ` · cause: ${causeInfo[d.cause].title} (${causeInfo[d.cause].rule})` : ""}${d.consult ? ` · **needs consultation:** ${consultTitles[d.consult]}` : ""}${d.tracking ? ` · tracked in ${issueLink(d.tracking)}` : ""}`,
+      );
+      for (const e of d.evidence.filter((e) => e !== issue.problem)) lines.push(`  - ${e}`);
+    }
+    if (issue.poro) lines.push(`- **PORO:** ${poroLabel[issue.poro]}`);
     if (issue.versions.length) lines.push(`- **Bicep api-versions:** ${issue.versions.join(", ")}`);
     lines.push(`- **Problem:** ${issue.problem}`);
+    if (issue.rootCause) lines.push(`- **Root cause:** ${issue.rootCause}`);
     lines.push(`- **Fix:** ${issue.fix}`);
     const reg = issue.registration;
     if (reg) {
@@ -158,8 +363,8 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
         );
       lines.push(`  - Bicep scopes: readable ${reg.readable}; writable ${reg.writable}`);
     }
-    if (issue.lint.length) {
-      const verdict = issue.lintVerdict === "yes" ? "**Yes**" : "**Unknown**";
+    if (issue.lint.length || issue.lintNote) {
+      const verdict = issue.lintVerdict === "yes" ? "**Yes**" : issue.lintVerdict === "unknown" ? "**Unknown**" : "**Not flagged**";
       lines.push(`- **provider-or-resource-operation:** ${verdict} — ${issue.lintNote ?? "a related violation exists; it is unknown whether resolving it fixes this issue."}`);
       for (const ref of issue.lint)
         lines.push(`  - [${ref.id}](${ref.sourceUrl}) \`${ref.category}\` on ${ref.verb.toUpperCase()} \`${ref.name.split(".").at(-1)}\`${ref.exact ? "" : " (same resource type, different operation)"}`);
@@ -177,55 +382,121 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
 
   // ---------- per-spec pages ----------
   const issueAnchors = new Map<string, string>();
-  for (const [spec, list] of specRows) {
+  const specPage = (spec: string) => `specs/${slug(spec)}.md`;
+  const pageSpecs = new Map<string, Issue[]>();
+  for (const issue of [...tsIssues, ...inBucket("library")]) pageSpecs.set(issue.spec, [...(pageSpecs.get(issue.spec) ?? []), issue]);
+  for (const [spec, list] of pageSpecs) {
     const lines = [`# ${specLabel(spec)}`, "", "[← summary](../README.md) · [fix guide](../fix-guide.md)", ""];
     lines.push(`- **TypeSpec project:** [${spec}](${specUrl(spec)})`);
     lines.push(`- **Bicep folders:** ${[...new Set([...(foldersBySpec.get(spec) ?? []), ...list.flatMap((issue) => issue.folders)])].sort().map((folder) => `\`${folder}\``).join(", ")}`);
-    lines.push(`- **Issues:** ${list.length} · **estimated effort:** ${hours(effort(list))}`, "");
+    const ts = list.filter((issue) => bucketOf(issue) === "typespec");
+    lines.push(
+      `- **TypeSpec issues:** ${ts.length} (${workIssues(ts).length} needing work) · **complexity:** ${complexityLabel[maxComplexity(ts)]} · **via PORO:** ${poroCount(ts, "covered")} fixed, ${poroCount(ts, "related")} related, ${poroCount(ts, "rule-gap")} rule gap · **Bicep-specific:** ${poroCount(ts, "bicep-specific")}`,
+    );
+    if (list.length > ts.length) lines.push(`- **Library issues (no spec change):** ${list.length - ts.length}`);
+    lines.push("");
     const counts = fixOrder.map((id) => [id, list.filter((issue) => issue.fixType === id)] as const).filter(([, l]) => l.length);
-    lines.push(table(["Fix type", "Issues", "Effort"], counts.map(([id, l]) => [`[${fixTypes[id].title}](#${anchor(id)})`, l.length, hours(effort(l))])), "");
+    lines.push(table(["Fix type", "Issues", "Complexity"], counts.map(([id, l]) => [`[${fixTypes[id].title}](#${anchor(id)})`, l.length, complexityLabel[fixTypes[id].complexity]])), "");
     let n = 0;
     for (const [id, l] of counts) {
       lines.push(`<a id="${anchor(id)}"></a>`, `## ${fixTypes[id].title} (${l.length})`, "");
       for (const issue of l.sort((a, b) => (a.bicepType ?? "").localeCompare(b.bicepType ?? ""))) {
-        issueAnchors.set(issue.key, `specs/${slug(spec)}.md#${anchor(`${issue.fixType}-${n + 1}`)}`);
+        issueAnchors.set(issue.key, `${specPage(spec)}#${anchor(`${issue.fixType}-${n + 1}`)}`);
         lines.push(...issueBlock(issue, ++n));
       }
     }
-    await writeFile(join(out, "specs", `${slug(spec)}.md`), lines.join("\n"));
+    await writeFile(join(out, specPage(spec)), lines.join("\n"));
   }
 
   // ---------- fix guide ----------
   const guideLines = ["# Fix guide", "", "[← summary](README.md)", "", "General guidance per fix type. Each spec page gives the specific fix for each issue.", ""];
-  for (const id of fixOrder) {
-    const g = guides[id];
-    if (!g) continue;
-    const count = issues.filter((issue) => issue.fixType === id).length;
-    if (!count) continue;
-    guideLines.push(`<a id="${anchor(id)}"></a>`, `## ${fixTypes[id].title}`, "", `*${bucketTitle[fixTypes[id].bucket]} · ${plural(count, "issue")} in this snapshot*`, "");
-    guideLines.push(`**What it means.** ${g.meaning}`, "", "**How to fix.**", "", ...g.fix.map((step) => `- ${step}`), "");
-    guideLines.push(`**Effort.** ${g.effort}`, "", `**provider-or-resource-operation.** ${g.lint}`, "");
-    if (g.prevention) guideLines.push(`**Prevention.** ${g.prevention}`, "");
+  for (const bucket of buckets) {
+    const ids = fixOrder.filter((id) => fixTypes[id].bucket === bucket && guides[id] && issues.some((issue) => issue.fixType === id));
+    if (!ids.length) continue;
+    guideLines.push(`## ${bucketTitle[bucket]}`, "", bucketMeaning[bucket], "");
+    for (const id of ids) {
+      const g = guides[id];
+      const count = issues.filter((issue) => issue.fixType === id).length;
+      guideLines.push(`<a id="${anchor(id)}"></a>`, `### ${fixTypes[id].title}`, "");
+      guideLines.push(`*${plural(count, "issue")} · size ${complexityLabel[fixTypes[id].complexity]}*`, "");
+      guideLines.push(`**What it means.** ${g.meaning}`, "", "**How to fix.**", "", ...g.fix.map((step) => `- ${step}`), "");
+      guideLines.push(`**provider-or-resource-operation.** ${g.lint}`, "");
+      if (g.prevention) guideLines.push(`**Prevention.** ${g.prevention}`, "");
+    }
   }
   await writeFile(join(out, "fix-guide.md"), guideLines.join("\n"));
 
-  // ---------- coverage ----------
-  const folders = [...findings.folders].sort((a, b) => a.folder.localeCompare(b.folder));
-  const none = folders.filter((folder) => folder.projects.length === 0);
+  // ---------- coverage (missing APIs) ----------
   const missingVersions = issues.filter((issue) => issue.fixType === "version-not-in-typespec");
   const status = (folder: FolderResult) =>
-    folder.projects.length === 0 ? "❌ none" : bySpec.has(folder.projects[0].dir) || folder.projects.some((p) => bySpec.has(p.dir)) ? "🔧 fixes needed" : "✅ no TypeSpec fixes";
+    folder.projects.length === 0
+      ? "❌ none"
+      : readySpec.readyFolders.includes(folder)
+      ? "✅ ready"
+      : folder.projects.some((p) => bySpec.has(p.dir))
+      ? "🔧 TypeSpec fixes"
+      : "⏸ missing versions / library";
+  const missingIssues = inBucket("missing");
   const coverage = [
-    "# Folder correlation and TypeSpec coverage",
+    "# Missing APIs: folder correlation and TypeSpec coverage",
     "",
     "[← summary](README.md)",
     "",
     `Each Bicep \`generated/\` folder is correlated to azure-rest-api-specs through the swagger readme(s) in its \`log.out\`, then to the ARM TypeSpec project(s) that emit that swagger. ${folders.length - none.length} of ${folders.length} folders correlate to at least one TypeSpec project.`,
     "",
+    "A `_<n>` folder suffix (e.g. `compute_0` … `compute_5`) is only disambiguation: the Bicep generator ([pathData.ts](https://github.com/Azure/bicep-types-az/blob/main/src/generator/src/pathData.ts)) names output after the top-level `specification/<folder>` and, when that folder has several `resource-manager` readmes, appends each readme's index in case-insensitive path order. The folders often share a provider namespace (`compute_0`–`compute_4` are all `Microsoft.Compute`) but not always (`compute_5` is `Microsoft.ContainerService`). The tool re-derives the readme from the index and checks it against `log.out`; a mismatch means the folder is stale (its readme moved or was removed after Bicep last generated it).",
+    "",
+    "Correlation uses the `log.out` readme(s) first. A folder that still has no TypeSpec project is then matched by provider namespace to TypeSpec projects that no other folder claimed (marked _namespace match_ below and on the spec pages).",
+    "",
+    ...(() => {
+      const stale = allFolders.filter((f) => f.sourceCheck === "stale");
+      const byIndex = allFolders.filter((f) => f.sourceCheck === "index");
+      const byNamespace = folders.filter((f) => f.projects.some((p) => p.how === "namespace"));
+      const src = (s?: string) => (s ? `[${s.replace(/^specification\//, "")}](${specUrl(s)})` : "(none at this specs commit)");
+      const out: string[] = [
+        `### Empty Bicep folders (${emptyFolders.length}, excluded from all counts)`,
+        "",
+        "These folders hold only a `log.out`: the generator ran on the readme but produced no `types.json` (typically a second readme in a TypeSpec service folder, or a readme without Bicep-relevant tags). Neither side is missing APIs; there is nothing to compare.",
+        "",
+        emptyFolders.map((f) => `\`${f.folder}\``).join(", "),
+        "",
+      ];
+      if (stale.length)
+        out.push(
+          `### Stale \`_<n>\` folders (${stale.length})`,
+          "",
+          "The readme at this index no longer matches `log.out`: the source readme was moved or removed after Bicep generated the folder. Neither Bicep nor TypeSpec is missing APIs because of this; a Bicep regeneration would rename or drop the folder.",
+          "",
+          table(["Bicep folder", "log.out readme", "Readme at index now"], stale.map((f) => [`\`${f.folder}\``, f.sources.map(src).join("<br>") || "(none)", src(f.indexedSource)])),
+          "",
+        );
+      if (byIndex.length)
+        out.push(`### Sources taken from the folder index (${byIndex.length})`, "", "No `log.out`; the readme was derived from the `_<n>` suffix.", "", table(["Bicep folder", "Readme"], byIndex.map((f) => [`\`${f.folder}\``, src(f.indexedSource)])), "");
+      if (byNamespace.length)
+        out.push(
+          `### Namespace matches (${byNamespace.length})`,
+          "",
+          "No source-path correlation; matched to otherwise-uncorrelated TypeSpec projects with the same provider namespace. Verify these before fixing specs.",
+          "",
+          table(["Bicep folder", "TypeSpec project(s)"], byNamespace.map((f) => [`\`${f.folder}\``, f.projects.map((p) => `[${p.dir.replace(/^specification\//, "")}](${specUrl(p.dir)})`).join("<br>")])),
+          "",
+        );
+      return out;
+    })(),
+    "",
+    bucketMeaning.missing,
+    "",
+    table(
+      ["Kind", "Issues", "Folders"],
+      fixOrder
+        .filter((id) => fixTypes[id].bucket === "missing")
+        .map((id) => [id, missingIssues.filter((issue) => issue.fixType === id)] as const)
+        .filter(([, list]) => list.length)
+        .map(([id, list]) => [`[${fixTypes[id].title}](fix-guide.md#${anchor(id)})`, list.length, new Set(list.flatMap((issue) => issue.folders)).size]),
+    ),
+    "",
     `<a id="no-typespec"></a>`,
     `## ❌ Folders with no TypeSpec (${none.length})`,
-    "",
-    "These are out of scope for spec fixes; Bicep keeps generating them from swagger.",
     "",
     table(
       ["Bicep folder", "Spec readme(s)"],
@@ -235,12 +506,32 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     `<a id="missing-versions"></a>`,
     `## ⏸ Bicep api-versions not in TypeSpec (${missingVersions.length} folders)`,
     "",
-    "The folder has TypeSpec, but Bicep also generates older api-versions that TypeSpec doesn't describe.",
+    "The folder has TypeSpec, but Bicep also generates api-versions that TypeSpec doesn't describe (usually versions older than the TypeSpec conversion).",
     "",
     ...missingVersions
       .sort((a, b) => a.folders[0].localeCompare(b.folders[0]))
       .map((issue) => `- \`${issue.folders.join(", ")}\` → ${specLabel(issue.spec)}: ${issue.versions.join(", ")}`),
     "",
+    ...fixOrder
+      .filter((id) => fixTypes[id].bucket === "missing" && !["no-typespec", "version-not-in-typespec"].includes(id))
+      .flatMap((id) => {
+        const list = missingIssues.filter((issue) => issue.fixType === id);
+        if (!list.length) return [];
+        return [
+          `<a id="${anchor(id)}"></a>`,
+          `## ${fixTypes[id].title} (${list.length})`,
+          "",
+          guides[id]?.meaning ?? "",
+          "",
+          ...list
+            .sort((a, b) => a.spec.localeCompare(b.spec) || (a.bicepType ?? "").localeCompare(b.bicepType ?? ""))
+            .map((issue) => {
+              const links = [...issue.sources.slice(0, 1).map(srcLink), ...issue.bicepFiles.slice(-1).map(bicepLink)];
+              return `- \`${issue.bicepType ?? issue.folders.join(", ")}\` (${specLabel(issue.spec)}; ${issue.versions.join(", ")}): ${issue.problem}${links.length ? ` — ${links.join(" · ")}` : ""}`;
+            }),
+          "",
+        ];
+      }),
     `## Correlated folders (${folders.length - none.length})`,
     "",
     table(
@@ -250,180 +541,435 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
         .map((folder) => [
           `\`${folder.folder}\``,
           status(folder),
-          folder.projects
-            .map((project) => (bySpec.has(project.dir) ? `[${specLabel(project.dir)}](specs/${slug(project.dir)}.md)` : specLabel(project.dir)))
-            .join("<br>"),
+          folder.projects.map((project) => (pageSpecs.has(project.dir) ? `[${specLabel(project.dir)}](${specPage(project.dir)})` : specLabel(project.dir))).join("<br>"),
         ]),
     ),
     "",
   ];
   await writeFile(join(out, "coverage.md"), coverage.join("\n"));
 
-  // ---------- generator rules ----------
-  const genIssues = issues.filter((issue) => bucketOf(issue) === "generator");
-  const gen = ["# Bicep generator rules (no spec change)", "", "[← summary](README.md)", "", bucketMeaning.generator, ""];
-  for (const id of fixOrder.filter((fid) => fixTypes[fid].bucket === "generator")) {
-    const list = genIssues.filter((issue) => issue.fixType === id);
+  // ---------- breakdown page ----------
+  const bicepTree = (folder: string) => `[${folder}](https://github.com/Azure/bicep-types-az/tree/${bicepCommit}/generated/${folder})`;
+  const breakdown = [
+    `# Bicep types.json breakdown — ${options.date}`,
+    "",
+    `Every resource \`types.json\` under bicep-types-az [\`generated/\`](https://github.com/Azure/bicep-types-az/tree/${bicepCommit}/generated) (pinned \`${bicepCommit.slice(0, 10)}\`) is in exactly one category. ${emptyFolders.length} folders contain only \`log.out\` (no types) and \`generated/extensions/az/types.json\` is the extension index, so neither is counted. [← summary](README.md)`,
+    "",
+    breakdownTable,
+    "",
+    encodingNote,
+    "",
+    "A folder's category is its worst file category (order: no TypeSpec, encoding, missing resources, no common api-version, matched at later versions, matched).",
+    "",
+  ];
+  for (const c of fileCategories) {
+    const list = folders.filter((folder) => folderCategory.get(folder.folder) === c);
+    breakdown.push(`<a id="${c}"></a>`, `## ${fileCategoryTitle[c]} — ${plural(fileCount(c), "file")}, ${plural(list.length, "folder")}`, "", fileCategoryMeaning[c], "");
     if (!list.length) continue;
-    gen.push(`<a id="${anchor(id)}"></a>`, `## ${fixTypes[id].title} (${list.length})`, "", guides[id].meaning, "");
+    const rows = list.map((folder) => {
+      const files = typesFiles.get(folder.folder) ?? [];
+      const split = fileCategories
+        .map((fc) => [fc, files.filter((f) => fileCategory.get(f.file) === fc).length] as const)
+        .filter(([, n]) => n)
+        .map(([fc, n]) => `${n} ${fileCategoryTitle[fc].replace(/^\S+ /, "").toLowerCase()}`)
+        .join(", ");
+      const specs = folder.projects.map((p) => `[${p.dir.replace(/^specification\//, "")}](${bySpec.has(p.dir) ? specPage(p.dir) : "coverage.md"})`);
+      const detail =
+        c === "no-typespec"
+          ? `[coverage](coverage.md)`
+          : c === "no-overlap"
+            ? `TypeSpec: ${folder.typespecVersions.join(", ")}; ${specs.join(", ")}`
+            : specs.join(", ");
+      const behind = issuesBehind(files.map((f) => f.file));
+      return c === "encoding" ? [bicepTree(folder.folder), split, dash(behind.resource), dash(behind.operation), detail] : [bicepTree(folder.folder), split, detail];
+    });
+    const detailHeader = c === "no-typespec" ? "Details" : "TypeSpec projects";
+    breakdown.push(
+      table(c === "encoding" ? ["Folder", "types.json files", "Resource issues", "Operation issues", detailHeader] : ["Folder", "types.json files", detailHeader], rows),
+      "",
+    );
+  }
+  await writeFile(join(out, "breakdown.md"), breakdown.join("\n"));
+
+  // ---------- emitter changes ----------
+  const emitterIssues = inBucket("emitter");
+  const emitter = ["# Bicep emitter changes (no spec change)", "", "[← summary](README.md)", "", bucketMeaning.emitter, ""];
+  const emitterIds = fixOrder.filter((id) => fixTypes[id].bucket === "emitter" && emitterIssues.some((issue) => issue.fixType === id));
+  emitter.push(
+    table(
+      ["Rule", "Issues", "Specs"],
+      emitterIds.map((id) => {
+        const list = emitterIssues.filter((issue) => issue.fixType === id);
+        return [`[${fixTypes[id].title}](#${anchor(id)})`, list.length, new Set(list.map((issue) => issue.spec)).size];
+      }),
+    ),
+    "",
+  );
+  for (const id of emitterIds) {
+    const list = emitterIssues.filter((issue) => issue.fixType === id);
+    emitter.push(`<a id="${anchor(id)}"></a>`, `## ${fixTypes[id].title} (${list.length})`, "", guides[id]?.meaning ?? "", "", ...(guides[id]?.fix ?? []).map((step) => `**Rule:** ${step}`), "");
     for (const issue of list.sort((a, b) => a.spec.localeCompare(b.spec) || (a.bicepType ?? "").localeCompare(b.bicepType ?? ""))) {
       const links = [...issue.sources.slice(0, 1).map(srcLink), ...issue.bicepFiles.slice(-1).map(bicepLink)];
-      gen.push(`- \`${issue.bicepType ?? "?"}\` (${specLabel(issue.spec)}; ${issue.versions.join(", ")}): ${issue.problem}${links.length ? ` — ${links.join(" · ")}` : ""}`);
+      emitter.push(`- \`${issue.bicepType ?? "?"}\` (${specLabel(issue.spec)}; ${issue.versions.join(", ")}): ${issue.problem}${links.length ? ` — ${links.join(" · ")}` : ""}`);
     }
-    gen.push("");
+    emitter.push("");
   }
-  const noImpact = issues.filter((issue) => issue.fixType === "no-bicep-impact");
+  const noImpact = inBucket("no-bicep-impact");
   const noImpactBySpec = new Map<string, number>();
   for (const issue of noImpact) noImpactBySpec.set(issue.spec, (noImpactBySpec.get(issue.spec) ?? 0) + 1);
-  gen.push(`<a id="no-bicep-impact"></a>`, `## ℹ️ No Bicep impact (${noImpact.length})`, "", guides["no-bicep-impact"].meaning, "");
-  gen.push(table(["Spec", "Findings"], [...noImpactBySpec].sort((a, b) => b[1] - a[1]).map(([spec, count]) => [specLabel(spec), count])), "");
-  await writeFile(join(out, "generator.md"), gen.join("\n"));
+  emitter.push(`<a id="no-bicep-impact"></a>`, `## ℹ️ No Bicep impact (${noImpact.length})`, "", guides["no-bicep-impact"]?.meaning ?? bucketMeaning["no-bicep-impact"], "");
+  emitter.push(table(["Spec", "Findings"], [...noImpactBySpec].sort((a, b) => b[1] - a[1]).map(([spec, count]) => [specLabel(spec), count])), "");
+  await writeFile(join(out, "emitter.md"), emitter.join("\n"));
 
-  // ---------- lint correlation ----------
+  // ---------- PORO correlation ----------
   const ls = worklist.lintSummary;
-  const lintByFix = fixOrder
-    .map((id) => {
-      const list = tsIssues.filter((issue) => issue.fixType === id);
-      return [id, list.length, list.filter((i) => i.lintVerdict === "yes").length, list.filter((i) => i.lintVerdict === "unknown").length] as const;
-    })
-    .filter(([, total]) => total > 0);
-  const missedOps = (issue: Issue) => issue.ops.filter((op) => op.resolvedAs === "dropped" || op.resolvedAs === "provider");
-  const missed = tsIssues.filter((issue) => !issue.lint.length && missedOps(issue).length && issue.fixType !== "parameterized-type");
-  const missedNs = missed.filter((issue) => missedOps(issue).some((op) => !op.interface));
-  const missedIf = missed.filter((issue) => !missedNs.includes(issue));
-  const gapLines = (list: Issue[]) =>
-    list
-      .sort((a, b) => a.spec.localeCompare(b.spec) || (a.bicepType ?? "").localeCompare(b.bicepType ?? ""))
-      .flatMap((issue) => [
-        `- \`${issue.bicepType}\` (${fixTypes[issue.fixType].title}) — [${specLabel(issue.spec)}](${issueAnchors.get(issue.key) ?? `specs/${slug(issue.spec)}.md`})`,
-        ...missedOps(issue).map((op) => `  - ${opLine(op)}`),
-      ]);
+  const acct = worklist.poroAccounting;
+  const effects = Object.keys(effectLabel) as PoroEffect[];
+  const acctByProject = new Map<string, PoroAccount[]>();
+  for (const a of acct) acctByProject.set(a.project, [...(acctByProject.get(a.project) ?? []), a]);
+  const poroPage = (project: string) => `poro/${slug(project)}.md`;
+  for (const [project, list] of acctByProject) {
+    const lines = [`# PORO violations: ${specLabel(project)}`, "", "[← PORO correlation](../lint-correlation.md)", ""];
+    if (pageSpecs.has(project)) lines.push(`Bicep issues for this project: [${specLabel(project)}](../${specPage(project)})`, "");
+    for (const effect of effects) {
+      const l = list.filter((a) => a.effect === effect);
+      if (!l.length) continue;
+      lines.push(`## ${effectLabel[effect]} (${l.length})`, "");
+      for (const a of l.sort((x, y) => x.path.localeCompare(y.path))) {
+        lines.push(`- [${a.id}](${a.sourceUrl}) \`${a.category}\` ${a.verb.toUpperCase()} \`${a.path}\` — \`${a.name.split(".").at(-1)}\``);
+        lines.push(`  - ${a.reason}`);
+        for (const key of a.issueKeys) if (issueAnchors.has(key)) lines.push(`  - Bicep issue: [${key}](../${issueAnchors.get(key)})`);
+      }
+      lines.push("");
+    }
+    await writeFile(join(out, poroPage(project)), lines.join("\n"));
+  }
+  const ruleGaps = tsIssues.filter((issue) => issue.poro === "rule-gap");
+  const libraryIssues = inBucket("library");
+  const namespaceIssues = tsIssues.filter((issue) => issue.fixType === "library-namespace-drop");
+  const relations: PoroRelation[] = ["covered", "related", "rule-gap", "bicep-specific"];
   const lintPage = [
-    "# provider-or-resource-operation ↔ Bicep issues",
+    "# provider-or-resource-operation (PORO) ↔ Bicep issues",
     "",
     "[← summary](README.md)",
     "",
-    `The [provider-or-resource-operation](https://github.com/Azure/typespec-azure/pull/6221) rule was run on the same specs commit (${ls.total} findings). Each Bicep issue is joined to lint findings on the **same operation** (project, verb, path), or on another operation of the same resource type.`,
+    `The [provider-or-resource-operation](https://github.com/Azure/typespec-azure/pull/6221) rule was run on the same specs commit (${ls.total} findings). Bicep issues are joined to violations on the **same operation** (project, verb, path), or on another operation of the same resource type.`,
     "",
-    "- **Yes** — resolving the violation the way the rule recommends fixes the Bicep issue. The issue's details say whether the default type segment/key match or must be set.",
-    "- **Unknown** — a related violation exists but resolving it may not be sufficient.",
-    "- Issues with no related violation have no lint line.",
+    "## Bicep TypeSpec issues by PORO relation",
     "",
     table(
-      ["Fix type", "Issues", "Yes", "Unknown"],
-      lintByFix.map(([id, total, yes, unknown]) => [`[${fixTypes[id].title}](fix-guide.md#${anchor(id)})`, total, yes, unknown]),
+      ["Relation", "Issues", "Specs"],
+      relations.map((r) => {
+        const list = tsIssues.filter((issue) => issue.poro === r);
+        return [poroLabel[r], list.length, new Set(list.map((issue) => issue.spec)).size];
+      }),
+    ),
+    "",
+    ...relations.map((r) => `- ${poroLabel[r]}: ${poroMeaning[r]}`),
+    "",
+    "## Every PORO violation, by effect on Bicep",
+    "",
+    "Reverse view: what resolving each violation does to the Bicep types.",
+    "",
+    table(["Effect", "Violations"], effects.map((e) => [effectLabel[e], acct.filter((a) => a.effect === e).length])),
+    "",
+    table(
+      ["Project", "Violations", "Fix Bicep issues", "Related"],
+      [...acctByProject]
+        .sort((a, b) => b[1].filter((x) => x.effect === "fixes-issue").length - a[1].filter((x) => x.effect === "fixes-issue").length || a[0].localeCompare(b[0]))
+        .map(([project, list]) => [`[${specLabel(project)}](${poroPage(project)})`, list.length, list.filter((a) => a.effect === "fixes-issue").length, list.filter((a) => a.effect === "related-issue").length]),
     ),
     "",
     `<a id="rule-gaps"></a>`,
-    `## Rule gaps: operations with Bicep impact that resolveArmResources drops, not flagged (${missed.length})`,
+    `## Rule gap: unregistered resources PORO does not flag (${ruleGaps.length})`,
     "",
-    "Each issue below needs a TypeSpec fix because its operations are dropped by resolveArmResources (or reported as provider operations on a resource path), but the rule reported nothing on them. These are candidates for extending the rule.",
+    "These GET/PUT operations are declared with ARM *action* templates (resource action on an ancestor or provider action) overridden with a GET/PUT verb, or are on child-instance routes, which PORO exempts. They are fixed exactly like a flagged unregistered resource.",
     "",
-    `### Declared directly in a namespace, not in an interface (${missedNs.length})`,
+    "**Proposed rule extension:** flag ARM action templates (`ArmResourceActionSync/Async`, `ArmProviderActionSync/Async`) used with a non-POST verb, and any GET/PUT/PATCH/DELETE whose route is a resource instance path but which is not attached to a registered resource.",
     "",
-    "resolveArmResources only considers operations inside interfaces, so these are invisible to it. Proposed check: flag ARM operations declared outside an interface (or have resolveArmResources include them).",
+    ...ruleGaps
+      .sort((a, b) => a.spec.localeCompare(b.spec) || (a.bicepType ?? "").localeCompare(b.bicepType ?? ""))
+      .flatMap((issue) => [
+        `- \`${issue.bicepType}\` — [${specLabel(issue.spec)}](${issueAnchors.get(issue.key) ?? specPage(issue.spec)})`,
+        ...issue.ops.filter((op) => ["get", "put"].includes(op.verb.toLowerCase())).map((op) => `  - ${opLine(op)}`),
+      ]),
     "",
-    ...gapLines(missedNs),
+    `<a id="library"></a>`,
+    `## Not reported by PORO: resource model in a library namespace (${namespaceIssues.length})`,
     "",
-    `### Declared in an interface (${missedIf.length})`,
+    guides["library-namespace-drop"]?.meaning ?? "",
     "",
-    ...gapLines(missedIf),
+    ...namespaceIssues.map((issue) => `- \`${issue.bicepType}\` — [${specLabel(issue.spec)}](${issueAnchors.get(issue.key) ?? specPage(issue.spec)})`),
     "",
   ];
   await writeFile(join(out, "lint-correlation.md"), lintPage.join("\n"));
 
   // ---------- burndown CSV + worklist JSON ----------
-  const csv = ["date,spec,fixType,bucket,issues,estHours,lintYes,lintUnknown"];
+  const csv = ["date,spec,fixType,bucket,complexity,issues,poroCovered,poroRelated,poroRuleGap"];
   const groups = new Map<string, Issue[]>();
   for (const issue of issues) groups.set(`${issue.spec}\u0000${issue.fixType}`, [...(groups.get(`${issue.spec}\u0000${issue.fixType}`) ?? []), issue]);
   for (const [key, list] of [...groups].sort()) {
     const [spec, fix] = key.split("\u0000");
-    csv.push([options.date, spec, fix, fixTypes[fix].bucket, list.length, effort(list), list.filter((i) => i.lintVerdict === "yes").length, list.filter((i) => i.lintVerdict === "unknown").length].join(","));
+    csv.push([options.date, `"${spec}"`, fix, fixTypes[fix].bucket, fixTypes[fix].complexity, list.length, poroCount(list, "covered"), poroCount(list, "related"), poroCount(list, "rule-gap")].join(","));
   }
   await writeFile(join(out, "burndown.csv"), `${csv.join("\n")}\n`);
-  await writeFile(join(out, "worklist.json"), `${JSON.stringify({ manifest, lintSummary: { ...ls, unregisteredMissed: ls.unregisteredMissed.map((i) => i.key) }, issues }, null, 1)}\n`);
+  await writeFile(
+    join(out, "worklist.json"),
+    `${JSON.stringify({ manifest, lintSummary: { ...ls, unregisteredMissed: ls.unregisteredMissed.map((i) => i.key) }, poroAccounting: acct, issues }, null, 1)}\n`,
+  );
   await writeFile(join(out, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
   await writeFile(join(out, "findings.json"), `${JSON.stringify({ manifest, folders }, null, 1)}\n`);
 
-  const totalHours = effort(tsIssues);
   const history = await appendHistory(options.history ?? join(out, "history.csv"), [
     options.date,
     specsCommit.slice(0, 10),
     String(bySpec.size),
-    String(tsIssues.length),
-    String(totalHours),
-    String(hard.length),
+    String(workIssues(tsIssues).length),
+    String(poroCount(tsIssues, "covered")),
+    String(needsConsultation.length),
+    String(readySpec.readyFolders.length),
+    String(readySpec.readyPairs),
+    String(readySpec.pairs),
     String(none.length),
     String(folders.length - none.length),
     String(folders.length),
+    ...fileCategories.map((c) => String(fileCount(c))),
+    String(fileCategory.size),
+    String(encBehind.resource),
+    String(encBehind.operation),
   ]);
-  await writeFile(join(out, "dashboard", "index.html"), dashboard(options.date, specRows.map(([spec, list]) => ({ spec, page: `../specs/${slug(spec)}.md`, issues: list.length, hours: effort(list), hard: list.filter((i) => fixTypes[i.fixType].hard).length, yes: list.filter((i) => i.lintVerdict === "yes").length, types: [...new Set(list.map((i) => fixTypes[i.fixType].title))].join(", ") })), history));
+  await writeFile(
+    join(out, "dashboard", "index.html"),
+    dashboard(
+      options.date,
+      specRows.map(([spec, list]) => ({
+        spec,
+        page: `../${specPage(spec)}`,
+        issues: workIssues(list).length,
+        complexity: complexityRank[maxComplexity(list)],
+        poro: poroCount(list, "covered") + poroCount(list, "rule-gap"),
+        bicep: poroCount(list, "bicep-specific"),
+        types: [...new Set(workIssues(list).map((i) => fixTypes[i.fixType].title))].join(", "),
+      })),
+      {
+        specs: bySpec.size,
+        issues: workIssues(tsIssues).length,
+        poro: poroCount(tsIssues, "covered"),
+        readyFolders: `${readySpec.readyFolders.length} / ${folders.length - none.length}`,
+        readyPairs: `${readySpec.readyPairs} / ${readySpec.pairs}`,
+        consult: needsConsultation.length,
+      },
+      history,
+      fileCategories.map((c) => ({ label: fileCategoryTitle[c], files: fileCount(c), link: `../breakdown.md#${c}` })),
+    ),
+  );
 
   // ---------- README ----------
-  const bucketRows = (["typespec", "out-of-scope", "generator", "no-bicep-impact"] as Bucket[]).map((bucket) => {
-    const list = issues.filter((issue) => bucketOf(issue) === bucket);
-    const specs = new Set(list.map((issue) => issue.spec));
-    const link = { typespec: "#specs-needing-typespec-fixes", "out-of-scope": "coverage.md", generator: "generator.md", "no-bicep-impact": "generator.md#no-bicep-impact" }[bucket];
-    return [`[${bucketTitle[bucket]}](${link})`, specs.size, list.length];
+  const bucketRows = buckets.map((bucket) => {
+    const list = inBucket(bucket);
+    return [`[${bucketTitle[bucket]}](${bucketLink[bucket]})`, new Set(list.map((issue) => issue.spec)).size, list.length];
   });
+  const tsByFix = fixOrder
+    .filter((id) => fixTypes[id].bucket === "typespec")
+    .map((id) => [id, tsIssues.filter((issue) => issue.fixType === id)] as const)
+    .filter(([, list]) => list.length);
+  const complexitySpecs = (c: Complexity) => specRows.filter(([, list]) => maxComplexity(list) === c).length;
+  const propertyFamily = issues.filter((issue) => issue.rootCause || ["properties", "wrong-model", "generator-discriminated", "generator-empty-properties", "handwritten-swagger"].includes(issue.fixType));
+  const rootCauses = new Map<string, Issue[]>();
+  for (const issue of propertyFamily) {
+    const cause = issue.rootCause?.split(":")[0].trim() ?? issue.fixType;
+    rootCauses.set(cause, [...(rootCauses.get(cause) ?? []), issue]);
+  }
   const readme = [
     `# ARM TypeSpec → Bicep types parity — ${options.date}`,
     "",
     `Inputs: azure-rest-api-specs [\`${specsCommit.slice(0, 10)}\`](https://github.com/Azure/azure-rest-api-specs/tree/${specsCommit}) · bicep-types-az [\`${bicepCommit.slice(0, 10)}\`](https://github.com/Azure/bicep-types-az/tree/${bicepCommit})${options.lint ? " · provider-or-resource-operation ([typespec-azure#6221](https://github.com/Azure/typespec-azure/pull/6221))" : ""}`,
     "",
-    "**Question:** what must change in existing TypeSpec specs so that Bicep types generated from `resolveArmResources` metadata are the *same* as today's `generated/` types?",
+    "**Question:** what must change so that Bicep types generated from `resolveArmResources` metadata for existing TypeSpec specs are the *same* as today's `generated/` types?",
+    "",
+    "## Where every Bicep types.json stands",
+    "",
+    `Each of the ${fileCategory.size} resource \`types.json\` files (${folderCategory.size} folders) is in exactly one category; a folder takes its worst file's category. Definitions and per-folder lists: [breakdown](breakdown.md).`,
+    "",
+    breakdownTable,
+    "",
+    encodingNote,
     "",
     "## Summary",
     "",
-    `- **${bySpec.size} TypeSpec projects need changes**, ${plural(tsIssues.length, "issue")}, roughly **${hours(totalHours)}** of spec work (heuristic effort per fix type, see [fix guide](fix-guide.md)).`,
-    `- **${tsIssues.filter((i) => i.lintVerdict === "yes").length} of ${tsIssues.length} issues** are fixed by resolving a \`provider-or-resource-operation\` violation (Yes); ${tsIssues.filter((i) => i.lintVerdict === "unknown").length} have a related violation with Unknown effect. [Details](lint-correlation.md).`,
-    `- **${hard.length} hard issues** (${[...new Set(hard.map((i) => fixTypes[i.fixType].title))].join("; ")}) — see [below](#hard-items).`,
-    `- **${none.length} of ${folders.length} Bicep folders have no TypeSpec** → [list](coverage.md#no-typespec). ${missingVersions.length} more folders have Bicep api-versions older than their TypeSpec → [list](coverage.md#missing-versions).`,
-    `- **${issues.filter((i) => i.fixType === "version-not-in-owning-project").length} resource/version pairs** are out of scope because the api-version is not in the TypeSpec project that defines the resource (the folder spans several projects) → [fix guide](fix-guide.md#${anchor("version-not-in-owning-project")}).`,
-    `- The metadata is otherwise sufficient: the remaining differences are Bicep generator mapping/filter rules → [generator rules](generator.md).`,
+    `- **${bySpec.size} TypeSpec projects need API-neutral encoding changes** (${plural(workIssues(tsIssues).length, "issue")}; one PR per spec). By complexity: ${complexitySpecs("simple")} simple, ${complexitySpecs("moderate")} moderate, ${complexitySpecs("complex")} complex specs.`,
+    `- **${poroCount(tsIssues, "covered")} of these issues are fixed by resolving \`provider-or-resource-operation\` violations**; ${poroCount(tsIssues, "rule-gap")} more are the same pattern but not flagged by the rule (rule gap); ${poroCount(tsIssues, "related")} have a related violation with unknown effect; ${poroCount(tsIssues, "bicep-specific")} are Bicep-specific → [PORO correlation](lint-correlation.md).`,
+    `- **${plural(libraryIssues.length + namespaceIssues.length, "library issue")} to file** (${namespaceIssues.length} also need${namespaceIssues.length === 1 ? "s" : ""} a spec fix: resource model in a versioned library namespace) → [below](#library-changes).`,
+    `- **${needsConsultation.length} issues need consultation** outside a spec PR (${consults.map((c) => `${consultIssues(c).length} ${c}`).join(", ")}) → [below](#needs-consultation). Verdicts for every issue → [below](#verdicts).`,
+    `- **${none.length} of ${folders.length} Bicep folders have no TypeSpec**; ${missingVersions.length} more have Bicep api-versions TypeSpec doesn't describe → [missing APIs](coverage.md).`,
+    `- Everything else is a Bicep emitter mapping/filter rule: the metadata is sufficient → [emitter changes](emitter.md).`,
+    "",
+    "## Ready now",
+    "",
+    "Folders/api-versions whose Bicep types could be generated from TypeSpec metadata today, with no spec or library change.",
+    "",
+    table(
+      ["", "Folders", "Folder + api-version pairs"],
+      [
+        ["Ready, given the emitter rules", `**${readySpec.readyFolders.length}** of ${folders.length - none.length} with TypeSpec`, `**${readySpec.readyPairs}** of ${readySpec.pairs} in TypeSpec (${allPairs} in Bicep)`],
+        ["Ready with no emitter rules", `${readyAll.readyFolders.length}`, `${readyAll.readyPairs}`],
+      ],
+    ),
+    "",
+    "A folder is ready when it has TypeSpec for every Bicep api-version and no TypeSpec, library or missing-API issue. A pair is ready when TypeSpec has that api-version and no TypeSpec or library issue touches it. Per-folder status: [coverage](coverage.md#correlated-folders-" + (folders.length - none.length) + ").",
     "",
     "## Findings by bucket",
     "",
-    table(["Bucket", "Specs / folders", "Issues"], bucketRows),
+    table(["Bucket", "Specs", "Issues"], bucketRows),
     "",
-    ...(["typespec", "out-of-scope", "generator", "no-bicep-impact"] as Bucket[]).map((bucket) => `- ${bucketTitle[bucket]}: ${bucketMeaning[bucket]}`),
+    ...buckets.map((bucket) => `- ${bucketTitle[bucket]}: ${bucketMeaning[bucket]}`),
     "",
-    "## TypeSpec fixes by type",
+    `<a id="typespec-encoding-changes"></a>`,
+    "## 🔧 TypeSpec encoding changes",
+    "",
+    bucketMeaning.typespec,
+    "",
+    "### Relation to provider-or-resource-operation (PORO)",
     "",
     table(
-      ["Fix type", "Specs", "Issues", "Effort", "Lint: Yes"],
-      fixOrder
-        .filter((id) => fixTypes[id].bucket === "typespec")
-        .map((id) => [id, tsIssues.filter((issue) => issue.fixType === id)] as const)
-        .filter(([, list]) => list.length)
-        .map(([id, list]) => [`[${fixTypes[id].title}](fix-guide.md#${anchor(id)})`, new Set(list.map((i) => i.spec)).size, list.length, hours(effort(list)), list.filter((i) => i.lintVerdict === "yes").length]),
+      ["Relation", "Issues", "Specs"],
+      relations.map((r) => {
+        const list = tsIssues.filter((issue) => issue.poro === r);
+        return [poroLabel[r], list.length, new Set(list.map((issue) => issue.spec)).size];
+      }),
     ),
     "",
-    `<a id="hard-items"></a>`,
-    "## Hard items",
+    `Fixing the PORO violations (plus the ${poroCount(tsIssues, "rule-gap")} rule-gap cases) leaves ${poroCount(workIssues(tsIssues), "bicep-specific")} Bicep-specific issues needing work. [Every PORO violation and its Bicep effect](lint-correlation.md).`,
     "",
+    "### By fix type",
+    "",
+    table(
+      ["Fix type", "Issues", "Specs", "Complexity"],
+      tsByFix.map(([id, list]) => [`[${fixTypes[id].title}](fix-guide.md#${anchor(id)})`, list.length, new Set(list.map((i) => i.spec)).size, complexityLabel[fixTypes[id].complexity]]),
+    ),
+    "",
+    `### Specs (${bySpec.size})`,
+    "",
+    "Hardest first. Each page lists every issue with the specific fix, source links, Bicep links and the related PORO violation.",
+    "",
+    table(
+      ["Spec", "Issues", "Via PORO", "Bicep-specific", "Complexity"],
+      specRows.map(([spec, list]) => [
+        `[${specLabel(spec)}](${specPage(spec)})`,
+        workIssues(list).length,
+        poroCount(list, "covered") + poroCount(list, "rule-gap"),
+        poroCount(workIssues(list), "bicep-specific"),
+        complexityLabel[maxComplexity(list)],
+      ]),
+    ),
+    "",
+    "*Issues* excludes resource actions that are fixed automatically by registering their resource. *Via PORO* counts PORO-fixed and rule-gap issues.",
+    "",
+    `<a id="library-changes"></a>`,
+    `## 📚 Library changes (${libraryIssues.length + namespaceIssues.length})`,
+    "",
+    bucketMeaning.library,
+    "",
+    ...(namespaceIssues.length
+      ? [
+          `- **[Versioned resolveArmResources drops resource models in an \`@armLibraryNamespace\`](fix-guide.md#${anchor("library-namespace-drop")})** (also counted as a spec fix) — ${namespaceIssues.map((issue) => `[\`${issue.bicepType}\`](${issueAnchors.get(issue.key) ?? specPage(issue.spec)})`).join(", ")}`,
+        ]
+      : []),
     ...fixOrder
-      .filter((id) => fixTypes[id].hard && fixTypes[id].bucket === "typespec")
+      .filter((id) => fixTypes[id].bucket === "library")
       .flatMap((id) => {
-        const list = hard.filter((i) => i.fixType === id);
+        const list = libraryIssues.filter((issue) => issue.fixType === id);
         if (!list.length) return [];
-        const specs = [...new Set(list.map((i) => i.spec))];
-        return [`- **${fixTypes[id].title}** — ${plural(list.length, "issue")} in ${plural(specs.length, "spec")}: ${specs.map((spec) => `[${specLabel(spec)}](specs/${slug(spec)}.md)`).join(", ")}`];
+        return [
+          `- **[${fixTypes[id].title}](fix-guide.md#${anchor(id)})** — ${list.map((issue) => `[\`${issue.bicepType}\`](${issueAnchors.get(issue.key) ?? specPage(issue.spec)})`).join(", ")}`,
+        ];
       }),
     "",
-    `<a id="specs-needing-typespec-fixes"></a>`,
-    `## Specs needing TypeSpec fixes (${bySpec.size})`,
+    `## ⚙️ Bicep emitter changes (${emitterIssues.length})`,
     "",
-    "Sorted by estimated effort. Each page lists every issue with the specific fix, source links, Bicep links and the related lint violation.",
+    bucketMeaning.emitter,
     "",
     table(
-      ["Spec", "Issues", "Effort"],
-      specRows.map(([spec, list]) => [`[${specLabel(spec)}](specs/${slug(spec)}.md)`, list.length, hours(effort(list))]),
+      ["Rule", "Issues"],
+      emitterIds.map((id) => [`[${fixTypes[id].title}](emitter.md#${anchor(id)})`, emitterIssues.filter((issue) => issue.fixType === id).length]),
     ),
     "",
+    `## ⏸ Missing APIs (${missingIssues.length})`,
+    "",
+    `${none.length} folders have no TypeSpec; ${missingVersions.length} folders have older api-versions not in TypeSpec. Not actionable as TypeSpec encoding fixes → [coverage](coverage.md).`,
+    "",
+    `<a id="schema-differences"></a>`,
+    "## Schema (body property) differences explained",
+    "",
+    "If the swagger is generated from TypeSpec, why would body properties differ? The root causes found:",
+    "",
+    table(
+      ["Root cause", "Issues", "Bucket"],
+      [...rootCauses]
+        .sort((a, b) => b[1].length - a[1].length)
+        .map(([cause, list]) => {
+          const [text, bucket] = rootCauseText[cause] ?? [fixTypes[cause]?.title ?? cause, fixTypes[cause]?.bucket ?? "typespec"];
+          return [text, list.length, bucketTitle[bucket as Bucket]];
+        }),
+    ),
+    "",
+    `<a id="verdicts"></a>`,
+    "## Verdicts",
+    "",
+    "Every issue is diagnosed from the operation's ARM decorators, resource registration, interface, the PORO findings and the generated (versioned) swagger. *Encoding* means an API-neutral spec fix; *resolveArmResources bug* means the encoding is correct but the metadata is wrong.",
+    "",
+    table(
+      ["Verdict", "Issues", "Specs", "Fix types"],
+      verdicts
+        .map((v) => [v, issues.filter((i) => verdictOf(i) === v)] as const)
+        .filter(([, list]) => list.length)
+        .map(([v, list]) => [
+          verdictTitles[v],
+          list.length,
+          new Set(list.map((i) => i.spec)).size,
+          [...new Set(list.map((i) => i.fixType))].map((id) => `[${fixTypes[id].title}](fix-guide.md#${anchor(id)}) (${list.filter((i) => i.fixType === id).length})`).join(", "),
+        ]),
+    ),
+    "",
+    "### Encoding causes and the lint that catches them",
+    "",
+    table(
+      ["Cause", "Issues", "Specs", "Rule"],
+      (Object.keys(causeInfo) as Cause[])
+        .map((c) => [c, issues.filter((i) => i.diagnosis?.cause === c)] as const)
+        .filter(([, list]) => list.length)
+        .sort((a, b) => b[1].length - a[1].length)
+        .map(([c, list]) => [causeInfo[c].title, list.length, new Set(list.map((i) => i.spec)).size, causeInfo[c].rule]),
+    ),
+    "",
+    "Rules marked *proposed* are new checks → [prevention](prevention.md).",
+    "",
+    `<a id="needs-consultation"></a>`,
+    `## Needs consultation (${needsConsultation.length})`,
+    "",
+    "These cannot be fixed in a spec PR alone. Everything else is an API-neutral encoding fix, an emitter rule or no work.",
+    "",
+    ...consults.flatMap((c) => {
+      const list = consultIssues(c);
+      const lines = [`### ${consultTitles[c]} (${list.length})`, ""];
+      if (!list.length) return [...lines, "None.", ""];
+      if (c === "service-team") {
+        const bySpecC = new Map<string, Issue[]>();
+        for (const i of list) bySpecC.set(i.spec, [...(bySpecC.get(i.spec) ?? []), i]);
+        lines.push(
+          `Resources Bicep has (from swagger) that no TypeSpec project describes; resolved by the service team as resources move to TypeSpec, usually with the next api-version. ${plural(bySpecC.size, "spec")}: ` +
+            [...bySpecC].map(([spec, l]) => `[${specLabel(spec)}](${specPage(spec)}) (${l.length})`).join(", "),
+          "",
+        );
+        return lines;
+      }
+      for (const i of list)
+        lines.push(`- [\`${i.bicepType}\`](${issueAnchors.get(i.key) ?? specPage(i.spec)}) (${specLabel(i.spec)}) — ${i.diagnosis!.reason}${i.diagnosis!.tracking ? ` · ${issueLink(i.diagnosis!.tracking)}` : ""}`);
+      return [...lines, ""];
+    }),
     "## More",
     "",
-    "[Fix guide](fix-guide.md) · [Coverage & correlation](coverage.md) · [Generator rules](generator.md) · [Lint correlation](lint-correlation.md) · [Prevention checks](prevention.md) · [Methodology](methodology.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [worklist.json](worklist.json)",
+    "[Fix guide](fix-guide.md) · [Missing APIs & correlation](coverage.md) · [Emitter changes](emitter.md) · [PORO correlation](lint-correlation.md) · [Prevention checks](prevention.md) · [Methodology](methodology.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [worklist.json](worklist.json)",
     "",
   ];
   await writeFile(join(out, "README.md"), readme.join("\n"));
@@ -434,13 +980,25 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     "",
     "[← summary](README.md)",
     "",
-    "Ranked by the number of issues each would have prevented in this snapshot.",
+    "Ranked by the number of TypeSpec/library issues each would have prevented in this snapshot.",
     "",
     ...fixOrder
       .filter((id) => guides[id]?.prevention)
-      .map((id) => [id, tsIssues.filter((issue) => issue.fixType === id)] as const)
+      .map((id) => [id, issues.filter((issue) => issue.fixType === id)] as const)
       .sort((a, b) => b[1].length - a[1].length)
       .map(([id, list]) => `- **${fixTypes[id].title}** (${plural(list.length, "issue")}, ${plural(new Set(list.map((i) => i.spec)).size, "spec")}): ${guides[id].prevention}`),
+    "",
+    "## By encoding cause",
+    "",
+    "Several causes are already caught by existing rules that the affected specs suppress; the cheapest prevention is to stop allowing those suppressions.",
+    "",
+    ...(Object.keys(causeInfo) as Cause[])
+      .map((c) => [c, issues.filter((i) => i.diagnosis?.cause === c)] as const)
+      .filter(([c, list]) => list.length && causeInfo[c].rule !== "—")
+      .sort((a, b) => b[1].length - a[1].length)
+      .map(([c, list]) => `- **${causeInfo[c].title}** (${plural(list.length, "issue")}, ${plural(new Set(list.map((i) => i.spec)).size, "spec")}): ${causeInfo[c].rule}`),
+    "",
+    "Proposed for library bugs and design gaps: a check that a registered resource with actions also has a read operation (until [#6315](https://github.com/Azure/typespec-azure/issues/6315) is fixed).",
     "",
   ];
   await writeFile(join(out, "prevention.md"), prevention.join("\n"));
@@ -453,52 +1011,71 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
       "[← summary](README.md)",
       "",
       "1. **Inventory** — read every `generated/<folder>/<provider>/<api-version>/types.json` in bicep-types-az and its `log.out` swagger readme sources; correlate each readme to ARM TypeSpec projects (`tspconfig.yaml` whose autorest output lands next to that readme).",
-      "2. **Extract** — compile each TypeSpec project and call `resolveArmResources(program, { serviceVersions })` once per api-version. Record resources (type, name literals, scopes from lifecycle operation paths, body properties) and every HTTP operation with its source location and response model.",
+      "2. **Extract** — compile each TypeSpec project and call `resolveArmResources(program, { serviceVersions })` once per api-version (and once unversioned, to detect resources the versioned call drops). Record resources (type, name literals, scopes from lifecycle operation paths, body properties) and every HTTP operation with its source location and response model.",
       "3. **Compare** — for each Bicep resource-version in an api-version that TypeSpec emits, find the resolved resource of the same type and compare scopes, name, top-level and `properties` bag properties, and `list*` functions. Bicep types that the resolver doesn't return are matched to TypeSpec operations on the same instance path to explain why.",
-      "4. **Classify** — each finding is bucketed (TypeSpec change / out of scope / generator rule / no impact) and given a fix type. Missing resources are sub-classified by scanning `resource-manager` swagger for the type's instance path (hand-written vs TypeSpec-generated). Registration details compute the TypeSpec default type segment (`pluralize(camelCase(Model))`) and key name (`camelCase(Model)Name`) exactly as `typespec-azure-resource-manager` does.",
-      "5. **Lint join** — `provider-or-resource-operation` findings are joined by (project, verb, path ignoring parameter names). Verdict **Yes** only when the issue is an unregistered resource and the violation is on its own GET/PUT; otherwise **Unknown**.",
-      "6. **Effort** — a heuristic per fix type (see fix guide), for burndown sizing only.",
+      "4. **Classify** — each finding gets a fix type and bucket (TypeSpec encoding / library / emitter / missing API / no impact) and a size (simple: mechanical; moderate: needs judgment within one spec; complex: touches many resources).",
+      "5. **Diagnose** — each issue gets a verdict from the operation's ARM decorators, resource registration, `@armResourceOperations` interface, PORO findings and the generated versioned swagger (encoding, wire-API/breaking, resolveArmResources bug, design, Bicep discussion, emitter, not in TypeSpec, research), and items needing consultation (breaking-change approval, library fix, service team) are flagged. Registration details compute the TypeSpec default type segment (`pluralize(camelCase(Model))`) and key name (`camelCase(Model)Name`) as `typespec-azure-resource-manager` does.",
+      "6. **PORO join** — `provider-or-resource-operation` findings are joined by (project, verb, path ignoring parameter names). Each TypeSpec issue gets a relation: fixed by PORO (the violation is on its own GET/PUT and the issue is an unregistered resource), related (effect unknown), rule gap (unregistered resource with no violation), or Bicep-specific. Every violation is also accounted for in reverse by its effect on Bicep.",
+      "7. **Ready now** — folders and folder+api-version pairs with no TypeSpec, library or missing-API issue.",
       "",
-      "Regenerate with `node eng/tools/typespec-bicep-parity/src/cli.ts all --specs <specs> --bicep <bicep-types-az> --work <work> --lint <categories.json> --out <report>` (see `.github/prompts/generate-arm-bicep-parity-report.prompt.md`).",
+      "No effort estimates are made: API-neutral encoding fixes for a spec go in one PR; size indicates review difficulty.",
+      "",
+      "Regenerate with `node eng/tools/typespec-bicep-parity/cmd/typespec-bicep-parity.js all --specs <specs> --bicep <bicep-types-az> --work <work> --lint <categories.json> --out <report>` (see `.github/prompts/generate-arm-bicep-parity-report.prompt.md`).",
       "",
     ].join("\n"),
   );
-  console.log(`report written to ${out}: ${bySpec.size} specs, ${tsIssues.length} TypeSpec issues, ${totalHours} h`);
+  console.log(
+    `report written to ${out}: ${bySpec.size} specs, ${workIssues(tsIssues).length} TypeSpec issues (${poroCount(tsIssues, "covered")} via PORO), ready ${readySpec.readyFolders.length} folders / ${readySpec.readyPairs} pairs`,
+  );
 }
 
 interface DashRow {
   spec: string;
   page: string;
   issues: number;
-  hours: number;
-  hard: number;
-  yes: number;
+  complexity: number;
+  poro: number;
+  bicep: number;
   types: string;
 }
 
-function dashboard(date: string, rows: DashRow[], history: string[][]): string {
-  const data = JSON.stringify({ date, rows, history }).replaceAll("<", "\\u003c");
+function dashboard(
+  date: string,
+  rows: DashRow[],
+  cards: Record<string, string | number>,
+  history: string[][],
+  breakdown: { label: string; files: number; link: string }[],
+): string {
+  const data = JSON.stringify({ date, rows, cards, history }).replaceAll("<", "\\u003c");
+  const total = breakdown.reduce((sum, b) => sum + b.files, 0);
+  const colors = ["#1a7f37", "#4ac26b", "#bc4c00", "#9a6700", "#8c959f", "#cf222e"];
+  const bar = breakdown
+    .map((b, i) => `<a href="${b.link}" title="${b.label}: ${b.files}" style="width:${((b.files / Math.max(1, total)) * 100).toFixed(2)}%;background:${colors[i]}"></a>`)
+    .join("");
+  const legend = breakdown.map((b, i) => `<span><i style="background:${colors[i]}"></i><a href="${b.link}">${b.label}</a>: ${b.files}</span>`).join("");
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>ARM TypeSpec → Bicep parity (${date})</title>
 <style>
 body{font-family:Segoe UI,system-ui,sans-serif;margin:24px;color:#1f2328}h1{margin:0 0 4px}.sub{color:#59636e;margin-bottom:16px}
 .cards{display:flex;gap:12px;flex-wrap:wrap}.card{border:1px solid #d1d9e0;border-radius:8px;padding:12px 16px;min-width:150px}.card b{display:block;font-size:26px}
 table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #d1d9e0;padding:4px 8px;text-align:left}th{cursor:pointer;background:#f6f8fa}input{padding:4px 8px;margin:8px 0}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;max-width:900px}.bar a{display:block}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:6px 0}.legend i{display:inline-block;width:10px;height:10px;margin-right:4px}
 </style></head><body>
 <h1>ARM TypeSpec → Bicep types parity</h1>
 <div class="sub">Snapshot ${date} · <a href="../README.md">executive summary</a></div>
+<h3>All ${total} Bicep types.json files</h3><div class="bar">${bar}</div><div class="legend">${legend}</div>
 <div class="cards" id="cards"></div>
-<h3>Burndown (TypeSpec issues · specs to fix · hard issues)</h3><svg id="trend" width="720" height="160" style="border:1px solid #d1d9e0;border-radius:6px"></svg>
-<h3>Specs needing TypeSpec fixes</h3><input id="q" placeholder="filter spec">
-<table><thead><tr><th data-k="spec">Spec</th><th data-k="issues">Issues</th><th data-k="hours">Est. hours</th><th data-k="hard">Hard</th><th data-k="yes">Fixed by lint</th><th data-k="types">Fix types</th></tr></thead><tbody id="rows"></tbody></table>
+<h3>Trend (TypeSpec issues · specs to fix · ready folders)</h3><svg id="trend" width="720" height="160" style="border:1px solid #d1d9e0;border-radius:6px"></svg>
+<h3>Specs needing TypeSpec encoding changes</h3><input id="q" placeholder="filter spec">
+<table><thead><tr><th data-k="spec">Spec</th><th data-k="issues">Issues</th><th data-k="complexity">Complexity</th><th data-k="poro">Via PORO</th><th data-k="bicep">Bicep-specific</th><th data-k="types">Fix types</th></tr></thead><tbody id="rows"></tbody></table>
 <script>
-const D=${data};const sum=k=>D.rows.reduce((s,r)=>s+r[k],0);
-document.getElementById("cards").innerHTML=[["Specs to fix",D.rows.length],["TypeSpec issues",sum("issues")],["Estimated hours",sum("hours")],["Hard issues",sum("hard")],["Fixed by lint rule",sum("yes")]].map(([k,v])=>"<div class=card><b>"+v+"</b>"+k+"</div>").join("");
-let sortKey="hours",dir=-1;
+const D=${data};const C=["—","🟢 simple","🟡 moderate","🔴 complex"];
+document.getElementById("cards").innerHTML=[["Specs to fix",D.cards.specs],["TypeSpec issues",D.cards.issues],["Fixed via PORO",D.cards.poro],["Ready folders",D.cards.readyFolders],["Ready folder+version pairs",D.cards.readyPairs],["Needs consultation",D.cards.consult]].map(([k,v])=>"<div class=card><b>"+v+"</b>"+k+"</div>").join("");
+let sortKey="complexity",dir=-1;
 function render(){const q=document.getElementById("q").value.toLowerCase();const rows=D.rows.filter(r=>!q||r.spec.toLowerCase().includes(q)).sort((a,b)=>(a[sortKey]>b[sortKey]?1:a[sortKey]<b[sortKey]?-1:0)*dir);
-document.getElementById("rows").innerHTML=rows.map(r=>"<tr><td><a href='"+r.page+"'>"+r.spec.replace(/^specification\\//,"")+"</a></td><td>"+r.issues+"</td><td>"+r.hours+"</td><td>"+r.hard+"</td><td>"+r.yes+"</td><td>"+r.types+"</td></tr>").join("")}
+document.getElementById("rows").innerHTML=rows.map(r=>"<tr><td><a href='"+r.page+"'>"+r.spec.replace(/^specification\\//,"")+"</a></td><td>"+r.issues+"</td><td>"+C[r.complexity]+"</td><td>"+r.poro+"</td><td>"+r.bicep+"</td><td>"+r.types+"</td></tr>").join("")}
 document.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;dir=sortKey===k?-dir:-1;sortKey=k;render()});document.getElementById("q").oninput=render;render();
-(function(){const h=D.history,svg=document.getElementById("trend");if(!h.length)return;const series=[[3,"#bc4c00","TypeSpec issues"],[2,"#0969da","specs to fix"],[5,"#cf222e","hard"]];
+(function(){const h=D.history,svg=document.getElementById("trend");if(!h.length)return;const series=[[3,"#bc4c00","TypeSpec issues"],[2,"#0969da","specs to fix"],[6,"#1a7f37","ready folders"]];
 const max=Math.max(1,...h.flatMap(r=>series.map(([i])=>+r[i])));const x=i=>40+(h.length===1?320:i*(660/(h.length-1))),y=v=>140-v/max*120;let s="";
 for(const [i,c,label] of series){s+="<polyline fill='none' stroke='"+c+"' stroke-width='2' points='"+h.map((r,j)=>x(j)+","+y(+r[i])).join(" ")+"'/>";h.forEach((r,j)=>s+="<circle r='3' fill='"+c+"' cx='"+x(j)+"' cy='"+y(+r[i])+"'><title>"+r[0]+" "+label+": "+r[i]+"</title></circle>")}
 h.forEach((r,j)=>s+="<text x='"+x(j)+"' y='155' font-size='10' text-anchor='middle'>"+r[0]+"</text>");svg.innerHTML=s;})();

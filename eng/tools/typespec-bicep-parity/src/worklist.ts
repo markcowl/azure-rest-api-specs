@@ -10,140 +10,79 @@ import { join, relative } from "node:path";
 import type { BicepResource } from "./bicep.ts";
 import type { InventoryFolder } from "./cli.ts";
 import { isInstancePath, opKey, pathToType, type Finding, type Findings, type OpRef } from "./compare.ts";
+import type { Diagnosis } from "./diagnose.ts";
 import { scopeNames } from "./scopes.ts";
 
-export type Bucket = "typespec" | "out-of-scope" | "generator" | "no-bicep-impact";
+/**
+ * Who has to act:
+ * - typespec: an existing TypeSpec spec must change (API-neutral encoding changes unless noted).
+ * - library: typespec-azure-resource-manager (resolveArmResources) must change; no spec change.
+ * - emitter: the Bicep emitter/generator needs a mapping or filter rule; the metadata is sufficient.
+ * - missing: the API (folder, api-version or resource) is not described in TypeSpec at all; not covered.
+ * - no-bicep-impact: resolver findings with no Bicep counterpart (informational).
+ */
+export type Bucket = "typespec" | "library" | "emitter" | "missing" | "no-bicep-impact";
+export const buckets: Bucket[] = ["typespec", "library", "emitter", "missing", "no-bicep-impact"];
+
+/**
+ * simple: mechanical, API-neutral (register/rename a resource, attach an operation, set a decorator).
+ * moderate: needs judgment about the right model/version shape, still within one spec.
+ * complex: needs a design decision or new library support before specs can change.
+ */
+export type Complexity = "simple" | "moderate" | "complex" | "none";
 
 export interface FixType {
   id: string;
   bucket: Bucket;
   title: string;
-  /** Rough authoring effort per issue, in hours. */
-  hours: number;
-  hard?: boolean;
+  complexity: Complexity;
+  /** Blocker: cannot be fixed spec-by-spec without a design/library decision. */
+  blocker?: boolean;
 }
 
+const ft = (id: string, bucket: Bucket, title: string, complexity: Complexity, blocker?: boolean): FixType => ({ id, bucket, title, complexity, blocker });
 export const fixTypes: Record<string, FixType> = {
-  "register-resource": { id: "register-resource", bucket: "typespec", title: "Register an unregistered resource", hours: 3 },
-  "wrong-resource-type": {
-    id: "wrong-resource-type",
-    bucket: "typespec",
-    title: "Operations registered under a different resource type",
-    hours: 4,
-  },
-  "versioning": { id: "versioning", bucket: "typespec", title: "Resource missing from some TypeSpec versions", hours: 2 },
-  "add-resource": {
-    id: "add-resource",
-    bucket: "typespec",
-    title: "Resource not in TypeSpec (still only in hand-written swagger)",
-    hours: 12,
-    hard: true,
-  },
-  "resource-name": { id: "resource-name", bucket: "typespec", title: "Resource name constraint differs", hours: 1 },
-  "scope": { id: "scope", bucket: "typespec", title: "Deployment scopes differ", hours: 4 },
-  "properties": { id: "properties", bucket: "typespec", title: "Resource body properties differ", hours: 2 },
-  "list-function": { id: "list-function", bucket: "typespec", title: "list* function not a resource action", hours: 1 },
-  "investigate": {
-    id: "investigate",
-    bucket: "typespec",
-    title: "Needs investigation (TypeSpec swagger has the resource; source not found)",
-    hours: 4,
-    hard: true,
-  },
-  "no-typespec": { id: "no-typespec", bucket: "out-of-scope", title: "No TypeSpec project", hours: 0 },
-  "version-not-in-typespec": {
-    id: "version-not-in-typespec",
-    bucket: "out-of-scope",
-    title: "Bicep api-versions not in TypeSpec",
-    hours: 0,
-  },
-  "generator-patch-scope": {
-    id: "generator-patch-scope",
-    bucket: "generator",
-    title: "Mapping: PATCH-only resources are writable",
-    hours: 0,
-  },
-  "generator-filter": {
-    id: "generator-filter",
-    bucket: "generator",
-    title: "TypeSpec-only resources removed by a clear filter rule",
-    hours: 0,
-  },
-  "generator-filter-unclear": {
-    id: "generator-filter-unclear",
-    bucket: "generator",
-    title: "TypeSpec-only resources with no clear filter rule",
-    hours: 0,
-    hard: true,
-  },
-  "generator-stricter-name": {
-    id: "generator-stricter-name",
-    bucket: "generator",
-    title: "TypeSpec name stricter than Bicep (Bicep output would tighten)",
-    hours: 0,
-  },
-  "generator-parameterized": {
-    id: "generator-parameterized",
-    bucket: "generator",
-    title: "Mapping: expand parameterized resource type segments to literal values",
-    hours: 0,
-  },
-  "generator-function-owner": {
-    id: "generator-function-owner",
-    bucket: "generator",
-    title: "Mapping: attach functions to the type parsed from the action path",
-    hours: 0,
-  },
-  "version-not-in-owning-project": {
-    id: "version-not-in-owning-project",
-    bucket: "out-of-scope",
-    title: "Version not in the TypeSpec project that defines the resource",
-    hours: 0,
-  },
-  "parameterized-type": {
-    id: "parameterized-type",
-    bucket: "typespec",
-    title: "Resource type segment is a path parameter (not resolvable)",
-    hours: 8,
-    hard: true,
-  },
-  "function-versioning": {
-    id: "function-versioning",
-    bucket: "typespec",
-    title: "Resource action missing from some TypeSpec versions",
-    hours: 1,
-  },
-  "fixed-by-registration": {
-    id: "fixed-by-registration",
-    bucket: "typespec",
-    title: "Resource action fixed by registering its resource (no extra work)",
-    hours: 0,
-  },
-  "generator-body-source": {
-    id: "generator-body-source",
-    bucket: "generator",
-    title: "Mapping: body comes from PUT request + GET response, not the resource model",
-    hours: 0,
-  },
-  "generator-casing": {
-    id: "generator-casing",
-    bucket: "generator",
-    title: "Provider namespace casing differs (case-insensitive)",
-    hours: 0,
-  },
-  "generator-function-name": {
-    id: "generator-function-name",
-    bucket: "generator",
-    title: "Function named after the operation, not the @action segment",
-    hours: 0,
-  },
-  "no-bicep-impact": {
-    id: "no-bicep-impact",
-    bucket: "no-bicep-impact",
-    title: "Operations dropped by resolveArmResources with no Bicep resource/function",
-    hours: 0,
-  },
+  "register-resource": ft("register-resource", "typespec", "Register an unregistered resource", "simple"),
+  "fixed-by-registration": ft("fixed-by-registration", "typespec", "Resource action fixed by registering its resource (no extra work)", "none"),
+  "list-function": ft("list-function", "typespec", "list* function not a resource action", "simple"),
+  "resource-name": ft("resource-name", "typespec", "Resource name constraint differs", "simple"),
+  "scope": ft("scope", "typespec", "Deployment scopes differ", "simple"),
+  "wrong-resource-type": ft("wrong-resource-type", "typespec", "Operations registered under a different resource type", "moderate"),
+  "wrong-model": ft("wrong-model", "typespec", "Operation attached to the wrong resource model", "simple"),
+  "versioning": ft("versioning", "typespec", "Resource missing from some TypeSpec versions", "simple"),
+  "function-versioning": ft("function-versioning", "typespec", "Resource action missing from some TypeSpec versions", "simple"),
+  "properties": ft("properties", "typespec", "Resource body properties differ", "moderate"),
+  "parameterized-type": ft("parameterized-type", "library", "Resource type segment is an enum-valued path parameter (needs library/emitter design)", "complex"),
+  "investigate": ft("investigate", "typespec", "Needs investigation (TypeSpec swagger has the resource; source not found)", "moderate"),
+  "library-namespace-drop": ft("library-namespace-drop", "typespec", "Resource model declared in a library namespace (dropped by versioned resolveArmResources)", "simple"),
+  "library-phantom-resource": ft("library-phantom-resource", "library", "Operation-less resource entry emitted by resolveArmResources", "none"),
+  "generator-multi-schema": ft("generator-multi-schema", "emitter", "Mapping: one resource type, different schemas per scope", "none"),
+  "swagger-fallback": ft("swagger-fallback", "missing", "TypeSpec registers no resources: Bicep generates from swagger", "none"),
+  "generator-patch-scope": ft("generator-patch-scope", "emitter", "Mapping: PATCH-only resources are writable", "none"),
+  "generator-filter": ft("generator-filter", "emitter", "TypeSpec-only resources removed by a clear filter rule", "none"),
+  "generator-filter-unclear": ft("generator-filter-unclear", "emitter", "TypeSpec-only resources with no clear filter rule", "none"),
+  "generator-stricter-name": ft("generator-stricter-name", "emitter", "TypeSpec name stricter than Bicep (discuss with the Bicep team)", "none"),
+  "generator-parameterized": ft("generator-parameterized", "emitter", "Mapping: expand parameterized resource type segments to literal values", "none"),
+  "generator-function-owner": ft("generator-function-owner", "typespec", "Action attached to an ancestor resource (path has an unmodeled resource)", "moderate"),
+  "generator-body-source": ft("generator-body-source", "emitter", "Mapping: body comes from PUT request + GET response, not the resource model", "none"),
+  "generator-casing": ft("generator-casing", "emitter", "Provider namespace casing differs (case-insensitive)", "none"),
+  "generator-function-name": ft("generator-function-name", "emitter", "Function named after the operation, not the @action segment", "none"),
+  "generator-discriminated": ft("generator-discriminated", "emitter", "Mapping: discriminated (polymorphic) resource bodies", "none"),
+  "generator-empty-properties": ft("generator-empty-properties", "emitter", "Mapping: empty `properties` bag omitted", "none"),
+  "no-typespec": ft("no-typespec", "missing", "No TypeSpec project", "none"),
+  "version-not-in-typespec": ft("version-not-in-typespec", "missing", "Bicep api-versions not in TypeSpec", "none"),
+  "version-not-in-owning-project": ft("version-not-in-owning-project", "missing", "Version not in the TypeSpec project that defines the resource", "none"),
+  "add-resource": ft("add-resource", "missing", "Resource not in TypeSpec (still only in hand-written swagger)", "none"),
+  "handwritten-swagger": ft("handwritten-swagger", "missing", "Bicep version generated from hand-written swagger, not TypeSpec output", "none"),
+  "no-bicep-impact": ft("no-bicep-impact", "no-bicep-impact", "Operations dropped by resolveArmResources with no Bicep resource/function", "none"),
 };
+
+/**
+ * Relationship of a TypeSpec-encoding issue to provider-or-resource-operation (PORO) work:
+ * covered: resolving the linked violation fixes the issue; related: a violation exists, effect unknown;
+ * rule-gap: the same pattern PORO targets, but the rule does not flag it; bicep-specific: outside PORO's scope.
+ */
+export type PoroRelation = "covered" | "related" | "rule-gap" | "bicep-specific";
 
 export interface LintRef {
   id: string;
@@ -195,9 +134,15 @@ export interface Issue {
   /** Whether resolving the related lint violation(s) should fix this issue. Absent when there is no related violation. */
   lintVerdict?: "yes" | "unknown";
   lintNote?: string;
+  /** TypeSpec-encoding issues only. */
+  poro?: PoroRelation;
+  /** Root cause attached by an investigation (e.g. properties differences). */
+  rootCause?: string;
   registration?: Registration;
   swagger?: { file: string; version: string; typespec: boolean }[];
   category: string;
+  /** Evidence-based verdict (see diagnose.ts). */
+  diagnosis?: Diagnosis;
 }
 
 export interface Worklist {
@@ -211,6 +156,28 @@ export interface Worklist {
     unregisteredUnknown: number;
     unregisteredMissed: Issue[];
   };
+  /** Reverse accounting: the Bicep effect of every provider-or-resource-operation finding. */
+  poroAccounting: PoroAccount[];
+}
+
+/**
+ * fixes-issue: linked to a Bicep issue with verdict Yes; related-issue: linked, effect unknown;
+ * no-bicep-type: the operation's resource type / function is not in Bicep for the correlated folders;
+ * bicep-unaffected: Bicep has the type, but this operation does not change the Bicep types (e.g. a non-list POST, a collection GET);
+ * project-not-in-bicep: the project correlates with no Bicep folder.
+ */
+export type PoroEffect = "fixes-issue" | "related-issue" | "bicep-unaffected" | "no-bicep-type" | "project-not-in-bicep";
+export interface PoroAccount {
+  id: string;
+  project: string;
+  category: string;
+  verb: string;
+  path: string;
+  name: string;
+  sourceUrl: string;
+  effect: PoroEffect;
+  reason: string;
+  issueKeys: string[];
 }
 
 interface LintFinding {
@@ -222,6 +189,50 @@ interface LintFinding {
   sourceUrl: string;
   project: string;
 }
+
+/** Root causes assigned to body-property differences by an investigation (see the report prompt). */
+interface RootCause {
+  spec: string;
+  bicepType: string;
+  rootCause: string;
+  bucket: string;
+  explanation: string;
+  fix: string;
+}
+function loadRootCauses(file: string): Map<string, RootCause> {
+  const map = new Map<string, RootCause>();
+  if (!existsSync(file)) return map;
+  for (const rc of JSON.parse(readFileSync(file, "utf8")) as RootCause[]) map.set(`${rc.spec}|${rc.bicepType.toLowerCase()}`, rc);
+  return map;
+}
+function rootCauseFixType(rc: RootCause): string {
+  switch (rc.rootCause) {
+    case "wrong-model-association":
+      return "wrong-model";
+    case "bicep-uses-handwritten-swagger":
+      return "handwritten-swagger";
+    case "discriminated-resource":
+      return "generator-discriminated";
+    case "empty-properties-bag":
+      return "generator-empty-properties";
+    case "comparison-bug":
+    case "readonly-or-visibility-mapping":
+      return "generator-body-source";
+    default:
+      return rc.bucket === "library" ? "library-phantom-resource" : rc.bucket === "bicep-emitter" ? "generator-multi-schema" : "properties";
+  }
+}
+const fixTextByType: Record<string, string> = {
+  "handwritten-swagger": "None in TypeSpec: Bicep for this api-version comes from a hand-written swagger. Repoint the Bicep readme tag at the TypeSpec-generated swagger.",
+  "generator-discriminated": "No spec change. Emitter: emit a discriminated object with one variant per derived model of the `@discriminator` resource/properties model.",
+  "generator-empty-properties": "No spec change. Emitter: omit `never`-typed or empty `properties` (as the OpenAPI emitter does).",
+  "generator-body-source": "No spec change. Emitter: build the body from the operations' request/response bodies (PUT request + GET response across all scopes), not the declared resource model.",
+  "library-phantom-resource": "Library: `resolveArmResources` emits a resource entry with no operations at the parent's path. It has no Bicep impact (Bicep generates from operations, so the emitter ignores it), but the library should not emit it.",
+  "generator-multi-schema": "No spec change. Emitter: when scopes share a resource type with different schemas, emit a union/per-scope body (Bicep keeps one today).",
+  "swagger-fallback":
+    "None required for Bicep: when a TypeSpec project registers no resources, Bicep keeps generating from the swagger. To move it to metadata-based generation later, register each resource (fix the related provider-or-resource-operation violations).",
+};
+const guidesFixFor = (fixType: string) => fixTextByType[fixType];
 
 function loadLint(file?: string): LintFinding[] {
   if (!file || !existsSync(file)) return [];
@@ -339,7 +350,7 @@ function scopeBase(path: string): string {
   return "tenant scoped (`@tenantResource`)";
 }
 
-export function classify(findings: Findings, options: { specs: string; work: string; lint?: string }): Worklist {
+export function classify(findings: Findings, options: { specs: string; work: string; lint?: string; rootCauses?: string }): Worklist {
   // Use the same helpers the ARM library uses to derive default segment/key names (pnpm layout: resolve from the real path).
   const armRequire = createRequire(
     join(realpathSync(join(options.specs, "node_modules", "@azure-tools", "typespec-azure-resource-manager")), "package.json"),
@@ -349,6 +360,7 @@ export function classify(findings: Findings, options: { specs: string; work: str
   const inventory = JSON.parse(readFileSync(join(options.work, "inventory.json"), "utf8")) as { folders: InventoryFolder[] };
   const bicepByFolder = new Map(inventory.folders.map((folder) => [folder.bicep.folder, folder]));
   const lint = loadLint(options.lint);
+  const rootCauses = loadRootCauses(options.rootCauses ?? join(options.work, "rootcause.json"));
   const lintByOp = new Map<string, LintFinding[]>();
   const lintByType = new Map<string, LintFinding[]>();
   for (const finding of lint) {
@@ -432,7 +444,32 @@ export function classify(findings: Findings, options: { specs: string; work: str
   const deferredNoImpact: { finding: Finding; base: any }[] = [];
   for (const folder of findings.folders) {
     const defaultSpec = folder.projects[0]?.dir;
+    // TypeSpec compiles but registers no resources at all: Bicep keeps generating this folder from swagger.
+    const swaggerFallback =
+      !folder.empty &&
+      folder.projects.length > 0 &&
+      folder.projects.every((p) => !p.error && !p.compileErrors) &&
+      folder.counts.comparedResources > 0 &&
+      folder.counts.matchedResources === 0 &&
+      folder.counts.typespecOnly === 0;
+    if (swaggerFallback) {
+      const gaps = folder.findings.filter((f) => !f.category.startsWith("coverage."));
+      addIssue({
+        folder: folder.folder,
+        spec: defaultSpec!,
+        category: "coverage.no-registered-resources",
+        bicepType: undefined,
+        versions: folder.comparedVersions,
+        sources: [...new Set(gaps.flatMap((f) => f.sources ?? []))],
+        bicepFiles: [...new Set(gaps.flatMap((f) => f.bicepFiles ?? []))],
+        ops: gaps.flatMap((f) => f.ops ?? []),
+        fixType: "swagger-fallback",
+        problem: `TypeSpec registers no resources, so resolveArmResources returns nothing for the ${folder.counts.bicepResources} Bicep resource types in this folder.`,
+        fix: fixTextByType["swagger-fallback"],
+      });
+    }
     for (const finding of folder.findings) {
+      if (swaggerFallback && !finding.category.startsWith("coverage.")) continue;
       const spec = finding.project ?? finding.ops?.[0]?.project ?? defaultSpec ?? `(bicep) ${folder.folder}`;
       const base = {
         folder: folder.folder,
@@ -517,7 +554,17 @@ export function classify(findings: Findings, options: { specs: string; work: str
         case "model.top-level-properties":
         case "model.properties-bag":
           if (phantomRegistration(finding, base)) break;
-          addIssue({ ...base, fixType: "properties", problem: finding.detail, fix: propertiesFix(finding) });
+          {
+            const rc = rootCauses.get(`${base.spec}|${(finding.type ?? "").toLowerCase()}`);
+            const fixType = rc ? rootCauseFixType(rc) : "properties";
+            addIssue({
+              ...base,
+              fixType,
+              problem: finding.detail,
+              fix: rc && fixType === "wrong-model" ? rc.fix : rc ? (guidesFixFor(fixType) ?? rc.fix) : propertiesFix(finding),
+              rootCause: rc ? `${rc.rootCause}: ${rc.explanation}` : undefined,
+            });
+          }
           break;
         case "model.no-body-source":
           addIssue({ ...base, fixType: "generator-body-source", problem: finding.detail, fix: finding.recommendation });
@@ -847,6 +894,17 @@ export function classify(findings: Findings, options: { specs: string; work: str
         return;
       }
       const registration = registrationFor(type, getPut, ops, base.folder, finding.versions);
+      const unversioned = (findings.projects[spec]?.unversionedOnly ?? []).find((r) => r.resourceType.toLowerCase() === type.toLowerCase());
+      if (unversioned && getPut.every((op) => op.resolvedAs === "dropped")) {
+        addIssue({
+          ...base,
+          fixType: "library-namespace-drop",
+          problem: `\`${type}\` is a registered resource (model \`${unversioned.model}\`) in the unversioned resolveArmResources output, but every versioned call drops it: the model is declared in namespace \`${unversioned.namespace}\`, outside the versioned RP namespace, and the version projection does not carry it (even through \`@useDependency\`).`,
+          fix: "Spec: declare the resource model in the RP namespace (keep shared property models in the library namespace). Library (file separately): versioned resolveArmResources should follow `@useDependency` into `@armLibraryNamespace` resource models.",
+          sources: [...new Set([...base.sources, ...(unversioned.source ? [unversioned.source] : [])])],
+        });
+        return;
+      }
       const exactOnGetPut = lintRefs.some((ref) => ref.exact && getPut.some((op) => opKey(op.verb, op.path) === opKey(ref.verb, ref.path)));
       let note: string | undefined;
       const caveats: string[] = [];
@@ -1096,10 +1154,67 @@ export function classify(findings: Findings, options: { specs: string; work: str
   }
 
   const list = [...issues.values()];
+  for (const issue of list) {
+    if (fixTypes[issue.fixType].bucket !== "typespec") continue;
+    if (issue.lintVerdict === "yes") issue.poro = "covered";
+    else if (issue.lint.length) issue.poro = "related";
+    else if (
+      (issue.fixType === "register-resource" || issue.fixType === "fixed-by-registration") &&
+      issue.ops.some((op) => op.instance && ["get", "put"].includes(op.verb.toLowerCase()))
+    ) {
+      issue.poro = "rule-gap";
+      const owners = [...new Set(issue.ops.filter((op) => ["get", "put"].includes(op.verb.toLowerCase())).map((op) => op.resolvedAs))];
+      issue.lintNote = `Rule gap: provider-or-resource-operation reports nothing for these operations. They are declared with ARM action templates (${owners
+        .map((o) => (o === "provider" ? "provider action" : o === "dropped" ? "action template / custom operation not attached to a resource" : `resource action on \`${o.slice(9)}\``))
+        .join(", ")}) using a GET/PUT verb on a resource instance path, which the rule exempts. Registering the resource as described fixes the Bicep issue; extending the rule to flag non-POST action templates would catch this pattern.`;
+    } else issue.poro = "bicep-specific";
+  }
+
+  // Reverse accounting: what does each PORO finding do for Bicep?
+  const keysByLint = new Map<string, Issue[]>();
+  for (const issue of list) for (const ref of issue.lint) keysByLint.set(ref.id, [...(keysByLint.get(ref.id) ?? []), issue]);
+  const foldersByProject = new Map<string, string[]>();
+  for (const folder of findings.folders) for (const p of folder.projects) foldersByProject.set(p.dir, [...(foldersByProject.get(p.dir) ?? []), folder.folder]);
+  const bicepFunctionsByFolder = new Map(
+    inventory.folders.map((f) => [f.bicep.folder, new Set(f.bicep.versions.flatMap((v: any) => (v.functions ?? []).map((fn: any) => `${fn.resourceType}|${fn.name}`.toLowerCase())))]),
+  );
+  const poroAccounting: PoroAccount[] = lint.map((finding) => {
+    const linked = keysByLint.get(finding.id) ?? [];
+    const base = { ...finding, issueKeys: linked.map((i) => i.key) };
+    if (linked.some((i) => i.lintVerdict === "yes" && i.lint.some((r) => r.id === finding.id && r.exact)))
+      return { ...base, effect: "fixes-issue" as const, reason: `Resolving it fixes ${linked.filter((i) => i.lintVerdict === "yes").map((i) => `\`${i.bicepType}\``).join(", ")}.` };
+    if (linked.length) return { ...base, effect: "related-issue" as const, reason: "Linked to a Bicep issue on the same resource type; effect of resolving it is unknown." };
+    const folders = foldersByProject.get(finding.project) ?? [];
+    if (!folders.length) return { ...base, effect: "project-not-in-bicep" as const, reason: "The TypeSpec project correlates with no bicep-types-az folder." };
+    const type = pathToType(finding.path);
+    const types = folders.flatMap((f) => [...(bicepTypesByFolder.get(f) ?? [])].map((t) => t.toLowerCase()));
+    const verb = finding.verb.toLowerCase();
+    const last = finding.path.split("/").filter(Boolean).at(-1) ?? "";
+    if (verb === "post") {
+      const isFn = /^list/i.test(last);
+      if (!isFn) return { ...base, effect: "bicep-unaffected" as const, reason: `POST \`${last}\` is not a list* action; Bicep only exposes list* actions as functions.` };
+      const owner = type?.toLowerCase();
+      const fns = folders.flatMap((f) => [...(bicepFunctionsByFolder.get(f) ?? [])]);
+      if (owner && fns.some((fn) => fn.startsWith(`${owner}|`) && fn.endsWith(`|${last.toLowerCase()}`)))
+        return { ...base, effect: "bicep-unaffected" as const, reason: `Bicep function \`${last}\` already matches (resolved through another declaration or version).` };
+      return { ...base, effect: "no-bicep-type" as const, reason: `Bicep has no \`${last}\` function on \`${type ?? "?"}\` in the correlated folders.` };
+    }
+    if (!type || !types.includes(type.toLowerCase()))
+      return { ...base, effect: "no-bicep-type" as const, reason: `Bicep has no resource type \`${type ?? "?"}\` in ${folders.map((f) => `\`${f}\``).join(", ")}.` };
+    return {
+      ...base,
+      effect: "bicep-unaffected" as const,
+      reason: isInstancePath(finding.path)
+        ? `Bicep's \`${type}\` already matches TypeSpec for the compared versions (this ${finding.verb.toUpperCase()} is not needed to derive it, or the versions differ).`
+        : `${finding.verb.toUpperCase()} on a collection path; Bicep types do not use collection operations.`,
+    };
+  });
+
   const unregistered = list.filter((issue) => issue.fixType === "register-resource");
   const related = new Set(list.flatMap((issue) => issue.lint.map((ref) => ref.id)));
   return {
     issues: list,
+    poroAccounting,
     lintSummary: {
       total: lint.length,
       relatedToIssues: related.size,
