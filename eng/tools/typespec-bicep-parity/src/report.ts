@@ -35,7 +35,7 @@ export interface ReportOptions {
 }
 
 const historyHeader =
-  "date,specsCommit,specsToFix,typespecIssues,poroCovered,needsConsultation,readyFolders,readyPairs,comparedPairs,noTypeSpecFolders,foldersCorrelated,folders,filesMatched,filesMatchedLater,filesEncoding,filesMissingResources,filesNoOverlap,filesNoTypeSpec,files,encodingResourceIssues,encodingOperationIssues";
+  "date,specsCommit,specsToFix,typespecIssues,poroCovered,needsConsultation,readyFolders,readyPairs,comparedPairs,noTypeSpecFolders,foldersCorrelated,folders,filesMatched,filesEncoding,filesNoResources,filesConsult,filesMissingResources,filesOlderVersions,filesNoOverlap,filesNoTypeSpec,files,encodingResourceIssues,encodingOperationIssues";
 
 async function appendHistory(file: string, row: string[]): Promise<string[][]> {
   let lines: string[];
@@ -193,21 +193,26 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
   const allPairs = folders.reduce((sum, folder) => sum + folder.bicepVersions.length, 0);
 
   // ---------- types.json breakdown: every Bicep types.json in exactly one category ----------
-  const fileCategories = ["matched", "matched-later", "encoding", "missing-apis", "no-overlap", "no-typespec"] as const;
+  // Issue categories apply only to api-versions TypeSpec describes; other api-versions are counted by why they can't be compared.
+  const fileCategories = ["matched", "encoding", "no-resources", "consult", "missing-apis", "older-versions", "no-overlap", "no-typespec"] as const;
   type FileCategory = (typeof fileCategories)[number];
   const fileCategoryTitle: Record<FileCategory, string> = {
     "matched": "✅ Matched",
-    "matched-later": "✅ Matched at later versions",
     "encoding": "🔧 TypeSpec encoding issue",
+    "no-resources": "🚫 No resources encoded",
+    "consult": "🧩 Library, design or breaking issue",
     "missing-apis": "➕ TypeSpec missing resources",
-    "no-overlap": "❔ No api-version in common",
+    "older-versions": "🕰️ Older versions missing TypeSpec",
+    "no-overlap": "⏳ TypeSpec versions not yet in Bicep",
     "no-typespec": "⛔ No TypeSpec",
   };
   const fileCategoryMeaning: Record<FileCategory, string> = {
     "matched": "TypeSpec has this api-version and its `resolveArmResources` metadata produces the same types (possibly needing a generic [emitter rule](emitter.md)).",
-    "matched-later": "api-version predates TypeSpec (swagger-only); every api-version TypeSpec does describe in this folder is matched.",
-    "encoding": "A TypeSpec encoding or library issue touches this file, or (for api-versions that predate TypeSpec) a later api-version in the folder. Includes folders where TypeSpec registers no resources.",
-    "missing-apis": "TypeSpec has the api-version but some resources are not in it (defined elsewhere, or only in hand-written swagger), and no encoding issue applies.",
+    "encoding": "TypeSpec has this api-version and at least one API-neutral TypeSpec encoding issue touches the file.",
+    "no-resources": "TypeSpec has this api-version but registers no ARM resources (`resolveArmResources` returns nothing), so Bicep would fall back to swagger. One fix per folder: register the resources.",
+    "consult": "TypeSpec has this api-version; no encoding issue touches the file, but a library bug, design gap, breaking change or open question does ([needs consultation](README.md#needs-consultation)).",
+    "missing-apis": "TypeSpec has this api-version but some resources are not in it (defined elsewhere, or only in hand-written swagger), and nothing else applies.",
+    "older-versions": "The folder has TypeSpec for later api-versions, but this api-version predates TypeSpec (swagger only). Not compared.",
     "no-overlap": "The folder has TypeSpec, but none of TypeSpec's api-versions is in Bicep yet, so nothing can be compared.",
     "no-typespec": "No TypeSpec project for the folder.",
   };
@@ -224,76 +229,90 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
             list.push({ version: version.name, file: `${folder.folder}/${namespace.name}/${version.name}/types.json` });
     typesFiles.set(folder.folder, list.sort((a, b) => a.file.localeCompare(b.file)));
   }
+  const isEncoding = (issue: Issue) => encodingBuckets.has(bucketOf(issue)) || issue.fixType === "swagger-fallback";
   const fileIssues = new Map<string, Issue[]>();
   for (const issue of issues) {
-    const encoding = encodingBuckets.has(bucketOf(issue)) || issue.fixType === "swagger-fallback";
-    if (!encoding && !missingFixes.has(issue.fixType)) continue;
+    if (!isEncoding(issue) && !missingFixes.has(issue.fixType)) continue;
     const targets = issue.bicepFiles.length
       ? issue.bicepFiles
       : issue.folders.flatMap((folder) => (typesFiles.get(folder) ?? []).filter((f) => !issue.versions.length || issue.versions.includes(f.version)).map((f) => f.file));
     for (const file of new Set(targets)) fileIssues.set(file, [...(fileIssues.get(file) ?? []), issue]);
   }
-  const isEncoding = (issue: Issue) => encodingBuckets.has(bucketOf(issue)) || issue.fixType === "swagger-fallback";
+  // Distinct issues behind a set of files: one TypeSpec fix usually shows up in every api-version generated from it.
+  const operationFixes = new Set(["list-function", "wrong-resource-type", "wrong-model", "function-versioning"]);
+  const issueKind = (issue: Issue): "resource" | "operation" | "other" | "missing" | undefined => {
+    if (missingFixes.has(issue.fixType) || verdictOf(issue) === "not-in-typespec") return "missing";
+    if (!isEncoding(issue) || issue.fixType === "swagger-fallback" || verdictOf(issue) === "no-work") return undefined;
+    if (issue.fixType === "fixed-by-registration") return "resource";
+    if (verdictOf(issue) !== "encoding") return "other";
+    return operationFixes.has(issue.fixType) ? "operation" : "resource";
+  };
   const fileCategory = new Map<string, FileCategory>();
   const folderCategory = new Map<string, FileCategory>();
+  const fallbackFolders = new Set(issues.filter((issue) => issue.fixType === "swagger-fallback").flatMap((issue) => issue.folders));
   for (const folder of folders) {
     const files = typesFiles.get(folder.folder) ?? [];
     const compared = new Set(folder.comparedVersions);
     const direct = (file: string): FileCategory => {
-      const list = fileIssues.get(file) ?? [];
-      return list.some(isEncoding) ? "encoding" : list.length ? "missing-apis" : "matched";
+      const kinds = new Set((fileIssues.get(file) ?? []).map(issueKind));
+      return kinds.has("resource") || kinds.has("operation") ? "encoding" : kinds.has("other") ? "consult" : kinds.has("missing") ? "missing-apis" : "matched";
     };
-    const comparedCats = files.filter((f) => compared.has(f.version)).map((f) => direct(f.file));
-    const fallback = issues.some((issue) => issue.fixType === "swagger-fallback" && issue.folders.includes(folder.folder));
-    const laterState: FileCategory = fallback || comparedCats.includes("encoding")
-      ? "encoding"
-      : comparedCats.includes("missing-apis")
-        ? "missing-apis"
-        : comparedCats.length
-          ? "matched-later"
-          : "no-overlap";
+    const anyCompared = files.some((f) => compared.has(f.version));
     for (const f of files)
-      fileCategory.set(f.file, !folder.projects.length ? "no-typespec" : compared.has(f.version) && !fallback ? direct(f.file) : laterState);
+      fileCategory.set(
+        f.file,
+        !folder.projects.length
+          ? "no-typespec"
+          : !anyCompared
+            ? "no-overlap"
+            : !compared.has(f.version)
+              ? "older-versions"
+              : fallbackFolders.has(folder.folder)
+                ? "no-resources"
+                : direct(f.file),
+      );
     const cats = new Set(files.map((f) => fileCategory.get(f.file)!));
     folderCategory.set(
       folder.folder,
-      (["no-typespec", "encoding", "missing-apis", "no-overlap", "matched-later", "matched"] as FileCategory[]).find((c) => cats.has(c)) ?? (folder.projects.length ? "no-overlap" : "no-typespec"),
+      (["no-typespec", "no-resources", "encoding", "consult", "missing-apis", "no-overlap", "matched", "older-versions"] as FileCategory[]).find((c) => cats.has(c)) ??
+        (folder.projects.length ? "no-overlap" : "no-typespec"),
     );
   }
   const fileCount = (c: FileCategory) => [...fileCategory.values()].filter((v) => v === c).length;
-  const folderCount = (c: FileCategory) => [...folderCategory.values()].filter((v) => v === c).length;
-  // Distinct encoding issues behind a set of files: one TypeSpec fix usually shows up in every api-version generated from it.
-  const operationFixes = new Set(["list-function", "wrong-resource-type", "wrong-model", "function-versioning"]);
-  const encodingKind = (issue: Issue): "resource" | "operation" | "library" | undefined =>
-    issue.fixType === "fixed-by-registration" || !isEncoding(issue)
-      ? undefined
-      : verdictOf(issue) !== "encoding"
-        ? "library"
-        : operationFixes.has(issue.fixType)
-          ? "operation"
-          : "resource";
+  const foldersWith = (c: FileCategory) => folders.filter((folder) => (typesFiles.get(folder.folder) ?? []).some((f) => fileCategory.get(f.file) === c));
+  const folderCount = (c: FileCategory) => foldersWith(c).length;
+  const filesIn = (c: FileCategory) => [...fileCategory].filter(([, v]) => v === c).map(([file]) => file);
   const issuesBehind = (files: string[]) => {
     const set = new Set<Issue>();
-    for (const file of files) for (const issue of fileIssues.get(file) ?? []) if (encodingKind(issue)) set.add(issue);
+    for (const file of files) if (["encoding", "consult"].includes(fileCategory.get(file)!)) for (const issue of fileIssues.get(file) ?? []) set.add(issue);
     const list = [...set];
-    const n = (kind: string) => list.filter((issue) => encodingKind(issue) === kind).length;
-    return { resource: n("resource"), operation: n("operation"), library: n("library"), specs: new Set(list.map((issue) => issue.spec)).size };
+    const n = (kind: string) => list.filter((issue) => issueKind(issue) === kind).length;
+    return { resource: n("resource"), operation: n("operation"), other: n("other"), specs: new Set(list.filter((i) => issueKind(i) === "resource" || issueKind(i) === "operation").map((issue) => issue.spec)).size };
   };
-  const filesIn = (c: FileCategory) => [...fileCategory].filter(([, v]) => v === c).map(([file]) => file);
   const dash = (n: number) => (n ? String(n) : "—");
   const breakdownRows = fileCategories.map((c) => {
     const behind = issuesBehind(filesIn(c));
-    return [`[${fileCategoryTitle[c]}](breakdown.md#${c})`, fileCount(c), folderCount(c), dash(behind.resource), dash(behind.operation), dash(behind.library)];
+    return [`[${fileCategoryTitle[c]}](breakdown.md#${c})`, fileCount(c), folderCount(c), dash(behind.resource), dash(behind.operation), dash(behind.other)];
   });
   const totalBehind = issuesBehind([...fileCategory.keys()]);
   const breakdownTable = table(
-    ["Category", "types.json files", "Folders", "Resource encoding", "Operation encoding", "Other (library, design, breaking, not in TypeSpec)"],
-    [...breakdownRows, ["**Total**", `**${fileCategory.size}**`, `**${folderCategory.size}**`, `**${totalBehind.resource}**`, `**${totalBehind.operation}**`, `**${totalBehind.library}**`]],
+    ["Category", "types.json files", "Folders with these files", "Resource encoding issues", "Operation encoding issues", "Other issues"],
+    [...breakdownRows, ["**Total**", `**${fileCategory.size}**`, `**${folderCategory.size}**`, `**${totalBehind.resource}**`, `**${totalBehind.operation}**`, `**${totalBehind.other}**`]],
   );
   const encBehind = issuesBehind(filesIn("encoding"));
-  const comparedFile = new Set(folders.flatMap((folder) => (typesFiles.get(folder.folder) ?? []).filter((f) => folder.comparedVersions.includes(f.version)).map((f) => f.file)));
-  const encodingAtTypeSpec = [...fileCategory].filter(([file, c]) => c === "encoding" && comparedFile.has(file)).length;
-  const encodingNote = `The ${fileCount("encoding")} encoding-issue files trace to **${encBehind.resource} resource and ${encBehind.operation} operation encoding issues** in ${encBehind.specs} TypeSpec projects${encBehind.library ? `, plus ${encBehind.library} issues whose [verdict](README.md#verdicts) is not encoding (library bug, design, breaking change, or not in TypeSpec)` : ""}: each issue is one TypeSpec fix that repeats across every api-version generated from it. ${encodingAtTypeSpec} of the files are api-versions TypeSpec describes; the other ${fileCount("encoding") - encodingAtTypeSpec} predate TypeSpec in folders whose TypeSpec api-versions have issues (or where TypeSpec registers no resources, counted as one resource issue per folder). Resource issues: registration, name, scope, properties, versioning, parameterized type. Operation issues: list functions, operations on the wrong model or resource type, action versioning. The [verdict](README.md#verdicts) encoding count also includes ${issues.filter((i) => verdictOf(i) === "encoding").length - totalBehind.resource - totalBehind.operation} encoding issues on TypeSpec-only resources, which touch no Bicep file.`;
+  const encodingVerdicts = issues.filter((i) => verdictOf(i) === "encoding").length;
+  const encodingNote = [
+    `Only api-versions that TypeSpec describes are checked for issues; earlier api-versions are counted as [${fileCategoryTitle["older-versions"]}](breakdown.md#older-versions).`,
+    `The ${fileCount("encoding")} encoding-issue files trace to **${encBehind.resource} resource and ${encBehind.operation} operation encoding issues** in ${encBehind.specs} TypeSpec projects; each issue is one TypeSpec fix that repeats across every api-version generated from it.`,
+    `Resource issues: registration, name, scope, properties, versioning. Operation issues: list functions, operations on the wrong model or resource type, action versioning.`,
+    `*Other issues* are library bugs, design gaps, breaking changes and open questions (see [needs consultation](README.md#needs-consultation)); an encoding-issue file can have these too.`,
+    `The ${fileCount("no-resources")} [${fileCategoryTitle["no-resources"]}](breakdown.md#no-resources) files are in ${folderCount("no-resources")} folders, one fix each.`,
+    encodingVerdicts > totalBehind.resource + totalBehind.operation
+      ? `The [verdicts](README.md#verdicts) table counts ${encodingVerdicts} encoding issues: these ${totalBehind.resource + totalBehind.operation} plus ${encodingVerdicts - totalBehind.resource - totalBehind.operation} on TypeSpec-only resources, which touch no Bicep file.`
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   // ---------- per-issue rendering ----------
   const opLine = (op: OpRef) =>
@@ -559,11 +578,11 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     "",
     encodingNote,
     "",
-    "A folder's category is its worst file category (order: no TypeSpec, encoding, missing resources, no common api-version, matched at later versions, matched).",
+    "Each file is in exactly one category; a folder is listed under every category its files fall in, so folder counts overlap (the total is distinct folders).",
     "",
   ];
   for (const c of fileCategories) {
-    const list = folders.filter((folder) => folderCategory.get(folder.folder) === c);
+    const list = foldersWith(c);
     breakdown.push(`<a id="${c}"></a>`, `## ${fileCategoryTitle[c]} — ${plural(fileCount(c), "file")}, ${plural(list.length, "folder")}`, "", fileCategoryMeaning[c], "");
     if (!list.length) continue;
     const rows = list.map((folder) => {
@@ -581,11 +600,11 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
             ? `TypeSpec: ${folder.typespecVersions.join(", ")}; ${specs.join(", ")}`
             : specs.join(", ");
       const behind = issuesBehind(files.map((f) => f.file));
-      return c === "encoding" ? [bicepTree(folder.folder), split, dash(behind.resource), dash(behind.operation), detail] : [bicepTree(folder.folder), split, detail];
+      return c === "encoding" || c === "consult" ? [bicepTree(folder.folder), split, dash(behind.resource), dash(behind.operation), dash(behind.other), detail] : [bicepTree(folder.folder), split, detail];
     });
     const detailHeader = c === "no-typespec" ? "Details" : "TypeSpec projects";
     breakdown.push(
-      table(c === "encoding" ? ["Folder", "types.json files", "Resource issues", "Operation issues", detailHeader] : ["Folder", "types.json files", detailHeader], rows),
+      table(c === "encoding" || c === "consult" ? ["Folder", "types.json files", "Resource encoding", "Operation encoding", "Other", detailHeader] : ["Folder", "types.json files", detailHeader], rows),
       "",
     );
   }
@@ -789,7 +808,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     "",
     "## Where every Bicep types.json stands",
     "",
-    `Each of the ${fileCategory.size} resource \`types.json\` files (${folderCategory.size} folders) is in exactly one category; a folder takes its worst file's category. Definitions and per-folder lists: [breakdown](breakdown.md).`,
+    `Each of the ${fileCategory.size} resource \`types.json\` files (${folderCategory.size} folders) is in exactly one category; a folder is listed under every category its files fall in. Definitions and per-folder lists: [breakdown](breakdown.md).`,
     "",
     breakdownTable,
     "",
