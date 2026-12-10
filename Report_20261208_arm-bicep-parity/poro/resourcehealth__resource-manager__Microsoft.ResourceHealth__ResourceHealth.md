@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [resourcehealth › Microsoft.ResourceHealth/ResourceHealth](../specs/resourcehealth__resource-manager__Microsoft.ResourceHealth__ResourceHealth.md)
+
 ## Type/function not in Bicep (7)
 
 - [PORO-0EFE94A5925EF537](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L90) `needs-review` GET `/{resourceUri}/providers/Microsoft.ResourceHealth/availabilityStatuses` — `list`

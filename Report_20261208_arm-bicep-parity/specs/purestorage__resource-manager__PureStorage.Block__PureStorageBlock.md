@@ -18,6 +18,7 @@
 #### 1. `PureStorage.Block/reservations`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [purestorage/resource-manager/PureStorage.Block/PureStorageBlock](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/purestorage/resource-manager/PureStorage.Block/PureStorageBlock) · [PureStorage.Block/PureStorageBlock/main.tsp:71](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/purestorage/resource-manager/PureStorage.Block/PureStorageBlock/main.tsp#L71) · **Bicep folder:** [purestorage_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/purestorage_0)
 - **Verdict:** resolveArmResources bug (correct encoding) — Dropped with its resource model, which is in a library namespace (same root cause as the namespace-drop issue). · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6313](https://github.com/Azure/typespec-azure/issues/6313)
   - POST `PureStorage.Block/reservations/{reservationName}/getResourceLimits` is decorated `@armResourceAction` on registered resource `Reservation` in an `@armResourceOperations` interface, yet resolveArmResources drops it.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -32,6 +33,7 @@
 #### 2. `PureStorage.Block/reservations`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [purestorage/resource-manager/PureStorage.Block/PureStorageBlock](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/purestorage/resource-manager/PureStorage.Block/PureStorageBlock) · [PureStorage.Block/PureStorageBlock/main.tsp:89](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/purestorage/resource-manager/PureStorage.Block/PureStorageBlock/main.tsp#L89) · **Bicep folder:** [purestorage_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/purestorage_0)
 - **Verdict:** resolveArmResources bug (correct encoding) — Dropped with its resource model, which is in a library namespace (same root cause as the namespace-drop issue). · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6313](https://github.com/Azure/typespec-azure/issues/6313)
   - POST `PureStorage.Block/reservations/{reservationName}/getBillingReport` is decorated `@armResourceAction` on registered resource `Reservation` in an `@armResourceOperations` interface, yet resolveArmResources drops it.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -46,6 +48,7 @@
 #### 3. `PureStorage.Block/reservations`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [purestorage/resource-manager/PureStorage.Block/PureStorageBlock](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/purestorage/resource-manager/PureStorage.Block/PureStorageBlock) · [PureStorage.Block/PureStorageBlock/main.tsp:80](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/purestorage/resource-manager/PureStorage.Block/PureStorageBlock/main.tsp#L80) · **Bicep folder:** [purestorage_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/purestorage_0)
 - **Verdict:** resolveArmResources bug (correct encoding) — Dropped with its resource model, which is in a library namespace (same root cause as the namespace-drop issue). · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6313](https://github.com/Azure/typespec-azure/issues/6313)
   - POST `PureStorage.Block/reservations/{reservationName}/getBillingStatus` is decorated `@armResourceAction` on registered resource `Reservation` in an `@armResourceOperations` interface, yet resolveArmResources drops it.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -60,6 +63,7 @@
 #### 4. `PureStorage.Block/reservations`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [purestorage/resource-manager/PureStorage.Block/PureStorageBlock](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/purestorage/resource-manager/PureStorage.Block/PureStorageBlock) · [PureStorage.Block/PureStorageBlock/main.tsp:108](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/purestorage/resource-manager/PureStorage.Block/PureStorageBlock/main.tsp#L108) · **Bicep folder:** [purestorage_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/purestorage_0)
 - **Verdict:** resolveArmResources bug (correct encoding) — Dropped with its resource model, which is in a library namespace (same root cause as the namespace-drop issue). · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6313](https://github.com/Azure/typespec-azure/issues/6313)
   - POST `PureStorage.Block/reservations/{reservationName}/latestLinkedSaaS` is decorated `@armResourceAction` on registered resource `Reservation` in an `@armResourceOperations` interface, yet resolveArmResources drops it.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -74,6 +78,7 @@
 #### 5. `PureStorage.Block/reservations`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [purestorage/resource-manager/PureStorage.Block/PureStorageBlock](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/purestorage/resource-manager/PureStorage.Block/PureStorageBlock) · [PureStorage.Block/PureStorageBlock/main.tsp:98](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/purestorage/resource-manager/PureStorage.Block/PureStorageBlock/main.tsp#L98) · **Bicep folder:** [purestorage_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/purestorage_0)
 - **Verdict:** resolveArmResources bug (correct encoding) — Dropped with its resource model, which is in a library namespace (same root cause as the namespace-drop issue). · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6313](https://github.com/Azure/typespec-azure/issues/6313)
   - POST `PureStorage.Block/reservations/{reservationName}/linkSaaS` is decorated `@armResourceAction` on registered resource `Reservation` in an `@armResourceOperations` interface, yet resolveArmResources drops it.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -91,6 +96,7 @@
 #### 6. `PureStorage.Block/reservations`
 
 - **Fix type:** [Resource model declared in a library namespace (dropped by versioned resolveArmResources)](../fix-guide.md#library-namespace-drop) · size 🟢 simple
+- **TypeSpec:** [purestorage/resource-manager/PureStorage.Block/PureStorageBlock](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/purestorage/resource-manager/PureStorage.Block/PureStorageBlock) · [PureStorage.Block/PureStorageBlock/LiftrBase.Storage/main.tsp:49](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/purestorage/resource-manager/PureStorage.Block/PureStorageBlock/LiftrBase.Storage/main.tsp#L49) · **Bicep folder:** [purestorage_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/purestorage_0)
 - **Verdict:** resolveArmResources bug (correct encoding) — resolveArmResources drops resources whose model is in a library namespace when called per service version; an extra call on that namespace (or moving the model) works around it. · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6313](https://github.com/Azure/typespec-azure/issues/6313)
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2024-10-01-preview, 2024-11-01, 2024-11-01-preview, 2026-01-01-preview, 2026-03-01-preview, 2026-05-01-preview, 2026-10-01

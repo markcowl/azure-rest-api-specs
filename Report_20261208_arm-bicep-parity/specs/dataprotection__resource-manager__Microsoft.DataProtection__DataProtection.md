@@ -5,11 +5,14 @@
 - **TypeSpec project:** [specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection)
 - **Bicep folders:** `dataprotection`
 - **TypeSpec issues:** 9 (9 needing work) · **complexity:** 🟢 simple · **via PORO:** 6 fixed, 0 related, 0 rule gap · **Bicep-specific:** 3
+- **Other issues (library, emitter, missing resources; no spec change):** 2
 
 | Fix type | Issues | Complexity |
 | --- | --- | --- |
 | [Register an unregistered resource](#register-resource) | 6 | 🟢 simple |
 | [list* function not a resource action](#list-function) | 3 | 🟢 simple |
+| [TypeSpec-only resources removed by a clear filter rule](#generator-filter) | 1 | — |
+| [Bicep api-versions not in TypeSpec](#version-not-in-typespec) | 1 | — |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (6)
@@ -18,6 +21,7 @@
 #### 1. `Microsoft.DataProtection/resourceGuards/deleteProtectedItemRequests`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [dataprotection/resource-manager/Microsoft.DataProtection/DataProtection](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection) · [Microsoft.DataProtection/DataProtection/DppBaseResource.tsp:248](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L248) · **Bicep folder:** [dataprotection](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/dataprotection)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-07-01, 2025-09-01, 2026-03-01, 2026-04-01-preview, 2026-06-01, 2026-07-01, 2026-08-31-preview
@@ -42,6 +46,7 @@
 #### 2. `Microsoft.DataProtection/resourceGuards/deleteResourceGuardProxyRequests`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [dataprotection/resource-manager/Microsoft.DataProtection/DataProtection](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection) · [Microsoft.DataProtection/DataProtection/DppBaseResource.tsp:82](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L82) · **Bicep folder:** [dataprotection](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/dataprotection)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-07-01, 2025-09-01, 2026-03-01, 2026-04-01-preview, 2026-06-01, 2026-07-01, 2026-08-31-preview
@@ -66,6 +71,7 @@
 #### 3. `Microsoft.DataProtection/resourceGuards/disableSoftDeleteRequests`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [dataprotection/resource-manager/Microsoft.DataProtection/DataProtection](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection) · [Microsoft.DataProtection/DataProtection/DppBaseResource.tsp:195](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L195) · **Bicep folder:** [dataprotection](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/dataprotection)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-07-01, 2025-09-01, 2026-03-01, 2026-04-01-preview, 2026-06-01, 2026-07-01, 2026-08-31-preview
@@ -90,6 +96,7 @@
 #### 4. `Microsoft.DataProtection/resourceGuards/getBackupSecurityPINRequests`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [dataprotection/resource-manager/Microsoft.DataProtection/DataProtection](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection) · [Microsoft.DataProtection/DataProtection/DppBaseResource.tsp:267](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L267) · **Bicep folder:** [dataprotection](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/dataprotection)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-07-01, 2025-09-01, 2026-03-01, 2026-04-01-preview, 2026-06-01, 2026-07-01, 2026-08-31-preview
@@ -114,6 +121,7 @@
 #### 5. `Microsoft.DataProtection/resourceGuards/updateProtectedItemRequests`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [dataprotection/resource-manager/Microsoft.DataProtection/DataProtection](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection) · [Microsoft.DataProtection/DataProtection/DppBaseResource.tsp:212](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L212) · **Bicep folder:** [dataprotection](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/dataprotection)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-07-01, 2025-09-01, 2026-03-01, 2026-04-01-preview, 2026-06-01, 2026-07-01, 2026-08-31-preview
@@ -138,6 +146,7 @@
 #### 6. `Microsoft.DataProtection/resourceGuards/updateProtectionPolicyRequests`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [dataprotection/resource-manager/Microsoft.DataProtection/DataProtection](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection) · [Microsoft.DataProtection/DataProtection/DppBaseResource.tsp:230](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/DppBaseResource.tsp#L230) · **Bicep folder:** [dataprotection](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/dataprotection)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-07-01, 2025-09-01, 2026-03-01, 2026-04-01-preview, 2026-06-01, 2026-07-01, 2026-08-31-preview
@@ -165,6 +174,7 @@
 #### 7. `Microsoft.DataProtection/backupVaults/crossTenantVaultMappings/backupInstances`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [dataprotection/resource-manager/Microsoft.DataProtection/DataProtection](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection) · [Microsoft.DataProtection/DataProtection/CrossTenantVaultMappingResource.tsp:410](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/CrossTenantVaultMappingResource.tsp#L410) · **Bicep folder:** [dataprotection](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/dataprotection)
 - **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/findRestorableTimeRanges` (`find`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -179,6 +189,7 @@
 #### 8. `Microsoft.DataProtection/backupVaults/crossTenantVaultMappings/backupInstances`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [dataprotection/resource-manager/Microsoft.DataProtection/DataProtection](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection) · [Microsoft.DataProtection/DataProtection/CrossTenantVaultMappingResource.tsp:376](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/CrossTenantVaultMappingResource.tsp#L376) · **Bicep folder:** [dataprotection](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/dataprotection)
 - **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/restore` (`trigger`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -193,6 +204,7 @@
 #### 9. `Microsoft.DataProtection/backupVaults/crossTenantVaultMappings/backupInstances`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [dataprotection/resource-manager/Microsoft.DataProtection/DataProtection](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection) · [Microsoft.DataProtection/DataProtection/CrossTenantVaultMappingResource.tsp:393](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/CrossTenantVaultMappingResource.tsp#L393) · **Bicep folder:** [dataprotection](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/dataprotection)
 - **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/validateRestore` (`trigger`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -202,3 +214,30 @@
 - **TypeSpec operations on this type's paths:**
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/validateRestore` — `trigger` ([Microsoft.DataProtection/DataProtection/CrossTenantVaultMappingResource.tsp:393](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/CrossTenantVaultMappingResource.tsp#L393)), resolved as **not in resolver output**
 - **Bicep:** [dataprotection/microsoft.dataprotection/2026-08-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/dataprotection/microsoft.dataprotection/2026-08-31-preview/types.md)
+
+<a id="generator-filter"></a>
+## TypeSpec-only resources removed by a clear filter rule (1)
+
+<a id="generator-filter-10"></a>
+#### 10. `Microsoft.DataProtection/backupVaults/operationStatus`
+
+- **Fix type:** [TypeSpec-only resources removed by a clear filter rule](../fix-guide.md#generator-filter) · size —
+- **TypeSpec:** [dataprotection/resource-manager/Microsoft.DataProtection/DataProtection](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection) · [Microsoft.DataProtection/DataProtection/BackupVaultResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/BackupVaultResource.tsp#L14) · **Bicep folder:** [dataprotection](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/dataprotection)
+- **Verdict:** Bicep emitter mapping (metadata sufficient) — Bicep emitter mapping or filter rule; the metadata is sufficient.
+- **Bicep api-versions:** 2025-07-01, 2025-09-01, 2026-03-01, 2026-04-01-preview, 2026-06-01, 2026-07-01, 2026-08-31-preview
+- **Problem:** typespec-only resource (Tracked; ops: read)
+- **Fix:** Filter: Bicep emits a GET-only type only when the GET response schema is an ARM resource (x-ms-azure-resource). Operation-status / utility GETs modeled as resources should be excluded (or remodeled as non-resource operations).
+- **Sources:** [Microsoft.DataProtection/DataProtection/BackupVaultResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/BackupVaultResource.tsp#L14)
+
+<a id="version-not-in-typespec"></a>
+## Bicep api-versions not in TypeSpec (1)
+
+<a id="version-not-in-typespec-11"></a>
+#### 11. Bicep api-versions not in TypeSpec
+
+- **Fix type:** [Bicep api-versions not in TypeSpec](../fix-guide.md#version-not-in-typespec) · size —
+- **TypeSpec:** [dataprotection/resource-manager/Microsoft.DataProtection/DataProtection](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection) · **Bicep folder:** [dataprotection](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/dataprotection)
+- **Verdict:** API not in TypeSpec — Not described by TypeSpec.
+- **Bicep api-versions:** 2021-01-01, 2021-02-01-preview, 2021-06-01-preview, 2021-07-01, 2021-10-01-preview, 2021-12-01-preview, 2022-01-01, 2022-02-01-preview, 2022-03-01, 2022-03-31-preview, 2022-04-01, 2022-05-01, 2022-09-01-preview, 2022-10-01-preview, 2022-11-01-preview, 2022-12-01, 2023-01-01, 2023-04-01-preview, 2023-05-01, 2023-06-01-preview, 2023-08-01-preview, 2023-11-01, 2023-12-01, 2024-02-01-preview, 2024-03-01, 2024-04-01, 2025-01-01, 2025-02-01
+- **Problem:** 28/35 bicep api-versions have no TypeSpec version: 2021-01-01, 2021-02-01-preview, 2021-06-01-preview, 2021-07-01, 2021-10-01-preview, 2021-12-01-preview, 2022-01-01, 2022-02-01-preview, 2022-03-01, 2022-03-31-preview, 2022-04-01, 2022-05-01, 2022-09-01-preview, 2022-10-01-preview, 2022-11-01-preview, 2022-12-01, 2023-01-01, 2023-04-01-preview, 2023-05-01, 2023-06-01-preview, 2023-08-01-preview, 2023-11-01, 2023-12-01, 2024-02-01-preview, 2024-03-01, 2024-04-01, 2025-01-01, 2025-02-01
+- **Fix:** None in TypeSpec: these versions remain swagger-generated (hybrid generation).

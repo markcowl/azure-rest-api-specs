@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [storage › Microsoft.Storage/Storage](../specs/storage__resource-manager__Microsoft.Storage__Storage.md)
+
 ## No change to Bicep types (6)
 
 - [AUDIT-A52F8C317DCFC088](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/storage/resource-manager/Microsoft.Storage/Storage/BlobServiceProperties.tsp#L66) `wrong-resource` GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/blobServices/default/containers` — `blobContainersList`

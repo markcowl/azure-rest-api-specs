@@ -5,10 +5,12 @@
 - **TypeSpec project:** [specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory)
 - **Bicep folders:** `datafactory`
 - **TypeSpec issues:** 5 (5 needing work) · **complexity:** 🟡 moderate · **via PORO:** 0 fixed, 0 related, 0 rule gap · **Bicep-specific:** 5
+- **Other issues (library, emitter, missing resources; no spec change):** 1
 
 | Fix type | Issues | Complexity |
 | --- | --- | --- |
 | [Action attached to an ancestor resource (path has an unmodeled resource)](#generator-function-owner) | 5 | 🟡 moderate |
+| [Bicep api-versions not in TypeSpec](#version-not-in-typespec) | 1 | — |
 
 <a id="generator-function-owner"></a>
 ## Action attached to an ancestor resource (path has an unmodeled resource) (5)
@@ -17,6 +19,7 @@
 #### 1. `Microsoft.DataFactory/factories/integrationRuntimes/nodes`
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **TypeSpec:** [datafactory/resource-manager/Microsoft.DataFactory/DataFactory](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory) · [Microsoft.DataFactory/DataFactory/IntegrationRuntimeResource.tsp:371](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory/IntegrationRuntimeResource.tsp#L371) · **Bicep folder:** [datafactory](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/datafactory)
 - **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}/ipAddress` (`getIpAddress`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -31,6 +34,7 @@
 #### 2. `Microsoft.DataFactory/factories/pipelineruns`
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **TypeSpec:** [datafactory/resource-manager/Microsoft.DataFactory/DataFactory](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory) · [Microsoft.DataFactory/DataFactory/Factory.tsp:226](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory/Factory.tsp#L226) · **Bicep folder:** [datafactory](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/datafactory)
 - **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.DataFactory/factories/{factoryName}/pipelineruns/{runId}/cancel` (`cancel`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -45,6 +49,7 @@
 #### 3. `Microsoft.DataFactory/factories/pipelineruns`
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **TypeSpec:** [datafactory/resource-manager/Microsoft.DataFactory/DataFactory](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory) · [Microsoft.DataFactory/DataFactory/Factory.tsp:252](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory/Factory.tsp#L252) · **Bicep folder:** [datafactory](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/datafactory)
 - **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.DataFactory/factories/{factoryName}/pipelineruns/{runId}/queryActivityruns` (`queryByPipelineRun`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -59,6 +64,7 @@
 #### 4. `Microsoft.DataFactory/factories/triggers/triggerRuns`
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **TypeSpec:** [datafactory/resource-manager/Microsoft.DataFactory/DataFactory](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory) · [Microsoft.DataFactory/DataFactory/TriggerResource.tsp:197](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory/TriggerResource.tsp#L197) · **Bicep folder:** [datafactory](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/datafactory)
 - **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}/triggerRuns/{runId}/cancel` (`cancel`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -73,6 +79,7 @@
 #### 5. `Microsoft.DataFactory/factories/triggers/triggerRuns`
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **TypeSpec:** [datafactory/resource-manager/Microsoft.DataFactory/DataFactory](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory) · [Microsoft.DataFactory/DataFactory/TriggerResource.tsp:178](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory/TriggerResource.tsp#L178) · **Bicep folder:** [datafactory](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/datafactory)
 - **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}/triggerRuns/{runId}/rerun` (`rerun`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -82,3 +89,16 @@
 - **TypeSpec operations on this type's paths:**
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}/triggerRuns/{runId}/rerun` — `rerun` ([Microsoft.DataFactory/DataFactory/TriggerResource.tsp:178](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory/TriggerResource.tsp#L178)), resolved as `Microsoft.DataFactory/factories/triggers`
 - **Bicep:** [datafactory/microsoft.datafactory/2018-06-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/datafactory/microsoft.datafactory/2018-06-01/types.md)
+
+<a id="version-not-in-typespec"></a>
+## Bicep api-versions not in TypeSpec (1)
+
+<a id="version-not-in-typespec-6"></a>
+#### 6. Bicep api-versions not in TypeSpec
+
+- **Fix type:** [Bicep api-versions not in TypeSpec](../fix-guide.md#version-not-in-typespec) · size —
+- **TypeSpec:** [datafactory/resource-manager/Microsoft.DataFactory/DataFactory](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datafactory/resource-manager/Microsoft.DataFactory/DataFactory) · **Bicep folder:** [datafactory](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/datafactory)
+- **Verdict:** API not in TypeSpec — Not described by TypeSpec.
+- **Bicep api-versions:** 2017-09-01-preview
+- **Problem:** 1/2 bicep api-versions have no TypeSpec version: 2017-09-01-preview
+- **Fix:** None in TypeSpec: these versions remain swagger-generated (hybrid generation).

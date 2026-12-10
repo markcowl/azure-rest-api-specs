@@ -17,6 +17,7 @@
 #### 1. `Microsoft.Insights/components/exportconfiguration`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs) · [Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp:219](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L219) · **Bicep folder:** [applicationinsights](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/applicationinsights)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2015-05-01
@@ -46,6 +47,7 @@
 #### 2. `Microsoft.Insights/components/ProactiveDetectionConfigs`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs) · [Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp:455](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp#L455) · **Bicep folder:** [applicationinsights](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/applicationinsights)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2015-05-01

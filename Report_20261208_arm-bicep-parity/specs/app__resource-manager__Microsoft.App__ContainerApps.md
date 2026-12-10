@@ -5,6 +5,7 @@
 - **TypeSpec project:** [specification/app/resource-manager/Microsoft.App/ContainerApps](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps)
 - **Bicep folders:** `app_0`
 - **TypeSpec issues:** 6 (6 needing work) · **complexity:** 🟡 moderate · **via PORO:** 2 fixed, 0 related, 0 rule gap · **Bicep-specific:** 4
+- **Other issues (library, emitter, missing resources; no spec change):** 1
 
 | Fix type | Issues | Complexity |
 | --- | --- | --- |
@@ -12,6 +13,7 @@
 | [list* function not a resource action](#list-function) | 1 | 🟢 simple |
 | [Resource name constraint differs](#resource-name) | 2 | 🟢 simple |
 | [Action attached to an ancestor resource (path has an unmodeled resource)](#generator-function-owner) | 1 | 🟡 moderate |
+| [Bicep api-versions not in TypeSpec](#version-not-in-typespec) | 1 | — |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (2)
@@ -20,6 +22,7 @@
 #### 1. `Microsoft.App/containerApps/privateLinkResources`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [app/resource-manager/Microsoft.App/ContainerApps](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps) · [Microsoft.App/ContainerApps/PrivateEndpointConnection.tsp:202](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps/PrivateEndpointConnection.tsp#L202) · **Bicep folder:** [app_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/app_0)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2026-07-01
@@ -44,6 +47,7 @@
 #### 2. `Microsoft.App/managedEnvironments/privateLinkResources`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [app/resource-manager/Microsoft.App/ContainerApps](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps) · [Microsoft.App/ContainerApps/ManagedEnvironment.tsp:167](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps/ManagedEnvironment.tsp#L167) · **Bicep folder:** [app_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/app_0)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2026-07-01
@@ -70,6 +74,7 @@
 #### 3. `Microsoft.App`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [app/resource-manager/Microsoft.App/ContainerApps](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps) · [Microsoft.App/ContainerApps/routes.tsp:90](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps/routes.tsp#L90) · **Bicep folder:** [app_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/app_0)
 - **Verdict:** TypeSpec encoding (API-neutral) — ARM operation declared at namespace scope, outside any interface · cause: ARM operation declared at namespace scope, outside any interface (`use-interface` (exists; suppressed in these specs))
   - POST `Microsoft.App/getCustomDomainVerificationId` is declared at namespace scope (no interface; `use-interface` suppressed), and resolveArmResources drops it. Interface-declared provider actions in the same spec are returned.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -87,6 +92,7 @@
 #### 4. `Microsoft.App/containerApps/detectorProperties`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [app/resource-manager/Microsoft.App/ContainerApps](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps) · [Microsoft.App/ContainerApps/ContainerApp.tsp:13](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps/ContainerApp.tsp#L13) · **Bicep folder:** [app_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/app_0)
 - **Verdict:** Wire-API change (needs breaking-change approval) — Constraining the name to Bicep's values changes the wire API's name parameter. · cause: Resource name constraint is not in the wire API (—) · **needs consultation:** Breaking wire-API changes (need breaking-change approval)
   - Generated swagger 2026-07-01: GET `Microsoft.App/containerApps/{containerAppName}/detectorProperties/rootApi/` name parameter is a plain string.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -100,6 +106,7 @@
 #### 5. `Microsoft.App/managedEnvironments/detectorProperties`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [app/resource-manager/Microsoft.App/ContainerApps](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps) · [Microsoft.App/ContainerApps/ManagedEnvironment.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps/ManagedEnvironment.tsp#L15) · **Bicep folder:** [app_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/app_0)
 - **Verdict:** Wire-API change (needs breaking-change approval) — Constraining the name to Bicep's values changes the wire API's name parameter. · cause: Resource name constraint is not in the wire API (—) · **needs consultation:** Breaking wire-API changes (need breaking-change approval)
   - Generated swagger 2026-07-01: GET `Microsoft.App/managedEnvironments/{environmentName}/detectorProperties/rootApi/` name parameter is a plain string.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -116,6 +123,7 @@
 #### 6. `Microsoft.App/functions`
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **TypeSpec:** [app/resource-manager/Microsoft.App/ContainerApps](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps) · [Microsoft.App/ContainerApps/Revision.tsp:131](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps/Revision.tsp#L131) · **Bicep folder:** [app_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/app_0)
 - **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.App/functions/{functionAppName}/invoke` (`invokeFunctionsHost`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -125,3 +133,16 @@
 - **TypeSpec operations on this type's paths:**
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}/providers/Microsoft.App/functions/{functionAppName}/invoke` — `invokeFunctionsHost` ([Microsoft.App/ContainerApps/Revision.tsp:131](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps/Revision.tsp#L131)), resolved as `Microsoft.App/containerApps/revisions`
 - **Bicep:** [app_0/microsoft.app/2025-10-02-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/app_0/microsoft.app/2025-10-02-preview/types.md) · [app_0/microsoft.app/2026-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/app_0/microsoft.app/2026-07-01/types.md)
+
+<a id="version-not-in-typespec"></a>
+## Bicep api-versions not in TypeSpec (1)
+
+<a id="version-not-in-typespec-7"></a>
+#### 7. Bicep api-versions not in TypeSpec
+
+- **Fix type:** [Bicep api-versions not in TypeSpec](../fix-guide.md#version-not-in-typespec) · size —
+- **TypeSpec:** [app/resource-manager/Microsoft.App/ContainerApps](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps) · **Bicep folder:** [app_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/app_0)
+- **Verdict:** API not in TypeSpec — Not described by TypeSpec.
+- **Bicep api-versions:** 2022-01-01-preview, 2022-03-01, 2022-06-01-preview, 2022-10-01, 2022-11-01-preview, 2023-04-01-preview, 2023-05-01, 2023-05-02-preview, 2023-08-01-preview, 2023-11-02-preview, 2024-02-02-preview, 2024-03-01, 2024-08-02-preview, 2024-10-02-preview, 2025-01-01, 2025-02-02-preview, 2025-07-01
+- **Problem:** 17/21 bicep api-versions have no TypeSpec version: 2022-01-01-preview, 2022-03-01, 2022-06-01-preview, 2022-10-01, 2022-11-01-preview, 2023-04-01-preview, 2023-05-01, 2023-05-02-preview, 2023-08-01-preview, 2023-11-02-preview, 2024-02-02-preview, 2024-03-01, 2024-08-02-preview, 2024-10-02-preview, 2025-01-01, 2025-02-02-preview, 2025-07-01
+- **Fix:** None in TypeSpec: these versions remain swagger-generated (hybrid generation).

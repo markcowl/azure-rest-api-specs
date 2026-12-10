@@ -5,10 +5,12 @@
 - **TypeSpec project:** [specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi)
 - **Bicep folders:** `applicationinsights`
 - **TypeSpec issues:** 1 (1 needing work) · **complexity:** 🟢 simple · **via PORO:** 1 fixed, 0 related, 0 rule gap · **Bicep-specific:** 0
+- **Other issues (library, emitter, missing resources; no spec change):** 1
 
 | Fix type | Issues | Complexity |
 | --- | --- | --- |
 | [Register an unregistered resource](#register-resource) | 1 | 🟢 simple |
+| [Version not in the TypeSpec project that defines the resource](#version-not-in-owning-project) | 1 | — |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (1)
@@ -17,6 +19,7 @@
 #### 1. `Microsoft.Insights/webtests`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi) · [Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp:46](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp#L46) · **Bicep folder:** [applicationinsights](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/applicationinsights)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2022-06-15
@@ -43,3 +46,24 @@
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/webtests` — `listByResourceGroup` ([Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp:76](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp#L76)), resolved as **not in resolver output**
   - GET `/subscriptions/{subscriptionId}/providers/Microsoft.Insights/webtests` — `list` ([Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp:85](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp#L85)), resolved as **not in resolver output**
 - **Bicep:** [applicationinsights/microsoft.insights/2022-06-15](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/applicationinsights/microsoft.insights/2022-06-15/types.md)
+
+<a id="version-not-in-owning-project"></a>
+## Version not in the TypeSpec project that defines the resource (1)
+
+<a id="version-not-in-owning-project-2"></a>
+#### 2. `Microsoft.Insights/webtests`
+
+- **Fix type:** [Version not in the TypeSpec project that defines the resource](../fix-guide.md#version-not-in-owning-project) · size —
+- **TypeSpec:** [applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi) · [Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp:46](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp#L46) · **Bicep folder:** [applicationinsights](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/applicationinsights)
+- **Verdict:** API not in TypeSpec — Not described by TypeSpec.
+- **Bicep api-versions:** 2015-05-01
+- **Problem:** `Microsoft.Insights/webtests` is defined in TypeSpec project `specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi`, which does not have 2015-05-01; these Bicep versions are compared against another project that shares the folder.
+- **Fix:** None in TypeSpec: these versions of this resource remain swagger-generated.
+- **TypeSpec operations on this type's paths:**
+  - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/webtests/{webTestName}` — `get` ([Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp:46](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp#L46)), resolved as **not in resolver output**
+  - PUT `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/webtests/{webTestName}` — `createOrUpdate` ([Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp:52](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp#L52)), resolved as **not in resolver output**
+  - PATCH `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/webtests/{webTestName}` — `updateTags` ([Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp:62](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp#L62)), resolved as **not in resolver output**
+  - DELETE `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/webtests/{webTestName}` — `delete` ([Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp:71](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp#L71)), resolved as **not in resolver output**
+  - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/webtests` — `listByResourceGroup` ([Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp:76](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp#L76)), resolved as **not in resolver output**
+  - GET `/subscriptions/{subscriptionId}/providers/Microsoft.Insights/webtests` — `list` ([Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp:85](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestsApi/WebTest.tsp#L85)), resolved as **not in resolver output**
+- **Bicep:** [applicationinsights/microsoft.insights/2015-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/applicationinsights/microsoft.insights/2015-05-01/types.md)

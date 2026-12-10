@@ -5,6 +5,7 @@
 - **TypeSpec project:** [specification/web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService)
 - **Bicep folders:** `web`
 - **TypeSpec issues:** 19 (19 needing work) · **complexity:** 🟡 moderate · **via PORO:** 0 fixed, 0 related, 3 rule gap · **Bicep-specific:** 16
+- **Other issues (library, emitter, missing resources; no spec change):** 10
 
 | Fix type | Issues | Complexity |
 | --- | --- | --- |
@@ -13,7 +14,11 @@
 | [Resource name constraint differs](#resource-name) | 5 | 🟢 simple |
 | [Deployment scopes differ](#scope) | 2 | 🟢 simple |
 | [Operation attached to the wrong resource model](#wrong-model) | 4 | 🟢 simple |
+| [TypeSpec-only resources removed by a clear filter rule](#generator-filter) | 2 | — |
+| [TypeSpec name stricter than Bicep (discuss with the Bicep team)](#generator-stricter-name) | 3 | — |
 | [Action attached to an ancestor resource (path has an unmodeled resource)](#generator-function-owner) | 3 | 🟡 moderate |
+| [Bicep api-versions not in TypeSpec](#version-not-in-typespec) | 1 | — |
+| [Bicep version generated from hand-written swagger, not TypeSpec output](#handwritten-swagger) | 4 | — |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (3)
@@ -22,6 +27,7 @@
 #### 1. `Microsoft.Web/sites/functions/keys`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/FunctionEnvelope.tsp:207](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/FunctionEnvelope.tsp#L207) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-03-01
@@ -45,6 +51,7 @@
 #### 2. `Microsoft.Web/staticSites/builds/config`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/StaticSiteBuildARMResource.tsp:79](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/StaticSiteBuildARMResource.tsp#L79) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-03-01
@@ -67,6 +74,7 @@
 #### 3. `Microsoft.Web/staticSites/config`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/StaticSiteARMResource.tsp:217](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/StaticSiteARMResource.tsp#L217) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-03-01
@@ -92,6 +100,7 @@
 #### 4. `Microsoft.Web/sites/config`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/Site.tsp:256](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/Site.tsp#L256) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.Web/sites/{name}/config/appsettings/list` (`listApplicationSettings`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
   - POST `Microsoft.Web/sites/{name}/config/authsettings/list` (`getAuthSettings`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
@@ -120,6 +129,7 @@
 #### 5. `Microsoft.Web/sites/slots/config`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/Site.tsp:1727](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/Site.tsp#L1727) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/appsettings/list` (`listApplicationSettingsSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
   - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/authsettings/list` (`getAuthSettingsSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
@@ -151,6 +161,7 @@
 #### 6. `Microsoft.Web/sites/basicPublishingCredentialsPolicies`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/CsmPublishingCredentialsPoliciesEntity.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/CsmPublishingCredentialsPoliciesEntity.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — The paths exist on the wire; model each name as its own singleton resource. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - `scm`: a literal path exists in the generated swagger.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -164,6 +175,7 @@
 #### 7. `Microsoft.Web/sites/config`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/SiteConfigResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/SiteConfigResource.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — The paths exist on the wire; model each name as its own singleton resource. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - `appsettings`: a literal path exists in the generated swagger.
   - `authsettings`: a literal path exists in the generated swagger.
@@ -183,6 +195,7 @@
 #### 8. `Microsoft.Web/sites/extensions`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/MSDeployStatus.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/MSDeployStatus.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — The paths exist on the wire; model each name as its own singleton resource. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - `onedeploy`: a literal path exists in the generated swagger.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -196,6 +209,7 @@
 #### 9. `Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/CsmPublishingCredentialsPoliciesEntity.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/CsmPublishingCredentialsPoliciesEntity.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — The paths exist on the wire; model each name as its own singleton resource. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - `scm`: a literal path exists in the generated swagger.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -209,6 +223,7 @@
 #### 10. `Microsoft.Web/sites/slots/config`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/SiteConfigResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/SiteConfigResource.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — The paths exist on the wire; model each name as its own singleton resource. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - `appsettings`: a literal path exists in the generated swagger.
   - `authsettings`: a literal path exists in the generated swagger.
@@ -231,6 +246,7 @@
 #### 11. `Microsoft.Web/sites/config`
 
 - **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/SiteConfigResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/SiteConfigResource.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - GET `Microsoft.Web/sites/{name}/config/authsettingsV2` (`getAuthSettingsV2WithoutSecrets`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
   - GET `Microsoft.Web/sites/{name}/config/egress` (`getEgressConfig`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
@@ -248,6 +264,7 @@
 #### 12. `Microsoft.Web/sites/slots/config`
 
 - **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/SiteConfigResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/SiteConfigResource.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - GET `Microsoft.Web/sites/{name}/slots/{slot}/config/authsettingsV2` (`getAuthSettingsV2WithoutSecretsSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
   - GET `Microsoft.Web/sites/{name}/slots/{slot}/config/egress` (`getEgressConfigSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
@@ -267,6 +284,7 @@
 #### 13. `Microsoft.Web/sites/config`
 
 - **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/SiteConfigResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/SiteConfigResource.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-03-01
@@ -280,6 +298,7 @@
 #### 14. `Microsoft.Web/sites/slots/config`
 
 - **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/SiteConfigResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/SiteConfigResource.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-03-01
@@ -293,6 +312,7 @@
 #### 15. `Microsoft.Web/sites/slots/functions/keys`
 
 - **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/FunctionEnvelope.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/FunctionEnvelope.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-03-01
@@ -306,6 +326,7 @@
 #### 16. `Microsoft.Web/sites/slots/functions/keys`
 
 - **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/FunctionEnvelope.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/FunctionEnvelope.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-03-01
@@ -315,13 +336,78 @@
 - **Sources:** [Microsoft.Web/AppService/FunctionEnvelope.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/FunctionEnvelope.tsp#L14)
 - **Bicep:** [web/microsoft.web/2025-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web/microsoft.web/2025-03-01/types.md)
 
+<a id="generator-filter"></a>
+## TypeSpec-only resources removed by a clear filter rule (2)
+
+<a id="generator-filter-17"></a>
+#### 17. `Microsoft.Web/sites/slots/workflows`
+
+- **Fix type:** [TypeSpec-only resources removed by a clear filter rule](../fix-guide.md#generator-filter) · size —
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/WorkflowEnvelope.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/WorkflowEnvelope.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
+- **Verdict:** Bicep emitter mapping (metadata sufficient) — Bicep emitter mapping or filter rule; the metadata is sufficient.
+- **Bicep api-versions:** 2025-03-01
+- **Problem:** typespec-only resource (Proxy; ops: read,list)
+- **Fix:** Filter: Bicep emits a GET-only type only when the GET response schema is an ARM resource (x-ms-azure-resource). Operation-status / utility GETs modeled as resources should be excluded (or remodeled as non-resource operations).
+- **Sources:** [Microsoft.Web/AppService/WorkflowEnvelope.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/WorkflowEnvelope.tsp#L14)
+
+<a id="generator-filter-18"></a>
+#### 18. `Microsoft.Web/sites/workflows`
+
+- **Fix type:** [TypeSpec-only resources removed by a clear filter rule](../fix-guide.md#generator-filter) · size —
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/WorkflowEnvelope.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/WorkflowEnvelope.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
+- **Verdict:** Bicep emitter mapping (metadata sufficient) — Bicep emitter mapping or filter rule; the metadata is sufficient.
+- **Bicep api-versions:** 2025-03-01
+- **Problem:** typespec-only resource (Proxy; ops: read,list)
+- **Fix:** Filter: Bicep emits a GET-only type only when the GET response schema is an ARM resource (x-ms-azure-resource). Operation-status / utility GETs modeled as resources should be excluded (or remodeled as non-resource operations).
+- **Sources:** [Microsoft.Web/AppService/WorkflowEnvelope.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/WorkflowEnvelope.tsp#L14)
+
+<a id="generator-stricter-name"></a>
+## TypeSpec name stricter than Bicep (discuss with the Bicep team) (3)
+
+<a id="generator-stricter-name-19"></a>
+#### 19. `Microsoft.Web/hostingEnvironments/workerPools`
+
+- **Fix type:** [TypeSpec name stricter than Bicep (discuss with the Bicep team)](../fix-guide.md#generator-stricter-name) · size —
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/WorkerPoolResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/WorkerPoolResource.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
+- **Verdict:** Discuss with the Bicep team — TypeSpec constrains the name to literal values; Bicep accepts any string. · tracked in [Azure/typespec-azure#6318](https://github.com/Azure/typespec-azure/issues/6318)
+- **Bicep api-versions:** 2025-03-01
+- **Problem:** typespec constrains name to [default]; bicep accepts any string
+- **Fix:** No spec change; Bicep output gains a name constraint that the swagger lacked.
+- **Sources:** [Microsoft.Web/AppService/WorkerPoolResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/WorkerPoolResource.tsp#L14)
+- **Bicep:** [web/microsoft.web/2025-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web/microsoft.web/2025-03-01/types.md)
+
+<a id="generator-stricter-name-20"></a>
+#### 20. `Microsoft.Web/sites/config/snapshots`
+
+- **Fix type:** [TypeSpec name stricter than Bicep (discuss with the Bicep team)](../fix-guide.md#generator-stricter-name) · size —
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/SiteConfigResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/SiteConfigResource.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
+- **Verdict:** Discuss with the Bicep team — TypeSpec constrains the name to literal values; Bicep accepts any string. · tracked in [Azure/typespec-azure#6318](https://github.com/Azure/typespec-azure/issues/6318)
+- **Bicep api-versions:** 2025-03-01
+- **Problem:** typespec constrains name to [web]; bicep accepts any string
+- **Fix:** No spec change; Bicep output gains a name constraint that the swagger lacked.
+- **Sources:** [Microsoft.Web/AppService/SiteConfigResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/SiteConfigResource.tsp#L14)
+- **Bicep:** [web/microsoft.web/2025-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web/microsoft.web/2025-03-01/types.md)
+
+<a id="generator-stricter-name-21"></a>
+#### 21. `Microsoft.Web/sites/slots/config/snapshots`
+
+- **Fix type:** [TypeSpec name stricter than Bicep (discuss with the Bicep team)](../fix-guide.md#generator-stricter-name) · size —
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/SiteConfigResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/SiteConfigResource.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
+- **Verdict:** Discuss with the Bicep team — TypeSpec constrains the name to literal values; Bicep accepts any string. · tracked in [Azure/typespec-azure#6318](https://github.com/Azure/typespec-azure/issues/6318)
+- **Bicep api-versions:** 2025-03-01
+- **Problem:** typespec constrains name to [web]; bicep accepts any string
+- **Fix:** No spec change; Bicep output gains a name constraint that the swagger lacked.
+- **Sources:** [Microsoft.Web/AppService/SiteConfigResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/SiteConfigResource.tsp#L14)
+- **Bicep:** [web/microsoft.web/2025-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web/microsoft.web/2025-03-01/types.md)
+
 <a id="generator-function-owner"></a>
 ## Action attached to an ancestor resource (path has an unmodeled resource) (3)
 
-<a id="generator-function-owner-17"></a>
-#### 17. `Microsoft.Web/sites/host`
+<a id="generator-function-owner-22"></a>
+#### 22. `Microsoft.Web/sites/host`
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/Site.tsp:547](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/Site.tsp#L547) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.Web/sites/{name}/host/default/listkeys` (`listHostKeys`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -332,10 +418,11 @@
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/host/default/listkeys` — `listHostKeys` ([Microsoft.Web/AppService/Site.tsp:547](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/Site.tsp#L547)), resolved as `Microsoft.Web/sites`
 - **Bicep:** [web/microsoft.web/2025-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web/microsoft.web/2025-03-01/types.md)
 
-<a id="generator-function-owner-18"></a>
-#### 18. `Microsoft.Web/sites/slots/host`
+<a id="generator-function-owner-23"></a>
+#### 23. `Microsoft.Web/sites/slots/host`
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/Site.tsp:2001](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/Site.tsp#L2001) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.Web/sites/{name}/slots/{slot}/host/default/listkeys` (`listHostKeysSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -346,10 +433,11 @@
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/host/default/listkeys` — `listHostKeysSlot` ([Microsoft.Web/AppService/Site.tsp:2001](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/Site.tsp#L2001)), resolved as `Microsoft.Web/sites/slots`
 - **Bicep:** [web/microsoft.web/2025-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web/microsoft.web/2025-03-01/types.md)
 
-<a id="generator-function-owner-19"></a>
-#### 19. `Microsoft.Web/staticSites/authproviders`
+<a id="generator-function-owner-24"></a>
+#### 24. `Microsoft.Web/staticSites/authproviders`
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/StaticSiteARMResource.tsp:149](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/StaticSiteARMResource.tsp#L149) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
 - **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - POST `Microsoft.Web/staticSites/{name}/authproviders/{authprovider}/listUsers` (`listStaticSiteUsers`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -358,4 +446,72 @@
 - **Fix:** Generator mapping: attach Bicep functions to the type parsed from the action's path (`Microsoft.Web/staticSites/authproviders`, not a Bicep resource), not to the resource whose interface declares the action (`Microsoft.Web/staticSites`).
 - **TypeSpec operations on this type's paths:**
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/staticSites/{name}/authproviders/{authprovider}/listUsers` — `listStaticSiteUsers` ([Microsoft.Web/AppService/StaticSiteARMResource.tsp:149](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/StaticSiteARMResource.tsp#L149)), resolved as `Microsoft.Web/staticSites`
+- **Bicep:** [web/microsoft.web/2025-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web/microsoft.web/2025-03-01/types.md)
+
+<a id="version-not-in-typespec"></a>
+## Bicep api-versions not in TypeSpec (1)
+
+<a id="version-not-in-typespec-25"></a>
+#### 25. Bicep api-versions not in TypeSpec
+
+- **Fix type:** [Bicep api-versions not in TypeSpec](../fix-guide.md#version-not-in-typespec) · size —
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
+- **Verdict:** API not in TypeSpec — Not described by TypeSpec.
+- **Bicep api-versions:** 2015-08-01, 2015-08-01-preview, 2016-03-01, 2016-06-01, 2016-08-01, 2016-09-01, 2018-02-01, 2018-11-01, 2019-08-01, 2020-06-01, 2020-09-01, 2020-10-01, 2020-12-01, 2021-01-01, 2021-01-15, 2021-02-01, 2021-03-01, 2022-03-01, 2022-09-01, 2023-01-01, 2023-12-01, 2024-04-01, 2024-11-01
+- **Problem:** 23/24 bicep api-versions have no TypeSpec version: 2015-08-01, 2015-08-01-preview, 2016-03-01, 2016-06-01, 2016-08-01, 2016-09-01, 2018-02-01, 2018-11-01, 2019-08-01, 2020-06-01, 2020-09-01, 2020-10-01, 2020-12-01, 2021-01-01, 2021-01-15, 2021-02-01, 2021-03-01, 2022-03-01, 2022-09-01, 2023-01-01, 2023-12-01, 2024-04-01, 2024-11-01
+- **Fix:** None in TypeSpec: these versions remain swagger-generated (hybrid generation).
+
+<a id="handwritten-swagger"></a>
+## Bicep version generated from hand-written swagger, not TypeSpec output (4)
+
+<a id="handwritten-swagger-26"></a>
+#### 26. `Microsoft.Web/sites/extensions`
+
+- **Fix type:** [Bicep version generated from hand-written swagger, not TypeSpec output](../fix-guide.md#handwritten-swagger) · size —
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/MSDeployStatus.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/MSDeployStatus.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
+- **Verdict:** API not in TypeSpec — Not described by TypeSpec.
+- **Bicep api-versions:** 2025-03-01
+- **Problem:** extra in typespec: addonpackages
+- **Root cause:** bicep-uses-handwritten-swagger: Bicep's log.out shows the 2025-03-01 types were generated from the handwritten stable/2025-03-01/WebApps.json, which was removed by the TypeSpec migration (#36687); in that file MSDeploy.properties was `$ref: MSDeployCore` with `addOnPackages` as an inline sibling of the $ref, which autorest ignores, so Bicep's MSDeployCoreOrMSDeployStatusProperties lacks addOnPackages. The TypeSpec model MSDeployProperties (and the TypeSpec-emitted openapi.json) correctly include addOnPackages.
+- **Fix:** None in TypeSpec: Bicep for this api-version comes from a hand-written swagger. Repoint the Bicep readme tag at the TypeSpec-generated swagger.
+- **Sources:** [Microsoft.Web/AppService/MSDeployStatus.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/MSDeployStatus.tsp#L14)
+- **Bicep:** [web/microsoft.web/2025-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web/microsoft.web/2025-03-01/types.md)
+
+<a id="handwritten-swagger-27"></a>
+#### 27. `Microsoft.Web/sites/instances/extensions`
+
+- **Fix type:** [Bicep version generated from hand-written swagger, not TypeSpec output](../fix-guide.md#handwritten-swagger) · size —
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/MSDeployStatus.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/MSDeployStatus.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
+- **Verdict:** API not in TypeSpec — Not described by TypeSpec.
+- **Bicep api-versions:** 2025-03-01
+- **Problem:** extra in typespec: addonpackages
+- **Root cause:** bicep-uses-handwritten-swagger: Bicep's log.out shows the 2025-03-01 types were generated from the handwritten stable/2025-03-01/WebApps.json, which was removed by the TypeSpec migration (#36687); in that file MSDeploy.properties was `$ref: MSDeployCore` with `addOnPackages` as an inline sibling of the $ref, which autorest ignores, so Bicep's MSDeployCoreOrMSDeployStatusProperties lacks addOnPackages. The TypeSpec model MSDeployProperties (and the TypeSpec-emitted openapi.json) correctly include addOnPackages.
+- **Fix:** None in TypeSpec: Bicep for this api-version comes from a hand-written swagger. Repoint the Bicep readme tag at the TypeSpec-generated swagger.
+- **Sources:** [Microsoft.Web/AppService/MSDeployStatus.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/MSDeployStatus.tsp#L14)
+- **Bicep:** [web/microsoft.web/2025-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web/microsoft.web/2025-03-01/types.md)
+
+<a id="handwritten-swagger-28"></a>
+#### 28. `Microsoft.Web/sites/slots/extensions`
+
+- **Fix type:** [Bicep version generated from hand-written swagger, not TypeSpec output](../fix-guide.md#handwritten-swagger) · size —
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/MSDeployStatus.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/MSDeployStatus.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
+- **Verdict:** API not in TypeSpec — Not described by TypeSpec.
+- **Bicep api-versions:** 2025-03-01
+- **Problem:** extra in typespec: addonpackages
+- **Root cause:** bicep-uses-handwritten-swagger: Bicep's log.out shows the 2025-03-01 types were generated from the handwritten stable/2025-03-01/WebApps.json, which was removed by the TypeSpec migration (#36687); in that file MSDeploy.properties was `$ref: MSDeployCore` with `addOnPackages` as an inline sibling of the $ref, which autorest ignores, so Bicep's MSDeployCoreOrMSDeployStatusProperties lacks addOnPackages. The TypeSpec model MSDeployProperties (and the TypeSpec-emitted openapi.json) correctly include addOnPackages.
+- **Fix:** None in TypeSpec: Bicep for this api-version comes from a hand-written swagger. Repoint the Bicep readme tag at the TypeSpec-generated swagger.
+- **Sources:** [Microsoft.Web/AppService/MSDeployStatus.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/MSDeployStatus.tsp#L14)
+- **Bicep:** [web/microsoft.web/2025-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web/microsoft.web/2025-03-01/types.md)
+
+<a id="handwritten-swagger-29"></a>
+#### 29. `Microsoft.Web/sites/slots/instances/extensions`
+
+- **Fix type:** [Bicep version generated from hand-written swagger, not TypeSpec output](../fix-guide.md#handwritten-swagger) · size —
+- **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/MSDeployStatus.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/MSDeployStatus.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
+- **Verdict:** API not in TypeSpec — Not described by TypeSpec.
+- **Bicep api-versions:** 2025-03-01
+- **Problem:** extra in typespec: addonpackages
+- **Root cause:** bicep-uses-handwritten-swagger: Bicep's log.out shows the 2025-03-01 types were generated from the handwritten stable/2025-03-01/WebApps.json, which was removed by the TypeSpec migration (#36687); in that file MSDeploy.properties was `$ref: MSDeployCore` with `addOnPackages` as an inline sibling of the $ref, which autorest ignores, so Bicep's MSDeployCoreOrMSDeployStatusProperties lacks addOnPackages. The TypeSpec model MSDeployProperties (and the TypeSpec-emitted openapi.json) correctly include addOnPackages.
+- **Fix:** None in TypeSpec: Bicep for this api-version comes from a hand-written swagger. Repoint the Bicep readme tag at the TypeSpec-generated swagger.
+- **Sources:** [Microsoft.Web/AppService/MSDeployStatus.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/MSDeployStatus.tsp#L14)
 - **Bicep:** [web/microsoft.web/2025-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web/microsoft.web/2025-03-01/types.md)

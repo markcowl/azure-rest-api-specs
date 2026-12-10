@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [cost-management › Microsoft.CostManagement/CostManagement](../specs/cost-management__resource-manager__Microsoft.CostManagement__CostManagement.md)
+
 ## No change to Bicep types (17)
 
 - [PORO-F331148F32532FF5](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cost-management/resource-manager/Microsoft.CostManagement/CostManagement/routes.tsp#L1159) `needs-review` POST `/{scope}/providers/Microsoft.CostManagement/checkNameAvailability` — `checkNameAvailabilityByScope`

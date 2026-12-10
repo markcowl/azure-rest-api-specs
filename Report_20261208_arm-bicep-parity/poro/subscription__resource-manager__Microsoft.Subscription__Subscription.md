@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [subscription › Microsoft.Subscription/Subscription](../specs/subscription__resource-manager__Microsoft.Subscription__Subscription.md)
+
 ## No change to Bicep types (2)
 
 - [PORO-9E66A686603AB554](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/subscription/resource-manager/Microsoft.Subscription/Subscription/routes.tsp#L89) `provider-operation` GET `/providers/Microsoft.Subscription/subscriptionOperations/{operationId}` — `get`

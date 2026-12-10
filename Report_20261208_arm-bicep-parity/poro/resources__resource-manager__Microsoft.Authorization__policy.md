@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [resources › Microsoft.Authorization/policy](../specs/resources__resource-manager__Microsoft.Authorization__policy.md)
+
 ## No change to Bicep types (2)
 
 - [PORO-AFB55B5CD9C2AD31](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/resources/resource-manager/Microsoft.Authorization/policy/routes.tsp#L140) `needs-review` POST `/providers/Microsoft.Management/managementGroups/{managementGroupName}/providers/Microsoft.Authorization/acquirePolicyToken` — `acquireAtManagementGroup`

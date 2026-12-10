@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [guestconfiguration › Microsoft.GuestConfiguration/Assignments](../specs/guestconfiguration__resource-manager__Microsoft.GuestConfiguration__Assignments.md)
+
 ## No change to Bicep types (18)
 
 - [PORO-A3B7C7C0113ABC45](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Assignments/GuestConfigurationAssignment.tsp#L137) `unregistered-resource` GET `/subscriptions/{subscriptionId}/providers/Microsoft.GuestConfiguration/guestConfigurationAssignments` — `SubscriptionList`

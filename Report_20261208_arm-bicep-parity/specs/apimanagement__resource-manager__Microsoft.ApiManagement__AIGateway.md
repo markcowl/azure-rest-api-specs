@@ -17,6 +17,7 @@
 #### 1. `Microsoft.ApiManagement/aigateways/privateLinkResources`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway) · [Microsoft.ApiManagement/AIGateway/AIGatewayOperations.tsp:121](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway/AIGatewayOperations.tsp#L121) · **Bicep folder:** [apimanagement_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/apimanagement_0)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2026-11-01

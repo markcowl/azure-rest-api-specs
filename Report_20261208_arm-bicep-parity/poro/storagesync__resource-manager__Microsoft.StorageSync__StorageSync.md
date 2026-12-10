@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [storagesync › Microsoft.StorageSync/StorageSync](../specs/storagesync__resource-manager__Microsoft.StorageSync__StorageSync.md)
+
 ## Type/function not in Bicep (3)
 
 - [PORO-5E80536E25DD4977](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/main.tsp#L66) `provider-operation` GET `/providers/Microsoft.StorageSync/operations` — `list`

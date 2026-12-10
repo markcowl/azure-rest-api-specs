@@ -5,11 +5,13 @@
 - **TypeSpec project:** [specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices)
 - **Bicep folders:** `cognitiveservices`
 - **TypeSpec issues:** 11 (11 needing work) · **complexity:** 🟢 simple · **via PORO:** 0 fixed, 0 related, 0 rule gap · **Bicep-specific:** 11
+- **Other issues (library, emitter, missing resources; no spec change):** 1
 
 | Fix type | Issues | Complexity |
 | --- | --- | --- |
 | [list* function not a resource action](#list-function) | 3 | 🟢 simple |
 | [Operation attached to the wrong resource model](#wrong-model) | 8 | 🟢 simple |
+| [Bicep api-versions not in TypeSpec](#version-not-in-typespec) | 1 | — |
 
 <a id="list-function"></a>
 ## list* function not a resource action (3)
@@ -18,6 +20,7 @@
 #### 1. `Microsoft.CognitiveServices`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices) · [Microsoft.CognitiveServices/CognitiveServices/routes.tsp:89](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/routes.tsp#L89) · **Bicep folder:** [cognitiveservices](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/cognitiveservices)
 - **Verdict:** TypeSpec encoding (API-neutral) — ARM operation declared at namespace scope, outside any interface · cause: ARM operation declared at namespace scope, outside any interface (`use-interface` (exists; suppressed in these specs))
   - POST `Microsoft.CognitiveServices/calculateModelCapacity` is declared at namespace scope (no interface; `use-interface` suppressed), and resolveArmResources drops it. Interface-declared provider actions in the same spec are returned.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -32,6 +35,7 @@
 #### 2. `Microsoft.CognitiveServices`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices) · [Microsoft.CognitiveServices/CognitiveServices/routes.tsp:76](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/routes.tsp#L76) · **Bicep folder:** [cognitiveservices](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/cognitiveservices)
 - **Verdict:** TypeSpec encoding (API-neutral) — ARM operation declared at namespace scope, outside any interface · cause: ARM operation declared at namespace scope, outside any interface (`use-interface` (exists; suppressed in these specs))
   - POST `Microsoft.CognitiveServices/checkDomainAvailability` is declared at namespace scope (no interface; `use-interface` suppressed), and resolveArmResources drops it. Interface-declared provider actions in the same spec are returned.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -46,6 +50,7 @@
 #### 3. `Microsoft.CognitiveServices/locations`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices) · [Microsoft.CognitiveServices/CognitiveServices/routes.tsp:65](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/routes.tsp#L65) · **Bicep folder:** [cognitiveservices](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/cognitiveservices)
 - **Verdict:** TypeSpec encoding (API-neutral) — Resource-instance action declared as a provider or collection action · cause: Resource-instance action declared as a provider or collection action (PORO `wrong-operation-decorator` (#5842))
   - POST `Microsoft.CognitiveServices/locations/{location}/checkSkuAvailability` acts on a resource instance but is declared with `@armResourceCollectionAction`; Bicep expects a resource action on `Microsoft.CognitiveServices/locations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -63,6 +68,7 @@
 #### 4. `Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider`
 
 - **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **TypeSpec:** [cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices) · [Microsoft.CognitiveServices/CognitiveServices/Account.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L15) · **Bicep folder:** [cognitiveservices](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/cognitiveservices)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-10-01-preview, 2025-12-01, 2026-01-15-preview, 2026-03-01, 2026-03-15-preview, 2026-05-01, 2026-05-15-preview, 2026-07-01, 2026-07-15-preview, 2026-09-01, 2026-09-15-preview, 2026-11-01, 2026-11-15-preview
@@ -76,6 +82,7 @@
 #### 5. `Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider`
 
 - **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **TypeSpec:** [cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices) · [Microsoft.CognitiveServices/CognitiveServices/Account.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L15) · **Bicep folder:** [cognitiveservices](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/cognitiveservices)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-10-01-preview, 2025-12-01, 2026-03-01, 2026-05-01, 2026-07-01
@@ -89,6 +96,7 @@
 #### 6. `Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider`
 
 - **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **TypeSpec:** [cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices) · [Microsoft.CognitiveServices/CognitiveServices/Account.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L15) · **Bicep folder:** [cognitiveservices](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/cognitiveservices)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-01-15-preview, 2026-03-15-preview, 2026-05-15-preview
@@ -102,6 +110,7 @@
 #### 7. `Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider`
 
 - **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **TypeSpec:** [cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices) · [Microsoft.CognitiveServices/CognitiveServices/Account.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L15) · **Bicep folder:** [cognitiveservices](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/cognitiveservices)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-07-15-preview
@@ -115,6 +124,7 @@
 #### 8. `Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider`
 
 - **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **TypeSpec:** [cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices) · [Microsoft.CognitiveServices/CognitiveServices/Account.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L15) · **Bicep folder:** [cognitiveservices](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/cognitiveservices)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-09-01
@@ -128,6 +138,7 @@
 #### 9. `Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider`
 
 - **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **TypeSpec:** [cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices) · [Microsoft.CognitiveServices/CognitiveServices/Account.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L15) · **Bicep folder:** [cognitiveservices](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/cognitiveservices)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-09-15-preview
@@ -141,6 +152,7 @@
 #### 10. `Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider`
 
 - **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **TypeSpec:** [cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices) · [Microsoft.CognitiveServices/CognitiveServices/Account.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L15) · **Bicep folder:** [cognitiveservices](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/cognitiveservices)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-11-01
@@ -154,6 +166,7 @@
 #### 11. `Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider`
 
 - **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **TypeSpec:** [cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices) · [Microsoft.CognitiveServices/CognitiveServices/Account.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L15) · **Bicep folder:** [cognitiveservices](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/cognitiveservices)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-11-15-preview
@@ -162,3 +175,16 @@
 - **Fix:** Declare a RaiExternalSafetyProvider (testRaiExternalSafetyProvider) child resource model and template the PUT on it (or model it as a POST action on Account); do not template a child-path PUT on Account with Request/Response overrides. Tool: skip operations whose request/response model differs from the resource model when building the TS body.
 - **Sources:** [Microsoft.CognitiveServices/CognitiveServices/Account.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L15)
 - **Bicep:** [cognitiveservices/microsoft.cognitiveservices/2026-11-15-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/cognitiveservices/microsoft.cognitiveservices/2026-11-15-preview/types.md)
+
+<a id="version-not-in-typespec"></a>
+## Bicep api-versions not in TypeSpec (1)
+
+<a id="version-not-in-typespec-12"></a>
+#### 12. Bicep api-versions not in TypeSpec
+
+- **Fix type:** [Bicep api-versions not in TypeSpec](../fix-guide.md#version-not-in-typespec) · size —
+- **TypeSpec:** [cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices) · **Bicep folder:** [cognitiveservices](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/cognitiveservices)
+- **Verdict:** API not in TypeSpec — Not described by TypeSpec.
+- **Bicep api-versions:** 2016-02-01-preview, 2017-04-18, 2021-04-30, 2021-10-01, 2022-03-01, 2022-10-01, 2022-12-01, 2023-05-01, 2023-10-01-preview, 2024-04-01-preview, 2024-06-01-preview, 2024-10-01, 2025-04-01-preview, 2025-06-01, 2025-07-01-preview, 2025-09-01
+- **Problem:** 16/29 bicep api-versions have no TypeSpec version: 2016-02-01-preview, 2017-04-18, 2021-04-30, 2021-10-01, 2022-03-01, 2022-10-01, 2022-12-01, 2023-05-01, 2023-10-01-preview, 2024-04-01-preview, 2024-06-01-preview, 2024-10-01, 2025-04-01-preview, 2025-06-01, 2025-07-01-preview, 2025-09-01
+- **Fix:** None in TypeSpec: these versions remain swagger-generated (hybrid generation).

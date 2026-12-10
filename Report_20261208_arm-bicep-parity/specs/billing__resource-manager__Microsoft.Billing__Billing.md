@@ -5,11 +5,13 @@
 - **TypeSpec project:** [specification/billing/resource-manager/Microsoft.Billing/Billing](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing)
 - **Bicep folders:** `billing`
 - **TypeSpec issues:** 3 (3 needing work) · **complexity:** 🟢 simple · **via PORO:** 2 fixed, 0 related, 0 rule gap · **Bicep-specific:** 1
+- **Other issues (library, emitter, missing resources; no spec change):** 1
 
 | Fix type | Issues | Complexity |
 | --- | --- | --- |
 | [Register an unregistered resource](#register-resource) | 2 | 🟢 simple |
 | [Deployment scopes differ](#scope) | 1 | 🟢 simple |
+| [Bicep api-versions not in TypeSpec](#version-not-in-typespec) | 1 | — |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (2)
@@ -18,6 +20,7 @@
 #### 1. `Microsoft.Billing/billingAccounts/availableBalance`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [billing/resource-manager/Microsoft.Billing/Billing](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing) · [Microsoft.Billing/Billing/AvailableBalance.tsp:55](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/AvailableBalance.tsp#L55) · **Bicep folder:** [billing](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/billing)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-04-01
@@ -40,6 +43,7 @@
 #### 2. `Microsoft.Billing/billingAccounts/billingProfiles/availableBalance`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [billing/resource-manager/Microsoft.Billing/Billing](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing) · [Microsoft.Billing/Billing/AvailableBalance.tsp:77](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/AvailableBalance.tsp#L77) · **Bicep folder:** [billing](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/billing)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-04-01
@@ -65,6 +69,7 @@
 #### 3. `Microsoft.Billing/billingAccounts/billingProfiles/customers/policies`
 
 - **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
+- **TypeSpec:** [billing/resource-manager/Microsoft.Billing/Billing](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing) · [Microsoft.Billing/Billing/CustomerPolicy.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/CustomerPolicy.tsp#L14) · **Bicep folder:** [billing](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/billing)
 - **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
   - PUT `Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/policies/default` (`createOrUpdateByCustomer`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -73,3 +78,16 @@
 - **Fix:** Bicep deploys this resource but TypeSpec has no PUT attached to it. Attach the PUT (`ArmResourceCreateOrReplaceAsync<>` / `@armResourceCreateOrUpdate`) to the resource's interface.
 - **Sources:** [Microsoft.Billing/Billing/CustomerPolicy.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/CustomerPolicy.tsp#L14) · [Microsoft.Billing/Billing/CustomerPolicy.tsp:82](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/CustomerPolicy.tsp#L82)
 - **Bicep:** [billing/microsoft.billing/2024-04-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/billing/microsoft.billing/2024-04-01/types.md)
+
+<a id="version-not-in-typespec"></a>
+## Bicep api-versions not in TypeSpec (1)
+
+<a id="version-not-in-typespec-4"></a>
+#### 4. Bicep api-versions not in TypeSpec
+
+- **Fix type:** [Bicep api-versions not in TypeSpec](../fix-guide.md#version-not-in-typespec) · size —
+- **TypeSpec:** [billing/resource-manager/Microsoft.Billing/Billing](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing) · **Bicep folder:** [billing](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/billing)
+- **Verdict:** API not in TypeSpec — Not described by TypeSpec.
+- **Bicep api-versions:** 2017-02-27-preview, 2017-04-24-preview, 2018-03-01-preview, 2018-11-01-preview, 2019-10-01-preview, 2020-05-01, 2020-09-01-preview, 2020-11-01-preview, 2021-10-01, 2024-08-01-preview
+- **Problem:** 10/11 bicep api-versions have no TypeSpec version: 2017-02-27-preview, 2017-04-24-preview, 2018-03-01-preview, 2018-11-01-preview, 2019-10-01-preview, 2020-05-01, 2020-09-01-preview, 2020-11-01-preview, 2021-10-01, 2024-08-01-preview
+- **Fix:** None in TypeSpec: these versions remain swagger-generated (hybrid generation).

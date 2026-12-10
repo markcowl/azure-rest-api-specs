@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [solutions › Microsoft.Solutions/Solutions](../specs/solutions__resource-manager__Microsoft.Solutions__Solutions.md)
+
 ## No change to Bicep types (24)
 
 - [PORO-EA77620376D8C357](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/solutions/resource-manager/Microsoft.Solutions/Solutions/ApplicationDefinition.tsp#L135) `unregistered-resource` GET `/subscriptions/{subscriptionId}/providers/Microsoft.Solutions/applicationDefinitions` — `listBySubscription`

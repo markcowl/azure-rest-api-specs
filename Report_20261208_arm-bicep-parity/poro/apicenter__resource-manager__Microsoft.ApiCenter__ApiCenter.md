@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [apicenter › Microsoft.ApiCenter/ApiCenter](../specs/apicenter__resource-manager__Microsoft.ApiCenter__ApiCenter.md)
+
 ## No change to Bicep types (8)
 
 - [PORO-E911C497530314DA](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/apicenter/resource-manager/Microsoft.ApiCenter/ApiCenter/MetadataSchema.tsp#L31) `no-operation-decorator` HEAD `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/metadataSchemas/{metadataSchemaName}` — `head`

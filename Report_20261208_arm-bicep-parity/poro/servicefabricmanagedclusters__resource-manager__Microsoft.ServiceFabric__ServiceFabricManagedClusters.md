@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [servicefabricmanagedclusters › Microsoft.ServiceFabric/ServiceFabricManagedClusters](../specs/servicefabricmanagedclusters__resource-manager__Microsoft.ServiceFabric__ServiceFabricManagedClusters.md)
+
 ## Type/function not in Bicep (9)
 
 - [PORO-2137BEE403DD1968](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/servicefabricmanagedclusters/resource-manager/Microsoft.ServiceFabric/ServiceFabricManagedClusters/main.tsp#L49) `unregistered-resource` GET `/providers/Microsoft.ServiceFabric/operations` — `list`

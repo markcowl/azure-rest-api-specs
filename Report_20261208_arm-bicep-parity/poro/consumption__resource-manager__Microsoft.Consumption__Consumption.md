@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [consumption › Microsoft.Consumption/Consumption](../specs/consumption__resource-manager__Microsoft.Consumption__Consumption.md)
+
 ## No change to Bicep types (1)
 
 - [PORO-C798ED7C06F9F173](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L29) `needs-review` POST `/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingPeriods/{billingPeriodName}/providers/Microsoft.Consumption/pricesheets/download` — `downloadByBillingAccountPeriod`

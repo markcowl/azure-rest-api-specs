@@ -5,12 +5,17 @@
 - **TypeSpec project:** [specification/sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL)
 - **Bicep folders:** `sql_1`
 - **TypeSpec issues:** 17 (17 needing work) · **complexity:** 🟡 moderate · **via PORO:** 2 fixed, 0 related, 1 rule gap · **Bicep-specific:** 14
+- **Other issues (library, emitter, missing resources; no spec change):** 8
 
 | Fix type | Issues | Complexity |
 | --- | --- | --- |
 | [Register an unregistered resource](#register-resource) | 3 | 🟢 simple |
 | [Resource name constraint differs](#resource-name) | 10 | 🟢 simple |
+| [TypeSpec-only resources removed by a clear filter rule](#generator-filter) | 3 | — |
+| [TypeSpec-only resources with no clear filter rule](#generator-filter-unclear) | 3 | — |
 | [Action attached to an ancestor resource (path has an unmodeled resource)](#generator-function-owner) | 4 | 🟡 moderate |
+| [Mapping: body comes from PUT request + GET response, not the resource model](#generator-body-source) | 1 | — |
+| [Bicep api-versions not in TypeSpec](#version-not-in-typespec) | 1 | — |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (3)
@@ -19,6 +24,7 @@
 #### 1. `Microsoft.Sql/servers/databases/dataMaskingPolicies/rules`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/DataMaskingPolicy.tsp:122](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/DataMaskingPolicy.tsp#L122) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-01-01, 2025-02-01-preview, 2025-08-01-preview, 2026-08-01-preview
@@ -41,6 +47,7 @@
 #### 2. `Microsoft.Sql/servers/firewallRules`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/FirewallRule.tsp:37](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/FirewallRule.tsp#L37) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-01-01, 2025-02-01-preview, 2025-08-01-preview, 2026-08-01-preview
@@ -70,6 +77,7 @@
 #### 3. `Microsoft.Sql/servers/ipv6FirewallRules`
 
 - **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/IPv6FirewallRule.tsp:39](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/IPv6FirewallRule.tsp#L39) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-01-01, 2025-02-01-preview, 2025-08-01-preview, 2026-08-01-preview
@@ -101,6 +109,7 @@
 #### 4. `Microsoft.Sql/managedInstances/databases/schemas/tables/columns/sensitivityLabels`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/SensitivityLabel.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/SensitivityLabel.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The wire API already constrains the name; model it as a singleton / literal-name resource so resolveArmResources reports it. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - Generated swagger 2026-08-01-preview: GET `Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/schemas/{schemaName}/tables/{tableName}/columns/{columnName}/sensitivityLabels/{sensitivityLabelSource}` name parameter is an enum [current, recommended].
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -114,6 +123,7 @@
 #### 5. `Microsoft.Sql/managedInstances/databases/vulnerabilityAssessments/rules/baselines`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/DatabaseVulnerabilityAssessmentRuleBaseline.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/DatabaseVulnerabilityAssessmentRuleBaseline.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The wire API already constrains the name; model it as a singleton / literal-name resource so resolveArmResources reports it. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - Generated swagger 2026-08-01-preview: GET `Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/vulnerabilityAssessments/{vulnerabilityAssessmentName}/rules/{ruleId}/baselines/{baselineName}` name parameter is an enum [master, default].
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -127,6 +137,7 @@
 #### 6. `Microsoft.Sql/servers/auditingSettings`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/ServerBlobAuditingPolicy.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/ServerBlobAuditingPolicy.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The wire API already constrains the name; model it as a singleton / literal-name resource so resolveArmResources reports it. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - Generated swagger 2026-08-01-preview: GET `Microsoft.Sql/servers/{serverName}/auditingSettings/{blobAuditingPolicyName}` name parameter is an enum [default].
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -140,6 +151,7 @@
 #### 7. `Microsoft.Sql/servers/databases/auditingSettings`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/DatabaseBlobAuditingPolicy.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/DatabaseBlobAuditingPolicy.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The wire API already constrains the name; model it as a singleton / literal-name resource so resolveArmResources reports it. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - Generated swagger 2026-08-01-preview: GET `Microsoft.Sql/servers/{serverName}/databases/{databaseName}/auditingSettings/{blobAuditingPolicyName}` name parameter is an enum [default].
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -153,6 +165,7 @@
 #### 8. `Microsoft.Sql/servers/databases/extendedAuditingSettings`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/ExtendedDatabaseBlobAuditingPolicy.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/ExtendedDatabaseBlobAuditingPolicy.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The wire API already constrains the name; model it as a singleton / literal-name resource so resolveArmResources reports it. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - Generated swagger 2026-08-01-preview: GET `Microsoft.Sql/servers/{serverName}/databases/{databaseName}/extendedAuditingSettings/{blobAuditingPolicyName}` name parameter is an enum [default].
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -166,6 +179,7 @@
 #### 9. `Microsoft.Sql/servers/databases/schemas/tables/columns/sensitivityLabels`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/SensitivityLabel.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/SensitivityLabel.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The wire API already constrains the name; model it as a singleton / literal-name resource so resolveArmResources reports it. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - Generated swagger 2026-08-01-preview: GET `Microsoft.Sql/servers/{serverName}/databases/{databaseName}/schemas/{schemaName}/tables/{tableName}/columns/{columnName}/sensitivityLabels/{sensitivityLabelSource}` name parameter is an enum [current, recommended].
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -179,6 +193,7 @@
 #### 10. `Microsoft.Sql/servers/databases/sqlVulnerabilityAssessments`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/SqlVulnerabilityAssessment.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/SqlVulnerabilityAssessment.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The wire API already constrains the name; model it as a singleton / literal-name resource so resolveArmResources reports it. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - Generated swagger 2026-08-01-preview: GET `Microsoft.Sql/servers/{serverName}/databases/{databaseName}/sqlVulnerabilityAssessments/{vulnerabilityAssessmentName}` name parameter is an enum [default].
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -192,6 +207,7 @@
 #### 11. `Microsoft.Sql/servers/databases/vulnerabilityAssessments/rules/baselines`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/DatabaseVulnerabilityAssessmentRuleBaseline.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/DatabaseVulnerabilityAssessmentRuleBaseline.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The wire API already constrains the name; model it as a singleton / literal-name resource so resolveArmResources reports it. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - Generated swagger 2026-08-01-preview: GET `Microsoft.Sql/servers/{serverName}/databases/{databaseName}/vulnerabilityAssessments/{vulnerabilityAssessmentName}/rules/{ruleId}/baselines/{baselineName}` name parameter is an enum [master, default].
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -205,6 +221,7 @@
 #### 12. `Microsoft.Sql/servers/extendedAuditingSettings`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/ExtendedServerBlobAuditingPolicy.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/ExtendedServerBlobAuditingPolicy.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The wire API already constrains the name; model it as a singleton / literal-name resource so resolveArmResources reports it. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - Generated swagger 2026-08-01-preview: GET `Microsoft.Sql/servers/{serverName}/extendedAuditingSettings/{blobAuditingPolicyName}` name parameter is an enum [default].
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -218,6 +235,7 @@
 #### 13. `Microsoft.Sql/servers/sqlVulnerabilityAssessments`
 
 - **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/SqlVulnerabilityAssessment.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/SqlVulnerabilityAssessment.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The wire API already constrains the name; model it as a singleton / literal-name resource so resolveArmResources reports it. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
   - Generated swagger 2026-08-01-preview: GET `Microsoft.Sql/servers/{serverName}/sqlVulnerabilityAssessments/{vulnerabilityAssessmentName}` name parameter is an enum [default].
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -227,13 +245,92 @@
 - **Sources:** [Microsoft.Sql/SQL/SqlVulnerabilityAssessment.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/SqlVulnerabilityAssessment.tsp#L14)
 - **Bicep:** [sql_1/microsoft.sql/2025-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-01-01/types.md) · [sql_1/microsoft.sql/2025-02-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-02-01-preview/types.md) · [sql_1/microsoft.sql/2025-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-08-01-preview/types.md) · [sql_1/microsoft.sql/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2026-08-01-preview/types.md)
 
+<a id="generator-filter"></a>
+## TypeSpec-only resources removed by a clear filter rule (3)
+
+<a id="generator-filter-14"></a>
+#### 14. `Microsoft.Sql/servers/databases/maintenanceWindowOptions`
+
+- **Fix type:** [TypeSpec-only resources removed by a clear filter rule](../fix-guide.md#generator-filter) · size —
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/MaintenanceWindowOptions.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/MaintenanceWindowOptions.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
+- **Verdict:** Bicep emitter mapping (metadata sufficient) — Bicep emitter mapping or filter rule; the metadata is sufficient.
+- **Bicep api-versions:** 2025-01-01, 2025-02-01-preview, 2025-08-01-preview, 2026-08-01-preview
+- **Problem:** typespec-only resource (Proxy; ops: read)
+- **Fix:** Filter: Bicep emits a GET-only type only when the GET response schema is an ARM resource (x-ms-azure-resource). Operation-status / utility GETs modeled as resources should be excluded (or remodeled as non-resource operations).
+- **Sources:** [Microsoft.Sql/SQL/MaintenanceWindowOptions.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/MaintenanceWindowOptions.tsp#L14)
+
+<a id="generator-filter-15"></a>
+#### 15. `Microsoft.Sql/servers/sqlVulnerabilityAssessments/scans`
+
+- **Fix type:** [TypeSpec-only resources removed by a clear filter rule](../fix-guide.md#generator-filter) · size —
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/SqlVulnerabilityAssessmentScanRecord.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/SqlVulnerabilityAssessmentScanRecord.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
+- **Verdict:** Bicep emitter mapping (metadata sufficient) — Bicep emitter mapping or filter rule; the metadata is sufficient.
+- **Bicep api-versions:** 2025-01-01, 2025-02-01-preview, 2025-08-01-preview, 2026-08-01-preview
+- **Problem:** typespec-only resource (Proxy; ops: read,list)
+- **Fix:** Filter: Bicep emits a GET-only type only when the GET response schema is an ARM resource (x-ms-azure-resource). Operation-status / utility GETs modeled as resources should be excluded (or remodeled as non-resource operations).
+- **Sources:** [Microsoft.Sql/SQL/SqlVulnerabilityAssessmentScanRecord.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/SqlVulnerabilityAssessmentScanRecord.tsp#L14)
+
+<a id="generator-filter-16"></a>
+#### 16. `Microsoft.Sql/servers/sqlVulnerabilityAssessments/scans/scanResults`
+
+- **Fix type:** [TypeSpec-only resources removed by a clear filter rule](../fix-guide.md#generator-filter) · size —
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/SqlVulnerabilityAssessmentScanResults.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/SqlVulnerabilityAssessmentScanResults.tsp#L15) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
+- **Verdict:** Bicep emitter mapping (metadata sufficient) — Bicep emitter mapping or filter rule; the metadata is sufficient.
+- **Bicep api-versions:** 2025-01-01, 2025-02-01-preview, 2025-08-01-preview, 2026-08-01-preview
+- **Problem:** typespec-only resource (Proxy; ops: read,list)
+- **Fix:** Filter: Bicep emits a GET-only type only when the GET response schema is an ARM resource (x-ms-azure-resource). Operation-status / utility GETs modeled as resources should be excluded (or remodeled as non-resource operations).
+- **Sources:** [Microsoft.Sql/SQL/SqlVulnerabilityAssessmentScanResults.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/SqlVulnerabilityAssessmentScanResults.tsp#L15)
+
+<a id="generator-filter-unclear"></a>
+## TypeSpec-only resources with no clear filter rule (3)
+
+<a id="generator-filter-unclear-17"></a>
+#### 17. `Microsoft.Sql/servers/databases/maintenanceWindows`
+
+- **Fix type:** [TypeSpec-only resources with no clear filter rule](../fix-guide.md#generator-filter-unclear) · size —
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/MaintenanceWindows.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/MaintenanceWindows.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
+- **Verdict:** Needs further research — Operations are correctly decorated on a registered resource; why Bicep omits this type needs research.
+  - GET `Microsoft.Sql/servers/{serverName}/databases/{databaseName}/maintenanceWindows/current` is decorated `@armResourceRead` on registered resource `MaintenanceWindows` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Sql/servers/databases/maintenanceWindows`.
+  - PUT `Microsoft.Sql/servers/{serverName}/databases/{databaseName}/maintenanceWindows/current` is decorated `@armResourceCreateOrUpdate` on registered resource `MaintenanceWindows` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Sql/servers/databases/maintenanceWindows`.
+- **Bicep api-versions:** 2025-01-01, 2025-02-01-preview, 2025-08-01-preview, 2026-08-01-preview
+- **Problem:** typespec-only resource (Proxy; ops: read,createOrUpdate)
+- **Fix:** Has GET and PUT in TypeSpec but Bicep does not emit it. Check the Bicep readme tag/exclusion list for this version; if Bicep excludes it deliberately the generator needs an explicit exclusion list.
+- **Sources:** [Microsoft.Sql/SQL/MaintenanceWindows.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/MaintenanceWindows.tsp#L14)
+
+<a id="generator-filter-unclear-18"></a>
+#### 18. `Microsoft.Sql/servers/sqlVulnerabilityAssessments/baselines`
+
+- **Fix type:** [TypeSpec-only resources with no clear filter rule](../fix-guide.md#generator-filter-unclear) · size —
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/DatabaseSqlVulnerabilityAssessmentBaselineSet.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/DatabaseSqlVulnerabilityAssessmentBaselineSet.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - GET `Microsoft.Sql/servers/{serverName}/sqlVulnerabilityAssessments/{vulnerabilityAssessmentName}/baselines/{baselineName}` (`get`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+  - PUT `Microsoft.Sql/servers/{serverName}/sqlVulnerabilityAssessments/{vulnerabilityAssessmentName}/baselines/{baselineName}` (`createOrUpdate`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Bicep api-versions:** 2025-01-01, 2025-02-01-preview, 2025-08-01-preview, 2026-08-01-preview
+- **Problem:** typespec-only resource (Proxy; ops: read,createOrUpdate,list)
+- **Fix:** Has GET and PUT in TypeSpec but Bicep does not emit it. Check the Bicep readme tag/exclusion list for this version; if Bicep excludes it deliberately the generator needs an explicit exclusion list.
+- **Sources:** [Microsoft.Sql/SQL/DatabaseSqlVulnerabilityAssessmentBaselineSet.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/DatabaseSqlVulnerabilityAssessmentBaselineSet.tsp#L14)
+
+<a id="generator-filter-unclear-19"></a>
+#### 19. `Microsoft.Sql/servers/sqlVulnerabilityAssessments/baselines/rules`
+
+- **Fix type:** [TypeSpec-only resources with no clear filter rule](../fix-guide.md#generator-filter-unclear) · size —
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/DatabaseSqlVulnerabilityAssessmentRuleBaseline.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/DatabaseSqlVulnerabilityAssessmentRuleBaseline.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - GET `Microsoft.Sql/servers/{serverName}/sqlVulnerabilityAssessments/{vulnerabilityAssessmentName}/baselines/{baselineName}/rules/{ruleId}` (`get`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+  - PUT `Microsoft.Sql/servers/{serverName}/sqlVulnerabilityAssessments/{vulnerabilityAssessmentName}/baselines/{baselineName}/rules/{ruleId}` (`createOrUpdate`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Bicep api-versions:** 2025-01-01, 2025-02-01-preview, 2025-08-01-preview, 2026-08-01-preview
+- **Problem:** typespec-only resource (Proxy; ops: read,createOrUpdate,delete,list)
+- **Fix:** Has GET and PUT in TypeSpec but Bicep does not emit it. Check the Bicep readme tag/exclusion list for this version; if Bicep excludes it deliberately the generator needs an explicit exclusion list.
+- **Sources:** [Microsoft.Sql/SQL/DatabaseSqlVulnerabilityAssessmentRuleBaseline.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/DatabaseSqlVulnerabilityAssessmentRuleBaseline.tsp#L14)
+
 <a id="generator-function-owner"></a>
 ## Action attached to an ancestor resource (path has an unmodeled resource) (4)
 
-<a id="generator-function-owner-14"></a>
-#### 14. `Microsoft.Sql/servers/databases/encryptionProtector`
+<a id="generator-function-owner-20"></a>
+#### 20. `Microsoft.Sql/servers/databases/encryptionProtector`
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/Database.tsp:230](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/Database.tsp#L230) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
   - POST `Microsoft.Sql/servers/{serverName}/databases/{databaseName}/encryptionProtector/{encryptionProtectorName}/revalidate` is an action on `Database` (`Microsoft.Sql/servers/{serverName}/databases/{databaseName}`), but the action path has extra segments `/encryptionProtector/{encryptionProtectorName}` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -244,10 +341,11 @@
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/encryptionProtector/{encryptionProtectorName}/revalidate` — `revalidate` ([Microsoft.Sql/SQL/Database.tsp:230](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/Database.tsp#L230)), resolved as `Microsoft.Sql/servers/databases`
 - **Bicep:** [sql_1/microsoft.sql/2025-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-01-01/types.md) · [sql_1/microsoft.sql/2025-02-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-02-01-preview/types.md) · [sql_1/microsoft.sql/2025-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-08-01-preview/types.md) · [sql_1/microsoft.sql/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2026-08-01-preview/types.md)
 
-<a id="generator-function-owner-15"></a>
-#### 15. `Microsoft.Sql/servers/databases/encryptionProtector`
+<a id="generator-function-owner-21"></a>
+#### 21. `Microsoft.Sql/servers/databases/encryptionProtector`
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/Database.tsp:253](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/Database.tsp#L253) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
   - POST `Microsoft.Sql/servers/{serverName}/databases/{databaseName}/encryptionProtector/{encryptionProtectorName}/revert` is an action on `Database` (`Microsoft.Sql/servers/{serverName}/databases/{databaseName}`), but the action path has extra segments `/encryptionProtector/{encryptionProtectorName}` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -258,10 +356,11 @@
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/encryptionProtector/{encryptionProtectorName}/revert` — `revert` ([Microsoft.Sql/SQL/Database.tsp:253](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/Database.tsp#L253)), resolved as `Microsoft.Sql/servers/databases`
 - **Bicep:** [sql_1/microsoft.sql/2025-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-01-01/types.md) · [sql_1/microsoft.sql/2025-02-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-02-01-preview/types.md) · [sql_1/microsoft.sql/2025-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-08-01-preview/types.md) · [sql_1/microsoft.sql/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2026-08-01-preview/types.md)
 
-<a id="generator-function-owner-16"></a>
-#### 16. `Microsoft.Sql/servers/databases/operations`
+<a id="generator-function-owner-22"></a>
+#### 22. `Microsoft.Sql/servers/databases/operations`
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/Database.tsp:289](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/Database.tsp#L289) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
   - POST `Microsoft.Sql/servers/{serverName}/databases/{databaseName}/operations/{operationId}/cancel` is an action on `Database` (`Microsoft.Sql/servers/{serverName}/databases/{databaseName}`), but the action path has extra segments `/operations/{operationId}` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -272,10 +371,11 @@
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/operations/{operationId}/cancel` — `cancel` ([Microsoft.Sql/SQL/Database.tsp:289](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/Database.tsp#L289)), resolved as `Microsoft.Sql/servers/databases`
 - **Bicep:** [sql_1/microsoft.sql/2025-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-01-01/types.md) · [sql_1/microsoft.sql/2025-02-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-02-01-preview/types.md) · [sql_1/microsoft.sql/2025-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-08-01-preview/types.md) · [sql_1/microsoft.sql/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2026-08-01-preview/types.md)
 
-<a id="generator-function-owner-17"></a>
-#### 17. `Microsoft.Sql/servers/elasticPools/operations`
+<a id="generator-function-owner-23"></a>
+#### 23. `Microsoft.Sql/servers/elasticPools/operations`
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/ElasticPool.tsp:156](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/ElasticPool.tsp#L156) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
 - **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
   - POST `Microsoft.Sql/servers/{serverName}/elasticPools/{elasticPoolName}/operations/{operationId}/cancel` is an action on `ElasticPool` (`Microsoft.Sql/servers/{serverName}/elasticPools/{elasticPoolName}`), but the action path has extra segments `/operations/{operationId}` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -285,3 +385,33 @@
 - **TypeSpec operations on this type's paths:**
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/elasticPools/{elasticPoolName}/operations/{operationId}/cancel` — `cancel` ([Microsoft.Sql/SQL/ElasticPool.tsp:156](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/ElasticPool.tsp#L156)), resolved as `Microsoft.Sql/servers/elasticPools`
 - **Bicep:** [sql_1/microsoft.sql/2025-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-01-01/types.md) · [sql_1/microsoft.sql/2025-02-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-02-01-preview/types.md) · [sql_1/microsoft.sql/2025-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-08-01-preview/types.md) · [sql_1/microsoft.sql/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2026-08-01-preview/types.md)
+
+<a id="generator-body-source"></a>
+## Mapping: body comes from PUT request + GET response, not the resource model (1)
+
+<a id="generator-body-source-24"></a>
+#### 24. `Microsoft.Sql/servers/databases/extensions`
+
+- **Fix type:** [Mapping: body comes from PUT request + GET response, not the resource model](../fix-guide.md#generator-body-source) · size —
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · [Microsoft.Sql/SQL/ImportExportExtensionsOperationResult.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/ImportExportExtensionsOperationResult.tsp#L14) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
+- **Verdict:** Bicep emitter mapping (metadata sufficient) — Properties agree with the generated swagger; the difference is in how the body is assembled.
+  - Generated swagger 2026-08-01-preview: TypeSpec-only properties `bloburi` present, `databasename` present, `errormessage` present, `lastmodifiedtime` present, `privateendpointconnections` present, `queuedtime` present, `requestid` present, `requesttype` present, `servername` present, `status` present; Bicep-only properties —.
+- **Bicep api-versions:** 2025-01-01, 2025-02-01-preview, 2025-08-01-preview, 2026-08-01-preview
+- **Problem:** extra in typespec: bloburi, databasename, errormessage, lastmodifiedtime, privateendpointconnections, queuedtime, requestid, requesttype, servername, status
+- **Root cause:** readonly-or-visibility-mapping: The GET is declared with Response = OkResponse (no body) and the PUT uses Request = DatabaseExtensions with response ImportExportExtensionsOperationResult. Bicep builds the type from the PUT request (DatabaseExtensionsProperties, all write-only) because no GET schema exists, and does not include LRO PUT response properties; the tool always adds the declared resource model ImportExportExtensionsOperationResult's bag, so its read-only result properties are reported as extra.
+- **Fix:** No spec change. Emitter: build the body from the operations' request/response bodies (PUT request + GET response across all scopes), not the declared resource model.
+- **Sources:** [Microsoft.Sql/SQL/ImportExportExtensionsOperationResult.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/ImportExportExtensionsOperationResult.tsp#L14)
+- **Bicep:** [sql_1/microsoft.sql/2025-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-01-01/types.md) · [sql_1/microsoft.sql/2025-02-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-02-01-preview/types.md) · [sql_1/microsoft.sql/2025-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2025-08-01-preview/types.md) · [sql_1/microsoft.sql/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1/microsoft.sql/2026-08-01-preview/types.md)
+
+<a id="version-not-in-typespec"></a>
+## Bicep api-versions not in TypeSpec (1)
+
+<a id="version-not-in-typespec-25"></a>
+#### 25. Bicep api-versions not in TypeSpec
+
+- **Fix type:** [Bicep api-versions not in TypeSpec](../fix-guide.md#version-not-in-typespec) · size —
+- **TypeSpec:** [sql/resource-manager/Microsoft.Sql/SQL](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL) · **Bicep folder:** [sql_1](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/sql_1)
+- **Verdict:** API not in TypeSpec — Not described by TypeSpec.
+- **Bicep api-versions:** 2015-05-01, 2015-05-01-preview, 2017-03-01-preview, 2017-10-01-preview, 2018-06-01-preview, 2019-06-01-preview, 2020-02-02-preview, 2020-08-01-preview, 2020-11-01-preview, 2021-02-01-preview, 2021-05-01-preview, 2021-08-01-preview, 2021-11-01, 2021-11-01-preview, 2022-02-01-preview, 2022-05-01-preview, 2022-08-01-preview, 2022-11-01-preview, 2023-02-01-preview, 2023-05-01-preview, 2023-08-01, 2023-08-01-preview, 2024-05-01-preview, 2024-11-01-preview
+- **Problem:** 24/28 bicep api-versions have no TypeSpec version: 2015-05-01, 2015-05-01-preview, 2017-03-01-preview, 2017-10-01-preview, 2018-06-01-preview, 2019-06-01-preview, 2020-02-02-preview, 2020-08-01-preview, 2020-11-01-preview, 2021-02-01-preview, 2021-05-01-preview, 2021-08-01-preview, 2021-11-01, 2021-11-01-preview, 2022-02-01-preview, 2022-05-01-preview, 2022-08-01-preview, 2022-11-01-preview, 2023-02-01-preview, 2023-05-01-preview, 2023-08-01, 2023-08-01-preview, 2024-05-01-preview, 2024-11-01-preview
+- **Fix:** None in TypeSpec: these versions remain swagger-generated (hybrid generation).

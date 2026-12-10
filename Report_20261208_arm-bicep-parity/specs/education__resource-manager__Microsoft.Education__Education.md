@@ -17,6 +17,7 @@
 #### 1. `Microsoft.Education`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [education/resource-manager/Microsoft.Education/Education](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/education/resource-manager/Microsoft.Education/Education) · [Microsoft.Education/Education/routes.tsp:26](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/education/resource-manager/Microsoft.Education/Education/routes.tsp#L26) · **Bicep folder:** [education](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/education)
 - **Verdict:** API not in TypeSpec — No TypeSpec operation for the list* function.
   - No TypeSpec operation found for `Microsoft.Education`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)

@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [billingbenefits › Microsoft.BillingBenefits/BillingBenefits](../specs/billingbenefits__resource-manager__Microsoft.BillingBenefits__BillingBenefits.md)
+
 ## Type/function not in Bicep (6)
 
 - [PORO-9CDEE29E2F6A40C7](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L219) `needs-review` GET `/{scope}/providers/Microsoft.BillingBenefits/applicableConditionalCredits` — `scopeList`

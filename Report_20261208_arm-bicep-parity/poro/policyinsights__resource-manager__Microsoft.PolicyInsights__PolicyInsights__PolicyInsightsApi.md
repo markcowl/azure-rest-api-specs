@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [policyinsights › Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi](../specs/policyinsights__resource-manager__Microsoft.PolicyInsights__PolicyInsights__PolicyInsightsApi.md)
+
 ## No change to Bicep types (26)
 
 - [PORO-C947580C1AAFA066](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/routes.tsp#L2291) `needs-review` POST `/{resourceId}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults` — `listQueryResultsForResource`

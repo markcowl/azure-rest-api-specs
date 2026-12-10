@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [maintenance › Microsoft.Maintenance/Maintenance](../specs/maintenance__resource-manager__Microsoft.Maintenance__Maintenance.md)
+
 ## No change to Bicep types (6)
 
 - [PORO-EEE33DEC8380B5C8](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/routes.tsp#L98) `needs-review` PUT `/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/default` — `createOrUpdateParent`

@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [netapp › Microsoft.NetApp/NetApp](../specs/netapp__resource-manager__Microsoft.NetApp__NetApp.md)
+
 ## No change to Bicep types (2)
 
 - [AUDIT-E12E42EC82112CF3](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/netapp/resource-manager/Microsoft.NetApp/NetApp/NetAppAccount.tsp#L1146) `wrong-resource` GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/netAppAccounts/{accountName}/volumeGroups` — `listByNetAppAccount`

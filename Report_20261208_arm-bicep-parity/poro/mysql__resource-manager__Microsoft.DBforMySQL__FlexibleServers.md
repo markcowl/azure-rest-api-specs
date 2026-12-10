@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [mysql › Microsoft.DBforMySQL/FlexibleServers](../specs/mysql__resource-manager__Microsoft.DBforMySQL__FlexibleServers.md)
+
 ## Type/function not in Bicep (3)
 
 - [PORO-814208CEEF751B78](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/mysql/resource-manager/Microsoft.DBforMySQL/FlexibleServers/main.tsp#L83) `provider-operation` GET `/providers/Microsoft.DBforMySQL/operations` — `list`

@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [healthcareapis › Microsoft.HealthcareApis/HealthcareApis](../specs/healthcareapis__resource-manager__Microsoft.HealthcareApis__HealthcareApis.md)
+
 ## No change to Bicep types (6)
 
 - [PORO-367D9CDCC1FF3A96](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis/DicomService.tsp#L94) `no-operation-decorator` PATCH `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/dicomservices/{dicomServiceName}` — `update`

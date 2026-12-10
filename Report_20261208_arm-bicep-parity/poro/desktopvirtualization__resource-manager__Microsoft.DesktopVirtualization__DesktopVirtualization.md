@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [desktopvirtualization › Microsoft.DesktopVirtualization/DesktopVirtualization](../specs/desktopvirtualization__resource-manager__Microsoft.DesktopVirtualization__DesktopVirtualization.md)
+
 ## No change to Bicep types (2)
 
 - [AUDIT-936EB33135CF60E3](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/desktopvirtualization/resource-manager/Microsoft.DesktopVirtualization/DesktopVirtualization/ActiveSessionHostConfiguration.tsp#L44) `wrong-resource` GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/activeSessionHostConfigurations` — `listByHostPool`

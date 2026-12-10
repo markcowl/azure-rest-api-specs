@@ -17,6 +17,7 @@
 #### 1. `Microsoft.Migrate/migrateProjects`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [migrate/resource-manager/Microsoft.Migrate/Waves](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves) · [Microsoft.Migrate/Waves/routes.tsp:188](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves/routes.tsp#L188) · **Bicep folder:** [migrate_11](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/migrate_11)
 - **Verdict:** resolveArmResources bug (correct encoding) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
   - POST `Microsoft.Migrate/migrateProjects/{projectName}/taskSummary` is a correctly decorated action on registered resource `MigrateProject`, which has no read operation in this project; resolveArmResources drops the resource and its actions.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -31,6 +32,7 @@
 #### 2. `Microsoft.Migrate/migrateProjects`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [migrate/resource-manager/Microsoft.Migrate/Waves](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves) · [Microsoft.Migrate/Waves/routes.tsp:45](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves/routes.tsp#L45) · **Bicep folder:** [migrate_11](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/migrate_11)
 - **Verdict:** resolveArmResources bug (correct encoding) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
   - POST `Microsoft.Migrate/migrateProjects/{projectName}/generateWavePlan` is a correctly decorated action on registered resource `MigrateProject`, which has no read operation in this project; resolveArmResources drops the resource and its actions.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -45,6 +47,7 @@
 #### 3. `Microsoft.Migrate/migrateProjects`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [migrate/resource-manager/Microsoft.Migrate/Waves](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves) · [Microsoft.Migrate/Waves/routes.tsp:55](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves/routes.tsp#L55) · **Bicep folder:** [migrate_11](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/migrate_11)
 - **Verdict:** resolveArmResources bug (correct encoding) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
   - POST `Microsoft.Migrate/migrateProjects/{projectName}/refreshEntities` is a correctly decorated action on registered resource `MigrateProject`, which has no read operation in this project; resolveArmResources drops the resource and its actions.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -59,6 +62,7 @@
 #### 4. `Microsoft.Migrate/migrateProjects`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [migrate/resource-manager/Microsoft.Migrate/Waves](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves) · [Microsoft.Migrate/Waves/routes.tsp:64](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves/routes.tsp#L64) · **Bicep folder:** [migrate_11](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/migrate_11)
 - **Verdict:** resolveArmResources bug (correct encoding) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
   - POST `Microsoft.Migrate/migrateProjects/{projectName}/createWavesFromPlan` is a correctly decorated action on registered resource `MigrateProject`, which has no read operation in this project; resolveArmResources drops the resource and its actions.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -73,6 +77,7 @@
 #### 5. `Microsoft.Migrate/migrateProjects`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [migrate/resource-manager/Microsoft.Migrate/Waves](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves) · [Microsoft.Migrate/Waves/routes.tsp:83](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves/routes.tsp#L83) · **Bicep folder:** [migrate_11](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/migrate_11)
 - **Verdict:** resolveArmResources bug (correct encoding) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
   - POST `Microsoft.Migrate/migrateProjects/{projectName}/fetchSASUri` is a correctly decorated action on registered resource `MigrateProject`, which has no read operation in this project; resolveArmResources drops the resource and its actions.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -87,6 +92,7 @@
 #### 6. `Microsoft.Migrate/migrateProjects`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [migrate/resource-manager/Microsoft.Migrate/Waves](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves) · [Microsoft.Migrate/Waves/routes.tsp:74](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves/routes.tsp#L74) · **Bicep folder:** [migrate_11](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/migrate_11)
 - **Verdict:** resolveArmResources bug (correct encoding) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
   - POST `Microsoft.Migrate/migrateProjects/{projectName}/getWavePlans` is a correctly decorated action on registered resource `MigrateProject`, which has no read operation in this project; resolveArmResources drops the resource and its actions.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
@@ -101,6 +107,7 @@
 #### 7. `Microsoft.Migrate/migrateProjects`
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **TypeSpec:** [migrate/resource-manager/Microsoft.Migrate/Waves](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves) · [Microsoft.Migrate/Waves/routes.tsp:92](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.Migrate/Waves/routes.tsp#L92) · **Bicep folder:** [migrate_11](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/migrate_11)
 - **Verdict:** resolveArmResources bug (correct encoding) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
   - POST `Microsoft.Migrate/migrateProjects/{projectName}/importWavePlan` is a correctly decorated action on registered resource `MigrateProject`, which has no read operation in this project; resolveArmResources drops the resource and its actions.
 - **PORO:** 🅱 Bicep-specific (outside PORO)

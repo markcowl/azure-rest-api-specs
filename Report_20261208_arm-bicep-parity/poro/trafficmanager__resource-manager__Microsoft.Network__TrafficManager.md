@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [trafficmanager › Microsoft.Network/TrafficManager](../specs/trafficmanager__resource-manager__Microsoft.Network__TrafficManager.md)
+
 ## No change to Bicep types (11)
 
 - [PORO-6AD27CFD0BA8100D](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/trafficmanager/resource-manager/Microsoft.Network/TrafficManager/TrafficManagerGeographicHierarchy.tsp#L46) `unregistered-resource` GET `/providers/Microsoft.Network/trafficManagerGeographicHierarchies/default` — `getDefault`

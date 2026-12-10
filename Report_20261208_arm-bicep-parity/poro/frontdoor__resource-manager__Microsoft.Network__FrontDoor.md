@@ -2,6 +2,8 @@
 
 [← PORO correlation](../lint-correlation.md)
 
+Bicep issues for this project: [frontdoor › Microsoft.Network/FrontDoor](../specs/frontdoor__resource-manager__Microsoft.Network__FrontDoor.md)
+
 ## No change to Bicep types (32)
 
 - [PORO-508A1D6D1D232A31](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor/FrontDoor.tsp#L84) `unregistered-resource` GET `/subscriptions/{subscriptionId}/providers/Microsoft.Network/frontDoors` — `list`
