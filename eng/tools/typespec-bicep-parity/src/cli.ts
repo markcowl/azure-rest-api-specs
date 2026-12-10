@@ -131,7 +131,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
       history: { type: "string" },
       lint: { type: "string" },
       "plan-start": { type: "string" },
-      holidays: { type: "string", default: "12-24,12-25,01-01" },
+      holidays: { type: "string", default: "12-21,12-22,12-23,12-24,12-25,12-31,01-01" },
       replan: { type: "boolean", default: false },
     },
   });

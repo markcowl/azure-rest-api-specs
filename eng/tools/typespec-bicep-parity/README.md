@@ -111,7 +111,7 @@ node eng/tools/typespec-bicep-parity/cmd/typespec-bicep-parity.js all \
 | `--date` | snapshot date written to the report |
 | `--history <csv>` | append this snapshot's totals (including specs remaining per burndown bucket) to a history file |
 | `--plan-start <yyyy-MM-dd>` | first working day of the burndown plan (default: the Monday after `--date`) |
-| `--holidays <MM-dd,...>` | non-working days for the plan (default `12-24,12-25,01-01`) |
+| `--holidays <MM-dd,...>` | non-working days for the plan (default `12-21,12-22,12-23,12-24,12-25,12-31,01-01`) |
 | `--replan` | recompute the burndown baseline instead of reusing `burndown-plan.json` |
 | `--lint <categories.json>` | `provider-or-resource-operation` lint report used for the lint verdicts |
 

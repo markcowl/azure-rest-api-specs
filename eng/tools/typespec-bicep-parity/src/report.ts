@@ -812,7 +812,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
 
   // ---------- burndown plan (per bucket) ----------
   const trackingUrls = { ...defaultTracking, ...(options.tracking ?? {}) };
-  const planOptions = { start: options.planStart ?? nextMonday(options.date), holidays: options.holidays ?? ["12-24", "12-25", "01-01"] };
+  const planOptions = { start: options.planStart ?? nextMonday(options.date), holidays: options.holidays ?? ["12-21", "12-22", "12-23", "12-24", "12-25", "12-31", "01-01"] };
   const calendar = new Calendar(planOptions);
   const namespaceOf = (spec: string) => (findings.projects[spec]?.providers ?? []).join(", ") || (spec.split("/").find((s) => /^[A-Z][\w]*\.[A-Z]/.test(s)) ?? "—");
   const encodingBySpec = new Map<string, Issue[]>();
