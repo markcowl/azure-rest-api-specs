@@ -53,7 +53,9 @@ is unknown), **rule gap** (the unregistered-resource pattern, not flagged by the
    Bicep discussion, emitter, not in TypeSpec, or research. Items needing consultation (breaking-change approval,
    library fix, service team) are listed separately, with tracking issues from `defaultTracking`.
 6. **report** (`src/report.ts`): writes `README.md` (executive summary), `fix-guide.md`,
-   `specs/<spec>.md` (one page per spec with every issue), `lint-correlation.md` and `poro/<project>.md` (PORO correlation), `emitter.md`,
+   `specs/<spec>.md` (one page per spec with every issue), `lint-correlation.md` and `poro/<project>.md` (PORO correlation), `poro-gaps.md`/`poro-gaps.json`
+   (PORO coverage gaps, from `src/poro-gaps.ts`: every operation behind an encoding issue whose cause is in the
+   rule's scope but which the rule does not report, with the reason it is silent and a proposed rule change), `emitter.md`,
    `coverage.md`, `prevention.md` (proposed lint rules and checks), `methodology.md`, `worklist.json`,
    `findings.json`, `burndown.csv`, `manifest.json`, an appendable `history.csv`, and a static
    `dashboard/index.html`. `breakdown.md` puts every Bicep `types.json` in exactly one category; issue

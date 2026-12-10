@@ -155,7 +155,7 @@ class SwaggerIndex {
   }
 }
 
-type OpVerdict = { kind: "encoding"; cause: Cause; detail: string } | { kind: "missing"; detail: string } | { kind: "correct"; detail: string; actionOnly?: boolean };
+export type OpVerdict = { kind: "encoding"; cause: Cause; detail: string } | { kind: "missing"; detail: string } | { kind: "correct"; detail: string; actionOnly?: boolean };
 
 const decoratorVerbs: Record<string, string[]> = {
   armResourceRead: ["get"],
@@ -168,20 +168,21 @@ const decoratorVerbs: Record<string, string[]> = {
   armProviderAction: ["post", "get"],
 };
 
-const short = (name?: string) => name?.replace(/<[\s\S]*$/, "").split(".").at(-1);
+export const short = (name?: string) => name?.replace(/<[\s\S]*$/, "").split(".").at(-1);
 
-function lookupHttp(project: ExtractedProject | undefined, verb: string, path: string): ExtractedHttpOperation | undefined {
+export function lookupHttp(project: ExtractedProject | undefined, verb: string, path: string): ExtractedHttpOperation | undefined {
   const key = opKey(verb, path);
   return project?.httpOperations?.find((op) => opKey(op.verb, op.path) === key);
 }
 
 /** Resource type each (verb, path) resolves to, in any version, and the instance path of each registered model. */
-function resolverIndex(project: ExtractedProject | undefined) {
+export function resolverIndex(project: ExtractedProject | undefined) {
   const byOp = new Map<string, string>();
-  const instanceByModel = new Map<string, string>();
+  const instanceByModel = new Map<string, string[]>();
   for (const version of project?.versions ?? [])
     for (const resource of version.resources) {
-      instanceByModel.set(short(resource.model?.name) ?? "", resource.instancePath);
+      const model = short(resource.model?.name) ?? "";
+      if (!instanceByModel.get(model)?.includes(resource.instancePath)) instanceByModel.set(model, [...(instanceByModel.get(model) ?? []), resource.instancePath]);
       for (const op of resource.operations) byOp.set(opKey(op.verb, op.path), resource.resourceType);
     }
   return { byOp, instanceByModel };
@@ -191,7 +192,7 @@ function resolverIndex(project: ExtractedProject | undefined) {
  * Diagnose one HTTP operation that should produce `expectedType` (a resource for GET/PUT, the function owner for POST).
  * Order matters: the first encoding defect found is the one the spec author fixes first.
  */
-function diagnoseOp(project: ExtractedProject | undefined, verb: string, path: string, expectedType: string | undefined, lintCategories: string[]): OpVerdict {
+export function diagnoseOp(project: ExtractedProject | undefined, verb: string, path: string, expectedType: string | undefined, lintCategories: string[]): OpVerdict {
   const http = lookupHttp(project, verb, path);
   const label = `${verb.toUpperCase()} \`${path.replace(/^.*\/providers\//, "")}\``;
   if (!http) return { kind: "missing", detail: `${label} is not declared in TypeSpec.` };
@@ -209,15 +210,21 @@ function diagnoseOp(project: ExtractedProject | undefined, verb: string, path: s
     return { kind: "encoding", cause: "provider-or-collection-action", detail: `${label} acts on a resource instance but is declared with \`@${decorators.join(", @")}\`; Bicep expects a resource action on \`${expectedType}\`.` };
   if (lintCategories.includes("unregistered-resource") || (http.armResource && !registered.has(short(http.armResource))))
     return { kind: "encoding", cause: "unregistered-resource", detail: `${label} names \`${short(http.armResource) ?? "its response model"}\` as its resource, which is not a registered ARM resource in this project.` };
-  const modelPath = http.armResource ? instanceByModel.get(short(http.armResource) ?? "") : undefined;
-  if (modelPath) {
+  const modelPaths = http.armResource ? instanceByModel.get(short(http.armResource) ?? "") ?? [] : [];
+  if (modelPaths.length) {
     const base = lower === "post" ? path.replace(/\/[^/]+$/, "") : path;
-    const norm = (p: string) => p.replace(/\{[^}]*\}/g, "{}").toLowerCase();
-    if (norm(base) !== norm(modelPath)) {
-      const prefix = norm(base).startsWith(`${norm(modelPath)}/`);
+    // A parameter segment in the model's path matches any route segment (singletons use literal names).
+    const segs = (p: string) => p.split("/").filter(Boolean).map((s) => (/^\{.*\}$/.test(s) ? "{}" : s.toLowerCase()));
+    const matches = (route: string[], model: string[]) => model.length <= route.length && model.every((s, i) => s === "{}" || route[i] === "{}" || s === route[i]);
+    const route = segs(base);
+    const exact = modelPaths.some((m) => segs(m).length === route.length && matches(route, segs(m)));
+    const prefixes = modelPaths.filter((m) => segs(m).length < route.length && matches(route, segs(m)));
+    const modelPath = prefixes.sort((a, b) => segs(b).length - segs(a).length)[0] ?? modelPaths[0];
+    if (!exact) {
+      const prefix = prefixes.length > 0;
       return prefix
-        ? { kind: "encoding", cause: "intermediate-not-resource", detail: `${label} is an action on \`${short(http.armResource)}\` (\`${modelPath.replace(/^.*\/providers\//, "")}\`), but the action path has extra segments \`${base.slice(modelPath.length)}\` that are not modeled as a resource.` }
-        : { kind: "encoding", cause: "wrong-resource", detail: `${label} is attached to \`${short(http.armResource)}\`, whose instance path \`${modelPath.replace(/^.*\/providers\//, "")}\` does not prefix the operation path.` };
+        ? { kind: "encoding", cause: "intermediate-not-resource", detail: `${label} is ${lower === "post" ? "an action on" : "attached to"} \`${short(http.armResource)}\` (\`${modelPath.replace(/^.*\/providers\//, "")}\`), but the ${lower === "post" ? "action " : ""}path has extra segments \`/${base.split("/").filter(Boolean).slice(segs(modelPath).length).join("/")}\` that are not modeled as a resource.` }
+        : { kind: "encoding", cause: "wrong-resource", detail: `${label} is attached to \`${short(http.armResource)}\`, whose instance path${modelPaths.length > 1 ? "s" : ""} ${modelPaths.map((m) => `\`${m.replace(/^.*\/providers\//, "")}\``).join(", ")} ${modelPaths.length > 1 ? "do" : "does"} not match or prefix the operation path.` };
     }
   }
   if (lintCategories.includes("wrong-resource")) return { kind: "encoding", cause: "wrong-resource", detail: `${label} is flagged by PORO as attached to the wrong resource.` };

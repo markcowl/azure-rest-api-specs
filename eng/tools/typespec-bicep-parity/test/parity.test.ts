@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { parseTypesJson } from "../src/bicep.ts";
 import { functionOwner, pathToType } from "../src/compare.ts";
+import { diagnoseOp } from "../src/diagnose.ts";
 import { typePattern } from "../src/worklist.ts";
 import { AllScopes, deriveScope, normalizeScopes, parseLogSources, Scope } from "../src/scopes.ts";
 import { correlate, parseAutorestOutputRoot } from "../src/specs.ts";
@@ -89,4 +90,31 @@ test("functionOwner returns the parent resource type or the provider namespace",
   const rg = "/subscriptions/{s}/resourceGroups/{rg}/providers";
   assert.equal(functionOwner(`${rg}/Microsoft.Web/sites/{name}/config/{cfg}/list`), "Microsoft.Web/sites/config");
   assert.equal(functionOwner(`/subscriptions/{s}/providers/Microsoft.Advisor/predict`), "Microsoft.Advisor");
+});
+
+test("diagnoseOp matches singleton literals and picks the right instance path when a model is shared", () => {
+  const rg = "/subscriptions/{s}/resourceGroups/{rg}/providers/Microsoft.Web";
+  const op = (verb: string, path: string, armResource: string, armDecorators: string[]) => ({ verb, path, name: "op", armDecorators, armResource, armInterface: true, interface: "I" });
+  const resource = (model: string, instancePath: string, resourceType: string, ops: [string, string][]) => ({
+    provider: "Microsoft.Web", types: [], resourceType, resourceName: "", kind: "Tracked", instancePath, model: { name: model }, nameLiterals: [],
+    operations: ops.map(([verb, path]) => ({ verb, path, name: "op", kind: "read" })),
+  });
+  const project: any = {
+    registeredModels: ["Site", "SiteConfigResource"],
+    httpOperations: [
+      op("put", `${rg}/sites/{name}/config/web`, "SiteConfigResource", ["armResourceCreateOrUpdate"]),
+      op("post", `${rg}/sites/{name}/slots/{slot}/config/backup/list`, "Site", ["armResourceAction"]),
+      op("get", `${rg}/sites/{name}/apis`, "Site", ["legacyResourceOperation", "armResourceAction"]),
+    ],
+    versions: [{ version: "v1", services: [], providerOperations: [], resources: [
+      resource("Site", `${rg}/sites/{name}`, "Microsoft.Web/sites", []),
+      resource("Site", `${rg}/sites/{name}/slots/{slot}`, "Microsoft.Web/sites/slots", []),
+      resource("SiteConfigResource", `${rg}/sites/{name}/config/{configName}`, "Microsoft.Web/sites/config", [["put", `${rg}/sites/{name}/config/web`]]),
+    ] }],
+  };
+  assert.equal(diagnoseOp(project, "put", `${rg}/sites/{name}/config/web`, "Microsoft.Web/sites/config", []).kind, "correct");
+  const action = diagnoseOp(project, "post", `${rg}/sites/{name}/slots/{slot}/config/backup/list`, "Microsoft.Web/sites/slots/config", []);
+  assert.ok(action.kind === "encoding" && action.cause === "intermediate-not-resource" && action.detail.includes("`/config/backup`"));
+  const get = diagnoseOp(project, "get", `${rg}/sites/{name}/apis`, "Microsoft.Web/sites/apis", []);
+  assert.ok(get.kind === "encoding" && get.cause === "verb-decorator-mismatch");
 });

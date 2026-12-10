@@ -5,6 +5,7 @@ import { join } from "node:path";
 import type { Findings, FolderResult, OpRef } from "./compare.ts";
 import { causeInfo, consultTitles, diagnose, verdictTitles, verdicts, type Cause, type Consult, type Verdict } from "./diagnose.ts";
 import { guides } from "./guide.ts";
+import { gapReasonInfo, gapReasons, poroCoverage, type PoroGap } from "./poro-gaps.ts";
 
 const issueLink = (url: string) => `[${url.replace(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/issues\//, "$1#")}](${url})`;
 import {
@@ -718,6 +719,8 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     "",
     "These GET/PUT operations are declared with ARM *action* templates (resource action on an ancestor or provider action) overridden with a GET/PUT verb, or are on child-instance routes, which PORO exempts. They are fixed exactly like a flagged unregistered resource.",
     "",
+    "Per-operation analysis of every encoding issue PORO should report, with the reason the rule is silent: [PORO coverage gaps](poro-gaps.md).",
+    "",
     "**Proposed rule extension:** flag ARM action templates (`ArmResourceActionSync/Async`, `ArmProviderActionSync/Async`) used with a non-POST verb, and any GET/PUT/PATCH/DELETE whose route is a resource instance path but which is not attached to a registered resource.",
     "",
     ...ruleGaps
@@ -736,6 +739,69 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     "",
   ];
   await writeFile(join(out, "lint-correlation.md"), lintPage.join("\n"));
+
+  // ---------- PORO coverage gaps ----------
+  let poroGapSummary = "";
+  if (options.lint) {
+    const cov = poroCoverage(issues, findings, { specs: options.specs, lint: options.lint });
+    poroGapSummary = `- **PORO coverage gaps:** ${cov.gaps.length} of ${cov.inScope} operations behind encoding issues are in the rule's scope but not reported, in ${new Set(cov.gaps.map((g) => g.issue.spec)).size} specs; most are operations associated with a registered model whose route or verb does not match it → [PORO coverage gaps](poro-gaps.md).`;
+    const gapLine = (g: PoroGap) =>
+      `  - ${g.op.verb.toUpperCase()} \`${g.op.path.replace(/^.*\/providers\//, "…/providers/")}\` — \`${g.op.name}\`${g.op.source ? ` (${srcLink(g.op.source)})` : ""}` +
+      `${g.decorators.length ? ` · decorated \`@${g.decorators.join(", @")}\`${g.armResource ? ` on \`${g.armResource}\`` : ""}` : " · no ARM operation decorator"}` +
+      ` · Bicep issue [\`${g.issue.bicepType ?? g.issue.fixType}\`](${issueAnchors.get(g.issue.key) ?? specPage(g.issue.spec)})` +
+      ` · expected PORO: ${g.expected.map((e) => `\`${e}\``).join(" or ")}${g.auditFinds ? " · *found by the supplementary audit, not the rule*" : ""}` +
+      `\n    - ${g.detail}`;
+    const misLine = (g: PoroGap) => `\n    - PORO reports: ${g.otherFindings.map((f) => `[\`\`](${f.sourceUrl}) (${f.origin})`).join(", ")}`;
+    const bySpecGaps = (list: PoroGap[], line = gapLine) => {
+      const m = new Map<string, PoroGap[]>();
+      for (const g of list) m.set(g.issue.spec, [...(m.get(g.issue.spec) ?? []), g]);
+      return [...m].sort((a, b) => a[0].localeCompare(b[0])).flatMap(([spec, l]) => [`- ${projectRef(spec)}`, ...l.map(line)]);
+    };
+    const reasons = gapReasons.filter((r) => cov.gaps.some((g) => g.reason === r));
+    const specsOf = (l: PoroGap[]) => new Set(l.map((g) => g.issue.spec)).size;
+    const page = [
+      "# PORO coverage gaps",
+      "",
+      "[← summary](README.md) · [PORO correlation](lint-correlation.md)",
+      "",
+      `Operations behind Bicep **encoding** issues whose cause is in the scope of [provider-or-resource-operation](https://github.com/Azure/typespec-azure/pull/6221) (PORO), but which the rule does not report. Causes in scope: no ARM operation decorator, unregistered resource, resource registration, wrong resource, action on an ancestor, provider/collection action on an instance route. Each operation is joined to the PORO run (${cov.lintedProjects} projects) by project + verb + path, or by source location.`,
+      "",
+      `- **${cov.inScope}** in-scope operations; the rule flags **${cov.flaggedByRule}** with a matching category.`,
+      `- **${cov.gaps.length} gaps** in ${specsOf(cov.gaps)} specs: the rule is silent (${cov.gaps.filter((g) => g.auditFinds).length} of them are found by the supplementary audit only).`,
+      `- **${cov.miscategorized.length}** flagged under a category that does not match the cause → [miscategorized](#miscategorized).`,
+      "",
+      "## Why the rule is silent",
+      "",
+      table(
+        ["Reason", "Ops", "Specs", ...(cov.gaps.some((g) => g.auditFinds) ? ["Audit finds"] : [])],
+        reasons.map((r) => {
+          const l = cov.gaps.filter((g) => g.reason === r);
+          return [`[${gapReasonInfo[r].title}](#${r})`, l.length, specsOf(l), ...(cov.gaps.some((g) => g.auditFinds) ? [l.filter((g) => g.auditFinds).length || "—"] : [])];
+        }),
+      ),
+      "",
+      "Reasons are derived from the rule's early returns: an operation associated with a registered model is accepted without checking its route, provider operations are exempt, and everything else should be reported.",
+      "",
+      "## Proposed rule changes",
+      "",
+      ...reasons.map((r) => `- **${gapReasonInfo[r].title}** (${cov.gaps.filter((g) => g.reason === r).length}): ${gapReasonInfo[r].change}`),
+      "",
+      ...reasons.flatMap((r) => {
+        const l = cov.gaps.filter((g) => g.reason === r);
+        return [`<a id="${r}"></a>`, `## ${gapReasonInfo[r].title} (${l.length})`, "", `**Why silent:** ${gapReasonInfo[r].why}`, "", `**Proposed change:** ${gapReasonInfo[r].change}`, "", ...bySpecGaps(l), ""];
+      }),
+      `<a id="miscategorized"></a>`,
+      `## Flagged under a non-matching category (${cov.miscategorized.length})`,
+      "",
+      "The rule reports these operations, but under a category that does not match the cause found here; check whether the rule's classification or this report's cause is right.",
+      "",
+      ...bySpecGaps(cov.miscategorized, misLine),
+      ...cov.miscategorized.length ? [] : ["None."],
+      "",
+    ];
+    await writeFile(join(out, "poro-gaps.md"), page.join("\n"));
+    await writeFile(join(out, "poro-gaps.json"), `${JSON.stringify({ manifest, inScope: cov.inScope, flaggedByRule: cov.flaggedByRule, gaps: cov.gaps.map((g) => ({ spec: g.issue.spec, issue: g.issue.key, verb: g.op.verb, path: g.op.path, name: g.op.name, source: g.op.source, cause: g.cause, reason: g.reason, expected: g.expected, auditFinds: g.auditFinds, decorators: g.decorators, armResource: g.armResource, detail: g.detail })), miscategorized: cov.miscategorized.map((g) => ({ spec: g.issue.spec, verb: g.op.verb, path: g.op.path, cause: g.cause, reported: g.otherFindings.map((f) => f.category) })) }, null, 1)}\n`);
+  }
 
   // ---------- burndown CSV + worklist JSON ----------
   const csv = ["date,spec,fixType,bucket,complexity,issues,poroCovered,poroRelated,poroRuleGap"];
@@ -832,6 +898,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     "",
     `- **${bySpec.size} TypeSpec projects need API-neutral encoding changes** (${plural(workIssues(tsIssues).length, "issue")}; one PR per spec). By complexity: ${complexitySpecs("simple")} simple, ${complexitySpecs("moderate")} moderate, ${complexitySpecs("complex")} complex specs.`,
     `- **${poroCount(tsIssues, "covered")} of these issues are fixed by resolving \`provider-or-resource-operation\` violations**; ${poroCount(tsIssues, "rule-gap")} more are the same pattern but not flagged by the rule (rule gap); ${poroCount(tsIssues, "related")} have a related violation with unknown effect; ${poroCount(tsIssues, "bicep-specific")} are Bicep-specific → [PORO correlation](lint-correlation.md).`,
+    ...(poroGapSummary ? [poroGapSummary] : []),
     `- **${plural(libraryIssues.length + namespaceIssues.length, "library issue")} to file** (${namespaceIssues.length} also need${namespaceIssues.length === 1 ? "s" : ""} a spec fix: resource model in a versioned library namespace) → [below](#library-changes).`,
     `- **${needsConsultation.length} issues need consultation** outside a spec PR (${consults.map((c) => `${consultIssues(c).length} ${c}`).join(", ")}) → [below](#needs-consultation). Verdicts for every issue → [below](#verdicts).`,
     `- **${none.length} of ${folders.length} Bicep folders have no TypeSpec**; ${missingVersions.length} more have Bicep api-versions TypeSpec doesn't describe → [missing APIs](coverage.md).`,
@@ -1007,7 +1074,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     }),
     "## More",
     "",
-    "[Fix guide](fix-guide.md) · [Missing APIs & correlation](coverage.md) · [Emitter changes](emitter.md) · [PORO correlation](lint-correlation.md) · [Prevention checks](prevention.md) · [Methodology](methodology.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [worklist.json](worklist.json)",
+    "[Fix guide](fix-guide.md) · [Missing APIs & correlation](coverage.md) · [Emitter changes](emitter.md) · [PORO correlation](lint-correlation.md) · [PORO coverage gaps](poro-gaps.md) · [Prevention checks](prevention.md) · [Methodology](methodology.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [worklist.json](worklist.json)",
     "",
   ];
   await writeFile(join(out, "README.md"), readme.join("\n"));

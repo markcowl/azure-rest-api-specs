@@ -238,12 +238,36 @@ async function main(): Promise<void> {
     const decoratorName = (application: any): string =>
       String(application.definition?.name ?? application.decorator?.name ?? "").replace(/^[@$]/, "");
     const armDecoratorsOf = (op: any): any[] =>
-      (op?.decorators ?? []).filter((application: any) => /^arm(Resource|Provider|Operation)/.test(decoratorName(application)) && decoratorName(application) !== "armResourceOperations");
+      (op?.decorators ?? []).filter(
+        (application: any) =>
+          (/^arm(Resource|Provider|Operation)/.test(decoratorName(application)) && decoratorName(application) !== "armResourceOperations") ||
+          /^(legacyResourceOperation|legacyExtensionResourceOperation|extensionResourceOperation|builtInResourceOperation)$/.test(decoratorName(application)),
+      );
+    // Index of the resource model argument (matches provider-or-resource-operation).
+    const modelArgIndex = (application: any) => (/^(extensionResourceOperation|builtInResourceOperation)$/.test(decoratorName(application)) ? 1 : 0);
+    const legacyEquivalent: Record<string, string> = {
+      read: "armResourceRead",
+      createOrUpdate: "armResourceCreateOrUpdate",
+      update: "armResourceUpdate",
+      delete: "armResourceDelete",
+      list: "armResourceList",
+      action: "armResourceAction",
+      checkExistence: "armResourceCheckExistence",
+    };
+    /** Decorator names, with legacy/extension resource-operation decorators also recorded as their standard equivalent. */
+    const armNames = (applications: any[]): string[] =>
+      applications.flatMap((application: any) => {
+        const name = decoratorName(application);
+        if (!/ResourceOperation$/.test(name)) return [name];
+        const arg = application.args?.[name.startsWith("legacy") ? 1 : 2];
+        const kind = arg?.jsValue ?? arg?.value?.value;
+        return [name, ...(legacyEquivalent[kind] ? [legacyEquivalent[kind]] : [])];
+      });
     const describeOperation = (operation: any, kind: string): ExtractedOperation => {
       const bodyType = operation.httpOperation?.parameters?.body?.type;
       const op = operation.operation ?? operation.httpOperation?.operation;
       return {
-        armDecorators: [...new Set(armDecoratorsOf(op).map(decoratorName))],
+        armDecorators: [...new Set(armNames(armDecoratorsOf(op)))],
         source: sourceOf(op, op?.sourceOperation, op?.interface),
         interface: op?.interface?.name,
         kind,
@@ -353,7 +377,7 @@ async function main(): Promise<void> {
           if (!isEverAvailable(operation.operation)) continue;
           const body = successBody(operation);
           const decorators = armDecoratorsOf(operation.operation);
-          const resourceArg = decorators.map((application: any) => application.args?.[0]?.value).find((value: any) => value?.kind === "Model");
+          const resourceArg = decorators.map((application: any) => application.args?.[modelArgIndex(application)]?.value).find((value: any) => value?.kind === "Model");
           result.httpOperations.push({
             verb: operation.verb,
             path: operation.path,
@@ -362,7 +386,7 @@ async function main(): Promise<void> {
             source: sourceOf(operation.operation, operation.operation.sourceOperation, operation.operation.interface),
             responseModel: body ? compiler.getTypeName(body) : undefined,
             responseModelSource: body ? sourceOf(body) : undefined,
-            armDecorators: [...new Set<string>(decorators.map(decoratorName))],
+            armDecorators: [...new Set<string>(armNames(decorators))],
             armResource: resourceArg ? compiler.getTypeName(resourceArg) : undefined,
             armInterface: (operation.operation.interface?.decorators ?? []).some((application: any) => decoratorName(application) === "armResourceOperations"),
             availableIn: availableIn(operation.operation),

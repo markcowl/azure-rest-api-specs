@@ -41,6 +41,9 @@ known limitations and open a follow-up for the tool instead.
    - Re-verify each library-bug verdict against its tracking issue (`defaultTracking` in `src/diagnose.ts`).
      File new issues in Azure/typespec-azure for untracked library bugs and design gaps (project 142,
      labels `bug`/`design:needed`, `lib:azure-resource-manager`, `triaged:core`) and add them to `defaultTracking`.
+   - Review `poro-gaps.md`: spot-check one operation per silence reason against the PORO rule source. An
+     *unexplained* gap usually means the extract missed an ARM operation decorator or the join failed; fix the tool
+     before reporting it as a rule gap.
 5. Commit the report directory and `history.csv` to the report branch, removing files from earlier
    snapshot layouts. Copy `dashboard/` to the dashboard location. Record the bicep-types-az, specs,
    and tool commits, all of which are in `manifest.json`.
@@ -48,5 +51,6 @@ known limitations and open a follow-up for the tool instead.
    - The number of specs needing TypeSpec changes, the issue count, and the size mix. Never give time estimates.
    - The verdict counts, the PORO relation counts (fixed / related / rule gap / Bicep-specific), ready-now folders
      and pairs, and the needs-consultation lists (breaking change, library, service team).
+   - The PORO coverage gaps by silence reason, with the proposed rule changes.
    - The burndown delta.
    - Links to the README, the breakdown, the fix guide, and the dashboard.

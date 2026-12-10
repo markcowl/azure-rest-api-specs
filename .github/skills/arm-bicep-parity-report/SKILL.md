@@ -36,4 +36,5 @@ Re-run only `report` after changing report or diagnosis code.
 2. Every `specs/*.md` link resolves.
 3. Spot-check one issue per fix type and per verdict against the linked TypeSpec source.
 4. Library bugs and design gaps have tracking issues in `defaultTracking` (`src/diagnose.ts`).
-5. Compare the totals with the previous row in `history.csv`. Explain any fix type that changed by more than 20%.
+5. `poro-gaps.md` has few or no *unexplained* gaps; investigate each before publishing.
+6. Compare the totals with the previous row in `history.csv`. Explain any fix type that changed by more than 20%.
