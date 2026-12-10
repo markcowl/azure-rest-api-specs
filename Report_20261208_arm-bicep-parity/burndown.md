@@ -108,6 +108,7 @@ TypeSpec registers no ARM resources, so Bicep falls back to swagger. Fix: regist
 | [#6317](https://github.com/Azure/typespec-azure/issues/6317) Design: resource type segment that is an enum-valued path parameter | 5 | 5 |
 | [#6318](https://github.com/Azure/typespec-azure/issues/6318) Discuss: TypeSpec resource names stricter than Bicep's | 3 | 6 |
 | [#6315](https://github.com/Azure/typespec-azure/issues/6315) Actions on a registered resource with no read operation are dropped | 3 | 11 |
+| [#6328](https://github.com/Azure/typespec-azure/issues/6328) Investigate remaining TypeSpec vs. Bicep API mismatches | 2 | 5 |
 | [#6313](https://github.com/Azure/typespec-azure/issues/6313) Resources whose model is in a library namespace are dropped by versioned resolveArmResources | 1 | 6 |
 | [#6316](https://github.com/Azure/typespec-azure/issues/6316) Versioned projection drops an action present in the generated swagger | 1 | 1 |
 
@@ -126,7 +127,7 @@ TypeSpec registers no ARM resources, so Bicep falls back to swagger. Fix: regist
 <a id="not-charted"></a>
 ## Not charted
 
-- **API mismatches to investigate** (18 issues in 9 specs: breaking name constraints, scope differences, unclear filters, suspected drops without a repro) → [#6328](https://github.com/Azure/typespec-azure/issues/6328).
+- **API mismatches to investigate** (13 issues in 8 specs: breaking name constraints, scope differences, unclear filters, suspected drops without a repro) → [#6328](https://github.com/Azure/typespec-azure/issues/6328).
 - **Resources not in TypeSpec** (374 issues): service team, usually with the next api-version.
 - **Older api-versions without TypeSpec, TypeSpec versions not yet in Bicep, folders without TypeSpec**: no TypeSpec work → [breakdown](breakdown.md).
 - **No work** (270 issues): fixed by another issue or no Bicep impact.
