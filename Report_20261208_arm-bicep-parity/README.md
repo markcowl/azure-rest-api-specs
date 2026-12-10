@@ -32,6 +32,12 @@ Only api-versions that TypeSpec describes are checked for issues; earlier api-ve
 - **104 of 402 Bicep folders have no TypeSpec**; 170 more have Bicep api-versions TypeSpec doesn't describe → [missing APIs](coverage.md).
 - Everything else is a Bicep emitter mapping/filter rule: the metadata is sufficient → [emitter changes](emitter.md).
 
+## Burndown plan
+
+- **TypeSpec encoding fixes:** 67 specs (49 easy, 18 moderate), planned completion **2027-01-14** → [burndown](burndown.md#encoding).
+- **Zero-resource specs:** 6 specs, planned completion **2027-02-11** → [burndown](burndown.md#zero-resources).
+- **Library fixes:** 5 tracked fixes affecting 13 specs; **emitter rules:** 6 rules in [#6327](https://github.com/Azure/typespec-azure/issues/6327); **API mismatches to investigate:** 18 issues in [#6328](https://github.com/Azure/typespec-azure/issues/6328) → [burndown](burndown.md#library).
+
 ## Ready now
 
 Folders/api-versions whose Bicep types could be generated from TypeSpec metadata today, with no spec or library change.
@@ -297,4 +303,4 @@ Resources Bicep has (from swagger) that no TypeSpec project describes; resolved 
 
 ## More
 
-[Fix guide](fix-guide.md) · [Missing APIs & correlation](coverage.md) · [Emitter changes](emitter.md) · [PORO correlation](lint-correlation.md) · [PORO coverage gaps](poro-gaps.md) · [Prevention checks](prevention.md) · [Methodology](methodology.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [worklist.json](worklist.json)
+[Fix guide](fix-guide.md) · [Missing APIs & correlation](coverage.md) · [Emitter changes](emitter.md) · [PORO correlation](lint-correlation.md) · [PORO coverage gaps](poro-gaps.md) · [Prevention checks](prevention.md) · [Methodology](methodology.md) · [Burndown plan](burndown.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [issues-by-spec.csv](issues-by-spec.csv) · [worklist.json](worklist.json)

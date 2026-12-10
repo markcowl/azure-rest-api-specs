@@ -10,6 +10,6 @@
 6. **PORO join** — `provider-or-resource-operation` findings are joined by (project, verb, path ignoring parameter names). Each TypeSpec issue gets a relation: fixed by PORO (the violation is on its own GET/PUT and the issue is an unregistered resource), related (effect unknown), rule gap (unregistered resource with no violation), or Bicep-specific. Every violation is also accounted for in reverse by its effect on Bicep.
 7. **Ready now** — folders and folder+api-version pairs with no TypeSpec, library or missing-API issue.
 
-No effort estimates are made: API-neutral encoding fixes for a spec go in one PR; size indicates review difficulty.
+API-neutral encoding fixes for a spec go in one PR; size indicates review difficulty. Completion dates in the [burndown plan](burndown.md) follow its stated assumptions (easy specs in parallel, moderate and zero-resource specs serially); they are planning estimates, not commitments.
 
 Regenerate with `node eng/tools/typespec-bicep-parity/cmd/typespec-bicep-parity.js all --specs <specs> --bicep <bicep-types-az> --work <work> --lint <categories.json> --out <report>` (see `.github/prompts/generate-arm-bicep-parity-report.prompt.md`).
