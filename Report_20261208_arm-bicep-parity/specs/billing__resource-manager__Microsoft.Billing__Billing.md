@@ -70,8 +70,8 @@
 
 - **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
 - **TypeSpec:** [billing/resource-manager/Microsoft.Billing/Billing](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing) · [Microsoft.Billing/Billing/CustomerPolicy.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing/CustomerPolicy.tsp#L14) · **Bicep folder:** [billing](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/billing)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - PUT `Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/policies/default` (`createOrUpdateByCustomer`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Verdict:** TypeSpec encoding (API-neutral) — ARM operation decorator does not match the HTTP verb · cause: ARM operation decorator does not match the HTTP verb (operation-verb-agreement (#5843))
+  - PUT `Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/policies/default` is decorated `@armResourceAction`, which does not match the PUT verb.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2024-04-01
 - **Problem:** bicep writable=Tenant; typespec PUT ops derive None

@@ -18,11 +18,11 @@
 
 - **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
 - **TypeSpec:** [resources/resource-manager/Microsoft.Resources/deploymentStacks](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/resources/resource-manager/Microsoft.Resources/deploymentStacks) · [Microsoft.Resources/deploymentStacks/models.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/resources/resource-manager/Microsoft.Resources/deploymentStacks/models.tsp#L14) · **Bicep folder:** [resources_9](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/resources_9)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - GET `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
-  - GET `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
-  - GET `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
-  - GET `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+- **Verdict:** Needs further research — TypeSpec reads at a scope Bicep does not expose; check how the Bicep generator derives readable scopes.
+  - GET `Microsoft.Resources/deploymentStacks/{deploymentStackName}` is decorated `@extensionResourceOperation, @armResourceRead` on registered resource `DeploymentStack` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacks`.
+  - GET `Microsoft.Resources/deploymentStacks/{deploymentStackName}` is decorated `@extensionResourceOperation, @armResourceRead` on registered resource `DeploymentStack` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacks`.
+  - GET `Microsoft.Resources/deploymentStacks/{deploymentStackName}` is decorated `@extensionResourceOperation, @armResourceRead` on registered resource `DeploymentStack` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacks`.
+  - GET `Microsoft.Resources/deploymentStacks/{deploymentStackName}` is decorated `@extensionResourceOperation, @armResourceRead` on registered resource `DeploymentStack` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacks`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2022-08-01-preview, 2024-03-01, 2025-07-01
 - **Problem:** bicep readable=ManagementGroup|Subscription|ResourceGroup; typespec read ops derive All
@@ -35,11 +35,11 @@
 
 - **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
 - **TypeSpec:** [resources/resource-manager/Microsoft.Resources/deploymentStacks](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/resources/resource-manager/Microsoft.Resources/deploymentStacks) · [Microsoft.Resources/deploymentStacks/models.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/resources/resource-manager/Microsoft.Resources/deploymentStacks/models.tsp#L14) · **Bicep folder:** [resources_9](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/resources_9)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - PUT `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
-  - PUT `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
-  - PUT `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
-  - PUT `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+- **Verdict:** resolveArmResources bug (correct encoding) — Correctly encoded, but resolveArmResources does not return it as Bicep expects. · **needs consultation:** Library fixes (typespec-azure-resource-manager)
+  - PUT `Microsoft.Resources/deploymentStacks/{deploymentStackName}` is decorated `@extensionResourceOperation, @armResourceCreateOrUpdate` on registered resource `DeploymentStack` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacks`.
+  - PUT `Microsoft.Resources/deploymentStacks/{deploymentStackName}` is decorated `@extensionResourceOperation, @armResourceCreateOrUpdate` on registered resource `DeploymentStack` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacks`.
+  - PUT `Microsoft.Resources/deploymentStacks/{deploymentStackName}` is decorated `@extensionResourceOperation, @armResourceCreateOrUpdate` on registered resource `DeploymentStack` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacks`.
+  - PUT `Microsoft.Resources/deploymentStacks/{deploymentStackName}` is decorated `@extensionResourceOperation, @armResourceCreateOrUpdate` on registered resource `DeploymentStack` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacks`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2022-08-01-preview, 2024-03-01, 2025-07-01
 - **Problem:** bicep writable=ManagementGroup|Subscription|ResourceGroup; typespec PUT ops derive All
@@ -52,11 +52,11 @@
 
 - **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
 - **TypeSpec:** [resources/resource-manager/Microsoft.Resources/deploymentStacks](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/resources/resource-manager/Microsoft.Resources/deploymentStacks) · [Microsoft.Resources/deploymentStacks/models-whatIf.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/resources/resource-manager/Microsoft.Resources/deploymentStacks/models-whatIf.tsp#L14) · **Bicep folder:** [resources_9](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/resources_9)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - GET `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
-  - GET `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
-  - GET `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
-  - GET `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+- **Verdict:** Needs further research — TypeSpec reads at a scope Bicep does not expose; check how the Bicep generator derives readable scopes.
+  - GET `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` is decorated `@extensionResourceOperation, @armResourceRead` on registered resource `DeploymentStacksWhatIfResult` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacksWhatIfResults`.
+  - GET `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` is decorated `@extensionResourceOperation, @armResourceRead` on registered resource `DeploymentStacksWhatIfResult` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacksWhatIfResults`.
+  - GET `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` is decorated `@extensionResourceOperation, @armResourceRead` on registered resource `DeploymentStacksWhatIfResult` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacksWhatIfResults`.
+  - GET `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` is decorated `@extensionResourceOperation, @armResourceRead` on registered resource `DeploymentStacksWhatIfResult` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacksWhatIfResults`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-07-01
 - **Problem:** bicep readable=ManagementGroup|Subscription|ResourceGroup; typespec read ops derive All
@@ -69,11 +69,11 @@
 
 - **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
 - **TypeSpec:** [resources/resource-manager/Microsoft.Resources/deploymentStacks](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/resources/resource-manager/Microsoft.Resources/deploymentStacks) · [Microsoft.Resources/deploymentStacks/models-whatIf.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/resources/resource-manager/Microsoft.Resources/deploymentStacks/models-whatIf.tsp#L14) · **Bicep folder:** [resources_9](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/resources_9)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - PUT `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
-  - PUT `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
-  - PUT `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
-  - PUT `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+- **Verdict:** resolveArmResources bug (correct encoding) — Correctly encoded, but resolveArmResources does not return it as Bicep expects. · **needs consultation:** Library fixes (typespec-azure-resource-manager)
+  - PUT `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` is decorated `@extensionResourceOperation, @armResourceCreateOrUpdate` on registered resource `DeploymentStacksWhatIfResult` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacksWhatIfResults`.
+  - PUT `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` is decorated `@extensionResourceOperation, @armResourceCreateOrUpdate` on registered resource `DeploymentStacksWhatIfResult` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacksWhatIfResults`.
+  - PUT `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` is decorated `@extensionResourceOperation, @armResourceCreateOrUpdate` on registered resource `DeploymentStacksWhatIfResult` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacksWhatIfResults`.
+  - PUT `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` is decorated `@extensionResourceOperation, @armResourceCreateOrUpdate` on registered resource `DeploymentStacksWhatIfResult` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Resources/deploymentStacksWhatIfResults`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-07-01
 - **Problem:** bicep writable=ManagementGroup|Subscription|ResourceGroup; typespec PUT ops derive All

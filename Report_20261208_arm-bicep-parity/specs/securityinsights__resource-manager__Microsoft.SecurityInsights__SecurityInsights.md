@@ -57,8 +57,8 @@
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
 - **TypeSpec:** [securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights) · [Microsoft.SecurityInsights/SecurityInsights/routes.tsp:203](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/routes.tsp#L203) · **Bicep folder:** [securityinsights](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/securityinsights)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - POST `Microsoft.SecurityInsights/threatIntelligence/main/createIndicator` (`createIndicator`) has no ARM operation decorator.
+- **Verdict:** TypeSpec encoding (API-neutral) — ARM operation in an interface without `@armResourceOperations` · cause: ARM operation in an interface without `@armResourceOperations` (`arm-resource-interface-requires-decorator` (exists; suppressed in these specs))
+  - POST `Microsoft.SecurityInsights/threatIntelligence/main/createIndicator` is decorated `@extensionResourceOperation, @armResourceAction` on a registered resource, but interface `ThreatIntelligenceIndicatorOperationGroup` has no `@armResourceOperations`, and resolveArmResources drops it.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-09-01, 2025-10-01-preview
 - **Problem:** Bicep function `createIndicator` on `Microsoft.SecurityInsights/threatIntelligence`: the POST exists in TypeSpec but is dropped by resolveArmResources.
@@ -72,8 +72,8 @@
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
 - **TypeSpec:** [securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights) · [Microsoft.SecurityInsights/SecurityInsights/routes.tsp:219](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/routes.tsp#L219) · **Bicep folder:** [securityinsights](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/securityinsights)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - POST `Microsoft.SecurityInsights/threatIntelligence/main/queryIndicators` (`queryIndicators`) has no ARM operation decorator.
+- **Verdict:** TypeSpec encoding (API-neutral) — ARM operation in an interface without `@armResourceOperations` · cause: ARM operation in an interface without `@armResourceOperations` (`arm-resource-interface-requires-decorator` (exists; suppressed in these specs))
+  - POST `Microsoft.SecurityInsights/threatIntelligence/main/queryIndicators` is decorated `@extensionResourceOperation, @armResourceAction` on a registered resource, but interface `ThreatIntelligenceIndicatorOperationGroup` has no `@armResourceOperations`, and resolveArmResources drops it.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-09-01, 2025-10-01-preview
 - **Problem:** Bicep function `queryIndicators` on `Microsoft.SecurityInsights/threatIntelligence`: the POST exists in TypeSpec but is dropped by resolveArmResources.
@@ -106,8 +106,8 @@
 
 - **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
 - **TypeSpec:** [securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights) · [Microsoft.SecurityInsights/SecurityInsights/ThreatIntelligenceInformation.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/ThreatIntelligenceInformation.tsp#L14) · **Bicep folder:** [securityinsights](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/securityinsights)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - PUT `Microsoft.SecurityInsights/threatIntelligence/main/indicators/{name}` (`create`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation's resource model is not a registered ARM resource · cause: Operation's resource model is not a registered ARM resource (PORO `unregistered-resource` (#5842))
+  - PUT `Microsoft.SecurityInsights/threatIntelligence/main/indicators/{name}` names `ThreatIntelligenceIndicatorModel` as its resource, which is not a registered ARM resource in this project.
 - **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-09-01, 2025-10-01-preview
 - **Problem:** bicep writable=All; typespec PUT ops derive None

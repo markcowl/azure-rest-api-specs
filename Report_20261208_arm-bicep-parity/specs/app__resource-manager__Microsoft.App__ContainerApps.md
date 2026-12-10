@@ -124,8 +124,8 @@
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
 - **TypeSpec:** [app/resource-manager/Microsoft.App/ContainerApps](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps) · [Microsoft.App/ContainerApps/Revision.tsp:131](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/app/resource-manager/Microsoft.App/ContainerApps/Revision.tsp#L131) · **Bicep folder:** [app_0](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/app_0)
-- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - POST `Microsoft.App/functions/{functionAppName}/invoke` (`invokeFunctionsHost`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
+  - POST `Microsoft.App/functions/{functionAppName}/invoke` is an action on `Revision` (`Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}`), but the action path has extra segments `/providers/Microsoft.App/functions/{functionAppName}` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-10-02-preview, 2026-07-01
 - **Problem:** Bicep function `invoke` on `Microsoft.App/functions`: the POST exists in TypeSpec but is an action on `Microsoft.App/containerApps/revisions`.

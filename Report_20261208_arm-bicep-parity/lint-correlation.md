@@ -168,6 +168,8 @@ Reverse view: what resolving each violation does to the Bicep types.
 
 These GET/PUT operations are declared with ARM *action* templates (resource action on an ancestor or provider action) overridden with a GET/PUT verb, or are on child-instance routes, which PORO exempts. They are fixed exactly like a flagged unregistered resource.
 
+Per-operation analysis of every encoding issue PORO should report, with the reason the rule is silent: [PORO coverage gaps](poro-gaps.md).
+
 **Proposed rule extension:** flag ARM action templates (`ArmResourceActionSync/Async`, `ArmProviderActionSync/Async`) used with a non-POST verb, and any GET/PUT/PATCH/DELETE whose route is a resource instance path but which is not attached to a registered resource.
 
 - [`Microsoft.ApiManagement/service/gateways/apis`](specs/apimanagement__resource-manager__Microsoft.ApiManagement__ApiManagement.md#register-resource-1) — [apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement) ([issues](specs/apimanagement__resource-manager__Microsoft.ApiManagement__ApiManagement.md)) · [Microsoft.ApiManagement/ApiManagement/GatewayContract.tsp:267](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GatewayContract.tsp#L267)

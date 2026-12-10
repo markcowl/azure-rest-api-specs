@@ -20,8 +20,8 @@
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
 - **TypeSpec:** [devtestlabs/resource-manager/Microsoft.DevTestLab/DevTestLabs](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/devtestlabs/resource-manager/Microsoft.DevTestLab/DevTestLabs) · [Microsoft.DevTestLab/DevTestLabs/PolicySet.tsp:50](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/devtestlabs/resource-manager/Microsoft.DevTestLab/DevTestLabs/PolicySet.tsp#L50) · **Bicep folder:** [devtestlabs](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/devtestlabs)
-- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - POST `Microsoft.DevTestLab/labs/{labName}/policysets/{name}/evaluatePolicies` (`evaluatePolicies`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
+  - POST `Microsoft.DevTestLab/labs/{labName}/policysets/{name}/evaluatePolicies` is an action on `Lab` (`Microsoft.DevTestLab/labs/{name}`), but the action path has extra segments `/policysets/{name}` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2018-09-15
 - **Problem:** Bicep function `evaluatePolicies` on `Microsoft.DevTestLab/labs/policysets`: the POST exists in TypeSpec but is an action on `Microsoft.DevTestLab/labs`.

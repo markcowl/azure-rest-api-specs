@@ -101,15 +101,15 @@
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
 - **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/Site.tsp:256](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/Site.tsp#L256) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - POST `Microsoft.Web/sites/{name}/config/appsettings/list` (`listApplicationSettings`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - POST `Microsoft.Web/sites/{name}/config/authsettings/list` (`getAuthSettings`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - POST `Microsoft.Web/sites/{name}/config/azurestorageaccounts/list` (`listAzureStorageAccounts`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - POST `Microsoft.Web/sites/{name}/config/backup/list` (`getBackupConfiguration`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - POST `Microsoft.Web/sites/{name}/config/connectionstrings/list` (`listConnectionStrings`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - POST `Microsoft.Web/sites/{name}/config/metadata/list` (`listMetadata`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - POST `Microsoft.Web/sites/{name}/config/publishingcredentials/list` is attached to `Site`, whose instance path `Microsoft.Web/sites/{name}/slots/{slot}` does not prefix the operation path.
-  - POST `Microsoft.Web/sites/{name}/config/pushsettings/list` (`listSitePushSettings`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Verdict:** TypeSpec encoding (API-neutral) — Action path has resource segments between the decorated resource and the action · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
+  - POST `Microsoft.Web/sites/{name}/config/appsettings/list` is an action on `Site` (`Microsoft.Web/sites/{name}`), but the action path has extra segments `/config/appsettings` that are not modeled as a resource.
+  - POST `Microsoft.Web/sites/{name}/config/authsettings/list` is an action on `Site` (`Microsoft.Web/sites/{name}`), but the action path has extra segments `/config/authsettings` that are not modeled as a resource.
+  - POST `Microsoft.Web/sites/{name}/config/azurestorageaccounts/list` is an action on `Site` (`Microsoft.Web/sites/{name}`), but the action path has extra segments `/config/azurestorageaccounts` that are not modeled as a resource.
+  - POST `Microsoft.Web/sites/{name}/config/backup/list` is an action on `Site` (`Microsoft.Web/sites/{name}`), but the action path has extra segments `/config/backup` that are not modeled as a resource.
+  - POST `Microsoft.Web/sites/{name}/config/connectionstrings/list` is an action on `Site` (`Microsoft.Web/sites/{name}`), but the action path has extra segments `/config/connectionstrings` that are not modeled as a resource.
+  - POST `Microsoft.Web/sites/{name}/config/metadata/list` is an action on `Site` (`Microsoft.Web/sites/{name}`), but the action path has extra segments `/config/metadata` that are not modeled as a resource.
+  - POST `Microsoft.Web/sites/{name}/config/publishingcredentials/list` is an action on `Site` (`Microsoft.Web/sites/{name}`), but the action path has extra segments `/config/publishingcredentials` that are not modeled as a resource.
+  - POST `Microsoft.Web/sites/{name}/config/pushsettings/list` is an action on `Site` (`Microsoft.Web/sites/{name}`), but the action path has extra segments `/config/pushsettings` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-03-01
 - **Problem:** Bicep function `list` on `Microsoft.Web/sites/config`: the POST exists in TypeSpec but is an action on `Microsoft.Web/sites`. `Microsoft.Web/sites/config` is a resource in Bicep and in TypeSpec, so the action is on the wrong resource.
@@ -130,15 +130,15 @@
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
 - **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/Site.tsp:1727](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/Site.tsp#L1727) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/appsettings/list` (`listApplicationSettingsSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/authsettings/list` (`getAuthSettingsSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/azurestorageaccounts/list` (`listAzureStorageAccountsSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/backup/list` (`getBackupConfigurationSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/connectionstrings/list` (`listConnectionStringsSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/metadata/list` (`listMetadataSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Verdict:** TypeSpec encoding (API-neutral) — Action path has resource segments between the decorated resource and the action · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
+  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/appsettings/list` is an action on `Site` (`Microsoft.Web/sites/{name}/slots/{slot}`), but the action path has extra segments `/config/appsettings` that are not modeled as a resource.
+  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/authsettings/list` is an action on `Site` (`Microsoft.Web/sites/{name}/slots/{slot}`), but the action path has extra segments `/config/authsettings` that are not modeled as a resource.
+  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/azurestorageaccounts/list` is an action on `Site` (`Microsoft.Web/sites/{name}/slots/{slot}`), but the action path has extra segments `/config/azurestorageaccounts` that are not modeled as a resource.
+  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/backup/list` is an action on `Site` (`Microsoft.Web/sites/{name}/slots/{slot}`), but the action path has extra segments `/config/backup` that are not modeled as a resource.
+  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/connectionstrings/list` is an action on `Site` (`Microsoft.Web/sites/{name}/slots/{slot}`), but the action path has extra segments `/config/connectionstrings` that are not modeled as a resource.
+  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/metadata/list` is an action on `Site` (`Microsoft.Web/sites/{name}/slots/{slot}`), but the action path has extra segments `/config/metadata` that are not modeled as a resource.
   - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/publishingcredentials/list` is an action on `Site` (`Microsoft.Web/sites/{name}/slots/{slot}`), but the action path has extra segments `/config/publishingcredentials` that are not modeled as a resource.
-  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/pushsettings/list` (`listSitePushSettingsSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+  - POST `Microsoft.Web/sites/{name}/slots/{slot}/config/pushsettings/list` is an action on `Site` (`Microsoft.Web/sites/{name}/slots/{slot}`), but the action path has extra segments `/config/pushsettings` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-03-01
 - **Problem:** Bicep function `list` on `Microsoft.Web/sites/slots/config`: the POST exists in TypeSpec but is an action on `Microsoft.Web/sites/slots`. `Microsoft.Web/sites/slots/config` is a resource in Bicep and in TypeSpec, so the action is on the wrong resource.
@@ -247,12 +247,12 @@
 
 - **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
 - **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/SiteConfigResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/SiteConfigResource.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - GET `Microsoft.Web/sites/{name}/config/authsettingsV2` (`getAuthSettingsV2WithoutSecrets`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - GET `Microsoft.Web/sites/{name}/config/egress` (`getEgressConfig`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - GET `Microsoft.Web/sites/{name}/config/logs` (`getDiagnosticLogsConfiguration`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Verdict:** Needs further research — TypeSpec reads at a scope Bicep does not expose; check how the Bicep generator derives readable scopes.
+  - GET `Microsoft.Web/sites/{name}/config/authsettingsV2` is decorated `@legacyResourceOperation, @armResourceRead` on registered resource `SiteAuthSettingsV2` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Web/sites/config`.
+  - GET `Microsoft.Web/sites/{name}/config/egress` is decorated `@legacyResourceOperation, @armResourceRead` on registered resource `EgressConfig` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Web/sites/config`.
+  - GET `Microsoft.Web/sites/{name}/config/logs` is decorated `@legacyResourceOperation, @armResourceRead` on registered resource `SiteLogsConfig` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Web/sites/config`.
   - GET `Microsoft.Web/sites/{name}/config/slotConfigNames` is decorated `@armResourceRead` on registered resource `SlotConfigNamesResource` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Web/sites/config`.
-  - GET `Microsoft.Web/sites/{name}/config/web` (`getConfiguration`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+  - GET `Microsoft.Web/sites/{name}/config/web` is decorated `@legacyResourceOperation, @armResourceRead` on registered resource `SiteConfigResource` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Web/sites/config`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-03-01
 - **Problem:** bicep readable=None; typespec read ops derive ResourceGroup
@@ -265,11 +265,11 @@
 
 - **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
 - **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/SiteConfigResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/SiteConfigResource.tsp#L14) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - GET `Microsoft.Web/sites/{name}/slots/{slot}/config/authsettingsV2` (`getAuthSettingsV2WithoutSecretsSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - GET `Microsoft.Web/sites/{name}/slots/{slot}/config/egress` (`getEgressConfigSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - GET `Microsoft.Web/sites/{name}/slots/{slot}/config/logs` (`getDiagnosticLogsConfigurationSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
-  - GET `Microsoft.Web/sites/{name}/slots/{slot}/config/web` (`getConfigurationSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Verdict:** Needs further research — TypeSpec reads at a scope Bicep does not expose; check how the Bicep generator derives readable scopes.
+  - GET `Microsoft.Web/sites/{name}/slots/{slot}/config/authsettingsV2` is decorated `@legacyResourceOperation, @armResourceRead` on registered resource `SiteAuthSettingsV2` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Web/sites/slots/config`.
+  - GET `Microsoft.Web/sites/{name}/slots/{slot}/config/egress` is decorated `@legacyResourceOperation, @armResourceRead` on registered resource `EgressConfig` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Web/sites/slots/config`.
+  - GET `Microsoft.Web/sites/{name}/slots/{slot}/config/logs` is decorated `@legacyResourceOperation, @armResourceRead` on registered resource `SiteLogsConfig` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Web/sites/slots/config`.
+  - GET `Microsoft.Web/sites/{name}/slots/{slot}/config/web` is decorated `@legacyResourceOperation, @armResourceRead` on registered resource `SiteConfigResource` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.Web/sites/slots/config`.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-03-01
 - **Problem:** bicep readable=None; typespec read ops derive ResourceGroup
@@ -408,8 +408,8 @@
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
 - **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/Site.tsp:547](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/Site.tsp#L547) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
-- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - POST `Microsoft.Web/sites/{name}/host/default/listkeys` (`listHostKeys`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
+  - POST `Microsoft.Web/sites/{name}/host/default/listkeys` is an action on `Site` (`Microsoft.Web/sites/{name}`), but the action path has extra segments `/host/default` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-03-01
 - **Problem:** Bicep function `listkeys` on `Microsoft.Web/sites/host`: the POST exists in TypeSpec but is an action on `Microsoft.Web/sites`.
@@ -423,8 +423,8 @@
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
 - **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/Site.tsp:2001](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/Site.tsp#L2001) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
-- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - POST `Microsoft.Web/sites/{name}/slots/{slot}/host/default/listkeys` (`listHostKeysSlot`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
+  - POST `Microsoft.Web/sites/{name}/slots/{slot}/host/default/listkeys` is an action on `Site` (`Microsoft.Web/sites/{name}/slots/{slot}`), but the action path has extra segments `/host/default` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-03-01
 - **Problem:** Bicep function `listkeys` on `Microsoft.Web/sites/slots/host`: the POST exists in TypeSpec but is an action on `Microsoft.Web/sites/slots`.
@@ -438,8 +438,8 @@
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
 - **TypeSpec:** [web/resource-manager/Microsoft.Web/AppService](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService) · [Microsoft.Web/AppService/StaticSiteARMResource.tsp:149](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/StaticSiteARMResource.tsp#L149) · **Bicep folder:** [web](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/web)
-- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - POST `Microsoft.Web/staticSites/{name}/authproviders/{authprovider}/listUsers` (`listStaticSiteUsers`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
+  - POST `Microsoft.Web/staticSites/{name}/authproviders/{authprovider}/listUsers` is an action on `StaticSiteARMResource` (`Microsoft.Web/staticSites/{name}`), but the action path has extra segments `/authproviders/{authprovider}` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-03-01
 - **Problem:** Bicep function `listUsers` on `Microsoft.Web/staticSites/authproviders`: the POST exists in TypeSpec but is an action on `Microsoft.Web/staticSites`.

@@ -20,8 +20,8 @@
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
 - **TypeSpec:** [batch/resource-manager/Microsoft.Batch/Batch](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/batch/resource-manager/Microsoft.Batch/Batch) · [Microsoft.Batch/Batch/NetworkSecurityPerimeterConfiguration.tsp:51](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/batch/resource-manager/Microsoft.Batch/Batch/NetworkSecurityPerimeterConfiguration.tsp#L51) · **Bicep folder:** [batch](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/batch)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - POST `Microsoft.Batch/batchAccounts/{accountName}/networkSecurityPerimeterConfigurations/{networkSecurityPerimeterConfigurationName}/reconcile` (`reconcileConfiguration`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+- **Verdict:** TypeSpec encoding (API-neutral) — ARM operation decorator does not match the HTTP verb · cause: ARM operation decorator does not match the HTTP verb (operation-verb-agreement (#5843))
+  - POST `Microsoft.Batch/batchAccounts/{accountName}/networkSecurityPerimeterConfigurations/{networkSecurityPerimeterConfigurationName}/reconcile` is decorated `@armResourceRead`, which does not match the POST verb.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2024-07-01, 2025-06-01, 2026-10-01
 - **Problem:** Bicep function `reconcile` on `Microsoft.Batch/batchAccounts/networkSecurityPerimeterConfigurations`: the POST exists in TypeSpec but is dropped by resolveArmResources.

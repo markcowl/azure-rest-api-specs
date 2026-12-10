@@ -69,8 +69,8 @@
 
 - **Fix type:** [TypeSpec-only resources with no clear filter rule](../fix-guide.md#generator-filter-unclear) · size —
 - **TypeSpec:** [hdinsight/resource-manager/Microsoft.HDInsight/HDInsight](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight) · [Microsoft.HDInsight/HDInsight/Cluster.tsp:13](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/Cluster.tsp#L13) · **Bicep folder:** [hdinsight](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/hdinsight)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation attached to a resource whose instance path does not prefix the operation path · cause: Operation attached to a resource whose instance path does not prefix the operation path (PORO `wrong-resource` (#5842, #6198))
-  - GET `Microsoft.HDInsight/clusters/{clusterName}/configurations/{configurationName}` is attached to `Cluster`, whose instance path `Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}/azureAsyncOperations/{operationId}` does not prefix the operation path.
+- **Verdict:** Needs further research — Operations are correctly decorated on a registered resource; why Bicep omits this type needs research.
+  - GET `Microsoft.HDInsight/clusters/{clusterName}/configurations/{configurationName}` is decorated `@armResourceRead` on registered resource `Cluster` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.HDInsight/clusters/configurations`.
 - **Bicep api-versions:** 2025-01-15-preview
 - **Problem:** typespec-only resource (Tracked; ops: read,createOrUpdate)
 - **Fix:** Has GET and PUT in TypeSpec but Bicep does not emit it. Check the Bicep readme tag/exclusion list for this version; if Bicep excludes it deliberately the generator needs an explicit exclusion list.
@@ -88,8 +88,8 @@
   - GET `Microsoft.HDInsight/clusters/{clusterName}/extensions/azureMonitor` is decorated `@armResourceAction`, which does not match the GET verb.
   - PUT `Microsoft.HDInsight/clusters/{clusterName}/extensions/azureMonitorAgent` is decorated `@armResourceAction`, which does not match the PUT verb.
   - GET `Microsoft.HDInsight/clusters/{clusterName}/extensions/azureMonitorAgent` is decorated `@armResourceAction`, which does not match the GET verb.
-  - PUT `Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}` is attached to `Cluster`, whose instance path `Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}/azureAsyncOperations/{operationId}` does not prefix the operation path.
-  - GET `Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}` is attached to `Cluster`, whose instance path `Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}/azureAsyncOperations/{operationId}` does not prefix the operation path.
+  - PUT `Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}` is decorated `@armResourceCreateOrUpdate` on registered resource `Cluster` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.HDInsight/clusters/extensions`.
+  - GET `Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}` is decorated `@armResourceRead` on registered resource `Cluster` in an `@armResourceOperations` interface, yet resolveArmResources returns it on `Microsoft.HDInsight/clusters/extensions`.
 - **Bicep api-versions:** 2025-01-15-preview
 - **Problem:** typespec-only resource (Tracked; ops: read,createOrUpdate,delete)
 - **Fix:** Has GET and PUT in TypeSpec but Bicep does not emit it. Check the Bicep readme tag/exclusion list for this version; if Bicep excludes it deliberately the generator needs an explicit exclusion list.
@@ -103,8 +103,8 @@
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
 - **TypeSpec:** [hdinsight/resource-manager/Microsoft.HDInsight/HDInsight](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight) · [Microsoft.HDInsight/HDInsight/Cluster.tsp:122](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/Cluster.tsp#L122) · **Bicep folder:** [hdinsight](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/hdinsight)
-- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation attached to a resource whose instance path does not prefix the operation path (PORO `wrong-resource` (#5842, #6198))
-  - POST `Microsoft.HDInsight/clusters/{clusterName}/roles/{roleName}/autoscale` is attached to `Cluster`, whose instance path `Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}/azureAsyncOperations/{operationId}` does not prefix the operation path.
+- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
+  - POST `Microsoft.HDInsight/clusters/{clusterName}/roles/{roleName}/autoscale` is an action on `Cluster` (`Microsoft.HDInsight/clusters/{clusterName}`), but the action path has extra segments `/roles/{roleName}` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-01-15-preview
 - **Problem:** Bicep function `autoscale` on `Microsoft.HDInsight/clusters/roles`: the POST exists in TypeSpec but is an action on `Microsoft.HDInsight/clusters`.
@@ -118,8 +118,8 @@
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
 - **TypeSpec:** [hdinsight/resource-manager/Microsoft.HDInsight/HDInsight](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight) · [Microsoft.HDInsight/HDInsight/Cluster.tsp:101](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/Cluster.tsp#L101) · **Bicep folder:** [hdinsight](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/hdinsight)
-- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation attached to a resource whose instance path does not prefix the operation path (PORO `wrong-resource` (#5842, #6198))
-  - POST `Microsoft.HDInsight/clusters/{clusterName}/roles/{roleName}/resize` is attached to `Cluster`, whose instance path `Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}/azureAsyncOperations/{operationId}` does not prefix the operation path.
+- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
+  - POST `Microsoft.HDInsight/clusters/{clusterName}/roles/{roleName}/resize` is an action on `Cluster` (`Microsoft.HDInsight/clusters/{clusterName}`), but the action path has extra segments `/roles/{roleName}` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-01-15-preview
 - **Problem:** Bicep function `resize` on `Microsoft.HDInsight/clusters/roles`: the POST exists in TypeSpec but is an action on `Microsoft.HDInsight/clusters`.

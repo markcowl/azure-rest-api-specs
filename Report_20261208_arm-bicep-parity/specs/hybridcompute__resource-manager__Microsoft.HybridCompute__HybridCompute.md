@@ -20,8 +20,8 @@
 
 - **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
 - **TypeSpec:** [hybridcompute/resource-manager/Microsoft.HybridCompute/HybridCompute](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/hybridcompute/resource-manager/Microsoft.HybridCompute/HybridCompute) · [Microsoft.HybridCompute/HybridCompute/routes.tsp:34](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/hybridcompute/resource-manager/Microsoft.HybridCompute/HybridCompute/routes.tsp#L34) · **Bicep folder:** [hybridcompute](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/hybridcompute)
-- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - POST `Microsoft.HybridCompute/validateLicense` (`validateLicense`) has no ARM operation decorator (only `@armOperationRoute`).
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation attached to a resource whose instance path does not prefix the operation path · cause: Operation attached to a resource whose instance path does not prefix the operation path (PORO `wrong-resource` (#5842, #6198))
+  - POST `Microsoft.HybridCompute/validateLicense` is attached to `License`, whose instance path `Microsoft.HybridCompute/licenses/{licenseName}` does not match or prefix the operation path.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-09-16-preview, 2026-02-12-preview, 2026-06-04-preview, 2026-06-16-preview, 2026-07-15, 2026-09-01
 - **Problem:** Bicep function `validateLicense` on `Microsoft.HybridCompute`: the POST exists in TypeSpec but is dropped by resolveArmResources.

@@ -35,8 +35,8 @@
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
 - **TypeSpec:** [iothub/resource-manager/Microsoft.Devices/IoTHub](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/iothub/resource-manager/Microsoft.Devices/IoTHub) · [Microsoft.Devices/IoTHub/IotHubDescription.tsp:273](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L273) · **Bicep folder:** [iothub](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/iothub)
-- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation attached to a resource whose instance path does not prefix the operation path (PORO `wrong-resource` (#5842, #6198))
-  - POST `Microsoft.Devices/IotHubs/{resourceName}/IotHubKeys/{keyName}/listkeys` is attached to `IotHubDescription`, whose instance path `Microsoft.Devices/IotHubs/{resourceName}/jobs/{jobId}` does not prefix the operation path.
+- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
+  - POST `Microsoft.Devices/IotHubs/{resourceName}/IotHubKeys/{keyName}/listkeys` is an action on `IotHubDescription` (`Microsoft.Devices/IotHubs/{resourceName}`), but the action path has extra segments `/IotHubKeys/{keyName}` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-03-01-preview, 2026-05-01-preview, 2026-10-01-preview, 2026-11-01
 - **Problem:** Bicep function `listkeys` on `Microsoft.Devices/IotHubs/IotHubKeys`: the POST exists in TypeSpec but is an action on `Microsoft.Devices/IotHubs`.
@@ -50,8 +50,8 @@
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
 - **TypeSpec:** [iothub/resource-manager/Microsoft.Devices/IoTHub](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/iothub/resource-manager/Microsoft.Devices/IoTHub) · [Microsoft.Devices/IoTHub/IotHubDescription.tsp:233](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L233) · **Bicep folder:** [iothub](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/iothub)
-- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - POST `Microsoft.Devices/IotHubs/{iotHubName}/routing/routes/$testall` (`testAllRoutes`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
+  - POST `Microsoft.Devices/IotHubs/{iotHubName}/routing/routes/$testall` is an action on `IotHubDescription` (`Microsoft.Devices/IotHubs/{resourceName}`), but the action path has extra segments `/routing/routes` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-03-01-preview, 2026-05-01-preview, 2026-10-01-preview, 2026-11-01
 - **Problem:** Bicep function `$testall` on `Microsoft.Devices/IotHubs/routing`: the POST exists in TypeSpec but is an action on `Microsoft.Devices/IotHubs`.
@@ -65,8 +65,8 @@
 
 - **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
 - **TypeSpec:** [iothub/resource-manager/Microsoft.Devices/IoTHub](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/iothub/resource-manager/Microsoft.Devices/IoTHub) · [Microsoft.Devices/IoTHub/IotHubDescription.tsp:246](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L246) · **Bicep folder:** [iothub](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/iothub)
-- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
-  - POST `Microsoft.Devices/IotHubs/{iotHubName}/routing/routes/$testnew` (`testRoute`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Action path has resource segments between the decorated resource and the action (proposed: action-path-matches-resource)
+  - POST `Microsoft.Devices/IotHubs/{iotHubName}/routing/routes/$testnew` is an action on `IotHubDescription` (`Microsoft.Devices/IotHubs/{resourceName}`), but the action path has extra segments `/routing/routes` that are not modeled as a resource.
 - **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-03-01-preview, 2026-05-01-preview, 2026-10-01-preview, 2026-11-01
 - **Problem:** Bicep function `$testnew` on `Microsoft.Devices/IotHubs/routing`: the POST exists in TypeSpec but is an action on `Microsoft.Devices/IotHubs`.
