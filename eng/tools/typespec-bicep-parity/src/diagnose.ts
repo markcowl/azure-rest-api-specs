@@ -376,6 +376,8 @@ export function diagnose(worklist: Worklist, findings: Findings, options: Diagno
     })();
     if (d.verdict === "library-bug" && !d.tracking && namespaceDropSpecs.has(issue.spec))
       Object.assign(d, { tracking: tracking["library-namespace-drop"], reason: "Dropped with its resource model, which is in a library namespace (same root cause as the namespace-drop issue)." });
+    // Suspected library bugs without a minimal repro are tracked by the API-mismatch investigation until they get their own issue.
+    if (d.verdict === "library-bug" && !d.tracking) d.tracking = tracking["api-mismatch"];
     issue.diagnosis = d;
   }
 }

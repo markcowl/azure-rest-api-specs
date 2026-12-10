@@ -171,6 +171,21 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
       });
     }
   }
+  if (stage === "check" || stage === "all") {
+    const { checkReport } = await import("./check.ts");
+    const result = checkReport({
+      out: resolve(values.out ?? join(work, "report")),
+      work,
+      bicep: resolve(values.bicep ?? "../bicep-types-az"),
+      lint: values.lint ? resolve(values.lint) : undefined,
+      history: values.history ? resolve(values.history) : undefined,
+      date: values.date ?? new Date().toISOString().slice(0, 10),
+    });
+    for (const w of result.warnings) console.warn(`warning: ${w}`);
+    for (const e of result.errors) console.error(`error: ${e}`);
+    console.log(`check: ${result.errors.length} errors, ${result.warnings.length} warnings`);
+    if (result.errors.length) process.exitCode = 1;
+  }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

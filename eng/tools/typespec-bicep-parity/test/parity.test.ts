@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
+import { brokenLinks, countTypesFiles } from "../src/check.ts";
 import { parseTypesJson } from "../src/bicep.ts";
 import { functionOwner, pathToType } from "../src/compare.ts";
 import { diagnoseOp } from "../src/diagnose.ts";
@@ -135,4 +139,16 @@ test("burndown schedule: easy in parallel, moderate serially after them, zero-re
     ["2026-12-21", "2026-12-23", "2026-12-29"],
     ["2026-12-28", "2026-12-30", "2027-01-04"],
   ]);
+});
+test("check counts nested types.json folders and finds broken relative links", () => {
+  const root = mkdtempSync(join(tmpdir(), "parity-check-"));
+  for (const dir of ["generated/a/Microsoft.A/2024-01-01", "generated/_tsp/b/Microsoft.B/2024-01-01", "generated/extensions/az"]) mkdirSync(join(root, dir), { recursive: true });
+  for (const file of ["generated/a/Microsoft.A/2024-01-01/types.json", "generated/_tsp/b/Microsoft.B/2024-01-01/types.json", "generated/extensions/az/types.json"]) writeFileSync(join(root, file), "[]");
+  assert.equal(countTypesFiles(root), 2);
+  const out = join(root, "report");
+  mkdirSync(join(out, "specs"), { recursive: true });
+  writeFileSync(join(out, "README.md"), "[ok](specs/x.md) [bad](specs/y.md#a) [web](https://x/y.md) [anchor](#z)");
+  writeFileSync(join(out, "specs", "x.md"), "[up](../README.md)");
+  assert.deepEqual(brokenLinks(out), ["README.md → specs/y.md"]);
+  rmSync(root, { recursive: true, force: true });
 });

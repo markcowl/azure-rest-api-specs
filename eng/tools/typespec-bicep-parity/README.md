@@ -67,6 +67,21 @@ is unknown), **rule gap** (the unregistered-resource pattern, not flagged by the
    categories apply only to api-versions TypeSpec describes. Every issue links its TypeSpec project directory,
    its primary TypeSpec source line, and its Bicep folder, all pinned to the commits in `manifest.json`.
 
+## Refreshing the report
+
+`scripts/refresh.ps1` runs a whole snapshot: it optionally updates the checkouts (`-UpdateRepos`) and installs the
+specs dependencies, runs every stage, redoes cached extracts when the specs commit changed (tracked in
+`<work>/specs-commit.txt`), retries failed extracts once with a longer timeout, runs `check`, and with `-Publish`
+commits and pushes the report branch. The skill
+[`.github/skills/arm-bicep-parity-report`](../../../.github/skills/arm-bicep-parity-report/SKILL.md) describes the
+whole workflow, including refreshing the PORO lint report and filing tracking issues.
+
+```powershell
+pwsh eng/tools/typespec-bicep-parity/scripts/refresh.ps1 `
+  -Specs C:\src\bicep-parity\specs -Bicep C:\src\bicep-types-az -Work C:\src\bicep-parity\work `
+  -ReportBranch C:\src\bicep-parity\report-branch -Lint <lint-report>\categories.json -UpdateRepos -Publish
+```
+
 ## Usage
 
 Run with Node 22.18 or later, which strips TypeScript natively. The specs checkout must have
@@ -85,7 +100,7 @@ node eng/tools/typespec-bicep-parity/cmd/typespec-bicep-parity.js all \
 
 | Option | Meaning |
 | --- | --- |
-| stage | `inventory`, `extract`, `compare`, `report`, or `all` |
+| stage | `inventory`, `extract`, `compare`, `report`, `check`, or `all` (all stages, then `check`) |
 | `--bicep` | bicep-types-az checkout |
 | `--specs` | azure-rest-api-specs checkout, ideally at the commit Bicep types were generated from |
 | `--work` | cache directory (`inventory.json`, `extract/*.json`) |
@@ -99,6 +114,11 @@ node eng/tools/typespec-bicep-parity/cmd/typespec-bicep-parity.js all \
 | `--holidays <MM-dd,...>` | non-working days for the plan (default `12-24,12-25,01-01`) |
 | `--replan` | recompute the burndown baseline instead of reusing `burndown-plan.json` |
 | `--lint <categories.json>` | `provider-or-resource-operation` lint report used for the lint verdicts |
+
+`check` validates a generated report and exits non-zero on errors: the `breakdown.md` total must equal the number of
+`types.json` files in bicep-types-az, every relative link must resolve, and the history row must exist. It warns about
+extract failures, a lint report for a different specs commit, *unexplained* PORO gaps, and library/design issues
+without a tracking issue (`defaultTracking` and `trackingTitles` in `src/diagnose.ts`).
 
 To verify a spec fix, check out the PR branch in `--specs`, then run
 `extract --filter <project> --force` followed by `report`. The issue should disappear from that

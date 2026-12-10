@@ -1,0 +1,91 @@
+<#
+.SYNOPSIS
+Refresh the TypeSpec <-> Bicep parity report end to end.
+
+.DESCRIPTION
+Optionally updates the specs and bicep-types-az checkouts, runs every stage of
+eng/tools/typespec-bicep-parity, retries failed extracts once with a longer timeout,
+runs the `check` stage, and optionally commits and pushes the report branch.
+Extract results are cached in -Work per project; they are redone automatically when the
+specs commit differs from the one recorded in the work directory.
+
+.EXAMPLE
+pwsh eng/tools/typespec-bicep-parity/scripts/refresh.ps1 `
+  -Specs C:\src\bicep-parity\specs -Bicep C:\src\bicep-types-az `
+  -Work C:\src\bicep-parity\work -ReportBranch C:\src\bicep-parity\report-branch `
+  -Lint C:\src\lint\...\categories.json -UpdateRepos -Publish
+#>
+[CmdletBinding()]
+param(
+  [Parameter(Mandatory)] [string] $Specs,
+  [Parameter(Mandatory)] [string] $Bicep,
+  [Parameter(Mandatory)] [string] $Work,
+  # Checkout of the report branch; the report goes in Report_<yyyyMMdd>_arm-bicep-parity, history.csv and burndown-plan.json at its root.
+  [Parameter(Mandatory)] [string] $ReportBranch,
+  # provider-or-resource-operation report (categories.json) for the same specs commit.
+  [string] $Lint,
+  [string] $Date = (Get-Date -Format 'yyyy-MM-dd'),
+  [int] $Concurrency = 6,
+  [int] $Timeout = 300,
+  # git pull --ff-only the specs and bicep-types-az checkouts first.
+  [switch] $UpdateRepos,
+  # Install the specs repo's dependencies (uses the npm registry configured on this machine).
+  [switch] $Install,
+  # Recompute the burndown baseline instead of reusing burndown-plan.json.
+  [switch] $Replan,
+  [string] $PlanStart,
+  # Commit and push the report branch after a clean check.
+  [switch] $Publish
+)
+$ErrorActionPreference = 'Stop'
+$tool = Resolve-Path (Join-Path $PSScriptRoot '..\cmd\typespec-bicep-parity.js')
+$out = Join-Path $ReportBranch ("Report_{0}_arm-bicep-parity" -f ($Date -replace '-', ''))
+$history = Join-Path $ReportBranch 'history.csv'
+
+function Invoke-Native([string] $exe, [string[]] $arguments) {
+  & $exe @arguments
+  if ($LASTEXITCODE -ne 0) { throw "$exe $($arguments -join ' ') failed with exit code $LASTEXITCODE" }
+}
+
+if ($UpdateRepos) {
+  foreach ($repo in $Specs, $Bicep) { Invoke-Native git @('-C', $repo, 'pull', '--ff-only', '--quiet') }
+}
+if ($Install -or -not (Test-Path (Join-Path $Specs 'node_modules'))) {
+  Push-Location $Specs
+  try { Invoke-Native npx @('--yes', 'pnpm', 'install', '--frozen-lockfile') } finally { Pop-Location }
+}
+
+New-Item -ItemType Directory -Force $Work | Out-Null
+$specsCommit = (git -C $Specs rev-parse HEAD).Trim()
+$stamp = Join-Path $Work 'specs-commit.txt'
+$force = -not (Test-Path $stamp) -or (Get-Content $stamp -Raw).Trim() -ne $specsCommit
+if ($force) { Write-Host "Specs commit changed ($specsCommit): extract results will be redone." }
+
+$common = @('--bicep', $Bicep, '--specs', $Specs, '--work', $Work, '--out', $out, '--date', $Date, '--history', $history,
+  '--concurrency', "$Concurrency")
+if ($Lint) { $common += @('--lint', $Lint) }
+if ($PlanStart) { $common += @('--plan-start', $PlanStart) }
+if ($Replan) { $common += '--replan' }
+
+Invoke-Native node (@($tool, 'inventory') + $common)
+Invoke-Native node (@($tool, 'extract') + $common + @('--timeout', "$Timeout") + $(if ($force) { @('--force') } else { @() }))
+Set-Content $stamp $specsCommit
+
+# Retry failed extracts once with a longer timeout.
+$failed = Get-ChildItem (Join-Path $Work 'extract') -Filter *.json | Where-Object { (Get-Content $_.FullName -Raw | ConvertFrom-Json).error }
+foreach ($file in $failed) {
+  $dir = $file.BaseName -replace '__', '/'
+  Write-Host "Retrying extract for $dir"
+  Invoke-Native node (@($tool, 'extract') + $common + @('--filter', $dir, '--force', '--timeout', '1200'))
+}
+
+Invoke-Native node (@($tool, 'report') + $common)
+& node $tool check @common
+if ($LASTEXITCODE -ne 0) { throw "check reported errors; fix them before publishing ($out)" }
+
+if ($Publish) {
+  Invoke-Native git @('-C', $ReportBranch, 'add', '-A')
+  Invoke-Native git @('-C', $ReportBranch, 'commit', '-q', '-m', "Bicep parity report snapshot $Date (specs $($specsCommit.Substring(0, 10)))")
+  Invoke-Native git @('-C', $ReportBranch, 'push', '-q')
+}
+Write-Host "Report: $out"
