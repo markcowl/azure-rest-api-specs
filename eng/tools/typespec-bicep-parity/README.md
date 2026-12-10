@@ -12,13 +12,13 @@ classified into exactly one bucket:
 
 | Bucket | Meaning |
 | --- | --- |
-| 🔧 TypeSpec encoding changes | An existing spec must change, API-neutrally (for example, register a resource). One PR per spec. Each issue has a fix type, a complexity (simple / moderate / complex), a specific fix, its relation to `provider-or-resource-operation` (PORO), and source links. |
+| 🔧 TypeSpec encoding changes | An existing spec must change, API-neutrally (for example, register a resource). One PR per spec. Each issue has a fix type, a size (simple / moderate / complex), a verdict, a specific fix, its relation to `provider-or-resource-operation` (PORO), and source links. |
 | 📚 Library changes | The spec is correct; `resolveArmResources` must change (for example, versioned resolution drops a resource whose model lives outside the service namespace). |
 | ⚙️ Bicep emitter changes | The metadata is sufficient; a Bicep emitter needs a mapping or filter rule. |
 | ⏸ Missing APIs | No TypeSpec for the folder, Bicep api-versions TypeSpec doesn't describe, or resources only in hand-written swagger. |
 | ℹ️ No Bicep impact | Operations the resolver drops where Bicep has no resource or function. |
 
-The report does not estimate effort in time; complexity indicates review difficulty. It also reports
+The report does not estimate effort in time; size indicates review difficulty. It also reports
 the folders and folder+api-version pairs that are **ready now** (no TypeSpec, library or missing-API
 issue).
 
@@ -44,14 +44,21 @@ is unknown), **rule gap** (the unregistered-resource pattern, not flagged by the
 3. **compare** (`src/compare.ts`): applies the TypeSpec→Bicep mapping (scopes from the operation
    kind plus the pre-`providers` instance path, names from `@key`/`@singleton`, the body from the PUT
    request and GET response, functions from POST `list*` actions) and emits raw findings.
-4. **classify** (`src/worklist.ts`): turns findings into deduplicated issues with a fix type, bucket, complexity,
+4. **classify** (`src/worklist.ts`): turns findings into deduplicated issues with a fix type, bucket, size,
    TypeSpec-specific fix text, registration details (required segment/key/parent compared with what
    the model declares), source links, the lint verdict and PORO relation. Fix-type guidance is in `src/guide.ts`.
-5. **report** (`src/report.ts`): writes `README.md` (executive summary), `fix-guide.md`,
+5. **diagnose** (`src/diagnose.ts`): gives each issue a verdict from the operation's ARM decorators, resource
+   registration, `@armResourceOperations` interface, PORO findings and the generated versioned swagger: encoding
+   (with a cause and the lint rule that catches it), breaking wire-API change, `resolveArmResources` bug, design,
+   Bicep discussion, emitter, not in TypeSpec, or research. Items needing consultation (breaking-change approval,
+   library fix, service team) are listed separately, with tracking issues from `defaultTracking`.
+6. **report** (`src/report.ts`): writes `README.md` (executive summary), `fix-guide.md`,
    `specs/<spec>.md` (one page per spec with every issue), `lint-correlation.md` and `poro/<project>.md` (PORO correlation), `emitter.md`,
    `coverage.md`, `prevention.md` (proposed lint rules and checks), `methodology.md`, `worklist.json`,
    `findings.json`, `burndown.csv`, `manifest.json`, an appendable `history.csv`, and a static
-   `dashboard/index.html`.
+   `dashboard/index.html`. `breakdown.md` puts every Bicep `types.json` in exactly one category; issue
+   categories apply only to api-versions TypeSpec describes. Every issue links its TypeSpec project directory,
+   its primary TypeSpec source line, and its Bicep folder, all pinned to the commits in `manifest.json`.
 
 ## Usage
 

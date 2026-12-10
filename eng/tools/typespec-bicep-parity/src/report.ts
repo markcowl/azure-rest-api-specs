@@ -138,6 +138,10 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     return `https://github.com/Azure/azure-rest-api-specs/blob/${specsCommit}/${file}${line ? `#${line}` : ""}`;
   };
   const srcLink = (path: string) => `[${path.replace(/^specification\/[^/]+\/resource-manager\//, "").replace("#L", ":")}](${specUrl(path)})`;
+  const isProject = (dir: string) => dir.startsWith("specification/") && existsSync(join(options.specs, dir, "tspconfig.yaml"));
+  const projectUrl = (dir: string) => `https://github.com/Azure/azure-rest-api-specs/tree/${specsCommit}/${dir}`;
+  /** Primary TypeSpec source for an issue: the first operation, the resource model, or any recorded source. */
+  const issueSource = (issue: Issue) => issue.ops.find((op) => op.source)?.source ?? issue.registration?.modelSource ?? issue.sources[0];
   const bicepLink = (file: string) => {
     const md = file.replace(/types\.json$/, "types.md");
     return `[${md.replace(/\/types\.md$/, "")}](https://github.com/Azure/bicep-types-az/blob/${bicepCommit}/generated/${md})`;
@@ -323,6 +327,10 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     const title = issue.bicepType ? `\`${issue.bicepType}\`` : fix.title;
     lines.push(`<a id="${anchor(`${issue.fixType}-${index}`)}"></a>`, `#### ${index}. ${title}`, "");
     lines.push(`- **Fix type:** [${fix.title}](../fix-guide.md#${anchor(issue.fixType)}) · size ${complexityLabel[fix.complexity]}`);
+    const src = issueSource(issue);
+    lines.push(
+      `- **TypeSpec:** [${issue.spec.replace(/^specification\//, "")}](${projectUrl(issue.spec)})${src ? ` · ${srcLink(src)}` : ""}${issue.folders.length ? ` · **Bicep folder:** ${issue.folders.map((f) => `[${f}](https://github.com/Azure/bicep-types-az/tree/${bicepCommit}/generated/${f})`).join(", ")}` : ""}`,
+    );
     const d = issue.diagnosis;
     if (d) {
       lines.push(
@@ -403,7 +411,13 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
   const issueAnchors = new Map<string, string>();
   const specPage = (spec: string) => `specs/${slug(spec)}.md`;
   const pageSpecs = new Map<string, Issue[]>();
-  for (const issue of [...tsIssues, ...inBucket("library")]) pageSpecs.set(issue.spec, [...(pageSpecs.get(issue.spec) ?? []), issue]);
+  // Every TypeSpec project with an issue that needs work gets a page, so each issue listed elsewhere can link to its detail.
+  for (const issue of issues)
+    if (bucketOf(issue) === "typespec" || bucketOf(issue) === "library" || (verdictOf(issue) !== "no-work" && isProject(issue.spec)))
+      pageSpecs.set(issue.spec, [...(pageSpecs.get(issue.spec) ?? []), issue]);
+  const projectRef = (dir: string, base = "") =>
+    `[${dir.replace(/^specification\//, "")}](${projectUrl(dir)})${pageSpecs.has(dir) ? ` ([issues](${base}${specPage(dir)}))` : ""}`;
+  const specRef = (spec: string) => (isProject(spec) ? projectRef(spec) : specLabel(spec));
   for (const [spec, list] of pageSpecs) {
     const lines = [`# ${specLabel(spec)}`, "", "[← summary](../README.md) · [fix guide](../fix-guide.md)", ""];
     lines.push(`- **TypeSpec project:** [${spec}](${specUrl(spec)})`);
@@ -412,7 +426,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     lines.push(
       `- **TypeSpec issues:** ${ts.length} (${workIssues(ts).length} needing work) · **complexity:** ${complexityLabel[maxComplexity(ts)]} · **via PORO:** ${poroCount(ts, "covered")} fixed, ${poroCount(ts, "related")} related, ${poroCount(ts, "rule-gap")} rule gap · **Bicep-specific:** ${poroCount(ts, "bicep-specific")}`,
     );
-    if (list.length > ts.length) lines.push(`- **Library issues (no spec change):** ${list.length - ts.length}`);
+    if (list.length > ts.length) lines.push(`- **Other issues (library, emitter, missing resources; no spec change):** ${list.length - ts.length}`);
     lines.push("");
     const counts = fixOrder.map((id) => [id, list.filter((issue) => issue.fixType === id)] as const).filter(([, l]) => l.length);
     lines.push(table(["Fix type", "Issues", "Complexity"], counts.map(([id, l]) => [`[${fixTypes[id].title}](#${anchor(id)})`, l.length, complexityLabel[fixTypes[id].complexity]])), "");
@@ -529,7 +543,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     "",
     ...missingVersions
       .sort((a, b) => a.folders[0].localeCompare(b.folders[0]))
-      .map((issue) => `- \`${issue.folders.join(", ")}\` → ${specLabel(issue.spec)}: ${issue.versions.join(", ")}`),
+      .map((issue) => `- \`${issue.folders.join(", ")}\` → ${specRef(issue.spec)}: ${issue.versions.join(", ")}`),
     "",
     ...fixOrder
       .filter((id) => fixTypes[id].bucket === "missing" && !["no-typespec", "version-not-in-typespec"].includes(id))
@@ -546,7 +560,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
             .sort((a, b) => a.spec.localeCompare(b.spec) || (a.bicepType ?? "").localeCompare(b.bicepType ?? ""))
             .map((issue) => {
               const links = [...issue.sources.slice(0, 1).map(srcLink), ...issue.bicepFiles.slice(-1).map(bicepLink)];
-              return `- \`${issue.bicepType ?? issue.folders.join(", ")}\` (${specLabel(issue.spec)}; ${issue.versions.join(", ")}): ${issue.problem}${links.length ? ` — ${links.join(" · ")}` : ""}`;
+              return `- \`${issue.bicepType ?? issue.folders.join(", ")}\` (${specRef(issue.spec)}; ${issue.versions.join(", ")}): ${issue.problem}${links.length ? ` — ${links.join(" · ")}` : ""}`;
             }),
           "",
         ];
@@ -560,7 +574,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
         .map((folder) => [
           `\`${folder.folder}\``,
           status(folder),
-          folder.projects.map((project) => (pageSpecs.has(project.dir) ? `[${specLabel(project.dir)}](${specPage(project.dir)})` : specLabel(project.dir))).join("<br>"),
+          folder.projects.map((project) => projectRef(project.dir)).join("<br>"),
         ]),
     ),
     "",
@@ -592,7 +606,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
         .filter(([, n]) => n)
         .map(([fc, n]) => `${n} ${fileCategoryTitle[fc].replace(/^\S+ /, "").toLowerCase()}`)
         .join(", ");
-      const specs = folder.projects.map((p) => `[${p.dir.replace(/^specification\//, "")}](${bySpec.has(p.dir) ? specPage(p.dir) : "coverage.md"})`);
+      const specs = folder.projects.map((p) => projectRef(p.dir));
       const detail =
         c === "no-typespec"
           ? `[coverage](coverage.md)`
@@ -629,7 +643,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     emitter.push(`<a id="${anchor(id)}"></a>`, `## ${fixTypes[id].title} (${list.length})`, "", guides[id]?.meaning ?? "", "", ...(guides[id]?.fix ?? []).map((step) => `**Rule:** ${step}`), "");
     for (const issue of list.sort((a, b) => a.spec.localeCompare(b.spec) || (a.bicepType ?? "").localeCompare(b.bicepType ?? ""))) {
       const links = [...issue.sources.slice(0, 1).map(srcLink), ...issue.bicepFiles.slice(-1).map(bicepLink)];
-      emitter.push(`- \`${issue.bicepType ?? "?"}\` (${specLabel(issue.spec)}; ${issue.versions.join(", ")}): ${issue.problem}${links.length ? ` — ${links.join(" · ")}` : ""}`);
+      emitter.push(`- \`${issue.bicepType ?? "?"}\` (${specRef(issue.spec)}; ${issue.versions.join(", ")}): ${issue.problem}${links.length ? ` — ${links.join(" · ")}` : ""}`);
     }
     emitter.push("");
   }
@@ -709,7 +723,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     ...ruleGaps
       .sort((a, b) => a.spec.localeCompare(b.spec) || (a.bicepType ?? "").localeCompare(b.bicepType ?? ""))
       .flatMap((issue) => [
-        `- \`${issue.bicepType}\` — [${specLabel(issue.spec)}](${issueAnchors.get(issue.key) ?? specPage(issue.spec)})`,
+        `- [\`${issue.bicepType}\`](${issueAnchors.get(issue.key) ?? specPage(issue.spec)}) — ${projectRef(issue.spec)}${issueSource(issue) ? ` · ${srcLink(issueSource(issue)!)}` : ""}`,
         ...issue.ops.filter((op) => ["get", "put"].includes(op.verb.toLowerCase())).map((op) => `  - ${opLine(op)}`),
       ]),
     "",
@@ -718,7 +732,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     "",
     guides["library-namespace-drop"]?.meaning ?? "",
     "",
-    ...namespaceIssues.map((issue) => `- \`${issue.bicepType}\` — [${specLabel(issue.spec)}](${issueAnchors.get(issue.key) ?? specPage(issue.spec)})`),
+    ...namespaceIssues.map((issue) => `- [\`${issue.bicepType}\`](${issueAnchors.get(issue.key) ?? specPage(issue.spec)}) — ${projectRef(issue.spec)}${issueSource(issue) ? ` · ${srcLink(issueSource(issue)!)}` : ""}`),
     "",
   ];
   await writeFile(join(out, "lint-correlation.md"), lintPage.join("\n"));
@@ -977,13 +991,19 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
         for (const i of list) bySpecC.set(i.spec, [...(bySpecC.get(i.spec) ?? []), i]);
         lines.push(
           `Resources Bicep has (from swagger) that no TypeSpec project describes; resolved by the service team as resources move to TypeSpec, usually with the next api-version. ${plural(bySpecC.size, "spec")}: ` +
-            [...bySpecC].map(([spec, l]) => `[${specLabel(spec)}](${specPage(spec)}) (${l.length})`).join(", "),
+            [...bySpecC].map(([spec, l]) => (pageSpecs.has(spec) ? `[${specLabel(spec)}](${specPage(spec)}) (${l.length})` : `${specLabel(spec)} (${l.length})`)).join(", "),
           "",
         );
         return lines;
       }
       for (const i of list)
-        lines.push(`- [\`${i.bicepType}\`](${issueAnchors.get(i.key) ?? specPage(i.spec)}) (${specLabel(i.spec)}) — ${i.diagnosis!.reason}${i.diagnosis!.tracking ? ` · ${issueLink(i.diagnosis!.tracking)}` : ""}`);
+      for (const i of list) {
+        const src = issueSource(i);
+        const op = i.ops.find((o) => o.source === src);
+        lines.push(
+          `- [\`${i.bicepType}\`](${issueAnchors.get(i.key) ?? specPage(i.spec)})${op ? ` \`${op.verb.toUpperCase()} …/${op.path.split("/").slice(-2).join("/")}\`` : ""} — ${projectRef(i.spec)}${src ? ` · ${srcLink(src)}` : ""} — ${i.diagnosis!.reason}${i.diagnosis!.tracking ? ` · ${issueLink(i.diagnosis!.tracking)}` : ""}`,
+        );
+      }
       return [...lines, ""];
     }),
     "## More",
