@@ -996,7 +996,6 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
         );
         return lines;
       }
-      for (const i of list)
       for (const i of list) {
         const src = issueSource(i);
         const op = i.ops.find((o) => o.source === src);
