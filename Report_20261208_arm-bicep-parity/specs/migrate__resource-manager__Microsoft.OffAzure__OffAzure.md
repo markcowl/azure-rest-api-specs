@@ -4,11 +4,11 @@
 
 - **TypeSpec project:** [specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/migrate/resource-manager/Microsoft.OffAzure/OffAzure)
 - **Bicep folders:** `migrate_14`
-- **Issues:** 2 · **estimated effort:** 6 h
+- **TypeSpec issues:** 2 (2 needing work) · **complexity:** 🟢 simple · **via PORO:** 2 fixed, 0 related, 0 rule gap · **Bicep-specific:** 0
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Register an unregistered resource](#register-resource) | 2 | 6 h |
+| [Register an unregistered resource](#register-resource) | 2 | 🟢 simple |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (2)
@@ -16,7 +16,9 @@
 <a id="register-resource-1"></a>
 #### 1. `Microsoft.OffAzure/importSites/exportJobs`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-12-01-preview
 - **Problem:** TypeSpec declares GET `getExportjob` for `Microsoft.OffAzure/importSites/exportJobs`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; the model already declares `@segment("exportJobs")` ✓ (see registration details).
@@ -38,7 +40,9 @@
 <a id="register-resource-2"></a>
 #### 2. `Microsoft.OffAzure/importSites/importJobs`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-12-01-preview
 - **Problem:** TypeSpec declares GET `getImportjob` for `Microsoft.OffAzure/importSites/importJobs`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; the model already declares `@segment("importJobs")` ✓ (see registration details).

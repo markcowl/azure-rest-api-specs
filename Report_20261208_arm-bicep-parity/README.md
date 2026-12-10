@@ -2,154 +2,291 @@
 
 Inputs: azure-rest-api-specs [`7008c2cc8b`](https://github.com/Azure/azure-rest-api-specs/tree/7008c2cc8b5b77327e48462429d2091e4ce22425) · bicep-types-az [`c2045617c3`](https://github.com/Azure/bicep-types-az/tree/c2045617c38f2c51424e676965f059ecb28ccf3f) · provider-or-resource-operation ([typespec-azure#6221](https://github.com/Azure/typespec-azure/pull/6221))
 
-**Question:** what must change in existing TypeSpec specs so that Bicep types generated from `resolveArmResources` metadata are the *same* as today's `generated/` types?
+**Question:** what must change so that Bicep types generated from `resolveArmResources` metadata for existing TypeSpec specs are the *same* as today's `generated/` types?
+
+## Where every Bicep types.json stands
+
+Each of the 3404 resource `types.json` files (402 folders) is in exactly one category; a folder takes its worst file's category. Definitions and per-folder lists: [breakdown](breakdown.md).
+
+| Category | types.json files | Folders | Resource issues | Operation issues |
+| --- | --- | --- | --- | --- |
+| [✅ Matched](breakdown.md#matched) | 676 | 120 | — | — |
+| [✅ Matched at later versions](breakdown.md#matched-later) | 927 | 101 | — | — |
+| [🔧 TypeSpec encoding issue](breakdown.md#encoding) | 1380 | 73 | 146 | 99 |
+| [➕ TypeSpec missing resources](breakdown.md#missing-apis) | 25 | 1 | — | — |
+| [❔ No api-version in common](breakdown.md#no-overlap) | 78 | 3 | — | — |
+| [⛔ No TypeSpec](breakdown.md#no-typespec) | 318 | 104 | — | — |
+| **Total** | **3404** | **402** | **146** | **99** |
+
+The 1380 encoding-issue files trace to **146 resource and 99 operation encoding issues** in 83 TypeSpec projects (plus 3 library issues): each issue is one TypeSpec fix that repeats across every api-version generated from it. 224 of the files are api-versions TypeSpec describes; the other 1156 predate TypeSpec in folders whose TypeSpec api-versions have issues (or where TypeSpec registers no resources, counted as one resource issue per folder). Resource issues: registration, name, scope, properties, versioning, parameterized type. Operation issues: list functions, operations on the wrong model or resource type, action versioning.
 
 ## Summary
 
-- **95 TypeSpec projects need changes**, 308 issues, roughly **82.9 d** of spec work (heuristic effort per fix type, see [fix guide](fix-guide.md)).
-- **86 of 308 issues** are fixed by resolving a `provider-or-resource-operation` violation (Yes); 18 have a related violation with Unknown effect. [Details](lint-correlation.md).
-- **11 hard issues** (Resource not in TypeSpec (still only in hand-written swagger); Resource type segment is a path parameter (not resolvable)) — see [below](#hard-items).
-- **138 of 537 Bicep folders have no TypeSpec** → [list](coverage.md#no-typespec). 170 more folders have Bicep api-versions older than their TypeSpec → [list](coverage.md#missing-versions).
-- **78 resource/version pairs** are out of scope because the api-version is not in the TypeSpec project that defines the resource (the folder spans several projects) → [fix guide](fix-guide.md#version-not-in-owning-project).
-- The metadata is otherwise sufficient: the remaining differences are Bicep generator mapping/filter rules → [generator rules](generator.md).
+- **74 TypeSpec projects need API-neutral encoding changes** (239 issues; one PR per spec). By complexity: 56 simple, 18 moderate, 0 complex specs.
+- **65 of these issues are fixed by resolving `provider-or-resource-operation` violations**; 23 more are the same pattern but not flagged by the rule (rule gap); 16 have a related violation with unknown effect; 157 are Bicep-specific → [PORO correlation](lint-correlation.md).
+- **6 library issues to file** (1 also needs a spec fix: resource model in a versioned library namespace) → [below](#library-changes).
+- **34 issues need consultation** outside a spec PR (3 breaking-change, 23 library, 8 service-team) → [below](#needs-consultation). Verdicts for every issue → [below](#verdicts).
+- **104 of 402 Bicep folders have no TypeSpec**; 170 more have Bicep api-versions TypeSpec doesn't describe → [missing APIs](coverage.md).
+- Everything else is a Bicep emitter mapping/filter rule: the metadata is sufficient → [emitter changes](emitter.md).
+
+## Ready now
+
+Folders/api-versions whose Bicep types could be generated from TypeSpec metadata today, with no spec or library change.
+
+|  | Folders | Folder + api-version pairs |
+| --- | --- | --- |
+| Ready, given the emitter rules | **120** of 298 with TypeSpec | **676** of 908 in TypeSpec (3326 in Bicep) |
+| Ready with no emitter rules | 119 | 652 |
+
+A folder is ready when it has TypeSpec for every Bicep api-version and no TypeSpec, library or missing-API issue. A pair is ready when TypeSpec has that api-version and no TypeSpec or library issue touches it. Per-folder status: [coverage](coverage.md#correlated-folders-298).
 
 ## Findings by bucket
 
-| Bucket | Specs / folders | Issues |
+| Bucket | Specs | Issues |
 | --- | --- | --- |
-| [🔧 Needs a TypeSpec change](#specs-needing-typespec-fixes) | 95 | 308 |
-| [⏸ Out of scope for TypeSpec fixes](coverage.md) | 326 | 386 |
-| [⚙️ Bicep generator rule (no spec change)](generator.md) | 87 | 210 |
-| [ℹ️ No Bicep impact](generator.md#no-bicep-impact) | 84 | 273 |
+| [🔧 TypeSpec encoding changes](#typespec-encoding-changes) | 74 | 261 |
+| [📚 Library changes](#library-changes) | 5 | 5 |
+| [⚙️ Bicep emitter changes](emitter.md) | 25 | 61 |
+| [⏸ Missing APIs (not covered by TypeSpec)](coverage.md) | 293 | 367 |
+| [ℹ️ No Bicep impact](emitter.md#no-bicep-impact) | 74 | 248 |
 
-- 🔧 Needs a TypeSpec change: An existing TypeSpec spec must change before it can generate the same Bicep types.
-- ⏸ Out of scope for TypeSpec fixes: No TypeSpec exists for the folder, or the Bicep api-version predates the TypeSpec conversion. Bicep keeps generating these from swagger.
-- ⚙️ Bicep generator rule (no spec change): The metadata is sufficient; the Bicep generator needs a mapping or filter rule.
+- 🔧 TypeSpec encoding changes: An existing TypeSpec spec must change (API-neutral) before it can generate the same Bicep types. One PR per spec.
+- 📚 Library changes: The specs are correct; `resolveArmResources` (typespec-azure-resource-manager) must change.
+- ⚙️ Bicep emitter changes: The metadata is sufficient; a Bicep emitter built on `resolveArmResources` needs a mapping or filter rule. No spec change.
+- ⏸ Missing APIs (not covered by TypeSpec): TypeSpec does not describe the API: no TypeSpec project, Bicep api-versions older than the TypeSpec conversion, or a resource still only in hand-written swagger. Bicep keeps generating these from swagger until TypeSpec covers them.
 - ℹ️ No Bicep impact: Operations the resolver drops where Bicep has no resource or function. Listed for completeness only.
 
-## TypeSpec fixes by type
+<a id="typespec-encoding-changes"></a>
+## 🔧 TypeSpec encoding changes
 
-| Fix type | Specs | Issues | Effort | Lint: Yes |
-| --- | --- | --- | --- | --- |
-| [Register an unregistered resource](fix-guide.md#register-resource) | 37 | 80 | 30.0 d | 53 |
-| [Resource not in TypeSpec (still only in hand-written swagger)](fix-guide.md#add-resource) | 2 | 5 | 7.5 d | 0 |
-| [Resource name constraint differs](fix-guide.md#resource-name) | 7 | 21 | 2.6 d | 0 |
-| [Deployment scopes differ](fix-guide.md#scope) | 10 | 18 | 9.0 d | 3 |
-| [Resource body properties differ](fix-guide.md#properties) | 28 | 70 | 17.5 d | 0 |
-| [list* function not a resource action](fix-guide.md#list-function) | 35 | 81 | 10.1 d | 15 |
-| [Resource type segment is a path parameter (not resolvable)](fix-guide.md#parameterized-type) | 6 | 6 | 6.0 d | 0 |
-| [Resource action missing from some TypeSpec versions](fix-guide.md#function-versioning) | 1 | 1 | 1 h | 0 |
-| [Resource action fixed by registering its resource (no extra work)](fix-guide.md#fixed-by-registration) | 8 | 26 | 0 h | 15 |
+An existing TypeSpec spec must change (API-neutral) before it can generate the same Bicep types. One PR per spec.
 
-<a id="hard-items"></a>
-## Hard items
+### Relation to provider-or-resource-operation (PORO)
 
-- **Resource not in TypeSpec (still only in hand-written swagger)** — 5 issues in 2 specs: [applicationinsights › Microsoft.Insights/ApplicationInsights/AnalyticsItems](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__AnalyticsItems.md), [security › Microsoft.Security/Security/AlertsAPI](specs/security__resource-manager__Microsoft.Security__Security__AlertsAPI.md)
-- **Resource type segment is a path parameter (not resolvable)** — 6 issues in 6 specs: [dns › Microsoft.Network/Dns](specs/dns__resource-manager__Microsoft.Network__Dns.md), [applicationinsights › Microsoft.Insights/ApplicationInsights/AnalyticsItems](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__AnalyticsItems.md), [privatedns › Microsoft.Network/PrivateDns](specs/privatedns__resource-manager__Microsoft.Network__PrivateDns.md), [trafficmanager › Microsoft.Network/TrafficManager](specs/trafficmanager__resource-manager__Microsoft.Network__TrafficManager.md), [eventgrid › Microsoft.EventGrid/EventGrid](specs/eventgrid__resource-manager__Microsoft.EventGrid__EventGrid.md), [security › Microsoft.Security/Security/SqlVulnerabilityAssessmentsAPI](specs/security__resource-manager__Microsoft.Security__Security__SqlVulnerabilityAssessmentsAPI.md)
-
-<a id="specs-needing-typespec-fixes"></a>
-## Specs needing TypeSpec fixes (95)
-
-Sorted by estimated effort. Each page lists every issue with the specific fix, source links, Bicep links and the related lint violation.
-
-| Spec | Issues | Effort |
+| Relation | Issues | Specs |
 | --- | --- | --- |
-| [securityinsights › Microsoft.SecurityInsights/SecurityInsights](specs/securityinsights__resource-manager__Microsoft.SecurityInsights__SecurityInsights.md) | 25 | 6.1 d |
-| [security › Microsoft.Security/Security/AlertsAPI](specs/security__resource-manager__Microsoft.Security__Security__AlertsAPI.md) | 4 | 6.0 d |
-| [network › Microsoft.Network/Network](specs/network__resource-manager__Microsoft.Network__Network.md) | 18 | 5.1 d |
-| [web › Microsoft.Web/AppService](specs/web__resource-manager__Microsoft.Web__AppService.md) | 19 | 4.8 d |
-| [sql › Microsoft.Sql/SQL](specs/sql__resource-manager__Microsoft.Sql__SQL.md) | 17 | 3.4 d |
-| [dataprotection › Microsoft.DataProtection/DataProtection](specs/dataprotection__resource-manager__Microsoft.DataProtection__DataProtection.md) | 9 | 2.6 d |
-| [applicationinsights › Microsoft.Insights/ApplicationInsights/AnalyticsItems](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__AnalyticsItems.md) | 2 | 2.5 d |
-| [trafficmanager › Microsoft.Network/TrafficManager](specs/trafficmanager__resource-manager__Microsoft.Network__TrafficManager.md) | 5 | 2.5 d |
-| [cognitiveservices › Microsoft.CognitiveServices/CognitiveServices](specs/cognitiveservices__resource-manager__Microsoft.CognitiveServices__CognitiveServices.md) | 11 | 2.4 d |
-| [frontdoor › Microsoft.Network/FrontDoor](specs/frontdoor__resource-manager__Microsoft.Network__FrontDoor.md) | 10 | 2.3 d |
-| [resources › Microsoft.Resources/deploymentStacks](specs/resources__resource-manager__Microsoft.Resources__deploymentStacks.md) | 4 | 2.0 d |
-| [azure-kusto › Microsoft.Kusto/Kusto](specs/azure-kusto__resource-manager__Microsoft.Kusto__Kusto.md) | 9 | 13 h |
-| [cosmos-db › Microsoft.DocumentDB/DocumentDB](specs/cosmos-db__resource-manager__Microsoft.DocumentDB__DocumentDB.md) | 4 | 13 h |
-| [resources › Microsoft.Resources/resources](specs/resources__resource-manager__Microsoft.Resources__resources.md) | 3 | 12 h |
-| [recoveryservices › Microsoft.RecoveryServices/RecoveryServices](specs/recoveryservices__resource-manager__Microsoft.RecoveryServices__RecoveryServices.md) | 5 | 11 h |
-| [billing › Microsoft.Billing/Billing](specs/billing__resource-manager__Microsoft.Billing__Billing.md) | 3 | 10 h |
-| [security › Microsoft.Security/Security/SubAssessmentsAPI](specs/security__resource-manager__Microsoft.Security__Security__SubAssessmentsAPI.md) | 3 | 10 h |
-| [solutions › Microsoft.Solutions/Solutions](specs/solutions__resource-manager__Microsoft.Solutions__Solutions.md) | 8 | 10 h |
-| [apimanagement › Microsoft.ApiManagement/ApiManagement](specs/apimanagement__resource-manager__Microsoft.ApiManagement__ApiManagement.md) | 3 | 9 h |
-| [app › Microsoft.App/ContainerApps](specs/app__resource-manager__Microsoft.App__ContainerApps.md) | 5 | 9 h |
-| [automation › Microsoft.Automation/Automation](specs/automation__resource-manager__Microsoft.Automation__Automation.md) | 6 | 9 h |
-| [monitor › Microsoft.Insights/Insights/NetworkSecurityPerimeterApi](specs/monitor__resource-manager__Microsoft.Insights__Insights__NetworkSecurityPerimeterApi.md) | 6 | 9 h |
-| [dns › Microsoft.Network/Dns](specs/dns__resource-manager__Microsoft.Network__Dns.md) | 1 | 8 h |
-| [eventgrid › Microsoft.EventGrid/EventGrid](specs/eventgrid__resource-manager__Microsoft.EventGrid__EventGrid.md) | 1 | 8 h |
-| [privatedns › Microsoft.Network/PrivateDns](specs/privatedns__resource-manager__Microsoft.Network__PrivateDns.md) | 1 | 8 h |
-| [security › Microsoft.Security/Security/SqlVulnerabilityAssessmentsAPI](specs/security__resource-manager__Microsoft.Security__Security__SqlVulnerabilityAssessmentsAPI.md) | 1 | 8 h |
-| [migrate › Microsoft.Migrate/Waves](specs/migrate__resource-manager__Microsoft.Migrate__Waves.md) | 7 | 7 h |
-| [appcomplianceautomation › Microsoft.AppComplianceAutomation/AppComplianceAutomation](specs/appcomplianceautomation__resource-manager__Microsoft.AppComplianceAutomation__AppComplianceAutomation.md) | 6 | 6 h |
-| [appconfiguration › Microsoft.AppConfiguration/AppConfiguration](specs/appconfiguration__resource-manager__Microsoft.AppConfiguration__AppConfiguration.md) | 3 | 6 h |
-| [applicationinsights › Microsoft.Insights/ApplicationInsights/ComponentAPIs](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__ComponentAPIs.md) | 2 | 6 h |
-| [compute › Microsoft.Compute/Bulkactions](specs/compute__resource-manager__Microsoft.Compute__Bulkactions.md) | 3 | 6 h |
-| [compute › Microsoft.Compute/Compute/Compute](specs/compute__resource-manager__Microsoft.Compute__Compute__Compute.md) | 2 | 6 h |
-| [databoxedge › Microsoft.DataBoxEdge/DataBoxEdge](specs/databoxedge__resource-manager__Microsoft.DataBoxEdge__DataBoxEdge.md) | 3 | 6 h |
-| [migrate › Microsoft.OffAzure/OffAzure](specs/migrate__resource-manager__Microsoft.OffAzure__OffAzure.md) | 2 | 6 h |
-| [recoveryservicesbackup › Microsoft.RecoveryServices/RecoveryServicesBackup](specs/recoveryservicesbackup__resource-manager__Microsoft.RecoveryServices__RecoveryServicesBackup.md) | 5 | 6 h |
-| [security › Microsoft.Security/Security/TasksAPI](specs/security__resource-manager__Microsoft.Security__Security__TasksAPI.md) | 2 | 6 h |
-| [azurestackhci › Microsoft.AzureStackHCI/StackHCI](specs/azurestackhci__resource-manager__Microsoft.AzureStackHCI__StackHCI.md) | 3 | 5 h |
-| [containerinstance › Microsoft.ContainerInstance/ContainerInstance](specs/containerinstance__resource-manager__Microsoft.ContainerInstance__ContainerInstance.md) | 6 | 5 h |
-| [advisor › Microsoft.Advisor/Advisor](specs/advisor__resource-manager__Microsoft.Advisor__Advisor.md) | 2 | 4 h |
-| [compute › Microsoft.Compute/Compute/ComputeGallery](specs/compute__resource-manager__Microsoft.Compute__Compute__ComputeGallery.md) | 4 | 4 h |
-| [marketplace › Microsoft.Marketplace/Marketplace](specs/marketplace__resource-manager__Microsoft.Marketplace__Marketplace.md) | 1 | 4 h |
-| [operationalinsights › Microsoft.OperationalInsights/OperationalInsights](specs/operationalinsights__resource-manager__Microsoft.OperationalInsights__OperationalInsights.md) | 2 | 4 h |
-| [workloads › Microsoft.Workloads/SAPVirtualInstance](specs/workloads__resource-manager__Microsoft.Workloads__SAPVirtualInstance.md) | 4 | 4 h |
-| [apimanagement › Microsoft.ApiManagement/AIGateway](specs/apimanagement__resource-manager__Microsoft.ApiManagement__AIGateway.md) | 1 | 3 h |
-| [applicationinsights › Microsoft.Insights/ApplicationInsights/Components](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__Components.md) | 1 | 3 h |
-| [applicationinsights › Microsoft.Insights/ApplicationInsights/Favorites](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__Favorites.md) | 1 | 3 h |
-| [applicationinsights › Microsoft.Insights/ApplicationInsights/WebTestsApi](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__WebTestsApi.md) | 1 | 3 h |
-| [authorization › Microsoft.Authorization/Authorization/PrivilegedAccess](specs/authorization__resource-manager__Microsoft.Authorization__Authorization__PrivilegedAccess.md) | 1 | 3 h |
-| [cdn › Microsoft.Cdn/Cdn](specs/cdn__resource-manager__Microsoft.Cdn__Cdn.md) | 3 | 3 h |
-| [confluent › Microsoft.Confluent/Confluent](specs/confluent__resource-manager__Microsoft.Confluent__Confluent.md) | 1 | 3 h |
-| [datadog › Microsoft.Datadog/Datadog](specs/datadog__resource-manager__Microsoft.Datadog__Datadog.md) | 1 | 3 h |
-| [dell › Dell.Storage/DellStorage](specs/dell__resource-manager__Dell.Storage__DellStorage.md) | 1 | 3 h |
-| [dnsresolver › Microsoft.Network/DnsResolver](specs/dnsresolver__resource-manager__Microsoft.Network__DnsResolver.md) | 3 | 3 h |
-| [guestconfiguration › Microsoft.GuestConfiguration/Assignments](specs/guestconfiguration__resource-manager__Microsoft.GuestConfiguration__Assignments.md) | 1 | 3 h |
-| [horizondb › Microsoft.HorizonDb/HorizonDb](specs/horizondb__resource-manager__Microsoft.HorizonDb__HorizonDb.md) | 1 | 3 h |
-| [keyvault › Microsoft.KeyVault/KeyVault](specs/keyvault__resource-manager__Microsoft.KeyVault__KeyVault.md) | 1 | 3 h |
-| [liftrqumulo › Qumulo.Storage/QumuloStorage](specs/liftrqumulo__resource-manager__Qumulo.Storage__QumuloStorage.md) | 1 | 3 h |
-| [management › Microsoft.Management/ManagementGroups](specs/management__resource-manager__Microsoft.Management__ManagementGroups.md) | 3 | 3 h |
-| [purestorage › PureStorage.Block/PureStorageBlock](specs/purestorage__resource-manager__PureStorage.Block__PureStorageBlock.md) | 6 | 3 h |
-| [reservations › Microsoft.Capacity/Reservations/Quota](specs/reservations__resource-manager__Microsoft.Capacity__Reservations__Quota.md) | 1 | 3 h |
-| [resourcegraph › Microsoft.ResourceGraph/ResourceGraph/GraphQueryApi](specs/resourcegraph__resource-manager__Microsoft.ResourceGraph__ResourceGraph__GraphQueryApi.md) | 3 | 3 h |
-| [security › Microsoft.Security/Security/SecuritySolutionsAPI](specs/security__resource-manager__Microsoft.Security__Security__SecuritySolutionsAPI.md) | 1 | 3 h |
-| [vmware › Microsoft.AVS/AVS](specs/vmware__resource-manager__Microsoft.AVS__AVS.md) | 3 | 3 h |
-| [authorization › Microsoft.Authorization/Authorization/AttributeNamespaces](specs/authorization__resource-manager__Microsoft.Authorization__Authorization__AttributeNamespaces.md) | 1 | 2 h |
-| [computebulkactions/ComputeBulkActions.Management](specs/computebulkactions__ComputeBulkActions.Management.md) | 1 | 2 h |
-| [computelimit › Microsoft.ComputeLimit/ComputeLimit](specs/computelimit__resource-manager__Microsoft.ComputeLimit__ComputeLimit.md) | 1 | 2 h |
-| [cost-management › Microsoft.CostManagement/CostManagement](specs/cost-management__resource-manager__Microsoft.CostManagement__CostManagement.md) | 1 | 2 h |
-| [databasewatcher › Microsoft.DatabaseWatcher/DatabaseWatcher](specs/databasewatcher__resource-manager__Microsoft.DatabaseWatcher__DatabaseWatcher.md) | 1 | 2 h |
-| [datamigration › Microsoft.DataMigration/DataMigration](specs/datamigration__resource-manager__Microsoft.DataMigration__DataMigration.md) | 1 | 2 h |
-| [devtestlabs › Microsoft.DevTestLab/DevTestLabs](specs/devtestlabs__resource-manager__Microsoft.DevTestLab__DevTestLabs.md) | 1 | 2 h |
-| [iothub › Microsoft.Devices/IoTHub](specs/iothub__resource-manager__Microsoft.Devices__IoTHub.md) | 1 | 2 h |
-| [resources › Microsoft.Resources/deployments](specs/resources__resource-manager__Microsoft.Resources__deployments.md) | 1 | 2 h |
-| [resources › Microsoft.Resources/deploymentScripts](specs/resources__resource-manager__Microsoft.Resources__deploymentScripts.md) | 1 | 2 h |
-| [security › Microsoft.Security/Security/SecurityOperatorsAPI](specs/security__resource-manager__Microsoft.Security__Security__SecurityOperatorsAPI.md) | 1 | 2 h |
-| [security › Microsoft.Security/Security/ServerVulnerabilityAssessmentsSettingsAPI](specs/security__resource-manager__Microsoft.Security__Security__ServerVulnerabilityAssessmentsSettingsAPI.md) | 1 | 2 h |
-| [security › Microsoft.Security/Security/SettingsAPI](specs/security__resource-manager__Microsoft.Security__Security__SettingsAPI.md) | 1 | 2 h |
-| [storagecache › Microsoft.StorageCache/StorageCache](specs/storagecache__resource-manager__Microsoft.StorageCache__StorageCache.md) | 2 | 2 h |
-| [storagesync › Microsoft.StorageSync/StorageSync](specs/storagesync__resource-manager__Microsoft.StorageSync__StorageSync.md) | 1 | 2 h |
-| [subscription › Microsoft.Subscription/Subscription](specs/subscription__resource-manager__Microsoft.Subscription__Subscription.md) | 1 | 2 h |
-| [alertsmanagement › Microsoft.AlertsManagement/PreviewAlertRule](specs/alertsmanagement__resource-manager__Microsoft.AlertsManagement__PreviewAlertRule.md) | 1 | 1 h |
-| [batch › Microsoft.Batch/Batch](specs/batch__resource-manager__Microsoft.Batch__Batch.md) | 1 | 1 h |
-| [botservice › Microsoft.BotService/BotService](specs/botservice__resource-manager__Microsoft.BotService__BotService.md) | 1 | 1 h |
-| [confidentialledger › Microsoft.ConfidentialLedger/ConfidentialLedger](specs/confidentialledger__resource-manager__Microsoft.ConfidentialLedger__ConfidentialLedger.md) | 1 | 1 h |
-| [databox › Microsoft.DataBox/DataBox](specs/databox__resource-manager__Microsoft.DataBox__DataBox.md) | 1 | 1 h |
-| [developerhub › Microsoft.DevHub/DeveloperHub](specs/developerhub__resource-manager__Microsoft.DevHub__DeveloperHub.md) | 1 | 1 h |
-| [education › Microsoft.Education/Education](specs/education__resource-manager__Microsoft.Education__Education.md) | 1 | 1 h |
-| [elasticsan › Microsoft.ElasticSan/ElasticSan](specs/elasticsan__resource-manager__Microsoft.ElasticSan__ElasticSan.md) | 1 | 1 h |
-| [eventhub › Microsoft.EventHub/Eventhub](specs/eventhub__resource-manager__Microsoft.EventHub__Eventhub.md) | 1 | 1 h |
-| [hybridcompute › Microsoft.HybridCompute/HybridCompute](specs/hybridcompute__resource-manager__Microsoft.HybridCompute__HybridCompute.md) | 1 | 1 h |
-| [peering › Microsoft.Peering/Peering](specs/peering__resource-manager__Microsoft.Peering__Peering.md) | 1 | 1 h |
-| [recoveryservicesdatareplication › Microsoft.DataReplication/DataReplication](specs/recoveryservicesdatareplication__resource-manager__Microsoft.DataReplication__DataReplication.md) | 1 | 1 h |
-| [resourcegraph › Microsoft.ResourceGraph/ResourceGraph/ResourceGraphApi](specs/resourcegraph__resource-manager__Microsoft.ResourceGraph__ResourceGraph__ResourceGraphApi.md) | 1 | 1 h |
-| [resources › Microsoft.Resources/subscriptions](specs/resources__resource-manager__Microsoft.Resources__subscriptions.md) | 1 | 1 h |
-| [security › Microsoft.Security/Security/ATPSettingsAPI](specs/security__resource-manager__Microsoft.Security__Security__ATPSettingsAPI.md) | 1 | 1 h |
-| [security › Microsoft.Security/Security/DefenderForStorageAPI](specs/security__resource-manager__Microsoft.Security__Security__DefenderForStorageAPI.md) | 1 | 1 h |
+| ✅ fixed by resolving a PORO violation | 65 | 27 |
+| ❔ related PORO violation, effect unknown | 16 | 8 |
+| 🕳 PORO pattern, not flagged (rule gap) | 23 | 9 |
+| 🅱 Bicep-specific (outside PORO) | 157 | 49 |
+
+Fixing the PORO violations (plus the 23 rule-gap cases) leaves 149 Bicep-specific issues needing work. [Every PORO violation and its Bicep effect](lint-correlation.md).
+
+### By fix type
+
+| Fix type | Issues | Specs | Complexity |
+| --- | --- | --- | --- |
+| [Register an unregistered resource](fix-guide.md#register-resource) | 64 | 31 | 🟢 simple |
+| [Resource action fixed by registering its resource (no extra work)](fix-guide.md#fixed-by-registration) | 22 | 6 | — |
+| [list* function not a resource action](fix-guide.md#list-function) | 78 | 34 | 🟢 simple |
+| [Resource name constraint differs](fix-guide.md#resource-name) | 21 | 7 | 🟢 simple |
+| [Deployment scopes differ](fix-guide.md#scope) | 15 | 8 | 🟢 simple |
+| [Operation attached to the wrong resource model](fix-guide.md#wrong-model) | 20 | 6 | 🟢 simple |
+| [Resource action missing from some TypeSpec versions](fix-guide.md#function-versioning) | 1 | 1 | 🟢 simple |
+| [Resource body properties differ](fix-guide.md#properties) | 1 | 1 | 🟡 moderate |
+| [Resource model declared in a library namespace (dropped by versioned resolveArmResources)](fix-guide.md#library-namespace-drop) | 1 | 1 | 🟢 simple |
+| [Action attached to an ancestor resource (path has an unmodeled resource)](fix-guide.md#generator-function-owner) | 38 | 17 | 🟡 moderate |
+
+### Specs (74)
+
+Hardest first. Each page lists every issue with the specific fix, source links, Bicep links and the related PORO violation.
+
+| Spec | Issues | Via PORO | Bicep-specific | Complexity |
+| --- | --- | --- | --- | --- |
+| [web › Microsoft.Web/AppService](specs/web__resource-manager__Microsoft.Web__AppService.md) | 19 | 3 | 16 | 🟡 moderate |
+| [sql › Microsoft.Sql/SQL](specs/sql__resource-manager__Microsoft.Sql__SQL.md) | 17 | 3 | 14 | 🟡 moderate |
+| [confluent › Microsoft.Confluent/Confluent](specs/confluent__resource-manager__Microsoft.Confluent__Confluent.md) | 10 | 1 | 9 | 🟡 moderate |
+| [app › Microsoft.App/ContainerApps](specs/app__resource-manager__Microsoft.App__ContainerApps.md) | 6 | 2 | 4 | 🟡 moderate |
+| [recoveryservicesbackup › Microsoft.RecoveryServices/RecoveryServicesBackup](specs/recoveryservicesbackup__resource-manager__Microsoft.RecoveryServices__RecoveryServicesBackup.md) | 6 | 0 | 6 | 🟡 moderate |
+| [datafactory › Microsoft.DataFactory/DataFactory](specs/datafactory__resource-manager__Microsoft.DataFactory__DataFactory.md) | 5 | 0 | 5 | 🟡 moderate |
+| [apimanagement › Microsoft.ApiManagement/ApiManagement](specs/apimanagement__resource-manager__Microsoft.ApiManagement__ApiManagement.md) | 4 | 3 | 1 | 🟡 moderate |
+| [operationalinsights › Microsoft.OperationalInsights/OperationalInsights](specs/operationalinsights__resource-manager__Microsoft.OperationalInsights__OperationalInsights.md) | 4 | 1 | 3 | 🟡 moderate |
+| [iothub › Microsoft.Devices/IoTHub](specs/iothub__resource-manager__Microsoft.Devices__IoTHub.md) | 3 | 0 | 3 | 🟡 moderate |
+| [datadog › Microsoft.Datadog/Datadog](specs/datadog__resource-manager__Microsoft.Datadog__Datadog.md) | 2 | 1 | 1 | 🟡 moderate |
+| [hdinsight › Microsoft.HDInsight/HDInsight](specs/hdinsight__resource-manager__Microsoft.HDInsight__HDInsight.md) | 2 | 0 | 2 | 🟡 moderate |
+| [marketplace › Microsoft.Marketplace/Marketplace](specs/marketplace__resource-manager__Microsoft.Marketplace__Marketplace.md) | 2 | 0 | 2 | 🟡 moderate |
+| [authorization › Microsoft.Authorization/Authorization/AccessReview](specs/authorization__resource-manager__Microsoft.Authorization__Authorization__AccessReview.md) | 1 | 0 | 1 | 🟡 moderate |
+| [containerservice › Microsoft.ContainerService/aks](specs/containerservice__resource-manager__Microsoft.ContainerService__aks.md) | 1 | 0 | 1 | 🟡 moderate |
+| [databoxedge › Microsoft.DataBoxEdge/DataBoxEdge](specs/databoxedge__resource-manager__Microsoft.DataBoxEdge__DataBoxEdge.md) | 1 | 0 | 1 | 🟡 moderate |
+| [deviceprovisioningservices › Microsoft.Devices/DeviceProvisioningServices](specs/deviceprovisioningservices__resource-manager__Microsoft.Devices__DeviceProvisioningServices.md) | 1 | 0 | 1 | 🟡 moderate |
+| [devtestlabs › Microsoft.DevTestLab/DevTestLabs](specs/devtestlabs__resource-manager__Microsoft.DevTestLab__DevTestLabs.md) | 1 | 0 | 1 | 🟡 moderate |
+| [providerhub › Microsoft.ProviderHub/ProviderHub](specs/providerhub__resource-manager__Microsoft.ProviderHub__ProviderHub.md) | 1 | 0 | 1 | 🟡 moderate |
+| [network › Microsoft.Network/Network](specs/network__resource-manager__Microsoft.Network__Network.md) | 13 | 11 | 1 | 🟢 simple |
+| [cognitiveservices › Microsoft.CognitiveServices/CognitiveServices](specs/cognitiveservices__resource-manager__Microsoft.CognitiveServices__CognitiveServices.md) | 11 | 0 | 11 | 🟢 simple |
+| [dataprotection › Microsoft.DataProtection/DataProtection](specs/dataprotection__resource-manager__Microsoft.DataProtection__DataProtection.md) | 9 | 6 | 3 | 🟢 simple |
+| [securityinsights › Microsoft.SecurityInsights/SecurityInsights](specs/securityinsights__resource-manager__Microsoft.SecurityInsights__SecurityInsights.md) | 9 | 2 | 5 | 🟢 simple |
+| [migrate › Microsoft.Migrate/Waves](specs/migrate__resource-manager__Microsoft.Migrate__Waves.md) | 7 | 0 | 7 | 🟢 simple |
+| [appcomplianceautomation › Microsoft.AppComplianceAutomation/AppComplianceAutomation](specs/appcomplianceautomation__resource-manager__Microsoft.AppComplianceAutomation__AppComplianceAutomation.md) | 6 | 6 | 0 | 🟢 simple |
+| [purestorage › PureStorage.Block/PureStorageBlock](specs/purestorage__resource-manager__PureStorage.Block__PureStorageBlock.md) | 6 | 0 | 6 | 🟢 simple |
+| [recoveryservices › Microsoft.RecoveryServices/RecoveryServices](specs/recoveryservices__resource-manager__Microsoft.RecoveryServices__RecoveryServices.md) | 5 | 1 | 4 | 🟢 simple |
+| [compute › Microsoft.Compute/Compute/ComputeGallery](specs/compute__resource-manager__Microsoft.Compute__Compute__ComputeGallery.md) | 4 | 0 | 0 | 🟢 simple |
+| [cosmos-db › Microsoft.DocumentDB/DocumentDB](specs/cosmos-db__resource-manager__Microsoft.DocumentDB__DocumentDB.md) | 4 | 4 | 0 | 🟢 simple |
+| [resources › Microsoft.Resources/deploymentStacks](specs/resources__resource-manager__Microsoft.Resources__deploymentStacks.md) | 4 | 0 | 4 | 🟢 simple |
+| [workloads › Microsoft.Workloads/SAPVirtualInstance](specs/workloads__resource-manager__Microsoft.Workloads__SAPVirtualInstance.md) | 4 | 0 | 0 | 🟢 simple |
+| [automation › Microsoft.Automation/Automation](specs/automation__resource-manager__Microsoft.Automation__Automation.md) | 3 | 1 | 2 | 🟢 simple |
+| [billing › Microsoft.Billing/Billing](specs/billing__resource-manager__Microsoft.Billing__Billing.md) | 3 | 2 | 1 | 🟢 simple |
+| [cdn › Microsoft.Cdn/Cdn](specs/cdn__resource-manager__Microsoft.Cdn__Cdn.md) | 3 | 1 | 2 | 🟢 simple |
+| [containerinstance › Microsoft.ContainerInstance/ContainerInstance](specs/containerinstance__resource-manager__Microsoft.ContainerInstance__ContainerInstance.md) | 3 | 4 | 0 | 🟢 simple |
+| [dnsresolver › Microsoft.Network/DnsResolver](specs/dnsresolver__resource-manager__Microsoft.Network__DnsResolver.md) | 3 | 0 | 3 | 🟢 simple |
+| [management › Microsoft.Management/ManagementGroups](specs/management__resource-manager__Microsoft.Management__ManagementGroups.md) | 3 | 0 | 3 | 🟢 simple |
+| [monitor › Microsoft.Insights/Insights/NetworkSecurityPerimeterApi](specs/monitor__resource-manager__Microsoft.Insights__Insights__NetworkSecurityPerimeterApi.md) | 3 | 6 | 0 | 🟢 simple |
+| [resourcegraph › Microsoft.ResourceGraph/ResourceGraph/GraphQueryApi](specs/resourcegraph__resource-manager__Microsoft.ResourceGraph__ResourceGraph__GraphQueryApi.md) | 3 | 0 | 3 | 🟢 simple |
+| [resources › Microsoft.Resources/resources](specs/resources__resource-manager__Microsoft.Resources__resources.md) | 3 | 0 | 3 | 🟢 simple |
+| [vmware › Microsoft.AVS/AVS](specs/vmware__resource-manager__Microsoft.AVS__AVS.md) | 3 | 0 | 3 | 🟢 simple |
+| [advisor › Microsoft.Advisor/Advisor](specs/advisor__resource-manager__Microsoft.Advisor__Advisor.md) | 2 | 1 | 1 | 🟢 simple |
+| [appconfiguration › Microsoft.AppConfiguration/AppConfiguration](specs/appconfiguration__resource-manager__Microsoft.AppConfiguration__AppConfiguration.md) | 2 | 3 | 0 | 🟢 simple |
+| [applicationinsights › Microsoft.Insights/ApplicationInsights/ComponentAPIs](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__ComponentAPIs.md) | 2 | 2 | 0 | 🟢 simple |
+| [azure-kusto › Microsoft.Kusto/Kusto](specs/azure-kusto__resource-manager__Microsoft.Kusto__Kusto.md) | 2 | 9 | 0 | 🟢 simple |
+| [compute › Microsoft.Compute/Compute/Compute](specs/compute__resource-manager__Microsoft.Compute__Compute__Compute.md) | 2 | 2 | 0 | 🟢 simple |
+| [migrate › Microsoft.OffAzure/OffAzure](specs/migrate__resource-manager__Microsoft.OffAzure__OffAzure.md) | 2 | 2 | 0 | 🟢 simple |
+| [storagecache › Microsoft.StorageCache/StorageCache](specs/storagecache__resource-manager__Microsoft.StorageCache__StorageCache.md) | 2 | 0 | 2 | 🟢 simple |
+| [alertsmanagement › Microsoft.AlertsManagement/PreviewAlertRule](specs/alertsmanagement__resource-manager__Microsoft.AlertsManagement__PreviewAlertRule.md) | 1 | 1 | 0 | 🟢 simple |
+| [apimanagement › Microsoft.ApiManagement/AIGateway](specs/apimanagement__resource-manager__Microsoft.ApiManagement__AIGateway.md) | 1 | 1 | 0 | 🟢 simple |
+| [applicationinsights › Microsoft.Insights/ApplicationInsights/Components](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__Components.md) | 1 | 1 | 0 | 🟢 simple |
+| [applicationinsights › Microsoft.Insights/ApplicationInsights/Favorites](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__Favorites.md) | 1 | 1 | 0 | 🟢 simple |
+| [applicationinsights › Microsoft.Insights/ApplicationInsights/WebTestsApi](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__WebTestsApi.md) | 1 | 1 | 0 | 🟢 simple |
+| [authorization › Microsoft.Authorization/Authorization/PrivilegedAccess](specs/authorization__resource-manager__Microsoft.Authorization__Authorization__PrivilegedAccess.md) | 1 | 1 | 0 | 🟢 simple |
+| [azurestackhci › Microsoft.AzureStackHCI/StackHCI](specs/azurestackhci__resource-manager__Microsoft.AzureStackHCI__StackHCI.md) | 1 | 0 | 0 | 🟢 simple |
+| [batch › Microsoft.Batch/Batch](specs/batch__resource-manager__Microsoft.Batch__Batch.md) | 1 | 0 | 1 | 🟢 simple |
+| [botservice › Microsoft.BotService/BotService](specs/botservice__resource-manager__Microsoft.BotService__BotService.md) | 1 | 0 | 1 | 🟢 simple |
+| [confidentialledger › Microsoft.ConfidentialLedger/ConfidentialLedger](specs/confidentialledger__resource-manager__Microsoft.ConfidentialLedger__ConfidentialLedger.md) | 1 | 0 | 1 | 🟢 simple |
+| [databox › Microsoft.DataBox/DataBox](specs/databox__resource-manager__Microsoft.DataBox__DataBox.md) | 1 | 0 | 1 | 🟢 simple |
+| [developerhub › Microsoft.DevHub/DeveloperHub](specs/developerhub__resource-manager__Microsoft.DevHub__DeveloperHub.md) | 1 | 0 | 0 | 🟢 simple |
+| [education › Microsoft.Education/Education](specs/education__resource-manager__Microsoft.Education__Education.md) | 1 | 0 | 1 | 🟢 simple |
+| [elasticsan › Microsoft.ElasticSan/ElasticSan](specs/elasticsan__resource-manager__Microsoft.ElasticSan__ElasticSan.md) | 1 | 0 | 1 | 🟢 simple |
+| [eventhub › Microsoft.EventHub/Eventhub](specs/eventhub__resource-manager__Microsoft.EventHub__Eventhub.md) | 1 | 0 | 1 | 🟢 simple |
+| [horizondb › Microsoft.HorizonDb/HorizonDb](specs/horizondb__resource-manager__Microsoft.HorizonDb__HorizonDb.md) | 1 | 1 | 0 | 🟢 simple |
+| [hybridcompute › Microsoft.HybridCompute/HybridCompute](specs/hybridcompute__resource-manager__Microsoft.HybridCompute__HybridCompute.md) | 1 | 0 | 1 | 🟢 simple |
+| [keyvault › Microsoft.KeyVault/KeyVault](specs/keyvault__resource-manager__Microsoft.KeyVault__KeyVault.md) | 1 | 1 | 0 | 🟢 simple |
+| [peering › Microsoft.Peering/Peering](specs/peering__resource-manager__Microsoft.Peering__Peering.md) | 1 | 0 | 1 | 🟢 simple |
+| [recoveryservicesdatareplication › Microsoft.DataReplication/DataReplication](specs/recoveryservicesdatareplication__resource-manager__Microsoft.DataReplication__DataReplication.md) | 1 | 0 | 0 | 🟢 simple |
+| [reservations › Microsoft.Capacity/Reservations/Quota](specs/reservations__resource-manager__Microsoft.Capacity__Reservations__Quota.md) | 1 | 1 | 0 | 🟢 simple |
+| [resourcegraph › Microsoft.ResourceGraph/ResourceGraph/ResourceGraphApi](specs/resourcegraph__resource-manager__Microsoft.ResourceGraph__ResourceGraph__ResourceGraphApi.md) | 1 | 0 | 1 | 🟢 simple |
+| [resources › Microsoft.Resources/subscriptions](specs/resources__resource-manager__Microsoft.Resources__subscriptions.md) | 1 | 0 | 1 | 🟢 simple |
+| [security › Microsoft.Security/Security/ATPSettingsAPI](specs/security__resource-manager__Microsoft.Security__Security__ATPSettingsAPI.md) | 1 | 0 | 1 | 🟢 simple |
+| [security › Microsoft.Security/Security/DefenderForStorageAPI](specs/security__resource-manager__Microsoft.Security__Security__DefenderForStorageAPI.md) | 1 | 0 | 1 | 🟢 simple |
+| [security › Microsoft.Security/Security/LocationsAPI](specs/security__resource-manager__Microsoft.Security__Security__LocationsAPI.md) | 1 | 1 | 0 | 🟢 simple |
+| [security › Microsoft.Security/Security/SecuritySolutionsAPI](specs/security__resource-manager__Microsoft.Security__Security__SecuritySolutionsAPI.md) | 1 | 1 | 0 | 🟢 simple |
+
+*Issues* excludes resource actions that are fixed automatically by registering their resource. *Via PORO* counts PORO-fixed and rule-gap issues.
+
+<a id="library-changes"></a>
+## 📚 Library changes (6)
+
+The specs are correct; `resolveArmResources` (typespec-azure-resource-manager) must change.
+
+- **[Versioned resolveArmResources drops resource models in an `@armLibraryNamespace`](fix-guide.md#library-namespace-drop)** (also counted as a spec fix) — [`PureStorage.Block/reservations`](specs/purestorage__resource-manager__PureStorage.Block__PureStorageBlock.md#library-namespace-drop-6)
+- **[Resource type segment is an enum-valued path parameter (needs library/emitter design)](fix-guide.md#parameterized-type)** — [`Microsoft.Network/dnsZones/{recordType}`](specs/dns__resource-manager__Microsoft.Network__Dns.md#parameterized-type-1), [`microsoft.insights/components/{scopePath}`](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__AnalyticsItems.md#parameterized-type-1), [`Microsoft.Network/privateDnsZones/{recordType}`](specs/privatedns__resource-manager__Microsoft.Network__PrivateDns.md#parameterized-type-1), [`Microsoft.EventGrid/{parentType}/privateEndpointConnections`](specs/eventgrid__resource-manager__Microsoft.EventGrid__EventGrid.md#parameterized-type-1), [`Microsoft.Security/sqlVulnerabilityAssessments/scans/{operationId}`](specs/security__resource-manager__Microsoft.Security__Security__SqlVulnerabilityAssessmentsAPI.md#parameterized-type-1)
+
+## ⚙️ Bicep emitter changes (61)
+
+The metadata is sufficient; a Bicep emitter built on `resolveArmResources` needs a mapping or filter rule. No spec change.
+
+| Rule | Issues |
+| --- | --- |
+| [Mapping: one resource type, different schemas per scope](emitter.md#generator-multi-schema) | 2 |
+| [Mapping: PATCH-only resources are writable](emitter.md#generator-patch-scope) | 1 |
+| [TypeSpec-only resources removed by a clear filter rule](emitter.md#generator-filter) | 35 |
+| [TypeSpec-only resources with no clear filter rule](emitter.md#generator-filter-unclear) | 7 |
+| [TypeSpec name stricter than Bicep (discuss with the Bicep team)](emitter.md#generator-stricter-name) | 6 |
+| [Mapping: body comes from PUT request + GET response, not the resource model](emitter.md#generator-body-source) | 8 |
+| [Provider namespace casing differs (case-insensitive)](emitter.md#generator-casing) | 1 |
+| [Function named after the operation, not the @action segment](emitter.md#generator-function-name) | 1 |
+
+## ⏸ Missing APIs (367)
+
+104 folders have no TypeSpec; 170 folders have older api-versions not in TypeSpec. Not actionable as TypeSpec encoding fixes → [coverage](coverage.md).
+
+<a id="schema-differences"></a>
+## Schema (body property) differences explained
+
+If the swagger is generated from TypeSpec, why would body properties differ? The root causes found:
+
+| Root cause | Issues | Bucket |
+| --- | --- | --- |
+| The operation is attached to another resource's model, so the resolver reports that model's body. | 20 | 🔧 TypeSpec encoding changes |
+| Bicep for that api-version is generated from a hand-written swagger, not the TypeSpec output. | 4 | ⏸ Missing APIs (not covered by TypeSpec) |
+| Library phantom resource entries or one type with different schemas per scope; see each issue. | 2 | undefined |
+| Resource body properties differ | 1 | 🔧 TypeSpec encoding changes |
+| Read-only / visibility properties that Bicep includes or drops differently. | 1 | ⚙️ Bicep emitter changes |
+| Bicep builds the body from operation request/response bodies (e.g. PUT-only when GET has no body), not the declared resource model. | 1 | ⚙️ Bicep emitter changes |
+
+<a id="verdicts"></a>
+## Verdicts
+
+Every issue is diagnosed from the operation's ARM decorators, resource registration, interface, the PORO findings and the generated (versioned) swagger. *Encoding* means an API-neutral spec fix; *resolveArmResources bug* means the encoding is correct but the metadata is wrong.
+
+| Verdict | Issues | Specs | Fix types |
+| --- | --- | --- | --- |
+| TypeSpec encoding (API-neutral) | 215 | 68 | [Deployment scopes differ](fix-guide.md#scope) (11), [Register an unregistered resource](fix-guide.md#register-resource) (64), [list* function not a resource action](fix-guide.md#list-function) (58), [Action attached to an ancestor resource (path has an unmodeled resource)](fix-guide.md#generator-function-owner) (38), [Operation attached to the wrong resource model](fix-guide.md#wrong-model) (20), [Resource name constraint differs](fix-guide.md#resource-name) (18), [Resource body properties differ](fix-guide.md#properties) (1), [TypeSpec-only resources with no clear filter rule](fix-guide.md#generator-filter-unclear) (5) |
+| Wire-API change (needs breaking-change approval) | 3 | 2 | [Resource name constraint differs](fix-guide.md#resource-name) (3) |
+| resolveArmResources bug (correct encoding) | 18 | 5 | [list* function not a resource action](fix-guide.md#list-function) (16), [Resource model declared in a library namespace (dropped by versioned resolveArmResources)](fix-guide.md#library-namespace-drop) (1), [Resource action missing from some TypeSpec versions](fix-guide.md#function-versioning) (1) |
+| Library / emitter design needed | 5 | 5 | [Resource type segment is an enum-valued path parameter (needs library/emitter design)](fix-guide.md#parameterized-type) (5) |
+| Discuss with the Bicep team | 6 | 3 | [TypeSpec name stricter than Bicep (discuss with the Bicep team)](fix-guide.md#generator-stricter-name) (6) |
+| Bicep emitter mapping (metadata sufficient) | 48 | 22 | [Mapping: PATCH-only resources are writable](fix-guide.md#generator-patch-scope) (1), [TypeSpec-only resources removed by a clear filter rule](fix-guide.md#generator-filter) (35), [Function named after the operation, not the @action segment](fix-guide.md#generator-function-name) (1), [Mapping: body comes from PUT request + GET response, not the resource model](fix-guide.md#generator-body-source) (8), [Provider namespace casing differs (case-insensitive)](fix-guide.md#generator-casing) (1), [Mapping: one resource type, different schemas per scope](fix-guide.md#generator-multi-schema) (2) |
+| API not in TypeSpec | 374 | 294 | [Bicep api-versions not in TypeSpec](fix-guide.md#version-not-in-typespec) (170), [No TypeSpec project](fix-guide.md#no-typespec) (104), [Version not in the TypeSpec project that defines the resource](fix-guide.md#version-not-in-owning-project) (78), [Resource not in TypeSpec (still only in hand-written swagger)](fix-guide.md#add-resource) (5), [TypeSpec registers no resources: Bicep generates from swagger](fix-guide.md#swagger-fallback) (6), [list* function not a resource action](fix-guide.md#list-function) (4), [Deployment scopes differ](fix-guide.md#scope) (3), [Bicep version generated from hand-written swagger, not TypeSpec output](fix-guide.md#handwritten-swagger) (4) |
+| Needs further research | 3 | 3 | [Deployment scopes differ](fix-guide.md#scope) (1), [TypeSpec-only resources with no clear filter rule](fix-guide.md#generator-filter-unclear) (2) |
+| No work | 270 | 74 | [Resource action fixed by registering its resource (no extra work)](fix-guide.md#fixed-by-registration) (22), [Operations dropped by resolveArmResources with no Bicep resource/function](fix-guide.md#no-bicep-impact) (248) |
+
+### Encoding causes and the lint that catches them
+
+| Cause | Issues | Specs | Rule |
+| --- | --- | --- | --- |
+| Resource registration (see the fix type) | 84 | 34 | PORO `unregistered-resource` (#5842) |
+| Operation has no ARM operation decorator | 47 | 21 | PORO `no-operation-decorator` (#5842) |
+| Operation's resource model is not a registered ARM resource | 18 | 6 | PORO `unregistered-resource` (#5842) |
+| Action path has resource segments between the decorated resource and the action | 18 | 7 | proposed: action-path-matches-resource |
+| Fixed resource names are in the wire API but not modeled as singleton/literal names | 18 | 5 | proposed: enum-name-parameter-is-singleton |
+| ARM operation declared at namespace scope, outside any interface | 17 | 12 | `use-interface` (exists; suppressed in these specs) |
+| Operation attached to a resource whose instance path does not prefix the operation path | 5 | 3 | PORO `wrong-resource` (#5842, #6198) |
+| ARM operation decorator does not match the HTTP verb | 4 | 4 | operation-verb-agreement (#5843) |
+| ARM operation in an interface without `@armResourceOperations` | 3 | 1 | `arm-resource-interface-requires-decorator` (exists; suppressed in these specs) |
+| Resource name constraint is not in the wire API | 3 | 2 | — |
+| Resource-instance action declared as a provider or collection action | 1 | 1 | PORO `wrong-operation-decorator` (#5842) |
+
+Rules marked *proposed* are new checks → [prevention](prevention.md).
+
+<a id="needs-consultation"></a>
+## Needs consultation (34)
+
+These cannot be fixed in a spec PR alone. Everything else is an API-neutral encoding fix, an emitter rule or no work.
+
+### Breaking wire-API changes (need breaking-change approval) (3)
+
+- [`Microsoft.App/containerApps/detectorProperties`](specs/app__resource-manager__Microsoft.App__ContainerApps.md#resource-name-4) (app › Microsoft.App/ContainerApps) — Constraining the name to Bicep's values changes the wire API's name parameter.
+- [`Microsoft.App/managedEnvironments/detectorProperties`](specs/app__resource-manager__Microsoft.App__ContainerApps.md#resource-name-5) (app › Microsoft.App/ContainerApps) — Constraining the name to Bicep's values changes the wire API's name parameter.
+- [`Microsoft.Security/advancedThreatProtectionSettings`](specs/security__resource-manager__Microsoft.Security__Security__ATPSettingsAPI.md#resource-name-1) (security › Microsoft.Security/Security/ATPSettingsAPI) — TypeSpec and Bicep disagree on the literal name; aligning them changes the wire path.
+
+### Library fixes (typespec-azure-resource-manager) (23)
+
+- [`Microsoft.Migrate/migrateProjects`](specs/migrate__resource-manager__Microsoft.Migrate__Waves.md#list-function-1) (migrate › Microsoft.Migrate/Waves) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
+- [`Microsoft.Migrate/migrateProjects`](specs/migrate__resource-manager__Microsoft.Migrate__Waves.md#list-function-2) (migrate › Microsoft.Migrate/Waves) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
+- [`Microsoft.Migrate/migrateProjects`](specs/migrate__resource-manager__Microsoft.Migrate__Waves.md#list-function-3) (migrate › Microsoft.Migrate/Waves) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
+- [`Microsoft.Migrate/migrateProjects`](specs/migrate__resource-manager__Microsoft.Migrate__Waves.md#list-function-4) (migrate › Microsoft.Migrate/Waves) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
+- [`Microsoft.Migrate/migrateProjects`](specs/migrate__resource-manager__Microsoft.Migrate__Waves.md#list-function-5) (migrate › Microsoft.Migrate/Waves) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
+- [`Microsoft.Migrate/migrateProjects`](specs/migrate__resource-manager__Microsoft.Migrate__Waves.md#list-function-6) (migrate › Microsoft.Migrate/Waves) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
+- [`Microsoft.Migrate/migrateProjects`](specs/migrate__resource-manager__Microsoft.Migrate__Waves.md#list-function-7) (migrate › Microsoft.Migrate/Waves) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
+- [`PureStorage.Block/reservations`](specs/purestorage__resource-manager__PureStorage.Block__PureStorageBlock.md#library-namespace-drop-6) (purestorage › PureStorage.Block/PureStorageBlock) — resolveArmResources drops resources whose model is in a library namespace when called per service version; an extra call on that namespace (or moving the model) works around it. · [Azure/typespec-azure#6313](https://github.com/Azure/typespec-azure/issues/6313)
+- [`PureStorage.Block/reservations`](specs/purestorage__resource-manager__PureStorage.Block__PureStorageBlock.md#list-function-1) (purestorage › PureStorage.Block/PureStorageBlock) — Dropped with its resource model, which is in a library namespace (same root cause as the namespace-drop issue). · [Azure/typespec-azure#6313](https://github.com/Azure/typespec-azure/issues/6313)
+- [`PureStorage.Block/reservations`](specs/purestorage__resource-manager__PureStorage.Block__PureStorageBlock.md#list-function-2) (purestorage › PureStorage.Block/PureStorageBlock) — Dropped with its resource model, which is in a library namespace (same root cause as the namespace-drop issue). · [Azure/typespec-azure#6313](https://github.com/Azure/typespec-azure/issues/6313)
+- [`PureStorage.Block/reservations`](specs/purestorage__resource-manager__PureStorage.Block__PureStorageBlock.md#list-function-3) (purestorage › PureStorage.Block/PureStorageBlock) — Dropped with its resource model, which is in a library namespace (same root cause as the namespace-drop issue). · [Azure/typespec-azure#6313](https://github.com/Azure/typespec-azure/issues/6313)
+- [`PureStorage.Block/reservations`](specs/purestorage__resource-manager__PureStorage.Block__PureStorageBlock.md#list-function-4) (purestorage › PureStorage.Block/PureStorageBlock) — Dropped with its resource model, which is in a library namespace (same root cause as the namespace-drop issue). · [Azure/typespec-azure#6313](https://github.com/Azure/typespec-azure/issues/6313)
+- [`PureStorage.Block/reservations`](specs/purestorage__resource-manager__PureStorage.Block__PureStorageBlock.md#list-function-5) (purestorage › PureStorage.Block/PureStorageBlock) — Dropped with its resource model, which is in a library namespace (same root cause as the namespace-drop issue). · [Azure/typespec-azure#6313](https://github.com/Azure/typespec-azure/issues/6313)
+- [`Microsoft.RecoveryServices/vaults`](specs/recoveryservicesbackup__resource-manager__Microsoft.RecoveryServices__RecoveryServicesBackup.md#list-function-1) (recoveryservicesbackup › Microsoft.RecoveryServices/RecoveryServicesBackup) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
+- [`Microsoft.SecurityInsights/entities`](specs/securityinsights__resource-manager__Microsoft.SecurityInsights__SecurityInsights.md#function-versioning-9) (securityinsights › Microsoft.SecurityInsights/SecurityInsights) — The generated swagger for the version has the action, but the versioned resolveArmResources projection does not. · [Azure/typespec-azure#6316](https://github.com/Azure/typespec-azure/issues/6316)
+- [`Microsoft.AVS/locations`](specs/vmware__resource-manager__Microsoft.AVS__AVS.md#list-function-1) (vmware › Microsoft.AVS/AVS) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
+- [`Microsoft.AVS/locations`](specs/vmware__resource-manager__Microsoft.AVS__AVS.md#list-function-2) (vmware › Microsoft.AVS/AVS) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
+- [`Microsoft.AVS/locations/serviceComponents`](specs/vmware__resource-manager__Microsoft.AVS__AVS.md#list-function-3) (vmware › Microsoft.AVS/AVS) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
+- [`Microsoft.Network/dnsZones/{recordType}`](specs/dns__resource-manager__Microsoft.Network__Dns.md#parameterized-type-1) (dns › Microsoft.Network/Dns) — Resource type segment is an enum-valued path parameter; Bicep expands one type per enum value. · [Azure/typespec-azure#6317](https://github.com/Azure/typespec-azure/issues/6317)
+- [`microsoft.insights/components/{scopePath}`](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__AnalyticsItems.md#parameterized-type-1) (applicationinsights › Microsoft.Insights/ApplicationInsights/AnalyticsItems) — Resource type segment is an enum-valued path parameter; Bicep expands one type per enum value. · [Azure/typespec-azure#6317](https://github.com/Azure/typespec-azure/issues/6317)
+- [`Microsoft.Network/privateDnsZones/{recordType}`](specs/privatedns__resource-manager__Microsoft.Network__PrivateDns.md#parameterized-type-1) (privatedns › Microsoft.Network/PrivateDns) — Resource type segment is an enum-valued path parameter; Bicep expands one type per enum value. · [Azure/typespec-azure#6317](https://github.com/Azure/typespec-azure/issues/6317)
+- [`Microsoft.EventGrid/{parentType}/privateEndpointConnections`](specs/eventgrid__resource-manager__Microsoft.EventGrid__EventGrid.md#parameterized-type-1) (eventgrid › Microsoft.EventGrid/EventGrid) — Resource type segment is an enum-valued path parameter; Bicep expands one type per enum value. · [Azure/typespec-azure#6317](https://github.com/Azure/typespec-azure/issues/6317)
+- [`Microsoft.Security/sqlVulnerabilityAssessments/scans/{operationId}`](specs/security__resource-manager__Microsoft.Security__Security__SqlVulnerabilityAssessmentsAPI.md#parameterized-type-1) (security › Microsoft.Security/Security/SqlVulnerabilityAssessmentsAPI) — Resource type segment is an enum-valued path parameter; Bicep expands one type per enum value. · [Azure/typespec-azure#6317](https://github.com/Azure/typespec-azure/issues/6317)
+
+### Resources not in TypeSpec (service team; likely next api-version) (8)
+
+Resources Bicep has (from swagger) that no TypeSpec project describes; resolved by the service team as resources move to TypeSpec, usually with the next api-version. 3 specs: [applicationinsights › Microsoft.Insights/ApplicationInsights/AnalyticsItems](specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__AnalyticsItems.md) (1), [resources › Microsoft.Resources/resources](specs/resources__resource-manager__Microsoft.Resources__resources.md) (3), [security › Microsoft.Security/Security/AlertsAPI](specs/security__resource-manager__Microsoft.Security__Security__AlertsAPI.md) (4)
 
 ## More
 
-[Fix guide](fix-guide.md) · [Coverage & correlation](coverage.md) · [Generator rules](generator.md) · [Lint correlation](lint-correlation.md) · [Prevention checks](prevention.md) · [Methodology](methodology.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [worklist.json](worklist.json)
+[Fix guide](fix-guide.md) · [Missing APIs & correlation](coverage.md) · [Emitter changes](emitter.md) · [PORO correlation](lint-correlation.md) · [Prevention checks](prevention.md) · [Methodology](methodology.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [worklist.json](worklist.json)

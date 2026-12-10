@@ -4,12 +4,12 @@
 
 - **TypeSpec project:** [specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices)
 - **Bicep folders:** `recoveryservices`
-- **Issues:** 5 · **estimated effort:** 11 h
+- **TypeSpec issues:** 5 (5 needing work) · **complexity:** 🟢 simple · **via PORO:** 0 fixed, 0 related, 1 rule gap · **Bicep-specific:** 4
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Register an unregistered resource](#register-resource) | 1 | 3 h |
-| [Resource body properties differ](#properties) | 4 | 8 h |
+| [Register an unregistered resource](#register-resource) | 1 | 🟢 simple |
+| [Operation attached to the wrong resource model](#wrong-model) | 4 | 🟢 simple |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (1)
@@ -17,7 +17,9 @@
 <a id="register-resource-1"></a>
 #### 1. `Microsoft.RecoveryServices/vaults/operationResults`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-02-01, 2025-08-01, 2026-01-01, 2026-02-01, 2026-03-31-preview, 2026-05-01, 2026-05-31-preview, 2026-07-01, 2026-08-31-preview, 2026-10-31-preview, 2026-11-01
 - **Problem:** TypeSpec declares GET `getOperationResult` for `Microsoft.RecoveryServices/vaults/operationResults`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** The response model is already registered as `microsoft.recoveryservices/vaults`. Create a separate resource model for `Microsoft.RecoveryServices/vaults/operationResults` (e.g. `model … is <existing model>` with `@segment("operationResults")`) and declare these operations with ARM resource operation templates on its own `@armResourceOperations` interface.
@@ -28,49 +30,62 @@
   - New model: `@segment("operationResults")`, key `"operationId"`
   - Parent: add `@parentResource(Vault)` (`Microsoft.RecoveryServices/vaults`, already registered)
   - Bicep scopes: readable ResourceGroup; writable None
+- **provider-or-resource-operation:** **Not flagged** — Rule gap: provider-or-resource-operation reports nothing for these operations. They are declared with ARM action templates (action template / custom operation not attached to a resource) using a GET/PUT verb on a resource instance path, which the rule exempts. Registering the resource as described fixes the Bicep issue; extending the rule to flag non-POST action templates would catch this pattern.
 - **TypeSpec operations on this type's paths:**
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/operationResults/{operationId}` — `getOperationResult` ([Microsoft.RecoveryServices/RecoveryServices/Vault.tsp:319](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices/Vault.tsp#L319)), resolved as **not in resolver output**
 - **Bicep:** [recoveryservices/microsoft.recoveryservices/2025-02-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2025-02-01/types.md) · [recoveryservices/microsoft.recoveryservices/2025-08-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2025-08-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-01-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-02-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-02-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-03-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-03-31-preview/types.md) · [recoveryservices/microsoft.recoveryservices/2026-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-05-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-05-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-05-31-preview/types.md) · [recoveryservices/microsoft.recoveryservices/2026-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-07-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-08-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-08-31-preview/types.md) · [recoveryservices/microsoft.recoveryservices/2026-10-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-10-31-preview/types.md) · [recoveryservices/microsoft.recoveryservices/2026-11-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-11-01/types.md)
 
-<a id="properties"></a>
-## Resource body properties differ (4)
+<a id="wrong-model"></a>
+## Operation attached to the wrong resource model (4)
 
-<a id="properties-2"></a>
+<a id="wrong-model-2"></a>
 #### 2. `Microsoft.RecoveryServices/vaults/certificates`
 
-- **Fix type:** [Resource body properties differ](../fix-guide.md#properties) · effort ≈ 2 h
+- **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-02-01, 2025-08-01, 2026-01-01, 2026-02-01, 2026-03-31-preview, 2026-05-01, 2026-05-31-preview, 2026-07-01, 2026-08-31-preview, 2026-10-31-preview, 2026-11-01
 - **Problem:** extra in typespec: etag, identity, location, sku, tags
-- **Fix:** Top-level body properties differ from the swagger definition Bicep uses (union of PUT request and GET response). Add/remove the envelope properties (e.g. `...ManagedServiceIdentityProperty`, `...ResourceSkuProperty`, `...EntityTagProperty`, `...ExtendedLocationProperty`, `kind`, `zones`, `plan`) so the TypeSpec resource matches.
+- **Root cause:** wrong-model-association: Vault.tsp declares create is Legacy.CreateOrUpdateSync<Vault, CertificateRequest, Parameters = {@segment("certificates") certificateName}, Response = VaultCertificateResponse>, so resolveArmResources produces resource type vaults/certificates whose model is Vault. The tool compares the Vault envelope/bag (encryption, monitoringSettings, ...) against Bicep's CertificateRequest/VaultCertificateResponse (RawCertificateData: authType, certificate).
+- **Fix:** Declare a VaultCertificate child resource (segment certificates) and template the upload PUT on it, or model it as an action; tool: ignore operations whose request/response model differs from the resource model.
 - **Sources:** [Microsoft.RecoveryServices/RecoveryServices/Vault.tsp:13](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices/Vault.tsp#L13)
 - **Bicep:** [recoveryservices/microsoft.recoveryservices/2025-02-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2025-02-01/types.md) · [recoveryservices/microsoft.recoveryservices/2025-08-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2025-08-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-01-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-02-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-02-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-03-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-03-31-preview/types.md) · [recoveryservices/microsoft.recoveryservices/2026-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-05-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-05-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-05-31-preview/types.md) · [recoveryservices/microsoft.recoveryservices/2026-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-07-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-08-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-08-31-preview/types.md) · [recoveryservices/microsoft.recoveryservices/2026-10-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-10-31-preview/types.md) · [recoveryservices/microsoft.recoveryservices/2026-11-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-11-01/types.md)
 
-<a id="properties-3"></a>
+<a id="wrong-model-3"></a>
 #### 3. `Microsoft.RecoveryServices/vaults/certificates`
 
-- **Fix type:** [Resource body properties differ](../fix-guide.md#properties) · effort ≈ 2 h
+- **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-02-01, 2025-08-01
 - **Problem:** extra in typespec: backupstorageversion, bcdrsecuritylevel, encryption, monitoringsettings, movedetails, movestate, privateendpointconnections, privateendpointstateforbackup, privateendpointstateforsiterecovery, provisioningstate, publicnetworkaccess, redundancysettings, resourceguardoperationrequests, restoresettings, securescore, securitysettings, upgradedetails
-- **Fix:** The `properties` bag differs for these versions. Check `@added`/`@removed`/`@renamedFrom` on the listed properties and flattened/inherited models so the version projection matches the swagger for that version.
+- **Root cause:** wrong-model-association: Vault.tsp declares create is Legacy.CreateOrUpdateSync<Vault, CertificateRequest, Parameters = {@segment("certificates") certificateName}, Response = VaultCertificateResponse>, so resolveArmResources produces resource type vaults/certificates whose model is Vault. The tool compares the Vault envelope/bag (encryption, monitoringSettings, ...) against Bicep's CertificateRequest/VaultCertificateResponse (RawCertificateData: authType, certificate).
+- **Fix:** Declare a VaultCertificate child resource (segment certificates) and template the upload PUT on it, or model it as an action; tool: ignore operations whose request/response model differs from the resource model.
 - **Sources:** [Microsoft.RecoveryServices/RecoveryServices/Vault.tsp:13](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices/Vault.tsp#L13)
 - **Bicep:** [recoveryservices/microsoft.recoveryservices/2025-02-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2025-02-01/types.md) · [recoveryservices/microsoft.recoveryservices/2025-08-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2025-08-01/types.md)
 
-<a id="properties-4"></a>
+<a id="wrong-model-4"></a>
 #### 4. `Microsoft.RecoveryServices/vaults/certificates`
 
-- **Fix type:** [Resource body properties differ](../fix-guide.md#properties) · effort ≈ 2 h
+- **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-01-01, 2026-02-01, 2026-03-31-preview, 2026-05-01, 2026-05-31-preview
 - **Problem:** extra in typespec: backupstorageversion, bcdrsecuritylevel, costmanagementsettings, encryption, monitoringsettings, movedetails, movestate, privateendpointconnections, privateendpointstateforbackup, privateendpointstateforsiterecovery, provisioningstate, publicnetworkaccess, redundancysettings, resourceguardoperationrequests, restoresettings, securescore, securitysettings, upgradedetails
-- **Fix:** The `properties` bag differs for these versions. Check `@added`/`@removed`/`@renamedFrom` on the listed properties and flattened/inherited models so the version projection matches the swagger for that version.
+- **Root cause:** wrong-model-association: Vault.tsp declares create is Legacy.CreateOrUpdateSync<Vault, CertificateRequest, Parameters = {@segment("certificates") certificateName}, Response = VaultCertificateResponse>, so resolveArmResources produces resource type vaults/certificates whose model is Vault. The tool compares the Vault envelope/bag (encryption, monitoringSettings, ...) against Bicep's CertificateRequest/VaultCertificateResponse (RawCertificateData: authType, certificate).
+- **Fix:** Declare a VaultCertificate child resource (segment certificates) and template the upload PUT on it, or model it as an action; tool: ignore operations whose request/response model differs from the resource model.
 - **Sources:** [Microsoft.RecoveryServices/RecoveryServices/Vault.tsp:13](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices/Vault.tsp#L13)
 - **Bicep:** [recoveryservices/microsoft.recoveryservices/2026-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-01-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-02-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-02-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-03-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-03-31-preview/types.md) · [recoveryservices/microsoft.recoveryservices/2026-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-05-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-05-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-05-31-preview/types.md)
 
-<a id="properties-5"></a>
+<a id="wrong-model-5"></a>
 #### 5. `Microsoft.RecoveryServices/vaults/certificates`
 
-- **Fix type:** [Resource body properties differ](../fix-guide.md#properties) · effort ≈ 2 h
+- **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-07-01, 2026-08-31-preview, 2026-10-31-preview, 2026-11-01
 - **Problem:** extra in typespec: backupstorageversion, bcdrsecuritylevel, costmanagementsettings, encryption, monitoringsettings, movedetails, movestate, privateendpointconnections, privateendpointstateforbackup, privateendpointstateforsiterecovery, provisioningstate, publicnetworkaccess, redundancysettings, regionofchoicesettings, resourceguardoperationrequests, restoresettings, securescore, securitysettings, upgradedetails
-- **Fix:** The `properties` bag differs for these versions. Check `@added`/`@removed`/`@renamedFrom` on the listed properties and flattened/inherited models so the version projection matches the swagger for that version.
+- **Root cause:** wrong-model-association: Vault.tsp declares create is Legacy.CreateOrUpdateSync<Vault, CertificateRequest, Parameters = {@segment("certificates") certificateName}, Response = VaultCertificateResponse>, so resolveArmResources produces resource type vaults/certificates whose model is Vault. The tool compares the Vault envelope/bag (encryption, monitoringSettings, ...) against Bicep's CertificateRequest/VaultCertificateResponse (RawCertificateData: authType, certificate).
+- **Fix:** Declare a VaultCertificate child resource (segment certificates) and template the upload PUT on it, or model it as an action; tool: ignore operations whose request/response model differs from the resource model.
 - **Sources:** [Microsoft.RecoveryServices/RecoveryServices/Vault.tsp:13](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices/Vault.tsp#L13)
 - **Bicep:** [recoveryservices/microsoft.recoveryservices/2026-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-07-01/types.md) · [recoveryservices/microsoft.recoveryservices/2026-08-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-08-31-preview/types.md) · [recoveryservices/microsoft.recoveryservices/2026-10-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-10-31-preview/types.md) · [recoveryservices/microsoft.recoveryservices/2026-11-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservices/microsoft.recoveryservices/2026-11-01/types.md)

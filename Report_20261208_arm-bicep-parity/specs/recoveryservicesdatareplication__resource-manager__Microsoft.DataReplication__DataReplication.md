@@ -4,11 +4,11 @@
 
 - **TypeSpec project:** [specification/recoveryservicesdatareplication/resource-manager/Microsoft.DataReplication/DataReplication](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservicesdatareplication/resource-manager/Microsoft.DataReplication/DataReplication)
 - **Bicep folders:** `recoveryservicesdatareplication`
-- **Issues:** 1 · **estimated effort:** 1 h
+- **TypeSpec issues:** 1 (1 needing work) · **complexity:** 🟢 simple · **via PORO:** 0 fixed, 1 related, 0 rule gap · **Bicep-specific:** 0
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [list* function not a resource action](#list-function) | 1 | 1 h |
+| [list* function not a resource action](#list-function) | 1 | 🟢 simple |
 
 <a id="list-function"></a>
 ## list* function not a resource action (1)
@@ -16,7 +16,10 @@
 <a id="list-function-1"></a>
 #### 1. `Microsoft.DataReplication/deployments`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation's resource model is not a registered ARM resource · cause: Operation's resource model is not a registered ARM resource (PORO `unregistered-resource` (#5842))
+  - POST `Microsoft.DataReplication/deployments/{deploymentId}/preflight` names `DeploymentPreflightModel` as its resource, which is not a registered ARM resource in this project.
+- **PORO:** ❔ related PORO violation, effect unknown
 - **Bicep api-versions:** 2024-09-01, 2026-05-01
 - **Problem:** Bicep function `preflight` on `Microsoft.DataReplication/deployments`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST on `Microsoft.DataReplication/deployments`'s `@armResourceOperations` interface with `ArmResourceActionSync<>` (or `@armResourceAction`) so it becomes a resource action.

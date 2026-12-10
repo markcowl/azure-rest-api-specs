@@ -4,13 +4,13 @@
 
 - **TypeSpec project:** [specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance)
 - **Bicep folders:** `containerinstance`
-- **Issues:** 6 · **estimated effort:** 5 h
+- **TypeSpec issues:** 6 (3 needing work) · **complexity:** 🟢 simple · **via PORO:** 4 fixed, 2 related, 0 rule gap · **Bicep-specific:** 0
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Register an unregistered resource](#register-resource) | 1 | 3 h |
-| [list* function not a resource action](#list-function) | 2 | 2 h |
-| [Resource action fixed by registering its resource (no extra work)](#fixed-by-registration) | 3 | 0 h |
+| [Register an unregistered resource](#register-resource) | 1 | 🟢 simple |
+| [Resource action fixed by registering its resource (no extra work)](#fixed-by-registration) | 3 | — |
+| [list* function not a resource action](#list-function) | 2 | 🟢 simple |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (1)
@@ -18,7 +18,9 @@
 <a id="register-resource-1"></a>
 #### 1. `Microsoft.ContainerInstance/containerGroups`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-09-01, 2026-06-01-preview, 2026-07-01, 2026-08-01-preview, 2026-09-01-preview
 - **Problem:** TypeSpec declares GET `get`, PUT `createOrUpdate` for `Microsoft.ContainerInstance/containerGroups`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface (see registration details).
@@ -42,42 +44,16 @@
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups` — `listByResourceGroup` ([Microsoft.ContainerInstance/ContainerInstance/routes.tsp:39](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/routes.tsp#L39)), resolved as provider operation
 - **Bicep:** [containerinstance/microsoft.containerinstance/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2025-09-01/types.md) · [containerinstance/microsoft.containerinstance/2026-06-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-06-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-07-01/types.md) · [containerinstance/microsoft.containerinstance/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-08-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-09-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-09-01-preview/types.md)
 
-<a id="list-function"></a>
-## list* function not a resource action (2)
-
-<a id="list-function-2"></a>
-#### 2. `Microsoft.ContainerInstance/containerGroups/containers`
-
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
-- **Bicep api-versions:** 2025-09-01, 2026-06-01-preview, 2026-07-01, 2026-08-01-preview, 2026-09-01-preview
-- **Problem:** Bicep function `attach` on `Microsoft.ContainerInstance/containerGroups/containers`: the POST exists in TypeSpec but is dropped by resolveArmResources.
-- **Fix:** Declare the POST on `Microsoft.ContainerInstance/containerGroups/containers`'s `@armResourceOperations` interface with `ArmResourceActionSync<>` (or `@armResourceAction`) so it becomes a resource action.
-- **provider-or-resource-operation:** **Unknown** — Unknown: `Microsoft.ContainerInstance/containerGroups/containers` is not a Bicep resource in these versions, so even as a resource action on `Microsoft.ContainerInstance/containerGroups/containers` the generator would need the generator-function-owner rule (attach functions by path type) to emit `attach`.
-  - [PORO-16B40009C3CD8236](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L198) `unregistered-resource` on POST `attach`
-- **TypeSpec operations on this type's paths:**
-  - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/containers/{containerName}/attach` — `attach` ([Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp:198](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L198)), resolved as **not in resolver output**
-- **Bicep:** [containerinstance/microsoft.containerinstance/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2025-09-01/types.md) · [containerinstance/microsoft.containerinstance/2026-06-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-06-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-07-01/types.md) · [containerinstance/microsoft.containerinstance/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-08-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-09-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-09-01-preview/types.md)
-
-<a id="list-function-3"></a>
-#### 3. `Microsoft.ContainerInstance/containerGroups/containers`
-
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
-- **Bicep api-versions:** 2025-09-01, 2026-06-01-preview, 2026-07-01, 2026-08-01-preview, 2026-09-01-preview
-- **Problem:** Bicep function `exec` on `Microsoft.ContainerInstance/containerGroups/containers`: the POST exists in TypeSpec but is dropped by resolveArmResources.
-- **Fix:** Declare the POST on `Microsoft.ContainerInstance/containerGroups/containers`'s `@armResourceOperations` interface with `ArmResourceActionSync<>` (or `@armResourceAction`) so it becomes a resource action.
-- **provider-or-resource-operation:** **Unknown** — Unknown: `Microsoft.ContainerInstance/containerGroups/containers` is not a Bicep resource in these versions, so even as a resource action on `Microsoft.ContainerInstance/containerGroups/containers` the generator would need the generator-function-owner rule (attach functions by path type) to emit `exec`.
-  - [PORO-1CA7E1BEA12CC89F](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L179) `unregistered-resource` on POST `executeCommand`
-- **TypeSpec operations on this type's paths:**
-  - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/containers/{containerName}/exec` — `executeCommand` ([Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp:179](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L179)), resolved as **not in resolver output**
-- **Bicep:** [containerinstance/microsoft.containerinstance/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2025-09-01/types.md) · [containerinstance/microsoft.containerinstance/2026-06-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-06-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-07-01/types.md) · [containerinstance/microsoft.containerinstance/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-08-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-09-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-09-01-preview/types.md)
-
 <a id="fixed-by-registration"></a>
 ## Resource action fixed by registering its resource (no extra work) (3)
 
-<a id="fixed-by-registration-4"></a>
-#### 4. `Microsoft.ContainerInstance/containerGroups`
+<a id="fixed-by-registration-2"></a>
+#### 2. `Microsoft.ContainerInstance/containerGroups`
 
-- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · effort ≈ 0 h
+- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · size —
+- **Verdict:** No work — Fixed by the resource's register-resource issue.
+  - Fixed by the register-resource issue for `Microsoft.ContainerInstance/containerGroups`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-09-01, 2026-06-01-preview, 2026-07-01, 2026-08-01-preview, 2026-09-01-preview
 - **Problem:** Bicep function `restart` on `Microsoft.ContainerInstance/containerGroups`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Fixed by the register-resource issue for `Microsoft.ContainerInstance/containerGroups`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
@@ -87,10 +63,13 @@
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/restart` — `restart` ([Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp:93](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L93)), resolved as **not in resolver output**
 - **Bicep:** [containerinstance/microsoft.containerinstance/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2025-09-01/types.md) · [containerinstance/microsoft.containerinstance/2026-06-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-06-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-07-01/types.md) · [containerinstance/microsoft.containerinstance/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-08-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-09-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-09-01-preview/types.md)
 
-<a id="fixed-by-registration-5"></a>
-#### 5. `Microsoft.ContainerInstance/containerGroups`
+<a id="fixed-by-registration-3"></a>
+#### 3. `Microsoft.ContainerInstance/containerGroups`
 
-- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · effort ≈ 0 h
+- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · size —
+- **Verdict:** No work — Fixed by the resource's register-resource issue.
+  - Fixed by the register-resource issue for `Microsoft.ContainerInstance/containerGroups`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-09-01, 2026-06-01-preview, 2026-07-01, 2026-08-01-preview, 2026-09-01-preview
 - **Problem:** Bicep function `start` on `Microsoft.ContainerInstance/containerGroups`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Fixed by the register-resource issue for `Microsoft.ContainerInstance/containerGroups`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
@@ -100,10 +79,13 @@
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/start` — `start` ([Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp:119](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L119)), resolved as **not in resolver output**
 - **Bicep:** [containerinstance/microsoft.containerinstance/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2025-09-01/types.md) · [containerinstance/microsoft.containerinstance/2026-06-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-06-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-07-01/types.md) · [containerinstance/microsoft.containerinstance/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-08-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-09-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-09-01-preview/types.md)
 
-<a id="fixed-by-registration-6"></a>
-#### 6. `Microsoft.ContainerInstance/containerGroups`
+<a id="fixed-by-registration-4"></a>
+#### 4. `Microsoft.ContainerInstance/containerGroups`
 
-- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · effort ≈ 0 h
+- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · size —
+- **Verdict:** No work — Fixed by the resource's register-resource issue.
+  - Fixed by the register-resource issue for `Microsoft.ContainerInstance/containerGroups`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-09-01, 2026-06-01-preview, 2026-07-01, 2026-08-01-preview, 2026-09-01-preview
 - **Problem:** Bicep function `stop` on `Microsoft.ContainerInstance/containerGroups`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Fixed by the register-resource issue for `Microsoft.ContainerInstance/containerGroups`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
@@ -111,4 +93,39 @@
   - [PORO-5A43A473CDEE714D](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L107) `unregistered-resource` on POST `stop`
 - **TypeSpec operations on this type's paths:**
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/stop` — `stop` ([Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp:107](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L107)), resolved as **not in resolver output**
+- **Bicep:** [containerinstance/microsoft.containerinstance/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2025-09-01/types.md) · [containerinstance/microsoft.containerinstance/2026-06-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-06-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-07-01/types.md) · [containerinstance/microsoft.containerinstance/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-08-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-09-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-09-01-preview/types.md)
+
+<a id="list-function"></a>
+## list* function not a resource action (2)
+
+<a id="list-function-5"></a>
+#### 5. `Microsoft.ContainerInstance/containerGroups/containers`
+
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation's resource model is not a registered ARM resource · cause: Operation's resource model is not a registered ARM resource (PORO `unregistered-resource` (#5842))
+  - POST `Microsoft.ContainerInstance/containerGroups/{containerGroupName}/containers/{containerName}/attach` names `ContainerGroup` as its resource, which is not a registered ARM resource in this project.
+- **PORO:** ❔ related PORO violation, effect unknown
+- **Bicep api-versions:** 2025-09-01, 2026-06-01-preview, 2026-07-01, 2026-08-01-preview, 2026-09-01-preview
+- **Problem:** Bicep function `attach` on `Microsoft.ContainerInstance/containerGroups/containers`: the POST exists in TypeSpec but is dropped by resolveArmResources.
+- **Fix:** Declare the POST on `Microsoft.ContainerInstance/containerGroups/containers`'s `@armResourceOperations` interface with `ArmResourceActionSync<>` (or `@armResourceAction`) so it becomes a resource action.
+- **provider-or-resource-operation:** **Unknown** — Unknown: `Microsoft.ContainerInstance/containerGroups/containers` is not a Bicep resource in these versions, so even as a resource action on `Microsoft.ContainerInstance/containerGroups/containers` the generator would need the generator-function-owner rule (attach functions by path type) to emit `attach`.
+  - [PORO-16B40009C3CD8236](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L198) `unregistered-resource` on POST `attach`
+- **TypeSpec operations on this type's paths:**
+  - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/containers/{containerName}/attach` — `attach` ([Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp:198](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L198)), resolved as **not in resolver output**
+- **Bicep:** [containerinstance/microsoft.containerinstance/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2025-09-01/types.md) · [containerinstance/microsoft.containerinstance/2026-06-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-06-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-07-01/types.md) · [containerinstance/microsoft.containerinstance/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-08-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-09-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-09-01-preview/types.md)
+
+<a id="list-function-6"></a>
+#### 6. `Microsoft.ContainerInstance/containerGroups/containers`
+
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation's resource model is not a registered ARM resource · cause: Operation's resource model is not a registered ARM resource (PORO `unregistered-resource` (#5842))
+  - POST `Microsoft.ContainerInstance/containerGroups/{containerGroupName}/containers/{containerName}/exec` names `ContainerGroup` as its resource, which is not a registered ARM resource in this project.
+- **PORO:** ❔ related PORO violation, effect unknown
+- **Bicep api-versions:** 2025-09-01, 2026-06-01-preview, 2026-07-01, 2026-08-01-preview, 2026-09-01-preview
+- **Problem:** Bicep function `exec` on `Microsoft.ContainerInstance/containerGroups/containers`: the POST exists in TypeSpec but is dropped by resolveArmResources.
+- **Fix:** Declare the POST on `Microsoft.ContainerInstance/containerGroups/containers`'s `@armResourceOperations` interface with `ArmResourceActionSync<>` (or `@armResourceAction`) so it becomes a resource action.
+- **provider-or-resource-operation:** **Unknown** — Unknown: `Microsoft.ContainerInstance/containerGroups/containers` is not a Bicep resource in these versions, so even as a resource action on `Microsoft.ContainerInstance/containerGroups/containers` the generator would need the generator-function-owner rule (attach functions by path type) to emit `exec`.
+  - [PORO-1CA7E1BEA12CC89F](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L179) `unregistered-resource` on POST `executeCommand`
+- **TypeSpec operations on this type's paths:**
+  - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/containers/{containerName}/exec` — `executeCommand` ([Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp:179](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance/ContainerGroup.tsp#L179)), resolved as **not in resolver output**
 - **Bicep:** [containerinstance/microsoft.containerinstance/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2025-09-01/types.md) · [containerinstance/microsoft.containerinstance/2026-06-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-06-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-07-01/types.md) · [containerinstance/microsoft.containerinstance/2026-08-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-08-01-preview/types.md) · [containerinstance/microsoft.containerinstance/2026-09-01-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/containerinstance/microsoft.containerinstance/2026-09-01-preview/types.md)

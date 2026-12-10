@@ -4,11 +4,11 @@
 
 - **TypeSpec project:** [specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Favorites](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Favorites)
 - **Bicep folders:** `applicationinsights`
-- **Issues:** 1 · **estimated effort:** 3 h
+- **TypeSpec issues:** 1 (1 needing work) · **complexity:** 🟢 simple · **via PORO:** 1 fixed, 0 related, 0 rule gap · **Bicep-specific:** 0
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Register an unregistered resource](#register-resource) | 1 | 3 h |
+| [Register an unregistered resource](#register-resource) | 1 | 🟢 simple |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (1)
@@ -16,7 +16,9 @@
 <a id="register-resource-1"></a>
 #### 1. `Microsoft.Insights/components/favorites`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2015-05-01
 - **Problem:** TypeSpec declares GET `get`, PUT `add` for `Microsoft.Insights/components/favorites`, but as provider operations; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; set the segment to `favorites` (the default from the model name would be `applicationInsightsComponentFavorites`); also register the parent `Microsoft.Insights/components`; Bicep's body has no `properties` envelope, so use `@Azure.ResourceManager.Legacy.customAzureResource` on the model (with `@armResourceOperations` on its interface) rather than `TrackedResource`/`ProxyResource` (see registration details).

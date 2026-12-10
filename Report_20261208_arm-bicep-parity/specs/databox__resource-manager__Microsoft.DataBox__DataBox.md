@@ -4,11 +4,11 @@
 
 - **TypeSpec project:** [specification/databox/resource-manager/Microsoft.DataBox/DataBox](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/databox/resource-manager/Microsoft.DataBox/DataBox)
 - **Bicep folders:** `databox`
-- **Issues:** 1 · **estimated effort:** 1 h
+- **TypeSpec issues:** 1 (1 needing work) · **complexity:** 🟢 simple · **via PORO:** 0 fixed, 0 related, 0 rule gap · **Bicep-specific:** 1
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [list* function not a resource action](#list-function) | 1 | 1 h |
+| [list* function not a resource action](#list-function) | 1 | 🟢 simple |
 
 <a id="list-function"></a>
 ## list* function not a resource action (1)
@@ -16,7 +16,10 @@
 <a id="list-function-1"></a>
 #### 1. `Microsoft.DataBox/jobs`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — ARM operation declared at namespace scope, outside any interface · cause: ARM operation declared at namespace scope, outside any interface (`use-interface` (exists; suppressed in these specs))
+  - POST `Microsoft.DataBox/jobs/{jobName}/mitigate` is declared at namespace scope (no interface; `use-interface` suppressed), and resolveArmResources drops it. Interface-declared provider actions in the same spec are returned.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-07-01
 - **Problem:** Bicep function `mitigate` on `Microsoft.DataBox/jobs`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** The POST is declared directly in the namespace, not in an interface, and resolveArmResources only considers operations in interfaces. Move it into `Microsoft.DataBox/jobs`'s `@armResourceOperations` interface as `ArmResourceActionSync<>`.

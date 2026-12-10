@@ -4,14 +4,13 @@
 
 - **TypeSpec project:** [specification/network/resource-manager/Microsoft.Network/Network](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network)
 - **Bicep folders:** `network`
-- **Issues:** 18 · **estimated effort:** 5.1 d
+- **TypeSpec issues:** 18 (13 needing work) · **complexity:** 🟢 simple · **via PORO:** 0 fixed, 1 related, 11 rule gap · **Bicep-specific:** 6
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Register an unregistered resource](#register-resource) | 12 | 4.5 d |
-| [Resource name constraint differs](#resource-name) | 1 | 1 h |
-| [Resource body properties differ](#properties) | 2 | 4 h |
-| [Resource action fixed by registering its resource (no extra work)](#fixed-by-registration) | 3 | 0 h |
+| [Register an unregistered resource](#register-resource) | 12 | 🟢 simple |
+| [Resource action fixed by registering its resource (no extra work)](#fixed-by-registration) | 5 | — |
+| [Resource name constraint differs](#resource-name) | 1 | 🟢 simple |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (12)
@@ -19,7 +18,9 @@
 <a id="register-resource-1"></a>
 #### 1. `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** TypeSpec declares GET `getVirtualMachineScaleSetNetworkInterface` for `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** The response model is already registered as `microsoft.network/networkinterfaces`. Create a separate resource model for `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces` (e.g. `model … is <existing model>` with `@segment("networkInterfaces")`) and declare these operations with ARM resource operation templates on its own `@armResourceOperations` interface.
@@ -30,6 +31,7 @@
   - New model: `@segment("networkInterfaces")`, key `"networkInterfaceName"`
   - Parent: `Microsoft.Compute/virtualMachineScaleSets/virtualMachines` is **not registered** — register it too, then `@parentResource(...)`
   - Bicep scopes: readable ResourceGroup; writable None
+- **provider-or-resource-operation:** **Not flagged** — Rule gap: provider-or-resource-operation reports nothing for these operations. They are declared with ARM action templates (action template / custom operation not attached to a resource) using a GET/PUT verb on a resource instance path, which the rule exempts. Registering the resource as described fixes the Bicep issue; extending the rule to flag non-POST action templates would catch this pattern.
 - **TypeSpec operations on this type's paths:**
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{virtualMachineScaleSetName}/virtualMachines/{virtualmachineIndex}/networkInterfaces/{networkInterfaceName}` — `getVirtualMachineScaleSetNetworkInterface` ([Microsoft.Network/Network/VmssNetworkInterface.tsp:96](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VmssNetworkInterface.tsp#L96)), resolved as **not in resolver output**
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{virtualMachineScaleSetName}/virtualMachines/{virtualmachineIndex}/networkInterfaces` — `listVirtualMachineScaleSetVMNetworkInterfaces` ([Microsoft.Network/Network/VmssNetworkInterface.tsp:135](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VmssNetworkInterface.tsp#L135)), resolved as **not in resolver output**
@@ -38,7 +40,9 @@
 <a id="register-resource-2"></a>
 #### 2. `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces/ipConfigurations`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** TypeSpec declares GET `getVirtualMachineScaleSetIpConfiguration` for `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces/ipConfigurations`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** The response model is already registered as `microsoft.network/networkinterfaces/ipconfigurations`. Create a separate resource model for `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces/ipConfigurations` (e.g. `model … is <existing model>` with `@segment("ipConfigurations")`) and declare these operations with ARM resource operation templates on its own `@armResourceOperations` interface.
@@ -49,6 +53,7 @@
   - New model: `@segment("ipConfigurations")`, key `"ipConfigurationName"`
   - Parent: `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces` is **not registered** — register it too, then `@parentResource(...)`
   - Bicep scopes: readable ResourceGroup; writable None
+- **provider-or-resource-operation:** **Not flagged** — Rule gap: provider-or-resource-operation reports nothing for these operations. They are declared with ARM action templates (action template / custom operation not attached to a resource) using a GET/PUT verb on a resource instance path, which the rule exempts. Registering the resource as described fixes the Bicep issue; extending the rule to flag non-POST action templates would catch this pattern.
 - **TypeSpec operations on this type's paths:**
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{virtualMachineScaleSetName}/virtualMachines/{virtualmachineIndex}/networkInterfaces/{networkInterfaceName}/ipConfigurations/{ipConfigurationName}` — `getVirtualMachineScaleSetIpConfiguration` ([Microsoft.Network/Network/VmssNetworkInterfaceIpConfiguration.tsp:45](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VmssNetworkInterfaceIpConfiguration.tsp#L45)), resolved as **not in resolver output**
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.Compute/virtualMachineScaleSets/{virtualMachineScaleSetName}/virtualMachines/{virtualmachineIndex}/networkInterfaces/{networkInterfaceName}/ipConfigurations` — `listVirtualMachineScaleSetIpConfigurations` ([Microsoft.Network/Network/VmssNetworkInterfaceIpConfiguration.tsp:90](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VmssNetworkInterfaceIpConfiguration.tsp#L90)), resolved as **not in resolver output**
@@ -57,7 +62,9 @@
 <a id="register-resource-3"></a>
 #### 3. `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces/ipconfigurations/publicipaddresses`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** TypeSpec declares GET `getVirtualMachineScaleSetPublicIPAddress` for `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces/ipconfigurations/publicipaddresses`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** The response model is already registered as `microsoft.network/publicipaddresses`. Create a separate resource model for `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces/ipconfigurations/publicipaddresses` (e.g. `model … is <existing model>` with `@segment("publicipaddresses")`) and declare these operations with ARM resource operation templates on its own `@armResourceOperations` interface.
@@ -68,6 +75,7 @@
   - New model: `@segment("publicipaddresses")`, key `"publicIpAddressName"`
   - Parent: `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces/ipconfigurations` is **not registered** — register it too, then `@parentResource(...)`
   - Bicep scopes: readable ResourceGroup; writable None
+- **provider-or-resource-operation:** **Not flagged** — Rule gap: provider-or-resource-operation reports nothing for these operations. They are declared with ARM action templates (action template / custom operation not attached to a resource) using a GET/PUT verb on a resource instance path, which the rule exempts. Registering the resource as described fixes the Bicep issue; extending the rule to flag non-POST action templates would catch this pattern.
 - **TypeSpec operations on this type's paths:**
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{virtualMachineScaleSetName}/virtualMachines/{virtualmachineIndex}/networkInterfaces/{networkInterfaceName}/ipconfigurations/{ipConfigurationName}/publicipaddresses/{publicIpAddressName}` — `getVirtualMachineScaleSetPublicIPAddress` ([Microsoft.Network/Network/VmssPublicIPAddress.tsp:85](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VmssPublicIPAddress.tsp#L85)), resolved as **not in resolver output**
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{virtualMachineScaleSetName}/virtualMachines/{virtualmachineIndex}/networkInterfaces/{networkInterfaceName}/ipconfigurations/{ipConfigurationName}/publicipaddresses` — `listVirtualMachineScaleSetVMPublicIPAddresses` ([Microsoft.Network/Network/VmssPublicIPAddress.tsp:136](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VmssPublicIPAddress.tsp#L136)), resolved as **not in resolver output**
@@ -76,7 +84,9 @@
 <a id="register-resource-4"></a>
 #### 4. `Microsoft.Network/expressRouteGateways/expressRouteConnections`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** TypeSpec declares PUT `expressRouteConnectionsCreateOrUpdate`, GET `expressRouteConnectionsGet` for `Microsoft.Network/expressRouteGateways/expressRouteConnections`, but as extra operations on the parent resource `Microsoft.Network/expressRouteGateways`; resolveArmResources returns no resource of this type.
 - **Fix:** Model the child as its own ARM resource (`@parentResource` of the current owner) and move these operations from the parent's interface to the child's `@armResourceOperations` interface (see registration details).
@@ -87,6 +97,7 @@
   - Key: set `KeyName = "connectionName"` to keep the path parameter (default would be `expressRouteConnectionName`)
   - Parent: add `@parentResource(ExpressRouteGateway)` (`Microsoft.Network/expressRouteGateways`, already registered)
   - Bicep scopes: readable ResourceGroup; writable ResourceGroup
+- **provider-or-resource-operation:** **Not flagged** — Rule gap: provider-or-resource-operation reports nothing for these operations. They are declared with ARM action templates (resource action on `Microsoft.Network/expressRouteGateways`) using a GET/PUT verb on a resource instance path, which the rule exempts. Registering the resource as described fixes the Bicep issue; extending the rule to flag non-POST action templates would catch this pattern.
 - **TypeSpec operations on this type's paths:**
   - PUT `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}/expressRouteConnections/{connectionName}` — `expressRouteConnectionsCreateOrUpdate` ([Microsoft.Network/Network/ExpressRouteGateway.tsp:164](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/ExpressRouteGateway.tsp#L164)), resolved as `Microsoft.Network/expressRouteGateways`
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}/expressRouteConnections/{connectionName}` — `expressRouteConnectionsGet` ([Microsoft.Network/Network/ExpressRouteGateway.tsp:184](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/ExpressRouteGateway.tsp#L184)), resolved as `Microsoft.Network/expressRouteGateways`
@@ -97,7 +108,9 @@
 <a id="register-resource-5"></a>
 #### 5. `Microsoft.Network/networkVirtualAppliances/networkVirtualApplianceConnections`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** TypeSpec declares PUT `networkVirtualApplianceConnectionsCreateOrUpdate`, GET `networkVirtualApplianceConnectionsGet` for `Microsoft.Network/networkVirtualAppliances/networkVirtualApplianceConnections`, but as extra operations on the parent resource `Microsoft.Network/networkVirtualAppliances`; resolveArmResources returns no resource of this type.
 - **Fix:** Model the child as its own ARM resource (`@parentResource` of the current owner) and move these operations from the parent's interface to the child's `@armResourceOperations` interface (see registration details).
@@ -108,6 +121,7 @@
   - Key: set `KeyName = "connectionName"` to keep the path parameter (default would be `networkVirtualApplianceConnectionName`)
   - Parent: add `@parentResource(NetworkVirtualAppliance)` (`Microsoft.Network/networkVirtualAppliances`, already registered)
   - Bicep scopes: readable ResourceGroup; writable ResourceGroup
+- **provider-or-resource-operation:** **Not flagged** — Rule gap: provider-or-resource-operation reports nothing for these operations. They are declared with ARM action templates (resource action on `Microsoft.Network/networkVirtualAppliances`) using a GET/PUT verb on a resource instance path, which the rule exempts. Registering the resource as described fixes the Bicep issue; extending the rule to flag non-POST action templates would catch this pattern.
 - **TypeSpec operations on this type's paths:**
   - PUT `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkVirtualAppliances/{networkVirtualApplianceName}/networkVirtualApplianceConnections/{connectionName}` — `networkVirtualApplianceConnectionsCreateOrUpdate` ([Microsoft.Network/Network/NetworkVirtualAppliance.tsp:72](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/NetworkVirtualAppliance.tsp#L72)), resolved as `Microsoft.Network/networkVirtualAppliances`
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkVirtualAppliances/{networkVirtualApplianceName}/networkVirtualApplianceConnections/{connectionName}` — `networkVirtualApplianceConnectionsGet` ([Microsoft.Network/Network/NetworkVirtualAppliance.tsp:91](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/NetworkVirtualAppliance.tsp#L91)), resolved as `Microsoft.Network/networkVirtualAppliances`
@@ -118,7 +132,9 @@
 <a id="register-resource-6"></a>
 #### 6. `Microsoft.Network/networkWatchers/connectionAnalyzers`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ❔ related PORO violation, effect unknown
 - **Bicep api-versions:** 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** TypeSpec declares PUT `connectionAnalyzersCreate`, GET `connectionAnalyzersGet` for `Microsoft.Network/networkWatchers/connectionAnalyzers`, but as extra operations on the parent resource `Microsoft.Network/networkWatchers`; resolveArmResources returns no resource of this type.
 - **Fix:** Model the child as its own ARM resource (`@parentResource` of the current owner) and move these operations from the parent's interface to the child's `@armResourceOperations` interface (see registration details).
@@ -142,7 +158,9 @@
 <a id="register-resource-7"></a>
 #### 7. `Microsoft.Network/networkWatchers/packetCaptures`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** TypeSpec declares PUT `create`, GET `packetCapturesGet` for `Microsoft.Network/networkWatchers/packetCaptures`, but as extra operations on the parent resource `Microsoft.Network/networkWatchers`; resolveArmResources returns no resource of this type.
 - **Fix:** Model the child as its own ARM resource (`@parentResource` of the current owner) and move these operations from the parent's interface to the child's `@armResourceOperations` interface (see registration details).
@@ -153,6 +171,7 @@
   - Key: set `KeyName = "packetCaptureName"` to keep the path parameter (default would be `packetCaptureResultName`)
   - Parent: add `@parentResource(NetworkWatcher)` (`Microsoft.Network/networkWatchers`, already registered)
   - Bicep scopes: readable ResourceGroup; writable ResourceGroup
+- **provider-or-resource-operation:** **Not flagged** — Rule gap: provider-or-resource-operation reports nothing for these operations. They are declared with ARM action templates (resource action on `Microsoft.Network/networkWatchers`) using a GET/PUT verb on a resource instance path, which the rule exempts. Registering the resource as described fixes the Bicep issue; extending the rule to flag non-POST action templates would catch this pattern.
 - **TypeSpec operations on this type's paths:**
   - PUT `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/packetCaptures/{packetCaptureName}` — `create` ([Microsoft.Network/Network/NetworkWatcher.tsp:376](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/NetworkWatcher.tsp#L376)), resolved as `Microsoft.Network/networkWatchers`
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/packetCaptures/{packetCaptureName}` — `packetCapturesGet` ([Microsoft.Network/Network/NetworkWatcher.tsp:394](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/NetworkWatcher.tsp#L394)), resolved as `Microsoft.Network/networkWatchers`
@@ -163,7 +182,9 @@
 <a id="register-resource-8"></a>
 #### 8. `Microsoft.Network/privateEndpoints/privateDnsZoneGroups`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** TypeSpec declares GET `privateDnsZoneGroupsGet`, PUT `privateDnsZoneGroupsCreateOrUpdate` for `Microsoft.Network/privateEndpoints/privateDnsZoneGroups`, but as extra operations on the parent resource `Microsoft.Network/privateEndpoints`; resolveArmResources returns no resource of this type.
 - **Fix:** Model the child as its own ARM resource (`@parentResource` of the current owner) and move these operations from the parent's interface to the child's `@armResourceOperations` interface (see registration details).
@@ -174,6 +195,7 @@
   - Key: path parameter `privateDnsZoneGroupName` matches the default key name
   - Parent: add `@parentResource(PrivateEndpoint)` (`Microsoft.Network/privateEndpoints`, already registered)
   - Bicep scopes: readable ResourceGroup; writable ResourceGroup
+- **provider-or-resource-operation:** **Not flagged** — Rule gap: provider-or-resource-operation reports nothing for these operations. They are declared with ARM action templates (resource action on `Microsoft.Network/privateEndpoints`) using a GET/PUT verb on a resource instance path, which the rule exempts. Registering the resource as described fixes the Bicep issue; extending the rule to flag non-POST action templates would catch this pattern.
 - **TypeSpec operations on this type's paths:**
   - DELETE `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateEndpoints/{privateEndpointName}/privateDnsZoneGroups/{privateDnsZoneGroupName}` — `privateDnsZoneGroupsDelete` ([Microsoft.Network/Network/PrivateEndpoint.tsp:108](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/PrivateEndpoint.tsp#L108)), resolved as `Microsoft.Network/privateEndpoints`
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateEndpoints/{privateEndpointName}/privateDnsZoneGroups/{privateDnsZoneGroupName}` — `privateDnsZoneGroupsGet` ([Microsoft.Network/Network/PrivateEndpoint.tsp:128](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/PrivateEndpoint.tsp#L128)), resolved as `Microsoft.Network/privateEndpoints`
@@ -184,7 +206,9 @@
 <a id="register-resource-9"></a>
 #### 9. `Microsoft.Network/routeFilters/routeFilterRules`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** TypeSpec declares GET `routeFilterRulesGet`, PUT `routeFilterRulesCreateOrUpdate` for `Microsoft.Network/routeFilters/routeFilterRules`, but as extra operations on the parent resource `Microsoft.Network/routeFilters`; resolveArmResources returns no resource of this type.
 - **Fix:** Model the child as its own ARM resource (`@parentResource` of the current owner) and move these operations from the parent's interface to the child's `@armResourceOperations` interface (see registration details).
@@ -195,6 +219,7 @@
   - Key: set `KeyName = "ruleName"` to keep the path parameter (default would be `routeFilterRuleName`)
   - Parent: add `@parentResource(RouteFilter)` (`Microsoft.Network/routeFilters`, already registered)
   - Bicep scopes: readable ResourceGroup; writable ResourceGroup
+- **provider-or-resource-operation:** **Not flagged** — Rule gap: provider-or-resource-operation reports nothing for these operations. They are declared with ARM action templates (resource action on `Microsoft.Network/routeFilters`) using a GET/PUT verb on a resource instance path, which the rule exempts. Registering the resource as described fixes the Bicep issue; extending the rule to flag non-POST action templates would catch this pattern.
 - **TypeSpec operations on this type's paths:**
   - DELETE `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/routeFilters/{routeFilterName}/routeFilterRules/{ruleName}` — `routeFilterRulesDelete` ([Microsoft.Network/Network/RouteFilter.tsp:145](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/RouteFilter.tsp#L145)), resolved as `Microsoft.Network/routeFilters`
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/routeFilters/{routeFilterName}/routeFilterRules/{ruleName}` — `routeFilterRulesGet` ([Microsoft.Network/Network/RouteFilter.tsp:167](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/RouteFilter.tsp#L167)), resolved as `Microsoft.Network/routeFilters`
@@ -205,7 +230,9 @@
 <a id="register-resource-10"></a>
 #### 10. `Microsoft.Network/virtualHubs/hubVirtualNetworkConnections`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** TypeSpec declares PUT `hubVirtualNetworkConnectionsCreateOrUpdate`, GET `hubVirtualNetworkConnectionsGet` for `Microsoft.Network/virtualHubs/hubVirtualNetworkConnections`, but as extra operations on the parent resource `Microsoft.Network/virtualHubs`; resolveArmResources returns no resource of this type.
 - **Fix:** Model the child as its own ARM resource (`@parentResource` of the current owner) and move these operations from the parent's interface to the child's `@armResourceOperations` interface (see registration details).
@@ -216,6 +243,7 @@
   - Key: set `KeyName = "connectionName"` to keep the path parameter (default would be `hubVirtualNetworkConnectionName`)
   - Parent: add `@parentResource(VirtualHub)` (`Microsoft.Network/virtualHubs`, already registered)
   - Bicep scopes: readable ResourceGroup; writable ResourceGroup
+- **provider-or-resource-operation:** **Not flagged** — Rule gap: provider-or-resource-operation reports nothing for these operations. They are declared with ARM action templates (resource action on `Microsoft.Network/virtualHubs`) using a GET/PUT verb on a resource instance path, which the rule exempts. Registering the resource as described fixes the Bicep issue; extending the rule to flag non-POST action templates would catch this pattern.
 - **TypeSpec operations on this type's paths:**
   - PUT `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/hubVirtualNetworkConnections/{connectionName}` — `hubVirtualNetworkConnectionsCreateOrUpdate` ([Microsoft.Network/Network/VirtualHub.tsp:199](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VirtualHub.tsp#L199)), resolved as `Microsoft.Network/virtualHubs`
   - DELETE `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/hubVirtualNetworkConnections/{connectionName}` — `hubVirtualNetworkConnectionsDelete` ([Microsoft.Network/Network/VirtualHub.tsp:218](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VirtualHub.tsp#L218)), resolved as `Microsoft.Network/virtualHubs`
@@ -226,7 +254,9 @@
 <a id="register-resource-11"></a>
 #### 11. `Microsoft.Network/virtualHubs/routeTables`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** TypeSpec declares GET `virtualHubRouteTableV2sGet`, PUT `virtualHubRouteTableV2sCreateOrUpdate` for `Microsoft.Network/virtualHubs/routeTables`, but as extra operations on the parent resource `Microsoft.Network/virtualHubs`; resolveArmResources returns no resource of this type.
 - **Fix:** Model the child as its own ARM resource (`@parentResource` of the current owner) and move these operations from the parent's interface to the child's `@armResourceOperations` interface (see registration details).
@@ -237,6 +267,7 @@
   - Key: set `KeyName = "routeTableName"` to keep the path parameter (default would be `virtualHubRouteTableV2Name`)
   - Parent: add `@parentResource(VirtualHub)` (`Microsoft.Network/virtualHubs`, already registered)
   - Bicep scopes: readable ResourceGroup; writable ResourceGroup
+- **provider-or-resource-operation:** **Not flagged** — Rule gap: provider-or-resource-operation reports nothing for these operations. They are declared with ARM action templates (resource action on `Microsoft.Network/virtualHubs`) using a GET/PUT verb on a resource instance path, which the rule exempts. Registering the resource as described fixes the Bicep issue; extending the rule to flag non-POST action templates would catch this pattern.
 - **TypeSpec operations on this type's paths:**
   - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/routeTables/{routeTableName}` — `virtualHubRouteTableV2sGet` ([Microsoft.Network/Network/VirtualHub.tsp:263](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VirtualHub.tsp#L263)), resolved as `Microsoft.Network/virtualHubs`
   - PUT `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/routeTables/{routeTableName}` — `virtualHubRouteTableV2sCreateOrUpdate` ([Microsoft.Network/Network/VirtualHub.tsp:277](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VirtualHub.tsp#L277)), resolved as `Microsoft.Network/virtualHubs`
@@ -247,10 +278,12 @@
 <a id="register-resource-12"></a>
 #### 12. `Microsoft.Network/vpnGateways/vpnConnections`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🕳 PORO pattern, not flagged (rule gap)
 - **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
-- **Problem:** TypeSpec declares GET `vpnConnectionsGet`, PUT `vpnConnectionsCreateOrUpdate` for `Microsoft.Network/vpnGateways/vpnConnections`, but as not attached to any resource; resolveArmResources returns no resource of this type.
-- **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; add `@parentResource(VpnGateway)` (see registration details).
+- **Problem:** TypeSpec declares GET `vpnConnectionsGet`, PUT `vpnConnectionsCreateOrUpdate` for `Microsoft.Network/vpnGateways/vpnConnections`, but as extra operations on the parent resource `Microsoft.Network/vpnGateways`; resolveArmResources returns no resource of this type.
+- **Fix:** Model the child as its own ARM resource (`@parentResource` of the current owner) and move these operations from the parent's interface to the child's `@armResourceOperations` interface (see registration details).
 - **Registration details:**
   - Resource model: `Microsoft.Network.VpnConnection` ([Microsoft.Network/Network/models.tsp:24820](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/models.tsp#L24820))
   - Base: ProxyResource; resource-group scoped
@@ -258,52 +291,24 @@
   - Key: set `KeyName = "connectionName"` to keep the path parameter (default would be `vpnConnectionName`)
   - Parent: add `@parentResource(VpnGateway)` (`Microsoft.Network/vpnGateways`, already registered)
   - Bicep scopes: readable ResourceGroup; writable ResourceGroup
-- **Sources:** [Microsoft.Network/Network/VpnSiteLinkConnection.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VpnSiteLinkConnection.tsp#L15) · [Microsoft.Network/Network/VpnGateway.tsp:206](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VpnGateway.tsp#L206) · [Microsoft.Network/Network/VpnGateway.tsp:218](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VpnGateway.tsp#L218) · [Microsoft.Network/Network/VpnGateway.tsp:239](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VpnGateway.tsp#L239)
-- **Bicep:** [network/microsoft.network/2025-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-05-01/types.md) · [network/microsoft.network/2025-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-07-01/types.md) · [network/microsoft.network/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-09-01/types.md) · [network/microsoft.network/2026-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-01-01/types.md) · [network/microsoft.network/2026-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-03-01/types.md) · [network/microsoft.network/2026-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-05-01/types.md)
-
-<a id="resource-name"></a>
-## Resource name constraint differs (1)
-
-<a id="resource-name-13"></a>
-#### 13. `Microsoft.Network/cloudServiceSlots`
-
-- **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · effort ≈ 1 h
-- **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
-- **Problem:** bicep name is constrained to [swap]; typespec resource has no @singleton or literal name
-- **Fix:** Bicep constrains the name to literal value(s) from the swagger path. Mark the resource `@singleton("<value>")` (one value) or type the name parameter as a union/enum of the literals (several values).
-- **Sources:** [Microsoft.Network/Network/SwapResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/SwapResource.tsp#L14)
-- **Bicep:** [network/microsoft.network/2025-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-05-01/types.md) · [network/microsoft.network/2025-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-07-01/types.md) · [network/microsoft.network/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-09-01/types.md) · [network/microsoft.network/2026-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-01-01/types.md) · [network/microsoft.network/2026-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-03-01/types.md) · [network/microsoft.network/2026-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-05-01/types.md)
-
-<a id="properties"></a>
-## Resource body properties differ (2)
-
-<a id="properties-14"></a>
-#### 14. `Microsoft.Network/ExpressRoutePorts`
-
-- **Fix type:** [Resource body properties differ](../fix-guide.md#properties) · effort ≈ 2 h
-- **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
-- **Problem:** extra in typespec: authorizationkey, authorizationusestatus, circuitresourceuri
-- **Fix:** The `properties` bag differs for these versions. Check `@added`/`@removed`/`@renamedFrom` on the listed properties and flattened/inherited models so the version projection matches the swagger for that version.
-- **Sources:** [Microsoft.Network/Network/ExpressRoutePort.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/ExpressRoutePort.tsp#L14)
-- **Bicep:** [network/microsoft.network/2025-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-05-01/types.md) · [network/microsoft.network/2025-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-07-01/types.md) · [network/microsoft.network/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-09-01/types.md) · [network/microsoft.network/2026-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-01-01/types.md) · [network/microsoft.network/2026-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-03-01/types.md) · [network/microsoft.network/2026-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-05-01/types.md)
-
-<a id="properties-15"></a>
-#### 15. `Microsoft.Network/networkManagers/securityAdminConfigurations/ruleCollections/rules`
-
-- **Fix type:** [Resource body properties differ](../fix-guide.md#properties) · effort ≈ 2 h
-- **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
-- **Problem:** missing in typespec: properties Also: missing in typespec: access, description, destinationportranges, destinations, direction, flag, priority, protocol, provisioningstate, resourceguid, sourceportranges, sources
-- **Fix:** Top-level body properties differ from the swagger definition Bicep uses (union of PUT request and GET response). Add/remove the envelope properties (e.g. `...ManagedServiceIdentityProperty`, `...ResourceSkuProperty`, `...EntityTagProperty`, `...ExtendedLocationProperty`, `kind`, `zones`, `plan`) so the TypeSpec resource matches. The `properties` bag differs for these versions. Check `@added`/`@removed`/`@renamedFrom` on the listed properties and flattened/inherited models so the version projection matches the swagger for that version.
-- **Sources:** [Microsoft.Network/Network/BaseAdminRule.tsp:16](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/BaseAdminRule.tsp#L16)
+- **provider-or-resource-operation:** **Not flagged** — Rule gap: provider-or-resource-operation reports nothing for these operations. They are declared with ARM action templates (resource action on `Microsoft.Network/vpnGateways`) using a GET/PUT verb on a resource instance path, which the rule exempts. Registering the resource as described fixes the Bicep issue; extending the rule to flag non-POST action templates would catch this pattern.
+- **TypeSpec operations on this type's paths:**
+  - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/vpnGateways/{gatewayName}/vpnConnections/{connectionName}` — `vpnConnectionsGet` ([Microsoft.Network/Network/VpnGateway.tsp:211](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VpnGateway.tsp#L211)), resolved as `Microsoft.Network/vpnGateways`
+  - PUT `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/vpnGateways/{gatewayName}/vpnConnections/{connectionName}` — `vpnConnectionsCreateOrUpdate` ([Microsoft.Network/Network/VpnGateway.tsp:225](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VpnGateway.tsp#L225)), resolved as `Microsoft.Network/vpnGateways`
+  - DELETE `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/vpnGateways/{gatewayName}/vpnConnections/{connectionName}` — `vpnConnectionsDelete` ([Microsoft.Network/Network/VpnGateway.tsp:244](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VpnGateway.tsp#L244)), resolved as `Microsoft.Network/vpnGateways`
+  - GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/vpnGateways/{gatewayName}/vpnConnections` — `listByVpnGateway` ([Microsoft.Network/Network/VpnGateway.tsp:299](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VpnGateway.tsp#L299)), resolved as `Microsoft.Network/vpnGateways`
 - **Bicep:** [network/microsoft.network/2025-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-05-01/types.md) · [network/microsoft.network/2025-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-07-01/types.md) · [network/microsoft.network/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-09-01/types.md) · [network/microsoft.network/2026-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-01-01/types.md) · [network/microsoft.network/2026-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-03-01/types.md) · [network/microsoft.network/2026-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-05-01/types.md)
 
 <a id="fixed-by-registration"></a>
-## Resource action fixed by registering its resource (no extra work) (3)
+## Resource action fixed by registering its resource (no extra work) (5)
 
-<a id="fixed-by-registration-16"></a>
-#### 16. `Microsoft.Network/networkWatchers/connectionAnalyzers`
+<a id="fixed-by-registration-13"></a>
+#### 13. `Microsoft.Network/networkWatchers/connectionAnalyzers`
 
-- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · effort ≈ 0 h
+- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · size —
+- **Verdict:** No work — Fixed by the resource's register-resource issue.
+  - Fixed by the register-resource issue for `Microsoft.Network/networkWatchers/connectionAnalyzers`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** Bicep function `query` on `Microsoft.Network/networkWatchers/connectionAnalyzers`: the POST exists in TypeSpec but is an action on `Microsoft.Network/networkWatchers`. `Microsoft.Network/networkWatchers/connectionAnalyzers` is a resource in Bicep (unregistered in TypeSpec), so the action is on the wrong resource.
 - **Fix:** Fixed by the register-resource issue for `Microsoft.Network/networkWatchers/connectionAnalyzers`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
@@ -311,10 +316,13 @@
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/connectionAnalyzers/{connectionAnalyzerName}/query` — `connectionAnalyzersQuery` ([Microsoft.Network/Network/NetworkWatcher.tsp:561](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/NetworkWatcher.tsp#L561)), resolved as `Microsoft.Network/networkWatchers`
 - **Bicep:** [network/microsoft.network/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-09-01/types.md) · [network/microsoft.network/2026-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-01-01/types.md) · [network/microsoft.network/2026-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-03-01/types.md) · [network/microsoft.network/2026-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-05-01/types.md)
 
-<a id="fixed-by-registration-17"></a>
-#### 17. `Microsoft.Network/networkWatchers/packetCaptures`
+<a id="fixed-by-registration-14"></a>
+#### 14. `Microsoft.Network/networkWatchers/packetCaptures`
 
-- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · effort ≈ 0 h
+- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · size —
+- **Verdict:** No work — Fixed by the resource's register-resource issue.
+  - Fixed by the register-resource issue for `Microsoft.Network/networkWatchers/packetCaptures`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** Bicep function `queryStatus` on `Microsoft.Network/networkWatchers/packetCaptures`: the POST exists in TypeSpec but is an action on `Microsoft.Network/networkWatchers`. `Microsoft.Network/networkWatchers/packetCaptures` is a resource in Bicep (unregistered in TypeSpec), so the action is on the wrong resource.
 - **Fix:** Fixed by the register-resource issue for `Microsoft.Network/networkWatchers/packetCaptures`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
@@ -322,13 +330,60 @@
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/packetCaptures/{packetCaptureName}/queryStatus` — `getStatus` ([Microsoft.Network/Network/NetworkWatcher.tsp:441](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/NetworkWatcher.tsp#L441)), resolved as `Microsoft.Network/networkWatchers`
 - **Bicep:** [network/microsoft.network/2025-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-05-01/types.md) · [network/microsoft.network/2025-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-07-01/types.md) · [network/microsoft.network/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-09-01/types.md) · [network/microsoft.network/2026-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-01-01/types.md) · [network/microsoft.network/2026-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-03-01/types.md) · [network/microsoft.network/2026-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-05-01/types.md)
 
-<a id="fixed-by-registration-18"></a>
-#### 18. `Microsoft.Network/networkWatchers/packetCaptures`
+<a id="fixed-by-registration-15"></a>
+#### 15. `Microsoft.Network/networkWatchers/packetCaptures`
 
-- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · effort ≈ 0 h
+- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · size —
+- **Verdict:** No work — Fixed by the resource's register-resource issue.
+  - Fixed by the register-resource issue for `Microsoft.Network/networkWatchers/packetCaptures`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
 - **Problem:** Bicep function `stop` on `Microsoft.Network/networkWatchers/packetCaptures`: the POST exists in TypeSpec but is an action on `Microsoft.Network/networkWatchers`. `Microsoft.Network/networkWatchers/packetCaptures` is a resource in Bicep (unregistered in TypeSpec), so the action is on the wrong resource.
 - **Fix:** Fixed by the register-resource issue for `Microsoft.Network/networkWatchers/packetCaptures`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
 - **TypeSpec operations on this type's paths:**
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/packetCaptures/{packetCaptureName}/stop` — `stop` ([Microsoft.Network/Network/NetworkWatcher.tsp:421](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/NetworkWatcher.tsp#L421)), resolved as `Microsoft.Network/networkWatchers`
+- **Bicep:** [network/microsoft.network/2025-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-05-01/types.md) · [network/microsoft.network/2025-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-07-01/types.md) · [network/microsoft.network/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-09-01/types.md) · [network/microsoft.network/2026-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-01-01/types.md) · [network/microsoft.network/2026-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-03-01/types.md) · [network/microsoft.network/2026-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-05-01/types.md)
+
+<a id="fixed-by-registration-16"></a>
+#### 16. `Microsoft.Network/vpnGateways/vpnConnections`
+
+- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · size —
+- **Verdict:** No work — Fixed by the resource's register-resource issue.
+  - Fixed by the register-resource issue for `Microsoft.Network/vpnGateways/vpnConnections`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **PORO:** 🅱 Bicep-specific (outside PORO)
+- **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
+- **Problem:** Bicep function `startpacketcapture` on `Microsoft.Network/vpnGateways/vpnConnections`: the POST exists in TypeSpec but is an action on `Microsoft.Network/vpnGateways`. `Microsoft.Network/vpnGateways/vpnConnections` is a resource in Bicep (unregistered in TypeSpec), so the action is on the wrong resource.
+- **Fix:** Fixed by the register-resource issue for `Microsoft.Network/vpnGateways/vpnConnections`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **TypeSpec operations on this type's paths:**
+  - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/vpnGateways/{gatewayName}/vpnConnections/{vpnConnectionName}/startpacketcapture` — `vpnConnectionsStartPacketCapture` ([Microsoft.Network/Network/VpnGateway.tsp:263](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VpnGateway.tsp#L263)), resolved as `Microsoft.Network/vpnGateways`
+- **Bicep:** [network/microsoft.network/2025-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-05-01/types.md) · [network/microsoft.network/2025-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-07-01/types.md) · [network/microsoft.network/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-09-01/types.md) · [network/microsoft.network/2026-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-01-01/types.md) · [network/microsoft.network/2026-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-03-01/types.md) · [network/microsoft.network/2026-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-05-01/types.md)
+
+<a id="fixed-by-registration-17"></a>
+#### 17. `Microsoft.Network/vpnGateways/vpnConnections`
+
+- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · size —
+- **Verdict:** No work — Fixed by the resource's register-resource issue.
+  - Fixed by the register-resource issue for `Microsoft.Network/vpnGateways/vpnConnections`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **PORO:** 🅱 Bicep-specific (outside PORO)
+- **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
+- **Problem:** Bicep function `stoppacketcapture` on `Microsoft.Network/vpnGateways/vpnConnections`: the POST exists in TypeSpec but is an action on `Microsoft.Network/vpnGateways`. `Microsoft.Network/vpnGateways/vpnConnections` is a resource in Bicep (unregistered in TypeSpec), so the action is on the wrong resource.
+- **Fix:** Fixed by the register-resource issue for `Microsoft.Network/vpnGateways/vpnConnections`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **TypeSpec operations on this type's paths:**
+  - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/vpnGateways/{gatewayName}/vpnConnections/{vpnConnectionName}/stoppacketcapture` — `vpnConnectionsStopPacketCapture` ([Microsoft.Network/Network/VpnGateway.tsp:280](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VpnGateway.tsp#L280)), resolved as `Microsoft.Network/vpnGateways`
+- **Bicep:** [network/microsoft.network/2025-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-05-01/types.md) · [network/microsoft.network/2025-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-07-01/types.md) · [network/microsoft.network/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-09-01/types.md) · [network/microsoft.network/2026-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-01-01/types.md) · [network/microsoft.network/2026-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-03-01/types.md) · [network/microsoft.network/2026-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-05-01/types.md)
+
+<a id="resource-name"></a>
+## Resource name constraint differs (1)
+
+<a id="resource-name-18"></a>
+#### 18. `Microsoft.Network/cloudServiceSlots`
+
+- **Fix type:** [Resource name constraint differs](../fix-guide.md#resource-name) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — The wire API already constrains the name; model it as a singleton / literal-name resource so resolveArmResources reports it. · cause: Fixed resource names are in the wire API but not modeled as singleton/literal names (proposed: enum-name-parameter-is-singleton)
+  - Generated swagger 2026-05-01: GET `Microsoft.Network/cloudServiceSlots/{singletonResource}` name parameter is an enum [swap].
+- **PORO:** 🅱 Bicep-specific (outside PORO)
+- **Bicep api-versions:** 2025-05-01, 2025-07-01, 2025-09-01, 2026-01-01, 2026-03-01, 2026-05-01
+- **Problem:** bicep name is constrained to [swap]; typespec resource has no @singleton or literal name
+- **Fix:** Bicep constrains the name to literal value(s) from the swagger path. Mark the resource `@singleton("<value>")` (one value) or type the name parameter as a union/enum of the literals (several values).
+- **Sources:** [Microsoft.Network/Network/SwapResource.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/SwapResource.tsp#L14)
 - **Bicep:** [network/microsoft.network/2025-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-05-01/types.md) · [network/microsoft.network/2025-07-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-07-01/types.md) · [network/microsoft.network/2025-09-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2025-09-01/types.md) · [network/microsoft.network/2026-01-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-01-01/types.md) · [network/microsoft.network/2026-03-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-03-01/types.md) · [network/microsoft.network/2026-05-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/network/microsoft.network/2026-05-01/types.md)

@@ -4,12 +4,12 @@
 
 - **TypeSpec project:** [specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection)
 - **Bicep folders:** `dataprotection`
-- **Issues:** 9 · **estimated effort:** 2.6 d
+- **TypeSpec issues:** 9 (9 needing work) · **complexity:** 🟢 simple · **via PORO:** 6 fixed, 0 related, 0 rule gap · **Bicep-specific:** 3
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Register an unregistered resource](#register-resource) | 6 | 2.3 d |
-| [list* function not a resource action](#list-function) | 3 | 3 h |
+| [Register an unregistered resource](#register-resource) | 6 | 🟢 simple |
+| [list* function not a resource action](#list-function) | 3 | 🟢 simple |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (6)
@@ -17,7 +17,9 @@
 <a id="register-resource-1"></a>
 #### 1. `Microsoft.DataProtection/resourceGuards/deleteProtectedItemRequests`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-07-01, 2025-09-01, 2026-03-01, 2026-04-01-preview, 2026-06-01, 2026-07-01, 2026-08-31-preview
 - **Problem:** TypeSpec declares GET `getDefaultDeleteProtectedItemRequestsObject` for `Microsoft.DataProtection/resourceGuards/deleteProtectedItemRequests`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; set the segment to `deleteProtectedItemRequests` (the default from the model name would be `dppBaseResources`) (see registration details).
@@ -39,7 +41,9 @@
 <a id="register-resource-2"></a>
 #### 2. `Microsoft.DataProtection/resourceGuards/deleteResourceGuardProxyRequests`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-07-01, 2025-09-01, 2026-03-01, 2026-04-01-preview, 2026-06-01, 2026-07-01, 2026-08-31-preview
 - **Problem:** TypeSpec declares GET `getDefaultDeleteResourceGuardProxyRequestsObject` for `Microsoft.DataProtection/resourceGuards/deleteResourceGuardProxyRequests`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; set the segment to `deleteResourceGuardProxyRequests` (the default from the model name would be `dppBaseResources`) (see registration details).
@@ -61,7 +65,9 @@
 <a id="register-resource-3"></a>
 #### 3. `Microsoft.DataProtection/resourceGuards/disableSoftDeleteRequests`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-07-01, 2025-09-01, 2026-03-01, 2026-04-01-preview, 2026-06-01, 2026-07-01, 2026-08-31-preview
 - **Problem:** TypeSpec declares GET `getDefaultDisableSoftDeleteRequestsObject` for `Microsoft.DataProtection/resourceGuards/disableSoftDeleteRequests`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; set the segment to `disableSoftDeleteRequests` (the default from the model name would be `dppBaseResources`) (see registration details).
@@ -83,7 +89,9 @@
 <a id="register-resource-4"></a>
 #### 4. `Microsoft.DataProtection/resourceGuards/getBackupSecurityPINRequests`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-07-01, 2025-09-01, 2026-03-01, 2026-04-01-preview, 2026-06-01, 2026-07-01, 2026-08-31-preview
 - **Problem:** TypeSpec declares GET `getDefaultBackupSecurityPINRequestsObject` for `Microsoft.DataProtection/resourceGuards/getBackupSecurityPINRequests`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; set the segment to `getBackupSecurityPINRequests` (the default from the model name would be `dppBaseResources`) (see registration details).
@@ -105,7 +113,9 @@
 <a id="register-resource-5"></a>
 #### 5. `Microsoft.DataProtection/resourceGuards/updateProtectedItemRequests`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-07-01, 2025-09-01, 2026-03-01, 2026-04-01-preview, 2026-06-01, 2026-07-01, 2026-08-31-preview
 - **Problem:** TypeSpec declares GET `getDefaultUpdateProtectedItemRequestsObject` for `Microsoft.DataProtection/resourceGuards/updateProtectedItemRequests`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; set the segment to `updateProtectedItemRequests` (the default from the model name would be `dppBaseResources`) (see registration details).
@@ -127,7 +137,9 @@
 <a id="register-resource-6"></a>
 #### 6. `Microsoft.DataProtection/resourceGuards/updateProtectionPolicyRequests`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-07-01, 2025-09-01, 2026-03-01, 2026-04-01-preview, 2026-06-01, 2026-07-01, 2026-08-31-preview
 - **Problem:** TypeSpec declares GET `getDefaultUpdateProtectionPolicyRequestsObject` for `Microsoft.DataProtection/resourceGuards/updateProtectionPolicyRequests`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; set the segment to `updateProtectionPolicyRequests` (the default from the model name would be `dppBaseResources`) (see registration details).
@@ -152,7 +164,10 @@
 <a id="list-function-7"></a>
 #### 7. `Microsoft.DataProtection/backupVaults/crossTenantVaultMappings/backupInstances`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - POST `Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/findRestorableTimeRanges` (`find`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-08-31-preview
 - **Problem:** Bicep function `findRestorableTimeRanges` on `Microsoft.DataProtection/backupVaults/crossTenantVaultMappings/backupInstances`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST on `Microsoft.DataProtection/backupVaults/crossTenantVaultMappings/backupInstances`'s `@armResourceOperations` interface with `ArmResourceActionSync<>` (or `@armResourceAction`) so it becomes a resource action.
@@ -163,7 +178,10 @@
 <a id="list-function-8"></a>
 #### 8. `Microsoft.DataProtection/backupVaults/crossTenantVaultMappings/backupInstances`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - POST `Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/restore` (`trigger`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-08-31-preview
 - **Problem:** Bicep function `restore` on `Microsoft.DataProtection/backupVaults/crossTenantVaultMappings/backupInstances`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST on `Microsoft.DataProtection/backupVaults/crossTenantVaultMappings/backupInstances`'s `@armResourceOperations` interface with `ArmResourceActionSync<>` (or `@armResourceAction`) so it becomes a resource action.
@@ -174,7 +192,10 @@
 <a id="list-function-9"></a>
 #### 9. `Microsoft.DataProtection/backupVaults/crossTenantVaultMappings/backupInstances`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - POST `Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/validateRestore` (`trigger`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-08-31-preview
 - **Problem:** Bicep function `validateRestore` on `Microsoft.DataProtection/backupVaults/crossTenantVaultMappings/backupInstances`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST on `Microsoft.DataProtection/backupVaults/crossTenantVaultMappings/backupInstances`'s `@armResourceOperations` interface with `ArmResourceActionSync<>` (or `@armResourceAction`) so it becomes a resource action.

@@ -4,12 +4,12 @@
 
 - **TypeSpec project:** [specification/billing/resource-manager/Microsoft.Billing/Billing](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/billing/resource-manager/Microsoft.Billing/Billing)
 - **Bicep folders:** `billing`
-- **Issues:** 3 · **estimated effort:** 10 h
+- **TypeSpec issues:** 3 (3 needing work) · **complexity:** 🟢 simple · **via PORO:** 2 fixed, 0 related, 0 rule gap · **Bicep-specific:** 1
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Register an unregistered resource](#register-resource) | 2 | 6 h |
-| [Deployment scopes differ](#scope) | 1 | 4 h |
+| [Register an unregistered resource](#register-resource) | 2 | 🟢 simple |
+| [Deployment scopes differ](#scope) | 1 | 🟢 simple |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (2)
@@ -17,7 +17,9 @@
 <a id="register-resource-1"></a>
 #### 1. `Microsoft.Billing/billingAccounts/availableBalance`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-04-01
 - **Problem:** TypeSpec declares GET `getByBillingAccount` for `Microsoft.Billing/billingAccounts/availableBalance`, but as provider operations; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; set the segment to `availableBalance` (the default from the model name would be `availableBalances`); mark it `@singleton("default")`; add `@parentResource(BillingAccount)` (see registration details).
@@ -37,7 +39,9 @@
 <a id="register-resource-2"></a>
 #### 2. `Microsoft.Billing/billingAccounts/billingProfiles/availableBalance`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-04-01
 - **Problem:** TypeSpec declares GET `getByBillingProfile` for `Microsoft.Billing/billingAccounts/billingProfiles/availableBalance`, but as provider operations; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; set the segment to `availableBalance` (the default from the model name would be `availableBalances`); mark it `@singleton("default")`; add `@parentResource(BillingProfile)` (see registration details).
@@ -60,7 +64,10 @@
 <a id="scope-3"></a>
 #### 3. `Microsoft.Billing/billingAccounts/billingProfiles/customers/policies`
 
-- **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · effort ≈ 4 h
+- **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - PUT `Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/policies/default` (`createOrUpdateByCustomer`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2024-04-01
 - **Problem:** bicep writable=Tenant; typespec PUT ops derive None
 - **Fix:** Bicep deploys this resource but TypeSpec has no PUT attached to it. Attach the PUT (`ArmResourceCreateOrReplaceAsync<>` / `@armResourceCreateOrUpdate`) to the resource's interface.

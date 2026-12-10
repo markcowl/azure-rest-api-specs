@@ -4,12 +4,12 @@
 
 - **TypeSpec project:** [specification/appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration)
 - **Bicep folders:** `appconfiguration`
-- **Issues:** 3 · **estimated effort:** 6 h
+- **TypeSpec issues:** 3 (2 needing work) · **complexity:** 🟢 simple · **via PORO:** 3 fixed, 0 related, 0 rule gap · **Bicep-specific:** 0
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Register an unregistered resource](#register-resource) | 2 | 6 h |
-| [Resource action fixed by registering its resource (no extra work)](#fixed-by-registration) | 1 | 0 h |
+| [Register an unregistered resource](#register-resource) | 2 | 🟢 simple |
+| [Resource action fixed by registering its resource (no extra work)](#fixed-by-registration) | 1 | — |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (2)
@@ -17,7 +17,9 @@
 <a id="register-resource-1"></a>
 #### 1. `Microsoft.AppConfiguration/configurationStores/networkSecurityPerimeterConfigurations`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-08-01-preview
 - **Problem:** TypeSpec declares GET `get` for `Microsoft.AppConfiguration/configurationStores/networkSecurityPerimeterConfigurations`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; the model already declares `@segment("networkSecurityPerimeterConfigurations")` ✓ (see registration details).
@@ -39,7 +41,9 @@
 <a id="register-resource-2"></a>
 #### 2. `Microsoft.AppConfiguration/configurationStores/snapshots`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-02-01-preview, 2025-06-01-preview, 2025-08-01-preview
 - **Problem:** TypeSpec declares GET `get`, PUT `create` for `Microsoft.AppConfiguration/configurationStores/snapshots`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; the model already declares `@segment("snapshots")` ✓ (see registration details).
@@ -64,7 +68,10 @@
 <a id="fixed-by-registration-3"></a>
 #### 3. `Microsoft.AppConfiguration/configurationStores/networkSecurityPerimeterConfigurations`
 
-- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · effort ≈ 0 h
+- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · size —
+- **Verdict:** No work — Fixed by the resource's register-resource issue.
+  - Fixed by the register-resource issue for `Microsoft.AppConfiguration/configurationStores/networkSecurityPerimeterConfigurations`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-08-01-preview
 - **Problem:** Bicep function `reconcile` on `Microsoft.AppConfiguration/configurationStores/networkSecurityPerimeterConfigurations`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Fixed by the register-resource issue for `Microsoft.AppConfiguration/configurationStores/networkSecurityPerimeterConfigurations`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).

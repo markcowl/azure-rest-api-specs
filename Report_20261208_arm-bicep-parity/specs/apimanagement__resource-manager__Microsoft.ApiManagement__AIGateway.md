@@ -4,11 +4,11 @@
 
 - **TypeSpec project:** [specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway)
 - **Bicep folders:** `apimanagement_0`
-- **Issues:** 1 · **estimated effort:** 3 h
+- **TypeSpec issues:** 1 (1 needing work) · **complexity:** 🟢 simple · **via PORO:** 1 fixed, 0 related, 0 rule gap · **Bicep-specific:** 0
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Register an unregistered resource](#register-resource) | 1 | 3 h |
+| [Register an unregistered resource](#register-resource) | 1 | 🟢 simple |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (1)
@@ -16,7 +16,9 @@
 <a id="register-resource-1"></a>
 #### 1. `Microsoft.ApiManagement/aigateways/privateLinkResources`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2026-11-01
 - **Problem:** TypeSpec declares GET `get` for `Microsoft.ApiManagement/aigateways/privateLinkResources`, but as provider operations; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; set the segment to `privateLinkResources` (the default from the model name would be `aiGatewayPrivateLinkResources`) (see registration details).

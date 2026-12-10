@@ -4,11 +4,11 @@
 
 - **TypeSpec project:** [specification/compute/resource-manager/Microsoft.Compute/Compute/Compute](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute)
 - **Bicep folders:** `compute_1`
-- **Issues:** 2 · **estimated effort:** 6 h
+- **TypeSpec issues:** 2 (2 needing work) · **complexity:** 🟢 simple · **via PORO:** 2 fixed, 0 related, 0 rule gap · **Bicep-specific:** 0
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Register an unregistered resource](#register-resource) | 2 | 6 h |
+| [Register an unregistered resource](#register-resource) | 2 | 🟢 simple |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (2)
@@ -16,7 +16,9 @@
 <a id="register-resource-1"></a>
 #### 1. `Microsoft.Compute/virtualMachineScaleSets/extensions`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-11-01, 2025-04-01, 2025-11-01, 2026-03-01, 2026-04-01
 - **Problem:** TypeSpec declares GET `get`, PUT `createOrUpdate` for `Microsoft.Compute/virtualMachineScaleSets/extensions`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; the model already declares `@segment("extensions")` ✓ (see registration details).
@@ -44,7 +46,9 @@
 <a id="register-resource-2"></a>
 #### 2. `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/extensions`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-11-01, 2025-04-01, 2025-11-01, 2026-03-01, 2026-04-01
 - **Problem:** TypeSpec declares GET `get`, PUT `createOrUpdate` for `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/extensions`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; the model already declares `@segment("extensions")` ✓ (see registration details).

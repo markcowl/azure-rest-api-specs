@@ -4,33 +4,24 @@
 
 - **TypeSpec project:** [specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup)
 - **Bicep folders:** `recoveryservicesbackup`
-- **Issues:** 5 · **estimated effort:** 6 h
+- **TypeSpec issues:** 6 (6 needing work) · **complexity:** 🟡 moderate · **via PORO:** 0 fixed, 0 related, 0 rule gap · **Bicep-specific:** 6
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Resource body properties differ](#properties) | 1 | 2 h |
-| [list* function not a resource action](#list-function) | 4 | 4 h |
-
-<a id="properties"></a>
-## Resource body properties differ (1)
-
-<a id="properties-1"></a>
-#### 1. `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/vaultCredentials/operationResults`
-
-- **Fix type:** [Resource body properties differ](../fix-guide.md#properties) · effort ≈ 2 h
-- **Bicep api-versions:** 2026-03-31-preview, 2026-05-31-preview, 2026-08-31-preview, 2026-10-31-preview
-- **Problem:** missing in typespec: aadaudience, aadauthority, aadtenantid, authtype, azuremanagementendpointaudience, certificate, friendlyname, issuer, resourceid, serviceprincipalclientid, serviceprincipalobjectid, serviceresourceid, subject, thumbprint, validfrom, validto; extra in typespec: createdtime, mappingname, resourceguardoperationrequests, sourcetenantid, sourcevaultid
-- **Fix:** The `properties` bag differs for these versions. Check `@added`/`@removed`/`@renamedFrom` on the listed properties and flattened/inherited models so the version projection matches the swagger for that version.
-- **Sources:** [Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp:24](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L24)
-- **Bicep:** [recoveryservicesbackup/microsoft.recoveryservices/2026-03-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-03-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-05-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-05-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview/types.md)
+| [list* function not a resource action](#list-function) | 4 | 🟢 simple |
+| [Operation attached to the wrong resource model](#wrong-model) | 1 | 🟢 simple |
+| [Action attached to an ancestor resource (path has an unmodeled resource)](#generator-function-owner) | 1 | 🟡 moderate |
 
 <a id="list-function"></a>
 ## list* function not a resource action (4)
 
-<a id="list-function-2"></a>
-#### 2. `Microsoft.RecoveryServices/vaults`
+<a id="list-function-1"></a>
+#### 1. `Microsoft.RecoveryServices/vaults`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** resolveArmResources bug (correct encoding) — Correctly encoded actions on a registered resource with no read operation in the project are dropped by resolveArmResources. · **needs consultation:** Library fixes (typespec-azure-resource-manager) · tracked in [Azure/typespec-azure#6315](https://github.com/Azure/typespec-azure/issues/6315)
+  - POST `Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappingStatus` is a correctly decorated action on registered resource `VaultResource`, which has no read operation in this project; resolveArmResources drops the resource and its actions.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-03-31-preview, 2026-05-31-preview, 2026-08-31-preview, 2026-10-31-preview
 - **Problem:** Bicep function `backupCrossTenantVaultMappingStatus` on `Microsoft.RecoveryServices/vaults`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST on `Microsoft.RecoveryServices/vaults`'s `@armResourceOperations` interface with `ArmResourceActionSync<>` (or `@armResourceAction`) so it becomes a resource action.
@@ -38,10 +29,13 @@
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappingStatus` — `check` ([Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp:115](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L115)), resolved as **not in resolver output**
 - **Bicep:** [recoveryservicesbackup/microsoft.recoveryservices/2026-03-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-03-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-05-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-05-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview/types.md)
 
-<a id="list-function-3"></a>
-#### 3. `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/backupFabrics`
+<a id="list-function-2"></a>
+#### 2. `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/backupFabrics`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - POST `Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/backupFabrics/{fabricName}/getRecoveryPoints` (`list`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-08-31-preview, 2026-10-31-preview
 - **Problem:** Bicep function `getRecoveryPoints` on `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/backupFabrics`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST on `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/backupFabrics`'s `@armResourceOperations` interface with `ArmResourceActionSync<>` (or `@armResourceAction`) so it becomes a resource action.
@@ -49,10 +43,13 @@
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/backupFabrics/{fabricName}/getRecoveryPoints` — `list` ([Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp:477](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L477)), resolved as **not in resolver output**
 - **Bicep:** [recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview/types.md)
 
-<a id="list-function-4"></a>
-#### 4. `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/backupFabrics`
+<a id="list-function-3"></a>
+#### 3. `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/backupFabrics`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - POST `Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/backupFabrics/{fabricName}/preCheckRestore` (`preCheck`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-08-31-preview, 2026-10-31-preview
 - **Problem:** Bicep function `preCheckRestore` on `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/backupFabrics`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST on `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/backupFabrics`'s `@armResourceOperations` interface with `ArmResourceActionSync<>` (or `@armResourceAction`) so it becomes a resource action.
@@ -60,13 +57,49 @@
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/backupFabrics/{fabricName}/preCheckRestore` — `preCheck` ([Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp:450](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L450)), resolved as **not in resolver output**
 - **Bicep:** [recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview/types.md)
 
-<a id="list-function-5"></a>
-#### 5. `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/backupFabrics`
+<a id="list-function-4"></a>
+#### 4. `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/backupFabrics`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - POST `Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/backupFabrics/{fabricName}/restore` (`trigger`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2026-08-31-preview, 2026-10-31-preview
 - **Problem:** Bicep function `restore` on `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/backupFabrics`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST on `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/backupFabrics`'s `@armResourceOperations` interface with `ArmResourceActionSync<>` (or `@armResourceAction`) so it becomes a resource action.
 - **TypeSpec operations on this type's paths:**
   - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/backupFabrics/{fabricName}/restore` — `trigger` ([Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp:434](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L434)), resolved as **not in resolver output**
 - **Bicep:** [recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview/types.md)
+
+<a id="wrong-model"></a>
+## Operation attached to the wrong resource model (1)
+
+<a id="wrong-model-5"></a>
+#### 5. `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/vaultCredentials/operationResults`
+
+- **Fix type:** [Operation attached to the wrong resource model](../fix-guide.md#wrong-model) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** 🅱 Bicep-specific (outside PORO)
+- **Bicep api-versions:** 2026-03-31-preview, 2026-05-31-preview, 2026-08-31-preview, 2026-10-31-preview
+- **Problem:** missing in typespec: aadaudience, aadauthority, aadtenantid, authtype, azuremanagementendpointaudience, certificate, friendlyname, issuer, resourceid, serviceprincipalclientid, serviceprincipalobjectid, serviceresourceid, subject, thumbprint, validfrom, validto; extra in typespec: createdtime, mappingname, resourceguardoperationrequests, sourcetenantid, sourcevaultid
+- **Root cause:** wrong-model-association: The vaultCredentials/{certificateName}/operationResults/{operationId} GET is declared as CrossTenantVaultCredentialOperationResultsOps.Read<CrossTenantVaultMapping, Response = VaultCredentialCertificateResponse> (the suppression says this was deliberate for the .NET emitter), so resolveArmResources creates a resource of that type with model CrossTenantVaultMapping. The tool compares CrossTenantVaultMapping's bag against Bicep's VaultCredentialCertificateProperties from the actual response.
+- **Fix:** Template the operation-result polling GET on a dedicated operation-result model/resource (or model it as a non-resource operation), not on CrossTenantVaultMapping. Tool: ignore read operations whose response model differs from the resource model.
+- **Sources:** [Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp:24](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L24)
+- **Bicep:** [recoveryservicesbackup/microsoft.recoveryservices/2026-03-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-03-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-05-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-05-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview/types.md)
+
+<a id="generator-function-owner"></a>
+## Action attached to an ancestor resource (path has an unmodeled resource) (1)
+
+<a id="generator-function-owner-6"></a>
+#### 6. `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/vaultCredentials`
+
+- **Fix type:** [Action attached to an ancestor resource (path has an unmodeled resource)](../fix-guide.md#generator-function-owner) · size 🟡 moderate
+- **Verdict:** TypeSpec encoding (API-neutral) — The action is attached to an ancestor resource; Bicep attaches it to the type parsed from the action path, which TypeSpec does not model as a resource. · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - POST `Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/vaultCredentials/{certificateName}/generate` (`generate`) has no ARM operation decorator (only `@armOperationRoute`) although its interface is `@armResourceOperations`.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
+- **Bicep api-versions:** 2026-03-31-preview, 2026-05-31-preview, 2026-08-31-preview, 2026-10-31-preview
+- **Problem:** Bicep function `generate` on `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/vaultCredentials`: the POST exists in TypeSpec but is an action on `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings`.
+- **Fix:** Generator mapping: attach Bicep functions to the type parsed from the action's path (`Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings/vaultCredentials`, not a Bicep resource), not to the resource whose interface declares the action (`Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings`).
+- **TypeSpec operations on this type's paths:**
+  - POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/vaultCredentials/{certificateName}/generate` — `generate` ([Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp:1069](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L1069)), resolved as `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings`
+- **Bicep:** [recoveryservicesbackup/microsoft.recoveryservices/2026-03-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-03-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-05-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-05-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-08-31-preview/types.md) · [recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/recoveryservicesbackup/microsoft.recoveryservices/2026-10-31-preview/types.md)

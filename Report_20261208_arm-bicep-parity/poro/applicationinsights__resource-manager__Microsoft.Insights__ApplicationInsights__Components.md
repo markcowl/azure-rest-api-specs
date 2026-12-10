@@ -1,0 +1,36 @@
+# PORO violations: applicationinsights › Microsoft.Insights/ApplicationInsights/Components
+
+[← PORO correlation](../lint-correlation.md)
+
+Bicep issues for this project: [applicationinsights › Microsoft.Insights/ApplicationInsights/Components](../specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__Components.md)
+
+## Fixes a Bicep issue (6)
+
+- [PORO-F356E20702407C06](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L97) `unregistered-resource` GET `/subscriptions/{subscriptionId}/providers/Microsoft.Insights/components` — `list`
+  - Resolving it fixes `Microsoft.Insights/components`.
+  - Bicep issue: [specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components|register-resource|resource.not-recognized|Microsoft.Insights/components|TypeSpec declares GET `get`, PUT `createOrUpdate` for `Microsoft.Insights/components`, but as not attached to any resource; resolveArmResources returns no resource of this type.](../specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__Components.md#register-resource-1)
+- [PORO-CFC9B60F3C7B2EB5](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L89) `unregistered-resource` GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components` — `listByResourceGroup`
+  - Resolving it fixes `Microsoft.Insights/components`.
+  - Bicep issue: [specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components|register-resource|resource.not-recognized|Microsoft.Insights/components|TypeSpec declares GET `get`, PUT `createOrUpdate` for `Microsoft.Insights/components`, but as not attached to any resource; resolveArmResources returns no resource of this type.](../specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__Components.md#register-resource-1)
+- [PORO-D11B64D7878FBACF](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L53) `unregistered-resource` GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}` — `get`
+  - Resolving it fixes `Microsoft.Insights/components`.
+  - Bicep issue: [specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components|register-resource|resource.not-recognized|Microsoft.Insights/components|TypeSpec declares GET `get`, PUT `createOrUpdate` for `Microsoft.Insights/components`, but as not attached to any resource; resolveArmResources returns no resource of this type.](../specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__Components.md#register-resource-1)
+- [PORO-98336AA1F05B835E](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L62) `unregistered-resource` PUT `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}` — `createOrUpdate`
+  - Resolving it fixes `Microsoft.Insights/components`.
+  - Bicep issue: [specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components|register-resource|resource.not-recognized|Microsoft.Insights/components|TypeSpec declares GET `get`, PUT `createOrUpdate` for `Microsoft.Insights/components`, but as not attached to any resource; resolveArmResources returns no resource of this type.](../specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__Components.md#register-resource-1)
+- [PORO-70BB7991FB85EF9D](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L72) `unregistered-resource` PATCH `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}` — `updateTags`
+  - Resolving it fixes `Microsoft.Insights/components`.
+  - Bicep issue: [specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components|register-resource|resource.not-recognized|Microsoft.Insights/components|TypeSpec declares GET `get`, PUT `createOrUpdate` for `Microsoft.Insights/components`, but as not attached to any resource; resolveArmResources returns no resource of this type.](../specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__Components.md#register-resource-1)
+- [PORO-C454B9FD3902E6A8](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L81) `unregistered-resource` DELETE `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}` — `delete`
+  - Resolving it fixes `Microsoft.Insights/components`.
+  - Bicep issue: [specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components|register-resource|resource.not-recognized|Microsoft.Insights/components|TypeSpec declares GET `get`, PUT `createOrUpdate` for `Microsoft.Insights/components`, but as not attached to any resource; resolveArmResources returns no resource of this type.](../specs/applicationinsights__resource-manager__Microsoft.Insights__ApplicationInsights__Components.md#register-resource-1)
+
+## No change to Bicep types (1)
+
+- [PORO-6E3D56441FAE972E](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L110) `unregistered-resource` POST `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/purge` — `purge`
+  - POST `purge` is not a list* action; Bicep only exposes list* actions as functions.
+
+## Type/function not in Bicep (1)
+
+- [PORO-4ECCEF9740AE162F](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/Components/ApplicationInsightsComponent.tsp#L128) `needs-review` GET `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/operations/{purgeId}` — `getPurgeStatus`
+  - Bicep has no resource type `Microsoft.Insights/components/operations` in `applicationinsights`.

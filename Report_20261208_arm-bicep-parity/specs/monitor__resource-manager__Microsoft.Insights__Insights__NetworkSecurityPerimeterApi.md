@@ -4,12 +4,12 @@
 
 - **TypeSpec project:** [specification/monitor/resource-manager/Microsoft.Insights/Insights/NetworkSecurityPerimeterApi](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/monitor/resource-manager/Microsoft.Insights/Insights/NetworkSecurityPerimeterApi)
 - **Bicep folders:** `monitor_1`
-- **Issues:** 6 · **estimated effort:** 9 h
+- **TypeSpec issues:** 6 (3 needing work) · **complexity:** 🟢 simple · **via PORO:** 6 fixed, 0 related, 0 rule gap · **Bicep-specific:** 0
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Register an unregistered resource](#register-resource) | 3 | 9 h |
-| [Resource action fixed by registering its resource (no extra work)](#fixed-by-registration) | 3 | 0 h |
+| [Register an unregistered resource](#register-resource) | 3 | 🟢 simple |
+| [Resource action fixed by registering its resource (no extra work)](#fixed-by-registration) | 3 | — |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (3)
@@ -17,7 +17,9 @@
 <a id="register-resource-1"></a>
 #### 1. `Microsoft.Insights/actionGroups/networkSecurityPerimeterConfigurations`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2021-10-01
 - **Problem:** TypeSpec declares GET `getNSP` for `Microsoft.Insights/actionGroups/networkSecurityPerimeterConfigurations`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; also register the parent `Microsoft.Insights/actionGroups` (see registration details).
@@ -39,7 +41,9 @@
 <a id="register-resource-2"></a>
 #### 2. `Microsoft.Insights/dataCollectionEndpoints/networkSecurityPerimeterConfigurations`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2021-10-01
 - **Problem:** TypeSpec declares GET `getNSP` for `Microsoft.Insights/dataCollectionEndpoints/networkSecurityPerimeterConfigurations`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; also register the parent `Microsoft.Insights/dataCollectionEndpoints` (see registration details).
@@ -61,7 +65,9 @@
 <a id="register-resource-3"></a>
 #### 3. `Microsoft.Insights/scheduledQueryRules/networkSecurityPerimeterConfigurations`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2021-10-01
 - **Problem:** TypeSpec declares GET `getNSP` for `Microsoft.Insights/scheduledQueryRules/networkSecurityPerimeterConfigurations`, but as not attached to any resource; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; also register the parent `Microsoft.Insights/scheduledQueryRules` (see registration details).
@@ -86,7 +92,10 @@
 <a id="fixed-by-registration-4"></a>
 #### 4. `Microsoft.Insights/actionGroups/networkSecurityPerimeterConfigurations`
 
-- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · effort ≈ 0 h
+- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · size —
+- **Verdict:** No work — Fixed by the resource's register-resource issue.
+  - Fixed by the register-resource issue for `Microsoft.Insights/actionGroups/networkSecurityPerimeterConfigurations`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2021-10-01
 - **Problem:** Bicep function `reconcile` on `Microsoft.Insights/actionGroups/networkSecurityPerimeterConfigurations`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Fixed by the register-resource issue for `Microsoft.Insights/actionGroups/networkSecurityPerimeterConfigurations`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
@@ -99,7 +108,10 @@
 <a id="fixed-by-registration-5"></a>
 #### 5. `Microsoft.Insights/dataCollectionEndpoints/networkSecurityPerimeterConfigurations`
 
-- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · effort ≈ 0 h
+- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · size —
+- **Verdict:** No work — Fixed by the resource's register-resource issue.
+  - Fixed by the register-resource issue for `Microsoft.Insights/dataCollectionEndpoints/networkSecurityPerimeterConfigurations`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2021-10-01
 - **Problem:** Bicep function `reconcile` on `Microsoft.Insights/dataCollectionEndpoints/networkSecurityPerimeterConfigurations`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Fixed by the register-resource issue for `Microsoft.Insights/dataCollectionEndpoints/networkSecurityPerimeterConfigurations`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
@@ -112,7 +124,10 @@
 <a id="fixed-by-registration-6"></a>
 #### 6. `Microsoft.Insights/scheduledQueryRules/networkSecurityPerimeterConfigurations`
 
-- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · effort ≈ 0 h
+- **Fix type:** [Resource action fixed by registering its resource (no extra work)](../fix-guide.md#fixed-by-registration) · size —
+- **Verdict:** No work — Fixed by the resource's register-resource issue.
+  - Fixed by the register-resource issue for `Microsoft.Insights/scheduledQueryRules/networkSecurityPerimeterConfigurations`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2021-10-01
 - **Problem:** Bicep function `reconcile` on `Microsoft.Insights/scheduledQueryRules/networkSecurityPerimeterConfigurations`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Fixed by the register-resource issue for `Microsoft.Insights/scheduledQueryRules/networkSecurityPerimeterConfigurations`: the POST(s) already sit on the same interface as its GET/PUT, so once that interface is the `@armResourceOperations` interface of the registered model they become resource actions (use `ArmResourceActionSync<>` if they are plain operations).

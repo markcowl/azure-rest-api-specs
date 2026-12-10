@@ -4,12 +4,12 @@
 
 - **TypeSpec project:** [specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB)
 - **Bicep folders:** `_legacy/cosmos-db`, `_tsp/cosmos-db`
-- **Issues:** 4 · **estimated effort:** 13 h
+- **TypeSpec issues:** 4 (4 needing work) · **complexity:** 🟢 simple · **via PORO:** 4 fixed, 0 related, 0 rule gap · **Bicep-specific:** 0
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Register an unregistered resource](#register-resource) | 3 | 9 h |
-| [Deployment scopes differ](#scope) | 1 | 4 h |
+| [Register an unregistered resource](#register-resource) | 3 | 🟢 simple |
+| [Deployment scopes differ](#scope) | 1 | 🟢 simple |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (3)
@@ -17,7 +17,9 @@
 <a id="register-resource-1"></a>
 #### 1. `Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2026-04-01-preview, 2026-09-01-preview
 - **Problem:** TypeSpec declares GET `get` for `Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts`, but as provider operations; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; the model already declares `@segment("softDeletedDatabaseAccounts")` ✓; add `@parentResource(LocationGetResult)` (see registration details).
@@ -45,7 +47,9 @@
 <a id="register-resource-2"></a>
 #### 2. `Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/softDeletedSqlDatabases`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2026-04-01-preview, 2026-09-01-preview
 - **Problem:** TypeSpec declares GET `get` for `Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/softDeletedSqlDatabases`, but as provider operations; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; the model already declares `@segment("softDeletedSqlDatabases")` ✓; also register the parent `Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts` (see registration details).
@@ -71,7 +75,9 @@
 <a id="register-resource-3"></a>
 #### 3. `Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/softDeletedSqlDatabases/softDeletedSqlContainers`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2026-04-01-preview, 2026-09-01-preview
 - **Problem:** TypeSpec declares GET `get` for `Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/softDeletedSqlDatabases/softDeletedSqlContainers`, but as provider operations; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; the model already declares `@segment("softDeletedSqlContainers")` ✓; also register the parent `Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/softDeletedSqlDatabases` (see registration details).
@@ -100,7 +106,10 @@
 <a id="scope-4"></a>
 #### 4. `Microsoft.DocumentDB/databaseAccounts/notebookWorkspaces`
 
-- **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · effort ≈ 4 h
+- **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - PUT `Microsoft.DocumentDB/databaseAccounts/{accountName}/notebookWorkspaces/{notebookWorkspaceName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2026-03-15, 2026-04-01-preview, 2026-07-15, 2026-09-01-preview
 - **Problem:** bicep writable=ResourceGroup; typespec PUT ops derive None
 - **Fix:** The PUT for this resource is declared without an ARM operation template/decorator, so it is not attached to the resource and contributes no writable scope. Declare it with `ArmResourceCreateOrReplaceAsync<>` (or `@armResourceCreateOrUpdate`) on the resource's `@armResourceOperations` interface.

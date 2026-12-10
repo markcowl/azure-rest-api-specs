@@ -4,12 +4,12 @@
 
 - **TypeSpec project:** [specification/advisor/resource-manager/Microsoft.Advisor/Advisor](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/advisor/resource-manager/Microsoft.Advisor/Advisor)
 - **Bicep folders:** `advisor`
-- **Issues:** 2 · **estimated effort:** 4 h
+- **TypeSpec issues:** 2 (2 needing work) · **complexity:** 🟢 simple · **via PORO:** 1 fixed, 0 related, 0 rule gap · **Bicep-specific:** 1
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Register an unregistered resource](#register-resource) | 1 | 3 h |
-| [list* function not a resource action](#list-function) | 1 | 1 h |
+| [Register an unregistered resource](#register-resource) | 1 | 🟢 simple |
+| [list* function not a resource action](#list-function) | 1 | 🟢 simple |
 
 <a id="register-resource"></a>
 ## Register an unregistered resource (1)
@@ -17,7 +17,9 @@
 <a id="register-resource-1"></a>
 #### 1. `Microsoft.Advisor/configurations`
 
-- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · effort ≈ 3 h
+- **Fix type:** [Register an unregistered resource](../fix-guide.md#register-resource) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — API-neutral resource registration / model association (see the fix). · cause: Resource registration (see the fix type) (PORO `unregistered-resource` (#5842))
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2025-05-01-preview, 2026-02-01-preview, 2026-03-01-preview, 2026-08-01-preview, 2026-10-01
 - **Problem:** TypeSpec declares PUT `createInSubscription`, PUT `createInResourceGroup` for `Microsoft.Advisor/configurations`, but as provider operations; resolveArmResources returns no resource of this type.
 - **Fix:** Register the response model as an ARM resource and declare these operations with ARM resource operation templates on its interface; set the segment to `configurations` (the default from the model name would be `configData`) (see registration details).
@@ -44,7 +46,10 @@
 <a id="list-function-2"></a>
 #### 2. `Microsoft.Advisor`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — ARM operation declared at namespace scope, outside any interface · cause: ARM operation declared at namespace scope, outside any interface (`use-interface` (exists; suppressed in these specs))
+  - POST `Microsoft.Advisor/predict` is declared at namespace scope (no interface; `use-interface` suppressed), and resolveArmResources drops it. Interface-declared provider actions in the same spec are returned.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-05-01-preview, 2026-02-01-preview, 2026-03-01-preview, 2026-08-01-preview, 2026-10-01
 - **Problem:** Bicep function `predict` on `Microsoft.Advisor`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** The POST is declared directly in the namespace, not in an interface, and resolveArmResources only considers operations in interfaces. Move it into an interface (e.g. the provider's operations interface) as `ArmProviderActionSync<>`.

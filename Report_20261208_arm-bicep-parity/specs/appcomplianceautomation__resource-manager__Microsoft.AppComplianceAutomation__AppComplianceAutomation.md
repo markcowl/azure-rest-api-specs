@@ -4,11 +4,11 @@
 
 - **TypeSpec project:** [specification/appcomplianceautomation/resource-manager/Microsoft.AppComplianceAutomation/AppComplianceAutomation](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/appcomplianceautomation/resource-manager/Microsoft.AppComplianceAutomation/AppComplianceAutomation)
 - **Bicep folders:** `appcomplianceautomation_0`, `appcomplianceautomation_1`
-- **Issues:** 6 · **estimated effort:** 6 h
+- **TypeSpec issues:** 6 (6 needing work) · **complexity:** 🟢 simple · **via PORO:** 6 fixed, 0 related, 0 rule gap · **Bicep-specific:** 0
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [list* function not a resource action](#list-function) | 6 | 6 h |
+| [list* function not a resource action](#list-function) | 6 | 🟢 simple |
 
 <a id="list-function"></a>
 ## list* function not a resource action (6)
@@ -16,7 +16,10 @@
 <a id="list-function-1"></a>
 #### 1. `Microsoft.AppComplianceAutomation`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation's resource model is not a registered ARM resource · cause: Operation's resource model is not a registered ARM resource (PORO `unregistered-resource` (#5842))
+  - POST `Microsoft.AppComplianceAutomation/checkNameAvailability` names `ProxyResource` as its resource, which is not a registered ARM resource in this project.
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-06-27
 - **Problem:** Bicep function `checkNameAvailability` on `Microsoft.AppComplianceAutomation`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST as a provider action (`ArmProviderActionSync<>`) so resolveArmResources reports it.
@@ -29,7 +32,10 @@
 <a id="list-function-2"></a>
 #### 2. `Microsoft.AppComplianceAutomation`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation's resource model is not a registered ARM resource · cause: Operation's resource model is not a registered ARM resource (PORO `unregistered-resource` (#5842))
+  - POST `Microsoft.AppComplianceAutomation/getCollectionCount` names `ProxyResource` as its resource, which is not a registered ARM resource in this project.
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-06-27
 - **Problem:** Bicep function `getCollectionCount` on `Microsoft.AppComplianceAutomation`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST as a provider action (`ArmProviderActionSync<>`) so resolveArmResources reports it.
@@ -42,7 +48,10 @@
 <a id="list-function-3"></a>
 #### 3. `Microsoft.AppComplianceAutomation`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation's resource model is not a registered ARM resource · cause: Operation's resource model is not a registered ARM resource (PORO `unregistered-resource` (#5842))
+  - POST `Microsoft.AppComplianceAutomation/getOverviewStatus` names `ProxyResource` as its resource, which is not a registered ARM resource in this project.
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-06-27
 - **Problem:** Bicep function `getOverviewStatus` on `Microsoft.AppComplianceAutomation`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST as a provider action (`ArmProviderActionSync<>`) so resolveArmResources reports it.
@@ -55,7 +64,10 @@
 <a id="list-function-4"></a>
 #### 4. `Microsoft.AppComplianceAutomation`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation's resource model is not a registered ARM resource · cause: Operation's resource model is not a registered ARM resource (PORO `unregistered-resource` (#5842))
+  - POST `Microsoft.AppComplianceAutomation/listInUseStorageAccounts` names `ProxyResource` as its resource, which is not a registered ARM resource in this project.
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-06-27
 - **Problem:** Bicep function `listInUseStorageAccounts` on `Microsoft.AppComplianceAutomation`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST as a provider action (`ArmProviderActionSync<>`) so resolveArmResources reports it.
@@ -68,7 +80,10 @@
 <a id="list-function-5"></a>
 #### 5. `Microsoft.AppComplianceAutomation`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation's resource model is not a registered ARM resource · cause: Operation's resource model is not a registered ARM resource (PORO `unregistered-resource` (#5842))
+  - POST `Microsoft.AppComplianceAutomation/onboard` names `ProxyResource` as its resource, which is not a registered ARM resource in this project.
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-06-27
 - **Problem:** Bicep function `onboard` on `Microsoft.AppComplianceAutomation`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST as a provider action (`ArmProviderActionSync<>`) so resolveArmResources reports it.
@@ -81,7 +96,10 @@
 <a id="list-function-6"></a>
 #### 6. `Microsoft.AppComplianceAutomation`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation's resource model is not a registered ARM resource · cause: Operation's resource model is not a registered ARM resource (PORO `unregistered-resource` (#5842))
+  - POST `Microsoft.AppComplianceAutomation/triggerEvaluation` names `ProxyResource` as its resource, which is not a registered ARM resource in this project.
+- **PORO:** ✅ fixed by resolving a PORO violation
 - **Bicep api-versions:** 2024-06-27
 - **Problem:** Bicep function `triggerEvaluation` on `Microsoft.AppComplianceAutomation`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST as a provider action (`ArmProviderActionSync<>`) so resolveArmResources reports it.

@@ -4,11 +4,11 @@
 
 - **TypeSpec project:** [specification/resources/resource-manager/Microsoft.Resources/deploymentStacks](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/resources/resource-manager/Microsoft.Resources/deploymentStacks)
 - **Bicep folders:** `resources_9`
-- **Issues:** 4 · **estimated effort:** 2.0 d
+- **TypeSpec issues:** 4 (4 needing work) · **complexity:** 🟢 simple · **via PORO:** 0 fixed, 0 related, 0 rule gap · **Bicep-specific:** 4
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Deployment scopes differ](#scope) | 4 | 2.0 d |
+| [Deployment scopes differ](#scope) | 4 | 🟢 simple |
 
 <a id="scope"></a>
 ## Deployment scopes differ (4)
@@ -16,7 +16,13 @@
 <a id="scope-1"></a>
 #### 1. `Microsoft.Resources/deploymentStacks`
 
-- **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · effort ≈ 4 h
+- **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - GET `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+  - GET `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+  - GET `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+  - GET `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2022-08-01-preview, 2024-03-01, 2025-07-01
 - **Problem:** bicep readable=ManagementGroup|Subscription|ResourceGroup; typespec read ops derive All
 - **Fix:** The set of scopes (tenant / management group / subscription / resource group / extension) at which TypeSpec declares GET or PUT differs from Bicep. Add the missing scope-specific operations (or `@scopes`/extension templates), or remove ones the swagger doesn't have.
@@ -26,7 +32,13 @@
 <a id="scope-2"></a>
 #### 2. `Microsoft.Resources/deploymentStacks`
 
-- **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · effort ≈ 4 h
+- **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - PUT `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+  - PUT `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+  - PUT `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+  - PUT `Microsoft.Resources/deploymentStacks/{deploymentStackName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2022-08-01-preview, 2024-03-01, 2025-07-01
 - **Problem:** bicep writable=ManagementGroup|Subscription|ResourceGroup; typespec PUT ops derive All
 - **Fix:** The set of scopes (tenant / management group / subscription / resource group / extension) at which TypeSpec declares GET or PUT differs from Bicep. Add the missing scope-specific operations (or `@scopes`/extension templates), or remove ones the swagger doesn't have.
@@ -36,7 +48,13 @@
 <a id="scope-3"></a>
 #### 3. `Microsoft.Resources/deploymentStacksWhatIfResults`
 
-- **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · effort ≈ 4 h
+- **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - GET `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+  - GET `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+  - GET `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+  - GET `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`get`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-07-01
 - **Problem:** bicep readable=ManagementGroup|Subscription|ResourceGroup; typespec read ops derive All
 - **Fix:** The set of scopes (tenant / management group / subscription / resource group / extension) at which TypeSpec declares GET or PUT differs from Bicep. Add the missing scope-specific operations (or `@scopes`/extension templates), or remove ones the swagger doesn't have.
@@ -46,7 +64,13 @@
 <a id="scope-4"></a>
 #### 4. `Microsoft.Resources/deploymentStacksWhatIfResults`
 
-- **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · effort ≈ 4 h
+- **Fix type:** [Deployment scopes differ](../fix-guide.md#scope) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation has no ARM operation decorator · cause: Operation has no ARM operation decorator (PORO `no-operation-decorator` (#5842))
+  - PUT `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+  - PUT `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+  - PUT `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+  - PUT `Microsoft.Resources/deploymentStacksWhatIfResults/{deploymentStacksWhatIfResultName}` (`createOrUpdate`) has no ARM operation decorator although its interface is `@armResourceOperations`.
+- **PORO:** 🅱 Bicep-specific (outside PORO)
 - **Bicep api-versions:** 2025-07-01
 - **Problem:** bicep writable=ManagementGroup|Subscription|ResourceGroup; typespec PUT ops derive All
 - **Fix:** The set of scopes (tenant / management group / subscription / resource group / extension) at which TypeSpec declares GET or PUT differs from Bicep. Add the missing scope-specific operations (or `@scopes`/extension templates), or remove ones the swagger doesn't have.

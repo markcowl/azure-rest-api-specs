@@ -4,43 +4,22 @@
 
 - **TypeSpec project:** [specification/azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCI](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCI)
 - **Bicep folders:** `azurestackhci_0`, `azurestackhci_2`
-- **Issues:** 3 · **estimated effort:** 5 h
+- **TypeSpec issues:** 1 (1 needing work) · **complexity:** 🟢 simple · **via PORO:** 0 fixed, 1 related, 0 rule gap · **Bicep-specific:** 0
 
-| Fix type | Issues | Effort |
+| Fix type | Issues | Complexity |
 | --- | --- | --- |
-| [Resource body properties differ](#properties) | 2 | 4 h |
-| [list* function not a resource action](#list-function) | 1 | 1 h |
-
-<a id="properties"></a>
-## Resource body properties differ (2)
-
-<a id="properties-1"></a>
-#### 1. `Microsoft.AzureStackHCI/edgeDevices`
-
-- **Fix type:** [Resource body properties differ](../fix-guide.md#properties) · effort ≈ 2 h
-- **Bicep api-versions:** 2026-02-01, 2026-04-30, 2026-10-01
-- **Problem:** missing in typespec: properties Also: missing in typespec: deviceconfiguration, provisioningstate, reportedproperties
-- **Fix:** Top-level body properties differ from the swagger definition Bicep uses (union of PUT request and GET response). Add/remove the envelope properties (e.g. `...ManagedServiceIdentityProperty`, `...ResourceSkuProperty`, `...EntityTagProperty`, `...ExtendedLocationProperty`, `kind`, `zones`, `plan`) so the TypeSpec resource matches. The `properties` bag differs for these versions. Check `@added`/`@removed`/`@renamedFrom` on the listed properties and flattened/inherited models so the version projection matches the swagger for that version.
-- **Sources:** [Microsoft.AzureStackHCI/StackHCI/EdgeDevice.tsp:14](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCI/EdgeDevice.tsp#L14)
-- **Bicep:** [azurestackhci_0/microsoft.azurestackhci/2026-02-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/azurestackhci_0/microsoft.azurestackhci/2026-02-01/types.md) · [azurestackhci_0/microsoft.azurestackhci/2026-04-30](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/azurestackhci_0/microsoft.azurestackhci/2026-04-30/types.md) · [azurestackhci_0/microsoft.azurestackhci/2026-10-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/azurestackhci_0/microsoft.azurestackhci/2026-10-01/types.md)
-
-<a id="properties-2"></a>
-#### 2. `Microsoft.AzureStackHCI/edgeDevices/jobs`
-
-- **Fix type:** [Resource body properties differ](../fix-guide.md#properties) · effort ≈ 2 h
-- **Bicep api-versions:** 2026-02-01, 2026-04-30, 2026-10-01
-- **Problem:** missing in typespec: properties Also: missing in typespec: deploymentmode, endtimeutc, jobid, jobtype, provisioningstate, starttimeutc, status
-- **Fix:** Top-level body properties differ from the swagger definition Bicep uses (union of PUT request and GET response). Add/remove the envelope properties (e.g. `...ManagedServiceIdentityProperty`, `...ResourceSkuProperty`, `...EntityTagProperty`, `...ExtendedLocationProperty`, `kind`, `zones`, `plan`) so the TypeSpec resource matches. The `properties` bag differs for these versions. Check `@added`/`@removed`/`@renamedFrom` on the listed properties and flattened/inherited models so the version projection matches the swagger for that version.
-- **Sources:** [Microsoft.AzureStackHCI/StackHCI/EdgeDeviceJob.tsp:15](https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCI/EdgeDeviceJob.tsp#L15)
-- **Bicep:** [azurestackhci_0/microsoft.azurestackhci/2026-02-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/azurestackhci_0/microsoft.azurestackhci/2026-02-01/types.md) · [azurestackhci_0/microsoft.azurestackhci/2026-04-30](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/azurestackhci_0/microsoft.azurestackhci/2026-04-30/types.md) · [azurestackhci_0/microsoft.azurestackhci/2026-10-01](https://github.com/Azure/bicep-types-az/blob/c2045617c38f2c51424e676965f059ecb28ccf3f/generated/azurestackhci_0/microsoft.azurestackhci/2026-10-01/types.md)
+| [list* function not a resource action](#list-function) | 1 | 🟢 simple |
 
 <a id="list-function"></a>
 ## list* function not a resource action (1)
 
-<a id="list-function-3"></a>
-#### 3. `Microsoft.AzureStackHCI/locations`
+<a id="list-function-1"></a>
+#### 1. `Microsoft.AzureStackHCI/locations`
 
-- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · effort ≈ 1 h
+- **Fix type:** [list* function not a resource action](../fix-guide.md#list-function) · size 🟢 simple
+- **Verdict:** TypeSpec encoding (API-neutral) — Operation's resource model is not a registered ARM resource · cause: Operation's resource model is not a registered ARM resource (PORO `unregistered-resource` (#5842))
+  - POST `Microsoft.AzureStackHCI/locations/{location}/validateOwnershipVouchers` names `ResourceGroupLocationResource` as its resource, which is not a registered ARM resource in this project.
+- **PORO:** ❔ related PORO violation, effect unknown
 - **Bicep api-versions:** 2026-10-01
 - **Problem:** Bicep function `validateOwnershipVouchers` on `Microsoft.AzureStackHCI/locations`: the POST exists in TypeSpec but is dropped by resolveArmResources.
 - **Fix:** Declare the POST on `Microsoft.AzureStackHCI/locations`'s `@armResourceOperations` interface with `ArmResourceActionSync<>` (or `@armResourceAction`) so it becomes a resource action.
