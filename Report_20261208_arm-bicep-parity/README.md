@@ -8,17 +8,17 @@ Inputs: azure-rest-api-specs [`7008c2cc8b`](https://github.com/Azure/azure-rest-
 
 Each of the 3404 resource `types.json` files (402 folders) is in exactly one category; a folder takes its worst file's category. Definitions and per-folder lists: [breakdown](breakdown.md).
 
-| Category | types.json files | Folders | Resource issues | Operation issues |
-| --- | --- | --- | --- | --- |
-| [✅ Matched](breakdown.md#matched) | 676 | 120 | — | — |
-| [✅ Matched at later versions](breakdown.md#matched-later) | 927 | 101 | — | — |
-| [🔧 TypeSpec encoding issue](breakdown.md#encoding) | 1380 | 73 | 146 | 99 |
-| [➕ TypeSpec missing resources](breakdown.md#missing-apis) | 25 | 1 | — | — |
-| [❔ No api-version in common](breakdown.md#no-overlap) | 78 | 3 | — | — |
-| [⛔ No TypeSpec](breakdown.md#no-typespec) | 318 | 104 | — | — |
-| **Total** | **3404** | **402** | **146** | **99** |
+| Category | types.json files | Folders | Resource encoding | Operation encoding | Other (library, design, breaking, not in TypeSpec) |
+| --- | --- | --- | --- | --- | --- |
+| [✅ Matched](breakdown.md#matched) | 676 | 120 | — | — | — |
+| [✅ Matched at later versions](breakdown.md#matched-later) | 927 | 101 | — | — | — |
+| [🔧 TypeSpec encoding issue](breakdown.md#encoding) | 1380 | 73 | 132 | 78 | 38 |
+| [➕ TypeSpec missing resources](breakdown.md#missing-apis) | 25 | 1 | — | — | — |
+| [❔ No api-version in common](breakdown.md#no-overlap) | 78 | 3 | — | — | — |
+| [⛔ No TypeSpec](breakdown.md#no-typespec) | 318 | 104 | — | — | — |
+| **Total** | **3404** | **402** | **132** | **78** | **38** |
 
-The 1380 encoding-issue files trace to **146 resource and 99 operation encoding issues** in 83 TypeSpec projects (plus 3 library issues): each issue is one TypeSpec fix that repeats across every api-version generated from it. 224 of the files are api-versions TypeSpec describes; the other 1156 predate TypeSpec in folders whose TypeSpec api-versions have issues (or where TypeSpec registers no resources, counted as one resource issue per folder). Resource issues: registration, name, scope, properties, versioning, parameterized type. Operation issues: list functions, operations on the wrong model or resource type, action versioning.
+The 1380 encoding-issue files trace to **132 resource and 78 operation encoding issues** in 83 TypeSpec projects, plus 38 issues whose [verdict](README.md#verdicts) is not encoding (library bug, design, breaking change, or not in TypeSpec): each issue is one TypeSpec fix that repeats across every api-version generated from it. 224 of the files are api-versions TypeSpec describes; the other 1156 predate TypeSpec in folders whose TypeSpec api-versions have issues (or where TypeSpec registers no resources, counted as one resource issue per folder). Resource issues: registration, name, scope, properties, versioning, parameterized type. Operation issues: list functions, operations on the wrong model or resource type, action versioning. The [verdict](README.md#verdicts) encoding count also includes 5 encoding issues on TypeSpec-only resources, which touch no Bicep file.
 
 ## Summary
 
