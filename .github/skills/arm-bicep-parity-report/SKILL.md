@@ -15,7 +15,8 @@ The tool is [`eng/tools/typespec-bicep-parity`](../../../eng/tools/typespec-bice
 - Pin every link to the commits in `manifest.json`. Every issue must link to its TypeSpec project,
   its primary TypeSpec source, and its Bicep folder.
 - Report style: an executive summary that links to detail pages, narrow tables, no truncated text,
-  a source link for every finding, sizes instead of time estimates.
+  a source link for every finding, sizes instead of time estimates. The only dates are the burndown plan's
+  (`burndown.md`), from its stated assumptions; keep its baseline (`burndown-plan.json`) unless asked to re-plan.
 - Use the user's configured npm registry for installs.
 
 ## Quick run

@@ -44,13 +44,15 @@ known limitations and open a follow-up for the tool instead.
    - Review `poro-gaps.md`: spot-check one operation per silence reason against the PORO rule source. An
      *unexplained* gap usually means the extract missed an ARM operation decorator or the join failed; fix the tool
      before reporting it as a rule gap.
-5. Commit the report directory and `history.csv` to the report branch, removing files from earlier
+5. Commit the report directory, `history.csv` and `burndown-plan.json` to the report branch, removing files from earlier
    snapshot layouts. Copy `dashboard/` to the dashboard location. Record the bicep-types-az, specs,
    and tool commits, all of which are in `manifest.json`.
 6. Publish a short summary:
-   - The number of specs needing TypeSpec changes, the issue count, and the size mix. Never give time estimates.
+   - The number of specs needing TypeSpec changes, the issue count, and the size mix. Give dates only from the burndown
+     plan (`burndown.md`), with its assumptions; do not make other time estimates.
    - The verdict counts, the PORO relation counts (fixed / related / rule gap / Bicep-specific), ready-now folders
      and pairs, and the needs-consultation lists (breaking change, library, service team).
    - The PORO coverage gaps by silence reason, with the proposed rule changes.
-   - The burndown delta.
+   - The burndown delta: specs remaining per bucket against the baseline in `burndown-plan.json`. Keep the baseline;
+     pass `--replan` only when the user asks to re-plan.
    - Links to the README, the breakdown, the fix guide, and the dashboard.

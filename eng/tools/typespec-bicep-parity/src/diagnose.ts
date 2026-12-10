@@ -93,6 +93,19 @@ export const defaultTracking: Record<string, string> = {
   "function-versioning": `${ISSUES}/6316`,
   "parameterized-type": `${ISSUES}/6317`,
   "generator-stricter-name": `${ISSUES}/6318`,
+  emitter: `${ISSUES}/6327`,
+  "api-mismatch": `${ISSUES}/6328`,
+};
+
+/** Short titles of the tracking issues, for burndown tables. */
+export const trackingTitles: Record<string, string> = {
+  [`${ISSUES}/6313`]: "Resources whose model is in a library namespace are dropped by versioned resolveArmResources",
+  [`${ISSUES}/6315`]: "Actions on a registered resource with no read operation are dropped",
+  [`${ISSUES}/6316`]: "Versioned projection drops an action present in the generated swagger",
+  [`${ISSUES}/6317`]: "Design: resource type segment that is an enum-valued path parameter",
+  [`${ISSUES}/6318`]: "Discuss: TypeSpec resource names stricter than Bicep's",
+  [`${ISSUES}/6327`]: "Emitter mapping and filter rules for generating Bicep types from resolveArmResources",
+  [`${ISSUES}/6328`]: "Investigate remaining TypeSpec vs. Bicep API mismatches",
 };
 
 interface Swagger {

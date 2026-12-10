@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { parseTypesJson } from "../src/bicep.ts";
 import { functionOwner, pathToType } from "../src/compare.ts";
 import { diagnoseOp } from "../src/diagnose.ts";
+import { Calendar, scheduleEncoding, scheduleSerial } from "../src/schedule.ts";
 import { typePattern } from "../src/worklist.ts";
 import { AllScopes, deriveScope, normalizeScopes, parseLogSources, Scope } from "../src/scopes.ts";
 import { correlate, parseAutorestOutputRoot } from "../src/specs.ts";
@@ -117,4 +118,21 @@ test("diagnoseOp matches singleton literals and picks the right instance path wh
   assert.ok(action.kind === "encoding" && action.cause === "intermediate-not-resource" && action.detail.includes("`/config/backup`"));
   const get = diagnoseOp(project, "get", `${rg}/sites/{name}/apis`, "Microsoft.Web/sites/apis", []);
   assert.ok(get.kind === "encoding" && get.cause === "verb-decorator-mismatch");
+});
+test("burndown schedule: easy in parallel, moderate serially after them, zero-resource after encoding, skipping weekends and holidays", () => {
+  const cal = new Calendar({ start: "2026-12-14", holidays: ["12-24", "12-25", "01-01"] });
+  const item = (spec: string, issues: number, difficulty: "easy" | "moderate") => ({ spec, namespace: "N", issues, difficulty });
+  const plan = scheduleEncoding([item("e1", 3, "easy"), item("e2", 1, "easy"), item("m2", 5, "moderate"), item("m1", 2, "moderate")], cal);
+  assert.deepEqual(plan.map((r) => [r.spec, r.fixStart, r.complete]), [
+    ["e2", "2026-12-14", "2026-12-16"],
+    ["e1", "2026-12-14", "2026-12-16"],
+    ["m1", "2026-12-15", "2026-12-17"],
+    ["m2", "2026-12-16", "2026-12-18"],
+  ]);
+  const zero = scheduleSerial([item("z1", 1, "moderate"), item("z2", 2, "moderate")], cal, "2026-12-18");
+  // 12/21-12/23 fix, review 12/28-12/29 (skips 12/24-12/27); next fix 12/28-12/30, review 12/31, 1/4.
+  assert.deepEqual(zero.map((r) => [r.fixStart, r.fixEnd, r.complete]), [
+    ["2026-12-21", "2026-12-23", "2026-12-29"],
+    ["2026-12-28", "2026-12-30", "2027-01-04"],
+  ]);
 });

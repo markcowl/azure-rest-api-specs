@@ -1,9 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import type { Findings, FolderResult, OpRef } from "./compare.ts";
-import { causeInfo, consultTitles, diagnose, verdictTitles, verdicts, type Cause, type Consult, type Verdict } from "./diagnose.ts";
+import { causeInfo, consultTitles, defaultTracking, diagnose, trackingTitles, verdictTitles, verdicts, type Cause, type Consult, type Verdict } from "./diagnose.ts";
+import { burndownCurve, burndownSvg, Calendar, loadOrCreateBaseline, nextMonday, scheduleEncoding, scheduleSerial, type PlanItem, type Scheduled } from "./schedule.ts";
 import { guides } from "./guide.ts";
 import { gapReasonInfo, gapReasons, poroCoverage, type PoroGap } from "./poro-gaps.ts";
 
@@ -33,10 +34,16 @@ export interface ReportOptions {
   history?: string;
   /** Tracking-issue URLs by fix type, merged over the built-in defaults. */
   tracking?: Record<string, string>;
+  /** First working day of the burndown plan (default: the Monday after the snapshot date). */
+  planStart?: string;
+  /** Non-working days (MM-dd) for the burndown plan. */
+  holidays?: string[];
+  /** Recompute the burndown baseline instead of reusing burndown-plan.json next to the history file. */
+  replan?: boolean;
 }
 
 const historyHeader =
-  "date,specsCommit,specsToFix,typespecIssues,poroCovered,needsConsultation,readyFolders,readyPairs,comparedPairs,noTypeSpecFolders,foldersCorrelated,folders,filesMatched,filesEncoding,filesNoResources,filesConsult,filesMissingResources,filesOlderVersions,filesNoOverlap,filesNoTypeSpec,files,encodingResourceIssues,encodingOperationIssues";
+  "date,specsCommit,specsToFix,typespecIssues,poroCovered,needsConsultation,readyFolders,readyPairs,comparedPairs,noTypeSpecFolders,foldersCorrelated,folders,filesMatched,filesEncoding,filesNoResources,filesConsult,filesMissingResources,filesOlderVersions,filesNoOverlap,filesNoTypeSpec,files,encodingResourceIssues,encodingOperationIssues,encodingSpecsRemaining,zeroResourceSpecsRemaining";
 
 async function appendHistory(file: string, row: string[]): Promise<string[][]> {
   let lines: string[];
@@ -803,6 +810,39 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     await writeFile(join(out, "poro-gaps.json"), `${JSON.stringify({ manifest, inScope: cov.inScope, flaggedByRule: cov.flaggedByRule, gaps: cov.gaps.map((g) => ({ spec: g.issue.spec, issue: g.issue.key, verb: g.op.verb, path: g.op.path, name: g.op.name, source: g.op.source, cause: g.cause, reason: g.reason, expected: g.expected, auditFinds: g.auditFinds, decorators: g.decorators, armResource: g.armResource, detail: g.detail })), miscategorized: cov.miscategorized.map((g) => ({ spec: g.issue.spec, verb: g.op.verb, path: g.op.path, cause: g.cause, reported: g.otherFindings.map((f) => f.category) })) }, null, 1)}\n`);
   }
 
+  // ---------- burndown plan (per bucket) ----------
+  const trackingUrls = { ...defaultTracking, ...(options.tracking ?? {}) };
+  const planOptions = { start: options.planStart ?? nextMonday(options.date), holidays: options.holidays ?? ["12-24", "12-25", "01-01"] };
+  const calendar = new Calendar(planOptions);
+  const namespaceOf = (spec: string) => (findings.projects[spec]?.providers ?? []).join(", ") || (spec.split("/").find((s) => /^[A-Z][\w]*\.[A-Z]/.test(s)) ?? "—");
+  const encodingBySpec = new Map<string, Issue[]>();
+  for (const issue of issues.filter((i) => verdictOf(i) === "encoding")) encodingBySpec.set(issue.spec, [...(encodingBySpec.get(issue.spec) ?? []), issue]);
+  const encodingPlan = scheduleEncoding(
+    [...encodingBySpec].map(([spec, list]): PlanItem => ({
+      spec,
+      namespace: namespaceOf(spec),
+      issues: list.length,
+      difficulty: list.some((i) => ["moderate", "complex"].includes(fixTypes[i.fixType].complexity)) ? "moderate" : "easy",
+    })),
+    calendar,
+  );
+  const encodingDone = encodingPlan.map((r) => r.complete).sort().at(-1) ?? planOptions.start;
+  const zeroBySpec = new Map<string, Issue[]>();
+  for (const issue of issues.filter((i) => i.fixType === "swagger-fallback")) zeroBySpec.set(issue.spec, [...(zeroBySpec.get(issue.spec) ?? []), issue]);
+  const zeroFolders = (spec: string) => [...new Set((zeroBySpec.get(spec) ?? []).flatMap((i) => i.folders))].sort();
+  const zeroPlan = scheduleSerial(
+    [...zeroBySpec].map(([spec]): PlanItem => ({ spec, namespace: namespaceOf(spec), issues: zeroFolders(spec).length, difficulty: "moderate" })),
+    calendar,
+    encodingDone,
+  );
+  const planFile = join(dirname(options.history ?? join(out, "history.csv")), "burndown-plan.json");
+  const baseline = loadOrCreateBaseline(
+    planFile,
+    options.date,
+    planOptions,
+    { encoding: burndownCurve(encodingPlan, planOptions.start), zeroResources: burndownCurve(zeroPlan, encodingDone) },
+    !!options.replan,
+  );
   // ---------- burndown CSV + worklist JSON ----------
   const csv = ["date,spec,fixType,bucket,complexity,issues,poroCovered,poroRelated,poroRuleGap"];
   const groups = new Map<string, Issue[]>();
@@ -811,7 +851,8 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     const [spec, fix] = key.split("\u0000");
     csv.push([options.date, `"${spec}"`, fix, fixTypes[fix].bucket, fixTypes[fix].complexity, list.length, poroCount(list, "covered"), poroCount(list, "related"), poroCount(list, "rule-gap")].join(","));
   }
-  await writeFile(join(out, "burndown.csv"), `${csv.join("\n")}\n`);
+  await writeFile(join(out, "issues-by-spec.csv"), `${csv.join("\n")}\n`);
+  await rm(join(out, "burndown.csv"), { force: true });
   await writeFile(
     join(out, "worklist.json"),
     `${JSON.stringify({ manifest, lintSummary: { ...ls, unregisteredMissed: ls.unregisteredMissed.map((i) => i.key) }, poroAccounting: acct, issues }, null, 1)}\n`,
@@ -836,7 +877,113 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     String(fileCategory.size),
     String(encBehind.resource),
     String(encBehind.operation),
+    String(encodingPlan.length),
+    String(zeroPlan.length),
   ]);
+  // ---------- burndown page ----------
+  const historyCol = (name: string) => historyHeader.split(",").indexOf(name);
+  const actual = (name: string) =>
+    history.filter((row) => row[historyCol(name)] !== undefined && row[historyCol(name)] !== "").map((row) => ({ date: row[0], remaining: Number(row[historyCol(name)]) }));
+  await writeFile(join(out, "burndown-encoding.svg"), burndownSvg(`TypeSpec encoding fixes: specs remaining (${encodingPlan.length})`, baseline.curves.encoding ?? [], actual("encodingSpecsRemaining")));
+  await writeFile(join(out, "burndown-zero-resources.svg"), burndownSvg(`Zero-resource specs: specs remaining (${zeroPlan.length})`, baseline.curves.zeroResources ?? [], actual("zeroResourceSpecsRemaining")));
+  const difficultyLabel = { easy: "🟢 easy", moderate: "🟡 moderate" } as const;
+  const planRow = (r: Scheduled, count: string) => [projectRef(r.spec).replace(/ \(\[issues\]\([^)]*\)\)$/, ""), r.namespace, count, difficultyLabel[r.difficulty], r.fixDays, r.reviewDays, `**${r.complete}**`];
+  const issueCount = (spec: string, n: number) => (pageSpecs.has(spec) ? `[${n}](${specPage(spec)})` : String(n));
+  const libraryGroups = new Map<string, Issue[]>();
+  // Untracked suspected library bugs are investigated under the API-mismatch issue instead.
+  for (const issue of issues.filter((i) => ["library-bug", "design", "bicep-discussion"].includes(verdictOf(i)) && i.diagnosis?.tracking)) {
+    const url = issue.diagnosis!.tracking!;
+    libraryGroups.set(url, [...(libraryGroups.get(url) ?? []), issue]);
+  }
+  const emitterGroups = new Map<string, Issue[]>();
+  for (const issue of issues.filter((i) => verdictOf(i) === "emitter")) emitterGroups.set(issue.fixType, [...(emitterGroups.get(issue.fixType) ?? []), issue]);
+  const specCount = (list: Issue[]) => new Set(list.map((i) => i.spec)).size;
+  const mismatch = issues.filter((i) => verdictOf(i) === "breaking" || verdictOf(i) === "research" || (verdictOf(i) === "library-bug" && !i.diagnosis?.tracking));
+  const issueNo = (url: string) => `[#${url.split("/").at(-1)}](${url})`;
+  const scheduleCsv = ["bucket,spec,namespace,issues,difficulty,fixStart,fixEnd,reviewStart,reviewEnd,complete"];
+  for (const [bucket, rows] of [["typespec-encoding", encodingPlan], ["zero-resources", zeroPlan]] as const)
+    for (const r of rows) scheduleCsv.push([bucket, r.spec, `"${r.namespace}"`, r.issues, r.difficulty, r.fixStart, r.fixEnd, r.reviewStart, r.reviewEnd, r.complete].join(","));
+  await writeFile(join(out, "burndown.csv"), `${scheduleCsv.join("\n")}\n`);
+  const easyN = encodingPlan.filter((r) => r.difficulty === "easy").length;
+  const modN = encodingPlan.length - easyN;
+  const zeroDone = zeroPlan.map((r) => r.complete).sort().at(-1);
+  const burndownSummary = [
+    `- **TypeSpec encoding fixes:** ${encodingPlan.length} specs (${easyN} easy, ${modN} moderate), planned completion **${encodingDone}** → [burndown](burndown.md#encoding).`,
+    `- **Zero-resource specs:** ${zeroPlan.length} specs, planned completion **${zeroDone ?? "—"}** → [burndown](burndown.md#zero-resources).`,
+    `- **Library fixes:** ${libraryGroups.size} tracked fixes affecting ${specCount([...libraryGroups.values()].flat())} specs; **emitter rules:** ${emitterGroups.size} rules in ${issueNo(trackingUrls.emitter)}; **API mismatches to investigate:** ${mismatch.length} issues in ${issueNo(trackingUrls["api-mismatch"])} → [burndown](burndown.md#library).`,
+  ];
+  const burndownPage = [
+    `# Burndown plan — ${options.date}`,
+    "",
+    "[← summary](README.md) · [dashboard](dashboard/index.html) · [burndown.csv](burndown.csv)",
+    "",
+    `Plan assumptions (baseline fixed in \`burndown-plan.json\`, created ${baseline.created}; regenerate with \`--replan\`): work starts **${baseline.start}**; working days skip weekends and ${baseline.holidays.join(", ")} (MM-dd).`,
+    "",
+    "- **Easy** encoding specs are fixed in parallel in under a day on day 1 and reviewed and merged over days 2–3.",
+    "- **Moderate** encoding specs are implemented one per day, serially, starting the day after the easy fixes (fewest issues first); each is reviewed and merged over the next two days.",
+    "- **Zero-resource** specs are implemented serially (3 days each) starting the day after the last encoding fix merges; each is reviewed and merged over the next two days.",
+    "- Library and emitter fixes are tracked by their GitHub issues, not charted. Missing resources (service team) and api-versions without TypeSpec are not charted.",
+    "",
+    `<a id="encoding"></a>`,
+    `## TypeSpec encoding fixes (${encodingPlan.length} specs, planned completion ${encodingDone})`,
+    "",
+    "![TypeSpec encoding burndown](burndown-encoding.svg)",
+    "",
+    table(["Spec", "Namespace", "Issues", "Difficulty", "Fix", "Review", "Est. completion"], encodingPlan.map((r) => planRow(r, issueCount(r.spec, r.issues)))),
+    "",
+    `<a id="zero-resources"></a>`,
+    `## Zero-resource specs (${zeroPlan.length} specs, planned completion ${zeroDone ?? "—"})`,
+    "",
+    "TypeSpec registers no ARM resources, so Bicep falls back to swagger. Fix: register each resource (the related PORO violations show where).",
+    "",
+    "![Zero-resource burndown](burndown-zero-resources.svg)",
+    "",
+    table(
+      ["Spec", "Namespace", "Bicep folders", "Difficulty", "Fix", "Review", "Est. completion"],
+      zeroPlan.map((r) => planRow(r, zeroFolders(r.spec).map((folder) => `[${folder}](https://github.com/Azure/bicep-types-az/tree/${bicepCommit}/generated/${folder})`).join(", "))),
+    ),
+    "",
+    `<a id="library"></a>`,
+    "## Library fixes",
+    "",
+    table(
+      ["Library fix", "Specs", "Issues"],
+      [...libraryGroups]
+        .sort((a, b) => specCount(b[1]) - specCount(a[1]))
+        .map(([url, list]) => [`${issueNo(url)} ${trackingTitles[url] ?? ""}`, specCount(list), list.length]),
+    ),
+    "",
+    `<a id="emitter"></a>`,
+    `## Emitter fixes (${issueNo(trackingUrls.emitter)})`,
+    "",
+    table(
+      ["Emitter rule", "Specs", "Issues"],
+      [...emitterGroups].sort((a, b) => b[1].length - a[1].length).map(([id, list]) => [`[${fixTypes[id].title}](emitter.md#${anchor(id)})`, specCount(list), list.length]),
+    ),
+    "",
+    `<a id="not-charted"></a>`,
+    "## Not charted",
+    "",
+    `- **API mismatches to investigate** (${mismatch.length} issues in ${specCount(mismatch)} specs: breaking name constraints, scope differences, unclear filters, suspected drops without a repro) → ${issueNo(trackingUrls["api-mismatch"])}.`,
+    `- **Resources not in TypeSpec** (${issues.filter((i) => verdictOf(i) === "not-in-typespec").length} issues): service team, usually with the next api-version.`,
+    `- **Older api-versions without TypeSpec, TypeSpec versions not yet in Bicep, folders without TypeSpec**: no TypeSpec work → [breakdown](breakdown.md).`,
+    `- **No work** (${issues.filter((i) => verdictOf(i) === "no-work").length} issues): fixed by another issue or no Bicep impact.`,
+    "",
+  ];
+  await writeFile(join(out, "burndown.md"), burndownPage.join("\n"));
+  const htmlEsc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const htmlTable = (headers: string[], rows: string[][]) =>
+    `<table><thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v) => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const ghLink = (url: string) => `<a href="${url}">#${url.split("/").at(-1)}</a>`;
+  const burndownHtml = [
+    `<h3>TypeSpec encoding fixes: ${encodingPlan.length} specs, planned completion ${encodingDone} (<a href="../burndown.md#encoding">plan</a>)</h3><img src="../burndown-encoding.svg" alt="encoding burndown">`,
+    `<h3>Zero-resource specs: ${zeroPlan.length} specs, planned completion ${zeroDone ?? "—"} (<a href="../burndown.md#zero-resources">plan</a>)</h3><img src="../burndown-zero-resources.svg" alt="zero-resource burndown">`,
+    `<h3>Library fixes</h3>`,
+    htmlTable(["Library fix", "Specs", "Issues"], [...libraryGroups].sort((a, b) => specCount(b[1]) - specCount(a[1])).map(([url, list]) => [`${ghLink(url)} ${htmlEsc(trackingTitles[url] ?? "")}`, String(specCount(list)), String(list.length)])),
+    `<h3>Emitter fixes (${ghLink(trackingUrls.emitter)})</h3>`,
+    htmlTable(["Emitter rule", "Specs", "Issues"], [...emitterGroups].sort((a, b) => b[1].length - a[1].length).map(([id, list]) => [`<a href="../emitter.md#${anchor(id)}">${htmlEsc(fixTypes[id].title)}</a>`, String(specCount(list)), String(list.length)])),
+    `<p>API mismatches to investigate: ${mismatch.length} issues → ${ghLink(trackingUrls["api-mismatch"])}</p>`,
+  ].join("\n");
   await writeFile(
     join(out, "dashboard", "index.html"),
     dashboard(
@@ -860,6 +1007,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
       },
       history,
       fileCategories.map((c) => ({ label: fileCategoryTitle[c], files: fileCount(c), link: `../breakdown.md#${c}` })),
+      burndownHtml,
     ),
   );
 
@@ -903,6 +1051,10 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     `- **${needsConsultation.length} issues need consultation** outside a spec PR (${consults.map((c) => `${consultIssues(c).length} ${c}`).join(", ")}) → [below](#needs-consultation). Verdicts for every issue → [below](#verdicts).`,
     `- **${none.length} of ${folders.length} Bicep folders have no TypeSpec**; ${missingVersions.length} more have Bicep api-versions TypeSpec doesn't describe → [missing APIs](coverage.md).`,
     `- Everything else is a Bicep emitter mapping/filter rule: the metadata is sufficient → [emitter changes](emitter.md).`,
+    "",
+    "## Burndown plan",
+    "",
+    ...burndownSummary,
     "",
     "## Ready now",
     "",
@@ -1074,7 +1226,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     }),
     "## More",
     "",
-    "[Fix guide](fix-guide.md) · [Missing APIs & correlation](coverage.md) · [Emitter changes](emitter.md) · [PORO correlation](lint-correlation.md) · [PORO coverage gaps](poro-gaps.md) · [Prevention checks](prevention.md) · [Methodology](methodology.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [worklist.json](worklist.json)",
+    "[Fix guide](fix-guide.md) · [Missing APIs & correlation](coverage.md) · [Emitter changes](emitter.md) · [PORO correlation](lint-correlation.md) · [PORO coverage gaps](poro-gaps.md) · [Prevention checks](prevention.md) · [Methodology](methodology.md) · [Burndown plan](burndown.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [issues-by-spec.csv](issues-by-spec.csv) · [worklist.json](worklist.json)",
     "",
   ];
   await writeFile(join(out, "README.md"), readme.join("\n"));
@@ -1123,7 +1275,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
       "6. **PORO join** — `provider-or-resource-operation` findings are joined by (project, verb, path ignoring parameter names). Each TypeSpec issue gets a relation: fixed by PORO (the violation is on its own GET/PUT and the issue is an unregistered resource), related (effect unknown), rule gap (unregistered resource with no violation), or Bicep-specific. Every violation is also accounted for in reverse by its effect on Bicep.",
       "7. **Ready now** — folders and folder+api-version pairs with no TypeSpec, library or missing-API issue.",
       "",
-      "No effort estimates are made: API-neutral encoding fixes for a spec go in one PR; size indicates review difficulty.",
+      "API-neutral encoding fixes for a spec go in one PR; size indicates review difficulty. Completion dates in the [burndown plan](burndown.md) follow its stated assumptions (easy specs in parallel, moderate and zero-resource specs serially); they are planning estimates, not commitments.",
       "",
       "Regenerate with `node eng/tools/typespec-bicep-parity/cmd/typespec-bicep-parity.js all --specs <specs> --bicep <bicep-types-az> --work <work> --lint <categories.json> --out <report>` (see `.github/prompts/generate-arm-bicep-parity-report.prompt.md`).",
       "",
@@ -1150,6 +1302,7 @@ function dashboard(
   cards: Record<string, string | number>,
   history: string[][],
   breakdown: { label: string; files: number; link: string }[],
+  burndownHtml = "",
 ): string {
   const data = JSON.stringify({ date, rows, cards, history }).replaceAll("<", "\\u003c");
   const total = breakdown.reduce((sum, b) => sum + b.files, 0);
@@ -1170,7 +1323,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px
 <div class="sub">Snapshot ${date} · <a href="../README.md">executive summary</a></div>
 <h3>All ${total} Bicep types.json files</h3><div class="bar">${bar}</div><div class="legend">${legend}</div>
 <div class="cards" id="cards"></div>
-<h3>Trend (TypeSpec issues · specs to fix · ready folders)</h3><svg id="trend" width="720" height="160" style="border:1px solid #d1d9e0;border-radius:6px"></svg>
+${burndownHtml}
 <h3>Specs needing TypeSpec encoding changes</h3><input id="q" placeholder="filter spec">
 <table><thead><tr><th data-k="spec">Spec</th><th data-k="issues">Issues</th><th data-k="complexity">Complexity</th><th data-k="poro">Via PORO</th><th data-k="bicep">Bicep-specific</th><th data-k="types">Fix types</th></tr></thead><tbody id="rows"></tbody></table>
 <script>
@@ -1180,10 +1333,7 @@ let sortKey="complexity",dir=-1;
 function render(){const q=document.getElementById("q").value.toLowerCase();const rows=D.rows.filter(r=>!q||r.spec.toLowerCase().includes(q)).sort((a,b)=>(a[sortKey]>b[sortKey]?1:a[sortKey]<b[sortKey]?-1:0)*dir);
 document.getElementById("rows").innerHTML=rows.map(r=>"<tr><td><a href='"+r.page+"'>"+r.spec.replace(/^specification\\//,"")+"</a></td><td>"+r.issues+"</td><td>"+C[r.complexity]+"</td><td>"+r.poro+"</td><td>"+r.bicep+"</td><td>"+r.types+"</td></tr>").join("")}
 document.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;dir=sortKey===k?-dir:-1;sortKey=k;render()});document.getElementById("q").oninput=render;render();
-(function(){const h=D.history,svg=document.getElementById("trend");if(!h.length)return;const series=[[3,"#bc4c00","TypeSpec issues"],[2,"#0969da","specs to fix"],[6,"#1a7f37","ready folders"]];
-const max=Math.max(1,...h.flatMap(r=>series.map(([i])=>+r[i])));const x=i=>40+(h.length===1?320:i*(660/(h.length-1))),y=v=>140-v/max*120;let s="";
-for(const [i,c,label] of series){s+="<polyline fill='none' stroke='"+c+"' stroke-width='2' points='"+h.map((r,j)=>x(j)+","+y(+r[i])).join(" ")+"'/>";h.forEach((r,j)=>s+="<circle r='3' fill='"+c+"' cx='"+x(j)+"' cy='"+y(+r[i])+"'><title>"+r[0]+" "+label+": "+r[i]+"</title></circle>")}
-h.forEach((r,j)=>s+="<text x='"+x(j)+"' y='155' font-size='10' text-anchor='middle'>"+r[0]+"</text>");svg.innerHTML=s;})();
+
 </script></body></html>
 `;
 }

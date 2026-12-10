@@ -18,7 +18,12 @@ classified into exactly one bucket:
 | ⏸ Missing APIs | No TypeSpec for the folder, Bicep api-versions TypeSpec doesn't describe, or resources only in hand-written swagger. |
 | ℹ️ No Bicep impact | Operations the resolver drops where Bicep has no resource or function. |
 
-The report does not estimate effort in time; size indicates review difficulty. It also reports
+Size indicates review difficulty. `burndown.md` turns sizes into a per-bucket plan: TypeSpec encoding fixes (easy specs
+in parallel on day 1 with a 2-day review; moderate specs one per day, serially, starting the day after, each with a 2-day
+review) and zero-resource specs (3-day serial implementations after the encoding fixes, each with a 2-day review), on a
+working-day calendar, with burndown charts (`burndown-*.svg`) of the fixed baseline (`burndown-plan.json` next to the
+history file) against actuals from `history.csv`. Library and emitter fixes are listed with their GitHub issues; other
+categories are not charted. The report also reports
 the folders and folder+api-version pairs that are **ready now** (no TypeSpec, library or missing-API
 issue).
 
@@ -57,7 +62,7 @@ is unknown), **rule gap** (the unregistered-resource pattern, not flagged by the
    (PORO coverage gaps, from `src/poro-gaps.ts`: every operation behind an encoding issue whose cause is in the
    rule's scope but which the rule does not report, with the reason it is silent and a proposed rule change), `emitter.md`,
    `coverage.md`, `prevention.md` (proposed lint rules and checks), `methodology.md`, `worklist.json`,
-   `findings.json`, `burndown.csv`, `manifest.json`, an appendable `history.csv`, and a static
+   `findings.json`, `burndown.md`/`burndown.csv`/`burndown-*.svg` (plan), `issues-by-spec.csv`, `manifest.json`, an appendable `history.csv`, and a static
    `dashboard/index.html`. `breakdown.md` puts every Bicep `types.json` in exactly one category; issue
    categories apply only to api-versions TypeSpec describes. Every issue links its TypeSpec project directory,
    its primary TypeSpec source line, and its Bicep folder, all pinned to the commits in `manifest.json`.
@@ -89,7 +94,10 @@ node eng/tools/typespec-bicep-parity/cmd/typespec-bicep-parity.js all \
 | `--force` | re-extract even when a cached result exists |
 | `--concurrency`, `--timeout` | worker pool size and per-project timeout in seconds |
 | `--date` | snapshot date written to the report |
-| `--history <csv>` | append this snapshot's per-fix-type totals to a burndown history file |
+| `--history <csv>` | append this snapshot's totals (including specs remaining per burndown bucket) to a history file |
+| `--plan-start <yyyy-MM-dd>` | first working day of the burndown plan (default: the Monday after `--date`) |
+| `--holidays <MM-dd,...>` | non-working days for the plan (default `12-24,12-25,01-01`) |
+| `--replan` | recompute the burndown baseline instead of reusing `burndown-plan.json` |
 | `--lint <categories.json>` | `provider-or-resource-operation` lint report used for the lint verdicts |
 
 To verify a spec fix, check out the PR branch in `--specs`, then run

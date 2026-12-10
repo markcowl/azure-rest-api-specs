@@ -130,6 +130,9 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
       date: { type: "string" },
       history: { type: "string" },
       lint: { type: "string" },
+      "plan-start": { type: "string" },
+      holidays: { type: "string", default: "12-24,12-25,01-01" },
+      replan: { type: "boolean", default: false },
     },
   });
   const stage = positionals[0] ?? "all";
@@ -162,6 +165,9 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
         history: values.history ? resolve(values.history) : undefined,
         work,
         lint: values.lint ? resolve(values.lint) : undefined,
+        planStart: values["plan-start"],
+        holidays: values.holidays.split(",").map((h) => h.trim()).filter(Boolean),
+        replan: values.replan,
       });
     }
   }
