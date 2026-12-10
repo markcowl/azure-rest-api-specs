@@ -34,8 +34,8 @@ Only api-versions that TypeSpec describes are checked for issues; earlier api-ve
 
 ## Burndown plan
 
-- **TypeSpec encoding fixes:** 67 specs (49 easy, 18 moderate), planned completion **2027-01-14** → [burndown](burndown.md#encoding).
-- **Zero-resource specs:** 6 specs, planned completion **2027-02-11** → [burndown](burndown.md#zero-resources).
+- **TypeSpec encoding fixes:** 67 specs (49 easy, 18 moderate), planned completion **2027-01-20** → [burndown](burndown.md#encoding).
+- **Zero-resource specs:** 6 specs, planned completion **2027-02-17** → [burndown](burndown.md#zero-resources).
 - **Library fixes:** 6 tracked fixes affecting 14 specs; **emitter rules:** 6 rules in [#6327](https://github.com/Azure/typespec-azure/issues/6327); **API mismatches to investigate:** 13 issues in [#6328](https://github.com/Azure/typespec-azure/issues/6328) → [burndown](burndown.md#library).
 
 ## Ready now
