@@ -26,6 +26,7 @@ import type {
   TargetRuleDiagnostic,
 } from "./types.ts";
 import {
+  actionAttachmentRuleCode,
   providerOrResourceRuleCode,
   targetRuleCode,
   useOperationDecoratorRuleCode,
@@ -531,6 +532,18 @@ function parseOperationDiagnostic(message: string): ParsedOperationDiagnostic {
   return { variant: "unexpected-message" };
 }
 
+function parseActionAttachmentDiagnostic(message: string): ParsedOperationDiagnostic {
+  const match = /resource segment '([^']+)' beyond the instance path of resource '([^']+)'/.exec(
+    message,
+  );
+  if (!match) return { variant: "unexpected-message" };
+  return {
+    variant: "ancestor-resource-action",
+    actionResourceSegment: match[1],
+    referencedModelName: match[2],
+  };
+}
+
 function getDiagnosticOperation(
   target: Operation | undefined,
   program: Program | undefined,
@@ -618,6 +631,11 @@ function createOperationRecommendation(
     evidence.push(
       `${finding.correlatedResources.length} resolved resource record(s) contain the exact semantic operation.`,
     );
+    if (finding.variant === "ancestor-resource-action") {
+      evidence.push(
+        `Current registered owner(s): ${finding.correlatedResources.map((resource) => `\`${resource.resourceType}\` at \`${resource.resourceInstancePath}\``).join(", ")}.`,
+      );
+    }
   } else {
     evidence.push(
       "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope.",
@@ -670,6 +688,15 @@ function createOperationRecommendation(
         "model, or use a matching standard ARM resource operation template. If it is genuinely an " +
         "action, preserve its current route and HTTP verb and review whether the inferred resource " +
         "shape is intentional; changing the verb is not an automatic fix.";
+      break;
+    case "ancestor-resource-action":
+      kind = "reattach-resource-action";
+      text =
+        "The action should be attached to the appropriate resource, using the last child " +
+        `type/{name} segment${finding.actionResourceSegment ? ` \`${finding.actionResourceSegment}\`` : ""} ` +
+        "in the operation path. If the route is correct, attach the action to that child resource " +
+        "and register intermediate resources if necessary; if the extra segments are accidental, " +
+        "correct the route instead. Preserve the intended wire contract.";
       break;
     case "missing-resource": {
       kind = "associate-resource-operation";
@@ -739,7 +766,9 @@ function collectOperationDiagnostics(
           ? parseOperationDecoratorDiagnostic(diagnostic.message)
           : ruleCode === modelAsResourceRuleCode
             ? parseModelAsResourceDiagnostic(diagnostic.message)
-            : parseOperationDiagnostic(diagnostic.message);
+            : ruleCode === actionAttachmentRuleCode
+              ? parseActionAttachmentDiagnostic(diagnostic.message)
+              : parseOperationDiagnostic(diagnostic.message);
       const parsed = { variant, ...details };
       const target = operationTarget(
         diagnostic.target === NoTarget ? undefined : diagnostic.target,
@@ -782,7 +811,7 @@ function collectOperationDiagnostics(
         correlatedResources,
       });
       return {
-        findingId: `${ruleCode === useOperationDecoratorRuleCode ? "UOD" : ruleCode === modelAsResourceRuleCode ? "MAR" : "PORO"}-${sha256(key).slice(0, 16).toUpperCase()}`,
+        findingId: `${ruleCode === useOperationDecoratorRuleCode ? "UOD" : ruleCode === modelAsResourceRuleCode ? "MAR" : ruleCode === actionAttachmentRuleCode ? "ARAA" : "PORO"}-${sha256(key).slice(0, 16).toUpperCase()}`,
         code: String(diagnostic.code),
         severity: diagnostic.severity,
         message: diagnostic.message,
@@ -869,7 +898,8 @@ export function collectTargetDiagnostics(
   if (
     ruleCode === providerOrResourceRuleCode ||
     ruleCode === useOperationDecoratorRuleCode ||
-    ruleCode === modelAsResourceRuleCode
+    ruleCode === modelAsResourceRuleCode ||
+    ruleCode === actionAttachmentRuleCode
   ) {
     return collectOperationDiagnostics(
       diagnostics,

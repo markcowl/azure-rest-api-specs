@@ -32,6 +32,7 @@ import {
   type ReportRows,
 } from "../src/report.ts";
 import {
+  actionAttachmentRuleCode,
   providerOrResourceRuleCode,
   type ProjectInventory,
   type ResourceRow,
@@ -103,6 +104,7 @@ describe("report canonicalization", () => {
   @get @route("/response-info") op responseInfo(): ProviderInfo;
   @get @route("/response-unknown") op responseUnknown(): unknown;
   @get @route("/response-void") op responseVoid(): void;
+  @post @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/widgets/{widgetName}/tasks/{taskName}/run") op nestedAction(@path subscriptionId: string, @path widgetName: string, @path taskName: string): void;
   @get @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/tasks/{id}") op first(@path subscriptionId: string, @path id: string): void; @get @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/reports/{id}") op second(@path subscriptionId: string, @path id: string): void;
   @get @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/ghosts") op possibleList(@path subscriptionId: string): void;
   `,
@@ -266,6 +268,50 @@ describe("report canonicalization", () => {
       );
       expect(notMatched.correlationState).toBe("unmatched");
       expect(notMatched.correlatedResources).toEqual([]);
+    });
+
+    it("retains action attachment diagnostics with the terminal child resource recommendation", () => {
+      const namespace = program
+        .getGlobalNamespaceType()
+        .namespaces.get("Microsoft")
+        ?.namespaces.get("Test");
+      const action = namespace?.operations.get("nestedAction");
+      if (!action) throw new Error("Missing fixture operation nestedAction.");
+      const [finding] = collectTargetDiagnostics(
+        [
+          {
+            code: actionAttachmentRuleCode,
+            severity: "warning",
+            message:
+              "The action should be attached to the appropriate resource. The operation path contains the resource segment 'tasks/{taskName}' beyond the instance path of resource 'Widget'. Correct the path, or attach the action operation to the appropriate resource, creating intermediate resources if necessary.",
+            target: action,
+          },
+        ],
+        rows,
+        project,
+        root,
+        sourceSha,
+        actionAttachmentRuleCode,
+        program,
+      );
+      expect(finding).toMatchObject({
+        diagnosticVariant: "ancestor-resource-action",
+        operation: {
+          name: "nestedAction",
+          verb: "post",
+          path: "/subscriptions/{subscriptionId}/providers/Microsoft.Test/widgets/{widgetName}/tasks/{taskName}/run",
+        },
+        correlationState: "unmatched",
+        recommendation: { kind: "reattach-resource-action" },
+      });
+      expect(finding.findingId).toMatch(/^ARAA-/);
+      expect(finding.sourceUrl).toContain(
+        `/blob/${sourceSha}/${project.root}/main.tsp#L${finding.line}`,
+      );
+      expect(finding.recommendation.text).toContain("last child type/{name} segment");
+      expect(finding.recommendation.text).toContain("`tasks/{taskName}`");
+      expect(finding.recommendation.text).toContain("register intermediate resources");
+      expect(finding.recommendation.text).toContain("has not been validated");
     });
 
     it("retains unexpected messages, repeated diagnostics, and unavailable semantic targets", () => {

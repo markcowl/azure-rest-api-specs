@@ -149,6 +149,11 @@ function analysisConfiguration(
   if (declaredCommit && provenanceCommit && declaredCommit !== provenanceCommit) {
     throw new Error("The declared ARM source commit does not match package provenance.");
   }
+  if (!rule.verifiedBehaviorCommit && !provenance && !declaredCommit) {
+    throw new Error(
+      `The ${rule.shortName} rule requires an explicit ARM library source commit or package provenance.`,
+    );
+  }
   return {
     ruleCode: rule.code,
     ruleSourceCommit: provenanceCommit ?? declaredCommit ?? rule.verifiedBehaviorCommit,

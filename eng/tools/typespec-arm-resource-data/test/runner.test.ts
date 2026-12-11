@@ -15,6 +15,7 @@ import {
 } from "../src/runner.ts";
 import { sha256 } from "../src/report.ts";
 import {
+  actionAttachmentRuleCode,
   providerOrResourceRuleBehaviorCommit,
   providerOrResourceRuleCode,
   targetRuleCode,
@@ -185,6 +186,24 @@ describe("report runner", () => {
       packageSha256: "b".repeat(64),
       sourceCommit: "c".repeat(40),
     });
+  });
+
+  it("requires explicit source provenance for the action attachment rule", async () => {
+    const root = await createRoot("runner-action-provenance-");
+    await commitAll(root);
+    await expect(
+      runReports({
+        repositoryRoot: root,
+        services: [],
+        projects: [],
+        concurrency: 1,
+        timeoutMs: 5_000,
+        resume: false,
+        rule: actionAttachmentRuleCode,
+      }),
+    ).rejects.toThrow(
+      "The arm-resource-action-attachment rule requires an explicit ARM library source commit or package provenance.",
+    );
   });
 
   it("generates a filtered, sorted manifest and index with client-only skips", async () => {
