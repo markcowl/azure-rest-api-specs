@@ -17,9 +17,12 @@ and tool commits, hashes project inputs and generated outputs, validates depende
 package provenance, retries timeouts once, preserves failure records, supports filtered runs, and
 merges only compatible prior results when `--resume` is used.
 
-The CLI supports the `no-resource-name-conflict` and `provider-or-resource-operation` rules,
-including structured diagnostics and correlation with resolved resources and operations. Operation
-reports include a compact executive summary with per-spec counts and links to detailed findings.
+The CLI supports the `no-resource-name-conflict`, `provider-or-resource-operation`,
+`use-operation-decorator`, and `arm-resource-action-attachment` rules, including structured
+diagnostics and semantic correlation with resolved operations. The action-attachment mode reports
+registered POST actions with extra child `type/{name}` path segments and recommends correcting the
+route or attaching the action to the terminal child resource, creating intermediate resources when
+needed. Operation reports include per-spec counts and links to detailed findings.
 The selected rule must be present in the installed ARM library. The parameterized prompt below
 describes the controlled adaptation required for other ARM lint rules, including rule-semantic
 fixtures and resource, operation, hybrid, or uncorrelated report modes; `--rule` is not a generic
@@ -49,7 +52,7 @@ node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js \
   --resume
 ```
 
-For an operation-rule report, select `--rule provider-or-resource-operation`. To regenerate its
+For a provider-operation report, select `--rule provider-or-resource-operation`. To regenerate its
 compact summary without compiling projects, use `--operation-summary` with the same
 `--report-directory`. To create a category key and grouped per-spec findings with recommended
 fixes, use `--operation-categories` with that directory and the original report's installed
@@ -57,6 +60,11 @@ compiler and ARM package. Its semantic follow-up is resumable. Wrong-resource an
 items are supplementary potential findings, not additional rule diagnostics; categories can
 overlap for the same operation. The original manifest, diagnostics, and detail reports remain
 unchanged.
+
+For an action-attachment report, select `--rule arm-resource-action-attachment` and provide an
+explicit ARM source commit or package provenance. The rule has no verified behavior baseline until
+it is published. Fixed literal/literal singleton pairs are outside its scope; its findings are
+recommendations, not validated service fixes.
 
 See the [tool README](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/eng/tools/typespec-arm-resource-data/README.md)
 for provenance options, output details, and additional examples.
@@ -83,6 +91,8 @@ describes how to take a new snapshot.
   recording exact provenance.
 - [Generate a `no-resource-name-conflict` report](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/.github/prompts/generate-no-resource-name-conflict-report.prompt.md)
   is the concrete workflow used for the latest specialized ARM lint report.
+- [Generate an `arm-resource-action-attachment` report](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/.github/prompts/generate-arm-action-attachment-report.prompt.md)
+  documents the release-branch rule package provenance and source-linked recommendation workflow.
 
 Related reusable collateral for the ARM linter and report-side rule analysis is maintained in the
 [`markcowl/typespec-azure` `reusable-arm-tools` branch](https://github.com/markcowl/typespec-azure/tree/reusable-arm-tools).
@@ -97,5 +107,5 @@ branch.
 
 ## Copilot skills
 
-No standalone Copilot skill was produced in this repository. Existing Copilot skills used during
-development are repository or user tooling and are not session-produced collateral.
+The [action-attachment report skill](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/.github/skills/arm-action-attachment-report/SKILL.md)
+records the concrete scan, coverage, provenance, and report requirements.

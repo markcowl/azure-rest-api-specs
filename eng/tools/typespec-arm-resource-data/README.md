@@ -11,7 +11,10 @@ report operation classification violations instead, or select
 `@azure-tools/typespec-azure-resource-manager/use-operation-decorator` to report incorrect or
 missing ARM operation decorators, or
 `@azure-tools/typespec-azure-resource-manager/model-as-resource` to report resource-shaped
-operations missing ARM resource-operation decorators. All four rules also accept their short names.
+operations missing ARM resource-operation decorators, or
+`@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment` to report POST
+resource actions whose route extends beyond their registered resource instance path with child
+`type/{name}` segments. All five rules also accept their short names.
 
 Project discovery is dynamic on every run. It queries Git for tracked
 `specification/**/tspconfig.yaml` files, accepts resource-manager roots at any nesting depth, and
@@ -24,6 +27,7 @@ node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --pr
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --rule provider-or-resource-operation --report-directory Report_provider_operation
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --rule use-operation-decorator --project Microsoft.Example --report-directory Report_operation_decorator
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --rule model-as-resource --report-directory Report_model_as_resource
+node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --rule arm-resource-action-attachment --project Microsoft.Example --report-directory Report_action_attachment --arm-library-package-version 0.75.0 --arm-library-package-sha256 <sha256> --arm-library-source-commit <commit>
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --operation-summary --report-directory Report_provider_operation
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --operation-categories --report-directory Report_provider_operation --tool-source-commit reusable-arm-tools --resume
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --report-directory Report_20261105 --source-ref upstream/main --tool-source-commit HEAD
@@ -50,6 +54,11 @@ Use the same installed compiler and ARM package as the original run.
 `--operation-summary` and `--operation-categories` remain specific to
 `provider-or-resource-operation`; they do not categorize `use-operation-decorator` findings.
 They do not categorize `model-as-resource` findings.
+Action-attachment findings recommend correcting an accidental route extension or attaching the
+action to the resource represented by its terminal child `type/{name}` segment, registering
+intermediate resources when needed. Fixed literal/literal singleton pairs are out of scope. The
+rule requires explicit ARM package provenance or a source commit because no verified behavior
+baseline is published yet.
 
 Original rule diagnostics have exactly one category. The wrong-resource and wrong-operation-decorator
 categories are a separate, conservative audit of operations already associated with resources:

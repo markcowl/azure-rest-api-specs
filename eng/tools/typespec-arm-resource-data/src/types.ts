@@ -10,6 +10,8 @@ export const useOperationDecoratorRuleCode =
 export const modelAsResourceRuleCode =
   "@azure-tools/typespec-azure-resource-manager/model-as-resource";
 export const modelAsResourceRuleBehaviorCommit = "3abf43345f3a2c8316249f81e018aea06473ea3f";
+export const actionAttachmentRuleCode =
+  "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment";
 export const useOperationDecoratorRuleBehaviorCommit = "a679959957692c8dcd7244e9ee177b2fcd9c8603";
 export const referenceToolCommit = "e031a833499cbff6878ebd81c10f44fd1bfb6afc";
 export const verifiedRuleBehaviorCommit = "6a4865808cd7429cdb1ae1758ecc6b24212f89c9";
@@ -19,7 +21,8 @@ export type RuleCode =
   | typeof targetRuleCode
   | typeof providerOrResourceRuleCode
   | typeof useOperationDecoratorRuleCode
-  | typeof modelAsResourceRuleCode;
+  | typeof modelAsResourceRuleCode
+  | typeof actionAttachmentRuleCode;
 export type OperationCorrelationMode = "logical-name-and-path" | "semantic-operation-identity";
 
 export interface RuleDefinition {
@@ -60,6 +63,14 @@ const ruleDefinitions: RuleDefinition[] = [
     documentationUrl:
       "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/provider-or-resource-operation/",
     verifiedBehaviorCommit: providerOrResourceRuleBehaviorCommit,
+    operationCorrelationMode: "semantic-operation-identity",
+  },
+  {
+    code: actionAttachmentRuleCode,
+    shortName: "arm-resource-action-attachment",
+    documentationUrl:
+      "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/arm-resource-action-attachment/",
+    verifiedBehaviorCommit: "",
     operationCorrelationMode: "semantic-operation-identity",
   },
 ];
@@ -194,6 +205,7 @@ export type RecommendationKind =
   | "review-provider-operation-decorator"
   | "review-provider-operation-verb"
   | "correct-generic-operation-type"
+  | "reattach-resource-action"
   | "indeterminate";
 
 export interface FindingRecommendation {
@@ -232,6 +244,7 @@ export type OperationDiagnosticVariant =
   | "invalid-provider-verb"
   | "invalid-operation-type"
   | "model-as-resource"
+  | "ancestor-resource-action"
   | "unexpected-message";
 
 export interface OperationDiagnosticDetails {
@@ -243,6 +256,7 @@ export interface OperationDiagnosticDetails {
   operationDecorator?: string;
   recommendedDecorator?: string;
   inferredOperationScope?: "resource" | "provider";
+  actionResourceSegment?: string;
 }
 
 export interface ParsedOperationDiagnostic extends OperationDiagnosticDetails {
