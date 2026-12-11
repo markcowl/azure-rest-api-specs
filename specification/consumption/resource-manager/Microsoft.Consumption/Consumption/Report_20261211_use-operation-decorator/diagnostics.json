@@ -1,0 +1,43 @@
+[
+  {
+    "findingId": "UOD-A2B27C4378D592D0",
+    "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "severity": "warning",
+    "message": "Provider operations must be decorated with @providerOperation or @armResourceCollectionAction.",
+    "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+    "line": 594,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L594",
+    "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+    "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+    "service": "consumption",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "get",
+      "qualifiedName": "Microsoft.Consumption.ReservationRecommendationDetailsOperationGroup.get",
+      "interfaceName": "ReservationRecommendationDetailsOperationGroup",
+      "verb": "get",
+      "path": "/{resourceScope}/providers/Microsoft.Consumption/reservationRecommendationDetails"
+    },
+    "diagnosticVariant": "missing-provider-decorator",
+    "inferredOperationScope": "provider",
+    "requiredDecorators": [
+      "@providerOperation",
+      "@armResourceCollectionAction"
+    ],
+    "recommendation": {
+      "kind": "review-provider-operation-decorator",
+      "text": "Only if this is genuinely provider-scoped, use `@providerOperation` or `@armResourceCollectionAction`, or a matching provider template. If it belongs to a resource, correct its resource parameter metadata and use the matching resource operation decorator/template instead. Review inherited decorators before changing the declaration. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /{resourceScope}/providers/Microsoft.Consumption/reservationRecommendationDetails`.",
+        "The rule classified this operation as provider-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Only if this is genuinely provider-scoped, use `@providerOperation` or `@armResourceCollectionAction`, or a matching provider template. If it belongs to a resource, correct its resource parameter metadata and use the matching resource operation decorator/template instead. Review inherited decorators before changing the declaration. The suggested remediation has not been validated."
+  }
+]

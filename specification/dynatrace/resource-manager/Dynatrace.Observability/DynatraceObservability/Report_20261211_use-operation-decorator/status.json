@@ -1,0 +1,108 @@
+{
+  "service": "dynatrace",
+  "projectRoot": "specification/dynatrace/resource-manager/Dynatrace.Observability/DynatraceObservability",
+  "entrypoint": "specification/dynatrace/resource-manager/Dynatrace.Observability/DynatraceObservability/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "4cc015901d05fa33f72a4c24f0fcd6b1ba441e64",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "b7e108264a8db553a12f6485bfc793c54a8e8eedca688eb8ab8190c10b574c03",
+  "projectInputHash": "1fd24f04fc4573a48dc9449214b7ff2dbf827831af91e7746e90b0ebe5b28ed2",
+  "toolVersion": "1.6.0",
+  "toolSourceCommit": "463089a06815cea83d7f4acf9cecedcccb31af29",
+  "toolSourceHash": "025b4ee5bf7e1aaf0dc98edf66761ffed4686ec2c50e12036eac43c83af4ff17",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "c205b3432beb609eeffbdd650625e094b82bade32288ff3197d4e1a0d91ff76b",
+    "sourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "ruleSourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_use-operation-decorator",
+  "status": "succeeded-findings",
+  "resourceCount": 4,
+  "operationCount": 27,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 1,
+  "targetDiagnostics": [
+    {
+      "findingId": "UOD-3F8278FA89FBB5B2",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"read\" or \"list\" or \"action\".",
+      "sourceFile": "specification/dynatrace/resource-manager/Dynatrace.Observability/DynatraceObservability/routes.tsp",
+      "line": 49,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/dynatrace/resource-manager/Dynatrace.Observability/DynatraceObservability/routes.tsp#L49",
+      "projectRoot": "specification/dynatrace/resource-manager/Dynatrace.Observability/DynatraceObservability",
+      "entrypoint": "specification/dynatrace/resource-manager/Dynatrace.Observability/DynatraceObservability/main.tsp",
+      "service": "dynatrace",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "Dynatrace.Observability.CreationSupportedOperationGroup.list",
+        "interfaceName": "CreationSupportedOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Dynatrace.Observability/subscriptionStatuses/{dynatraceEnvironmentId}"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "GET",
+      "requiredDecorators": [
+        "@armResourceRead",
+        "@armResourceList",
+        "@armResourceAction",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "read",
+        "list",
+        "action"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Dynatrace.Observability/subscriptionStatuses/{dynatraceEnvironmentId}`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "6794d33f984f41ed07225f0b0f1f52b45d37b1e20acb9fea9666451e29671527",
+    "operationsCsv": "dce6a338300ea4cb9a20e1adbaa91cdb845c0ae2f73c86e53520c6a77c32426a",
+    "diagnosticsJson": "46b320b47a63e9dd25a7b3fdf5a8e22a4ff995a6c107ff31b7e7793564a02c64",
+    "readmeMd": "3c042076eadc8a40c400a84e013fb2ed2dca25212a07184c22ed0896431ea0e4",
+    "statusJson": "17e2dca38d2d56d75f651ede6f849e6dd7350bfb3266fa13b8e178ad6da850c3"
+  }
+}

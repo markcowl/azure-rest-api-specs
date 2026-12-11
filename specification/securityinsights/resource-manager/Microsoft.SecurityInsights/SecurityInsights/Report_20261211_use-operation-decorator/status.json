@@ -1,0 +1,251 @@
+{
+  "service": "securityinsights",
+  "projectRoot": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights",
+  "entrypoint": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "4cc015901d05fa33f72a4c24f0fcd6b1ba441e64",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "b7e108264a8db553a12f6485bfc793c54a8e8eedca688eb8ab8190c10b574c03",
+  "projectInputHash": "2076962c3d4150a7d5d137d12efad2b63cc3fda64e5f2d9496d88a06b2c2beae",
+  "toolVersion": "1.6.0",
+  "toolSourceCommit": "463089a06815cea83d7f4acf9cecedcccb31af29",
+  "toolSourceHash": "025b4ee5bf7e1aaf0dc98edf66761ffed4686ec2c50e12036eac43c83af4ff17",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "c205b3432beb609eeffbdd650625e094b82bade32288ff3197d4e1a0d91ff76b",
+    "sourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "ruleSourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_use-operation-decorator",
+  "status": "succeeded-findings",
+  "resourceCount": 43,
+  "operationCount": 161,
+  "diagnosticCount": 4,
+  "findingCount": 4,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 4,
+  "targetDiagnostics": [
+    {
+      "findingId": "UOD-D5CE8CA66B84E037",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource PUT operation must be decorated with @armResourceCreateOrUpdate or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"createOrUpdate\".",
+      "sourceFile": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/ActionResponse.tsp",
+      "line": 52,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/ActionResponse.tsp#L52",
+      "projectRoot": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights",
+      "entrypoint": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/main.tsp",
+      "service": "securityinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "createOrUpdate",
+        "qualifiedName": "Microsoft.SecurityInsights.ActionResponses.createOrUpdate",
+        "interfaceName": "ActionResponses",
+        "verb": "put",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/alertRules/{ruleId}/actions/{actionId}"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "PUT",
+      "requiredDecorators": [
+        "@armResourceCreateOrUpdate",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "createOrUpdate"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceCreateOrUpdate` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"createOrUpdate\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `PUT /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/alertRules/{ruleId}/actions/{actionId}`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `PUT`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceCreateOrUpdate` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"createOrUpdate\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "UOD-F51B6837F7EC8317",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource POST operation must be decorated with @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"action\".",
+      "sourceFile": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/routes.tsp",
+      "line": 38,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/routes.tsp#L38",
+      "projectRoot": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights",
+      "entrypoint": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/main.tsp",
+      "service": "securityinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "post",
+        "qualifiedName": "Microsoft.SecurityInsights.DataConnectorsCheckRequirementsOperationGroup.post",
+        "interfaceName": "DataConnectorsCheckRequirementsOperationGroup",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/dataConnectorsCheckRequirements"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "POST",
+      "requiredDecorators": [
+        "@armResourceAction",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "action"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/dataConnectorsCheckRequirements`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `POST`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "UOD-8426DA12608052D2",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource POST operation must be decorated with @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"action\".",
+      "sourceFile": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/routes.tsp",
+      "line": 255,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/routes.tsp#L255",
+      "projectRoot": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights",
+      "entrypoint": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/main.tsp",
+      "service": "securityinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "count",
+        "qualifiedName": "Microsoft.SecurityInsights.ThreatIntelligenceOperationGroup.count",
+        "interfaceName": "ThreatIntelligenceOperationGroup",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/{tiType}/count"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "POST",
+      "requiredDecorators": [
+        "@armResourceAction",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "action"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/{tiType}/count`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `POST`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "UOD-7483F1B67254F3D7",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource POST operation must be decorated with @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"action\".",
+      "sourceFile": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/routes.tsp",
+      "line": 289,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/routes.tsp#L289",
+      "projectRoot": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights",
+      "entrypoint": "specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/main.tsp",
+      "service": "securityinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "query",
+        "qualifiedName": "Microsoft.SecurityInsights.ThreatIntelligenceOperationGroup.query",
+        "interfaceName": "ThreatIntelligenceOperationGroup",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/{tiType}/query"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "POST",
+      "requiredDecorators": [
+        "@armResourceAction",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "action"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/{tiType}/query`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `POST`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 4,
+    "total": 4
+  },
+  "outputHashes": {
+    "resourcesCsv": "6bf94a26c2ff23b6359e0137dcc031130ada07848ce1a551db072268b989c639",
+    "operationsCsv": "891d7ee09acd7babe2355c907e32a9f3f7feb43032f3ba2825086d327d50dac7",
+    "diagnosticsJson": "e79231d552cb56807fa12761847410181a9ef96bac978d6fb2c622fd8242019c",
+    "readmeMd": "c0811f20d917931f10f7f3a769f1e5061612114031caf81d4950d25033f87bf0",
+    "statusJson": "20e0d55c656bccfd306601ed4a46a15fc12d7e557f05fa2230d93f0ca823c822"
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "service": "resources",
+  "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+  "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "4cc015901d05fa33f72a4c24f0fcd6b1ba441e64",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "b7e108264a8db553a12f6485bfc793c54a8e8eedca688eb8ab8190c10b574c03",
+  "projectInputHash": "638763767ece9f1634ca62160d242bc5415e1fa03ee5ab6d4d370edf6ac90290",
+  "toolVersion": "1.6.0",
+  "toolSourceCommit": "463089a06815cea83d7f4acf9cecedcccb31af29",
+  "toolSourceHash": "025b4ee5bf7e1aaf0dc98edf66761ffed4686ec2c50e12036eac43c83af4ff17",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "c205b3432beb609eeffbdd650625e094b82bade32288ff3197d4e1a0d91ff76b",
+    "sourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "ruleSourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_use-operation-decorator",
+  "status": "succeeded-findings",
+  "resourceCount": 3,
+  "operationCount": 19,
+  "diagnosticCount": 8,
+  "findingCount": 8,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 8,
+  "targetDiagnostics": [
+    {
+      "findingId": "UOD-7352CA90F673642F",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"read\" or \"list\" or \"action\".",
+      "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+      "line": 23,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L23",
+      "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+      "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+      "service": "resources",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listAtTenantScope",
+        "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.listAtTenantScope",
+        "interfaceName": "ProvidersOperationGroup",
+        "verb": "get",
+        "path": "/providers"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "GET",
+      "requiredDecorators": [
+        "@armResourceRead",
+        "@armResourceList",
+        "@armResourceAction",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "read",
+        "list",
+        "action"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /providers`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "UOD-2CA1B2E46B30FAAC",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource POST operation must be decorated with @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"action\".",
+      "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+      "line": 37,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L37",
+      "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+      "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+      "service": "resources",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "unregister",
+        "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.unregister",
+        "interfaceName": "ProvidersOperationGroup",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/unregister"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "POST",
+      "requiredDecorators": [
+        "@armResourceAction",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "action"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/unregister`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `POST`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "UOD-CACF5673C834E13A",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource POST operation must be decorated with @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"action\".",
+      "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+      "line": 51,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L51",
+      "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+      "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+      "service": "resources",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "registerAtManagementGroupScope",
+        "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.registerAtManagementGroupScope",
+        "interfaceName": "ProvidersOperationGroup",
+        "verb": "post",
+        "path": "/providers/Microsoft.Management/managementGroups/{groupId}/providers/{resourceProviderNamespace}/register"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "POST",
+      "requiredDecorators": [
+        "@armResourceAction",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "action"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /providers/Microsoft.Management/managementGroups/{groupId}/providers/{resourceProviderNamespace}/register`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `POST`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "UOD-C354CDCD06E6908A",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"read\" or \"list\" or \"action\".",
+      "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+      "line": 71,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L71",
+      "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+      "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+      "service": "resources",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "providerPermissions",
+        "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.providerPermissions",
+        "interfaceName": "ProvidersOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/providerPermissions"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "GET",
+      "requiredDecorators": [
+        "@armResourceRead",
+        "@armResourceList",
+        "@armResourceAction",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "read",
+        "list",
+        "action"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/providerPermissions`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "UOD-6C82AFED70329019",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource POST operation must be decorated with @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"action\".",
+      "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+      "line": 85,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L85",
+      "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+      "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+      "service": "resources",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "register",
+        "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.register",
+        "interfaceName": "ProvidersOperationGroup",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/register"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "POST",
+      "requiredDecorators": [
+        "@armResourceAction",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "action"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/register`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `POST`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "UOD-F6486E929070A831",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"read\" or \"list\" or \"action\".",
+      "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+      "line": 152,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L152",
+      "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+      "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+      "service": "resources",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "getAtTenantScope",
+        "qualifiedName": "Microsoft.Resources.ProvidersOperationGroup.getAtTenantScope",
+        "interfaceName": "ProvidersOperationGroup",
+        "verb": "get",
+        "path": "/providers/{resourceProviderNamespace}"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "GET",
+      "requiredDecorators": [
+        "@armResourceRead",
+        "@armResourceList",
+        "@armResourceAction",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "read",
+        "list",
+        "action"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /providers/{resourceProviderNamespace}`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "UOD-F300064E642C2AC3",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"read\" or \"list\" or \"action\".",
+      "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+      "line": 177,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L177",
+      "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+      "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+      "service": "resources",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "Microsoft.Resources.ProviderResourceTypesOperationGroup.list",
+        "interfaceName": "ProviderResourceTypesOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/resourceTypes"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "GET",
+      "requiredDecorators": [
+        "@armResourceRead",
+        "@armResourceList",
+        "@armResourceAction",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "read",
+        "list",
+        "action"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/{resourceProviderNamespace}/resourceTypes`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "UOD-CEF793D2C7CDF2F0",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"read\" or \"list\" or \"action\".",
+      "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp",
+      "line": 200,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/resources/resource-manager/Microsoft.Resources/resources/routes.tsp#L200",
+      "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/resources",
+      "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/resources/main.tsp",
+      "service": "resources",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "Microsoft.Resources.ResourcesOperationGroup.list",
+        "interfaceName": "ResourcesOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resources"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "GET",
+      "requiredDecorators": [
+        "@armResourceRead",
+        "@armResourceList",
+        "@armResourceAction",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "read",
+        "list",
+        "action"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resources`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 8,
+    "total": 8
+  },
+  "outputHashes": {
+    "resourcesCsv": "3e4045949ae414ad583c94323d883bfb630eb83d0ab1fd1835e283004f81b965",
+    "operationsCsv": "142e6a6c9df09f4c8b3d74c8409cb74bf13926a9c45eebe1d3180e263e53bb2d",
+    "diagnosticsJson": "eb8a47365038deb879778ef56dd84b383cfa8560b367dcef871dc0be66edc232",
+    "readmeMd": "a3ad875afd2b084da5a567fa177073b8649942e1f4c47ed542026984ac5776e5",
+    "statusJson": "466a1b63aea4a6611efe4d1ff4a9c74de4a6ae579720d96152573f57d6fdad7e"
+  }
+}

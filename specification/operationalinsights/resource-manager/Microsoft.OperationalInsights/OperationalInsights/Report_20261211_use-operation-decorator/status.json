@@ -1,0 +1,137 @@
+{
+  "service": "operationalinsights",
+  "projectRoot": "specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights",
+  "entrypoint": "specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "4cc015901d05fa33f72a4c24f0fcd6b1ba441e64",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "b7e108264a8db553a12f6485bfc793c54a8e8eedca688eb8ab8190c10b574c03",
+  "projectInputHash": "95bcf22f8c1e622b44de8332cef3eeb77d62cb4ae0f34ef4b633c0e0f46f03de",
+  "toolVersion": "1.6.0",
+  "toolSourceCommit": "463089a06815cea83d7f4acf9cecedcccb31af29",
+  "toolSourceHash": "025b4ee5bf7e1aaf0dc98edf66761ffed4686ec2c50e12036eac43c83af4ff17",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "c205b3432beb609eeffbdd650625e094b82bade32288ff3197d4e1a0d91ff76b",
+    "sourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "ruleSourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_use-operation-decorator",
+  "status": "succeeded-findings",
+  "resourceCount": 13,
+  "operationCount": 73,
+  "diagnosticCount": 2,
+  "findingCount": 2,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 2,
+  "targetDiagnostics": [
+    {
+      "findingId": "UOD-D4419CAF9BACDEE2",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Provider PUT operation must use GET or POST.",
+      "sourceFile": "specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/routes.tsp",
+      "line": 49,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/routes.tsp#L49",
+      "projectRoot": "specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights",
+      "entrypoint": "specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/main.tsp",
+      "service": "operationalinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "createOrUpdateWithoutName",
+        "qualifiedName": "Microsoft.OperationalInsights.QueryPacksOperationGroup.createOrUpdateWithoutName",
+        "interfaceName": "QueryPacksOperationGroup",
+        "verb": "put",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/queryPacks"
+      },
+      "diagnosticVariant": "invalid-provider-verb",
+      "inferredOperationScope": "provider",
+      "diagnosticVerb": "PUT",
+      "recommendation": {
+        "kind": "review-provider-operation-verb",
+        "text": "Confirm provider scope and the intended wire contract. A provider operation must use GET or POST; do not change the HTTP verb merely to silence the rule. If the reported `PUT` operation is resource-scoped, correct its classification and use the matching resource decorator/template. Otherwise review the provider API design. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `PUT /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/queryPacks`.",
+          "The rule classified this operation as provider-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `PUT`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Confirm provider scope and the intended wire contract. A provider operation must use GET or POST; do not change the HTTP verb merely to silence the rule. If the reported `PUT` operation is resource-scoped, correct its classification and use the matching resource decorator/template. Otherwise review the provider API design. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "UOD-B38B78A83309846D",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource POST operation decorator @legacyResourceOperation must use operationType \"action\".",
+      "sourceFile": "specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/Workspace.tsp",
+      "line": 321,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/Workspace.tsp#L321",
+      "projectRoot": "specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights",
+      "entrypoint": "specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/main.tsp",
+      "service": "operationalinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "schemaGet",
+        "qualifiedName": "Microsoft.OperationalInsights.Workspaces.schemaGet",
+        "interfaceName": "Workspaces",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/schema"
+      },
+      "diagnosticVariant": "invalid-operation-type",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "POST",
+      "operationDecorator": "@legacyResourceOperation",
+      "allowedOperationTypes": [
+        "action"
+      ],
+      "recommendation": {
+        "kind": "correct-generic-operation-type",
+        "text": "If the resource classification and HTTP verb are intended, correct operationType on `@legacyResourceOperation` to `\"action\"`. Choose the value matching actual semantics (GET permits read, list, or action), retain the exact resource model arguments, and inspect inherited template registrations. Do not add a public decorator alone: every generic decorator's operationType is checked. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/schema`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `POST`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "If the resource classification and HTTP verb are intended, correct operationType on `@legacyResourceOperation` to `\"action\"`. Choose the value matching actual semantics (GET permits read, list, or action), retain the exact resource model arguments, and inspect inherited template registrations. Do not add a public decorator alone: every generic decorator's operationType is checked. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 2,
+    "total": 2
+  },
+  "outputHashes": {
+    "resourcesCsv": "24f7beded2688b6dd42a1f5b726f136927d3ce531670b6bcf6fbe2a2305c7aac",
+    "operationsCsv": "9f2007c4e8a8da7972c2470caa6cee56604f1e11931bfde71ed0ee609857037a",
+    "diagnosticsJson": "34b45424646bc8d24a604648351b14c9ef83f5befa4fc25bffc538408ced8332",
+    "readmeMd": "a83ea562d6e2c144221ed9dbcbf9caf5984181b42211ec1545b398491e7c0079",
+    "statusJson": "846be7d6438379ebd94047c7eaf70245964136c160cda17768af053581ad3725"
+  }
+}

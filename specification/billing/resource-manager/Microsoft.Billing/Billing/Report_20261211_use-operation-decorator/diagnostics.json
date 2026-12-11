@@ -1,0 +1,301 @@
+[
+  {
+    "findingId": "UOD-09F031159BB5113F",
+    "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "severity": "warning",
+    "message": "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"read\" or \"list\" or \"action\".",
+    "sourceFile": "specification/billing/resource-manager/Microsoft.Billing/Billing/AvailableBalance.tsp",
+    "line": 55,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/AvailableBalance.tsp#L55",
+    "projectRoot": "specification/billing/resource-manager/Microsoft.Billing/Billing",
+    "entrypoint": "specification/billing/resource-manager/Microsoft.Billing/Billing/main.tsp",
+    "service": "billing",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "getByBillingAccount",
+      "qualifiedName": "Microsoft.Billing.AvailableBalances.getByBillingAccount",
+      "interfaceName": "AvailableBalances",
+      "verb": "get",
+      "path": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/availableBalance/default"
+    },
+    "diagnosticVariant": "missing-resource-decorator",
+    "inferredOperationScope": "resource",
+    "diagnosticVerb": "GET",
+    "requiredDecorators": [
+      "@armResourceRead",
+      "@armResourceList",
+      "@armResourceAction",
+      "@extensionResourceOperation",
+      "@legacyResourceOperation",
+      "@builtInResourceOperation",
+      "@legacyExtensionResourceOperation"
+    ],
+    "allowedOperationTypes": [
+      "read",
+      "list",
+      "action"
+    ],
+    "recommendation": {
+      "kind": "correct-resource-operation-decorator",
+      "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/availableBalance/default`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `GET`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "UOD-164B7BA825CF7245",
+    "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "severity": "warning",
+    "message": "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"read\" or \"list\" or \"action\".",
+    "sourceFile": "specification/billing/resource-manager/Microsoft.Billing/Billing/AvailableBalance.tsp",
+    "line": 77,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/AvailableBalance.tsp#L77",
+    "projectRoot": "specification/billing/resource-manager/Microsoft.Billing/Billing",
+    "entrypoint": "specification/billing/resource-manager/Microsoft.Billing/Billing/main.tsp",
+    "service": "billing",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "getByBillingProfile",
+      "qualifiedName": "Microsoft.Billing.AvailableBalanceOperationGroup.getByBillingProfile",
+      "interfaceName": "AvailableBalanceOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/availableBalance/default"
+    },
+    "diagnosticVariant": "missing-resource-decorator",
+    "inferredOperationScope": "resource",
+    "diagnosticVerb": "GET",
+    "requiredDecorators": [
+      "@armResourceRead",
+      "@armResourceList",
+      "@armResourceAction",
+      "@extensionResourceOperation",
+      "@legacyResourceOperation",
+      "@builtInResourceOperation",
+      "@legacyExtensionResourceOperation"
+    ],
+    "allowedOperationTypes": [
+      "read",
+      "list",
+      "action"
+    ],
+    "recommendation": {
+      "kind": "correct-resource-operation-decorator",
+      "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/availableBalance/default`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `GET`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceRead` or `@armResourceList` or `@armResourceAction` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"read\"` or `\"list\"` or `\"action\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "UOD-C465099916D09FC1",
+    "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "severity": "warning",
+    "message": "Resource PUT operation decorator @legacyExtensionResourceOperation must use operationType \"createOrUpdate\".",
+    "sourceFile": "specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp",
+    "line": 302,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp#L302",
+    "projectRoot": "specification/billing/resource-manager/Microsoft.Billing/Billing",
+    "entrypoint": "specification/billing/resource-manager/Microsoft.Billing/Billing/main.tsp",
+    "service": "billing",
+    "resourceName": "BillingProfileCustomer",
+    "conflictingInstancePaths": [],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.billing/billingaccounts/billingprofiles/customers|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}",
+        "resourceType": "Microsoft.Billing/billingAccounts/billingProfiles/customers",
+        "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}",
+        "resourceName": "BillingProfileCustomer",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp#L105",
+            "operationQualifiedName": "Microsoft.Billing.Customers.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.billing/billingaccounts/billingprofiles/customers|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}",
+            "resourceType": "Microsoft.Billing/billingAccounts/billingProfiles/customers",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}",
+            "resourceName": "BillingProfileCustomer"
+          },
+          {
+            "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers",
+            "operationName": "listByBillingProfile",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp#L113",
+            "operationQualifiedName": "Microsoft.Billing.Customers.listByBillingProfile",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.billing/billingaccounts/billingprofiles/customers|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}",
+            "resourceType": "Microsoft.Billing/billingAccounts/billingProfiles/customers",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}",
+            "resourceName": "BillingProfileCustomer"
+          },
+          {
+            "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}/billingpermissions",
+            "operationName": "listByCustomer",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/billingPermissions",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp#L167",
+            "operationQualifiedName": "Microsoft.Billing.Customers.listByCustomer",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.billing/billingaccounts/billingprofiles/customers|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}",
+            "resourceType": "Microsoft.Billing/billingAccounts/billingProfiles/customers",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}",
+            "resourceName": "BillingProfileCustomer"
+          },
+          {
+            "operationKey": "post|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}/checkaccess",
+            "operationName": "checkAccessByCustomer",
+            "operationVerb": "post",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/checkAccess",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp#L182",
+            "operationQualifiedName": "Microsoft.Billing.Customers.checkAccessByCustomer",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.billing/billingaccounts/billingprofiles/customers|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}",
+            "resourceType": "Microsoft.Billing/billingAccounts/billingProfiles/customers",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}",
+            "resourceName": "BillingProfileCustomer"
+          },
+          {
+            "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}/billingrequests",
+            "operationName": "billingRequestsListByCustomer",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/billingRequests",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp#L195",
+            "operationQualifiedName": "Microsoft.Billing.Customers.billingRequestsListByCustomer",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.billing/billingaccounts/billingprofiles/customers|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}",
+            "resourceType": "Microsoft.Billing/billingAccounts/billingProfiles/customers",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}",
+            "resourceName": "BillingProfileCustomer"
+          },
+          {
+            "operationKey": "post|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}/createbillingroleassignment",
+            "operationName": "createByCustomer",
+            "operationVerb": "post",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/createBillingRoleAssignment",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp#L248",
+            "operationQualifiedName": "Microsoft.Billing.Customers.createByCustomer",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.billing/billingaccounts/billingprofiles/customers|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}",
+            "resourceType": "Microsoft.Billing/billingAccounts/billingProfiles/customers",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}",
+            "resourceName": "BillingProfileCustomer"
+          },
+          {
+            "operationKey": "post|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}/resolvebillingroleassignments",
+            "operationName": "resolveByCustomer",
+            "operationVerb": "post",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/resolveBillingRoleAssignments",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp#L262",
+            "operationQualifiedName": "Microsoft.Billing.Customers.resolveByCustomer",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.billing/billingaccounts/billingprofiles/customers|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}",
+            "resourceType": "Microsoft.Billing/billingAccounts/billingProfiles/customers",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}",
+            "resourceName": "BillingProfileCustomer"
+          },
+          {
+            "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}/billingsubscriptions",
+            "operationName": "billingSubscriptionsListByCustomer",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/billingSubscriptions",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp#L277",
+            "operationQualifiedName": "Microsoft.Billing.Customers.billingSubscriptionsListByCustomer",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.billing/billingaccounts/billingprofiles/customers|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}",
+            "resourceType": "Microsoft.Billing/billingAccounts/billingProfiles/customers",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}",
+            "resourceName": "BillingProfileCustomer"
+          },
+          {
+            "operationKey": "put|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}/policies/default",
+            "operationName": "createOrUpdateByCustomer",
+            "operationVerb": "put",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/policies/default",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp#L293",
+            "operationQualifiedName": "Microsoft.Billing.Customers.createOrUpdateByCustomer",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.billing/billingaccounts/billingprofiles/customers|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}",
+            "resourceType": "Microsoft.Billing/billingAccounts/billingProfiles/customers",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}",
+            "resourceName": "BillingProfileCustomer"
+          },
+          {
+            "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}/transactions",
+            "operationName": "transactionsListByCustomer",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/transactions",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/billing/resource-manager/Microsoft.Billing/Billing/Customer.tsp#L315",
+            "operationQualifiedName": "Microsoft.Billing.Customers.transactionsListByCustomer",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.billing/billingaccounts/billingprofiles/customers|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/customers/{}",
+            "resourceType": "Microsoft.Billing/billingAccounts/billingProfiles/customers",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}",
+            "resourceName": "BillingProfileCustomer"
+          }
+        ]
+      }
+    ],
+    "operation": {
+      "name": "createOrUpdateByCustomer",
+      "qualifiedName": "Microsoft.Billing.Customers.createOrUpdateByCustomer",
+      "interfaceName": "Customers",
+      "verb": "put",
+      "path": "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/policies/default"
+    },
+    "diagnosticVariant": "invalid-operation-type",
+    "inferredOperationScope": "resource",
+    "diagnosticVerb": "PUT",
+    "operationDecorator": "@legacyExtensionResourceOperation",
+    "allowedOperationTypes": [
+      "createOrUpdate"
+    ],
+    "recommendation": {
+      "kind": "correct-generic-operation-type",
+      "text": "If the resource classification and HTTP verb are intended, correct operationType on `@legacyExtensionResourceOperation` to `\"createOrUpdate\"`. Choose the value matching actual semantics (GET permits read, list, or action), retain the exact resource model arguments, and inspect inherited template registrations. Do not add a public decorator alone: every generic decorator's operationType is checked. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `PUT /providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/customers/{customerName}/policies/default`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `PUT`.",
+        "1 resolved resource record(s) contain the exact semantic operation."
+      ]
+    },
+    "suggestedFix": "If the resource classification and HTTP verb are intended, correct operationType on `@legacyExtensionResourceOperation` to `\"createOrUpdate\"`. Choose the value matching actual semantics (GET permits read, list, or action), retain the exact resource model arguments, and inspect inherited template registrations. Do not add a public decorator alone: every generic decorator's operationType is checked. The suggested remediation has not been validated."
+  }
+]

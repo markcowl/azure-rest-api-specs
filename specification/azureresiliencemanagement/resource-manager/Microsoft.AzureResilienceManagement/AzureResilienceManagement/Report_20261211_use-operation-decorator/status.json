@@ -1,0 +1,96 @@
+{
+  "service": "azureresiliencemanagement",
+  "projectRoot": "specification/azureresiliencemanagement/resource-manager/Microsoft.AzureResilienceManagement/AzureResilienceManagement",
+  "entrypoint": "specification/azureresiliencemanagement/resource-manager/Microsoft.AzureResilienceManagement/AzureResilienceManagement/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "4cc015901d05fa33f72a4c24f0fcd6b1ba441e64",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "b7e108264a8db553a12f6485bfc793c54a8e8eedca688eb8ab8190c10b574c03",
+  "projectInputHash": "425e4d467815304cecdfd4d7f3348f503e165d66e69342ded8a3ee496a251a23",
+  "toolVersion": "1.6.0",
+  "toolSourceCommit": "463089a06815cea83d7f4acf9cecedcccb31af29",
+  "toolSourceHash": "025b4ee5bf7e1aaf0dc98edf66761ffed4686ec2c50e12036eac43c83af4ff17",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "c205b3432beb609eeffbdd650625e094b82bade32288ff3197d4e1a0d91ff76b",
+    "sourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "ruleSourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_use-operation-decorator",
+  "status": "succeeded-findings",
+  "resourceCount": 20,
+  "operationCount": 179,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 1,
+  "targetDiagnostics": [
+    {
+      "findingId": "UOD-CC45A824ECB26D5B",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Provider operations must be decorated with @providerOperation or @armResourceCollectionAction.",
+      "sourceFile": "specification/azureresiliencemanagement/resource-manager/Microsoft.AzureResilienceManagement/AzureResilienceManagement/main.tsp",
+      "line": 82,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/azureresiliencemanagement/resource-manager/Microsoft.AzureResilienceManagement/AzureResilienceManagement/main.tsp#L82",
+      "projectRoot": "specification/azureresiliencemanagement/resource-manager/Microsoft.AzureResilienceManagement/AzureResilienceManagement",
+      "entrypoint": "specification/azureresiliencemanagement/resource-manager/Microsoft.AzureResilienceManagement/AzureResilienceManagement/main.tsp",
+      "service": "azureresiliencemanagement",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "Microsoft.AzureResilienceManagement.OperationsOld.list",
+        "interfaceName": "OperationsOld",
+        "verb": "get",
+        "path": "/providers/Microsoft.AzureResilienceManagement/operations"
+      },
+      "diagnosticVariant": "missing-provider-decorator",
+      "inferredOperationScope": "provider",
+      "requiredDecorators": [
+        "@providerOperation",
+        "@armResourceCollectionAction"
+      ],
+      "recommendation": {
+        "kind": "review-provider-operation-decorator",
+        "text": "Only if this is genuinely provider-scoped, use `@providerOperation` or `@armResourceCollectionAction`, or a matching provider template. If it belongs to a resource, correct its resource parameter metadata and use the matching resource operation decorator/template instead. Review inherited decorators before changing the declaration. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /providers/Microsoft.AzureResilienceManagement/operations`.",
+          "The rule classified this operation as provider-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Only if this is genuinely provider-scoped, use `@providerOperation` or `@armResourceCollectionAction`, or a matching provider template. If it belongs to a resource, correct its resource parameter metadata and use the matching resource operation decorator/template instead. Review inherited decorators before changing the declaration. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "9aa9591e814673b4f4d8ed17715ae5c8e6115751a36fdf10685cb4ffa6a5ca20",
+    "operationsCsv": "59f36d00305860b053356a3e0408b7fd7734bb11b5b64868677a59380bb9005d",
+    "diagnosticsJson": "4949e48b95653749fc226c8e06b5e6a9302a3519d01439e281438c9f839dc18b",
+    "readmeMd": "2a4f396ba16bdc56088a160840518f5403e9a1efd88b017732e85f7d36dd4d6c",
+    "statusJson": "94e71dc49a8e7d509cb4a95646a545413514a094bbf49c81132f06b5c9659d68"
+  }
+}

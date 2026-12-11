@@ -1,0 +1,228 @@
+{
+  "service": "domainregistration",
+  "projectRoot": "specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration",
+  "entrypoint": "specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "4cc015901d05fa33f72a4c24f0fcd6b1ba441e64",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "b7e108264a8db553a12f6485bfc793c54a8e8eedca688eb8ab8190c10b574c03",
+  "projectInputHash": "ca65591cbfb81c6c31d3841dbbdc24a181a7f8c5f9c666d1b759a83b4671d820",
+  "toolVersion": "1.6.0",
+  "toolSourceCommit": "463089a06815cea83d7f4acf9cecedcccb31af29",
+  "toolSourceHash": "025b4ee5bf7e1aaf0dc98edf66761ffed4686ec2c50e12036eac43c83af4ff17",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "c205b3432beb609eeffbdd650625e094b82bade32288ff3197d4e1a0d91ff76b",
+    "sourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "ruleSourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_use-operation-decorator",
+  "status": "succeeded-findings",
+  "resourceCount": 3,
+  "operationCount": 16,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "Domain"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "UOD-9F222634EFD13A37",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource PUT operation must be decorated with @armResourceCreateOrUpdate or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType \"createOrUpdate\".",
+      "sourceFile": "specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/Domain.tsp",
+      "line": 132,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/Domain.tsp#L132",
+      "projectRoot": "specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration",
+      "entrypoint": "specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/main.tsp",
+      "service": "domainregistration",
+      "resourceName": "Domain",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.domainregistration/domains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}",
+          "resourceType": "Microsoft.DomainRegistration/domains",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}",
+          "resourceName": "Domain",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/Domain.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/Domain.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.domainregistration/domains",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.DomainRegistration/domains",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/Domain.tsp#L102",
+              "operationQualifiedName": "Microsoft.DomainRegistration.Domains.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.domainregistration/domains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}",
+              "resourceType": "Microsoft.DomainRegistration/domains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}",
+              "resourceName": "Domain"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}/renew",
+              "operationName": "renew",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}/renew",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/Domain.tsp#L112",
+              "operationQualifiedName": "Microsoft.DomainRegistration.Domains.renew",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.domainregistration/domains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}",
+              "resourceType": "Microsoft.DomainRegistration/domains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}",
+              "resourceName": "Domain"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}/transferout",
+              "operationName": "transferOut",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}/transferOut",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/Domain.tsp#L126",
+              "operationQualifiedName": "Microsoft.DomainRegistration.Domains.transferOut",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.domainregistration/domains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}",
+              "resourceType": "Microsoft.DomainRegistration/domains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}",
+              "resourceName": "Domain"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/Domain.tsp#L33",
+              "operationQualifiedName": "Microsoft.DomainRegistration.Domains.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.domainregistration/domains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}",
+              "resourceType": "Microsoft.DomainRegistration/domains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}",
+              "resourceName": "Domain"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/Domain.tsp#L39",
+              "operationQualifiedName": "Microsoft.DomainRegistration.Domains.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.domainregistration/domains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}",
+              "resourceType": "Microsoft.DomainRegistration/domains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}",
+              "resourceName": "Domain"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/Domain.tsp#L56",
+              "operationQualifiedName": "Microsoft.DomainRegistration.Domains.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.domainregistration/domains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}",
+              "resourceType": "Microsoft.DomainRegistration/domains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}",
+              "resourceName": "Domain"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/Domain.tsp#L76",
+              "operationQualifiedName": "Microsoft.DomainRegistration.Domains.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.domainregistration/domains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}",
+              "resourceType": "Microsoft.DomainRegistration/domains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}",
+              "resourceName": "Domain"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/domainregistration/resource-manager/Microsoft.DomainRegistration/DomainRegistration/Domain.tsp#L92",
+              "operationQualifiedName": "Microsoft.DomainRegistration.Domains.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.domainregistration/domains|/subscriptions/{}/resourcegroups/{}/providers/microsoft.domainregistration/domains/{}",
+              "resourceType": "Microsoft.DomainRegistration/domains",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}",
+              "resourceName": "Domain"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "transferOut",
+        "qualifiedName": "Microsoft.DomainRegistration.Domains.transferOut",
+        "interfaceName": "Domains",
+        "verb": "put",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}/transferOut"
+      },
+      "diagnosticVariant": "missing-resource-decorator",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "PUT",
+      "requiredDecorators": [
+        "@armResourceCreateOrUpdate",
+        "@extensionResourceOperation",
+        "@legacyResourceOperation",
+        "@builtInResourceOperation",
+        "@legacyExtensionResourceOperation"
+      ],
+      "allowedOperationTypes": [
+        "createOrUpdate"
+      ],
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceCreateOrUpdate` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"createOrUpdate\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `PUT /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DomainRegistration/domains/{domainName}/transferOut`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `PUT`.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Confirm this is a resource operation and preserve its intended wire contract. For the reported verb, use `@armResourceCreateOrUpdate` or `@extensionResourceOperation` or `@legacyResourceOperation` or `@builtInResourceOperation` or `@legacyExtensionResourceOperation` with the exact appropriate resource model(s), or use a matching standard template. For a generic decorator, select operationType `\"createOrUpdate\"`. Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. If the operation is genuinely provider-scoped, review its parameter and decorator classification first. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "f3b14b4985cb901726faaeb269434f24a130da91a5f0141a336dcca16aea7736",
+    "operationsCsv": "45811bf509a38643012270ba22dda2439248b84109df2d7b647e61ee014873a2",
+    "diagnosticsJson": "650093d279535bcdfd3656a8faade8ba0672709a9e882f02f5324ed51cc9ce99",
+    "readmeMd": "a947bca00b631e86036b87d48b1a6e9ea2832b57e2395ae92e027a603c269a11",
+    "statusJson": "dbb0624df69d6cadb8eaa859ab9592163f68e3c39cf4e95c812695472a5886e7"
+  }
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "findingId": "UOD-3801898946AB4B4A",
+    "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "severity": "warning",
+    "message": "Resource POST operation decorator @legacyResourceOperation must use operationType \"action\".",
+    "sourceFile": "specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp",
+    "line": 312,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L312",
+    "projectRoot": "specification/search/resource-manager/Microsoft.Search/Search",
+    "entrypoint": "specification/search/resource-manager/Microsoft.Search/Search/main.tsp",
+    "service": "search",
+    "resourceName": "SearchServicesCreateQueryKey",
+    "conflictingInstancePaths": [],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.search/searchservices/createquerykey|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}/createquerykey/{}",
+        "resourceType": "Microsoft.Search/searchServices/createQueryKey",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/createQueryKey/{name}",
+        "resourceName": "SearchServicesCreateQueryKey",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L13",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L13",
+        "operations": [
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}/createquerykey/{}",
+            "operationName": "create",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/createQueryKey/{name}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L304",
+            "operationQualifiedName": "Microsoft.Search.SearchServices.create",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.search/searchservices/createquerykey|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}/createquerykey/{}",
+            "resourceType": "Microsoft.Search/searchServices/createQueryKey",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/createQueryKey/{name}",
+            "resourceName": "SearchServicesCreateQueryKey"
+          }
+        ]
+      }
+    ],
+    "operation": {
+      "name": "create",
+      "qualifiedName": "Microsoft.Search.SearchServices.create",
+      "interfaceName": "SearchServices",
+      "verb": "post",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/createQueryKey/{name}"
+    },
+    "diagnosticVariant": "invalid-operation-type",
+    "inferredOperationScope": "resource",
+    "diagnosticVerb": "POST",
+    "operationDecorator": "@legacyResourceOperation",
+    "allowedOperationTypes": [
+      "action"
+    ],
+    "recommendation": {
+      "kind": "correct-generic-operation-type",
+      "text": "If the resource classification and HTTP verb are intended, correct operationType on `@legacyResourceOperation` to `\"action\"`. Choose the value matching actual semantics (GET permits read, list, or action), retain the exact resource model arguments, and inspect inherited template registrations. Do not add a public decorator alone: every generic decorator's operationType is checked. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/createQueryKey/{name}`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `POST`.",
+        "1 resolved resource record(s) contain the exact semantic operation."
+      ]
+    },
+    "suggestedFix": "If the resource classification and HTTP verb are intended, correct operationType on `@legacyResourceOperation` to `\"action\"`. Choose the value matching actual semantics (GET permits read, list, or action), retain the exact resource model arguments, and inspect inherited template registrations. Do not add a public decorator alone: every generic decorator's operationType is checked. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "UOD-5B7F77A925B17D0F",
+    "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "severity": "warning",
+    "message": "Resource DELETE operation decorator @legacyResourceOperation must use operationType \"delete\".",
+    "sourceFile": "specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp",
+    "line": 361,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L361",
+    "projectRoot": "specification/search/resource-manager/Microsoft.Search/Search",
+    "entrypoint": "specification/search/resource-manager/Microsoft.Search/Search/main.tsp",
+    "service": "search",
+    "resourceName": "SearchService",
+    "conflictingInstancePaths": [],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.search/searchservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+        "resourceType": "Microsoft.Search/searchServices",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+        "resourceName": "SearchService",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L13",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L13",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L130",
+            "operationQualifiedName": "Microsoft.Search.SearchServices.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.search/searchservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "resourceType": "Microsoft.Search/searchServices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "resourceName": "SearchService"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "operationName": "createOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L150",
+            "operationQualifiedName": "Microsoft.Search.SearchServices.createOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.search/searchservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "resourceType": "Microsoft.Search/searchServices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "resourceName": "SearchService"
+          },
+          {
+            "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "operationName": "update",
+            "operationVerb": "patch",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "operationKind": "update",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L172",
+            "operationQualifiedName": "Microsoft.Search.SearchServices.update",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.search/searchservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "resourceType": "Microsoft.Search/searchServices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "resourceName": "SearchService"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "operationName": "delete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "operationKind": "delete",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L194",
+            "operationQualifiedName": "Microsoft.Search.SearchServices.delete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.search/searchservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "resourceType": "Microsoft.Search/searchServices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "resourceName": "SearchService"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices",
+            "operationName": "listByResourceGroup",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L216",
+            "operationQualifiedName": "Microsoft.Search.SearchServices.listByResourceGroup",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.search/searchservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "resourceType": "Microsoft.Search/searchServices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "resourceName": "SearchService"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.search/searchservices",
+            "operationName": "listBySubscription",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Search/searchServices",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L237",
+            "operationQualifiedName": "Microsoft.Search.SearchServices.listBySubscription",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.search/searchservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "resourceType": "Microsoft.Search/searchServices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "resourceName": "SearchService"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}/listadminkeys",
+            "operationName": "adminKeysGet",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/listAdminKeys",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L258",
+            "operationQualifiedName": "Microsoft.Search.SearchServices.adminKeysGet",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.search/searchservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "resourceType": "Microsoft.Search/searchServices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "resourceName": "SearchService"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}/regenerateadminkey/{}",
+            "operationName": "regenerate",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/regenerateAdminKey/{keyKind}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L281",
+            "operationQualifiedName": "Microsoft.Search.SearchServices.regenerate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.search/searchservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "resourceType": "Microsoft.Search/searchServices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "resourceName": "SearchService"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}/listquerykeys",
+            "operationName": "listBySearchService",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/listQueryKeys",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L328",
+            "operationQualifiedName": "Microsoft.Search.SearchServices.listBySearchService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.search/searchservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "resourceType": "Microsoft.Search/searchServices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "resourceName": "SearchService"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}/deletequerykey/{}",
+            "operationName": "queryKeysDelete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/deleteQueryKey/{key}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L352",
+            "operationQualifiedName": "Microsoft.Search.SearchServices.queryKeysDelete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.search/searchservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "resourceType": "Microsoft.Search/searchServices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "resourceName": "SearchService"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}/upgrade",
+            "operationName": "upgrade",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/upgrade",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L377",
+            "operationQualifiedName": "Microsoft.Search.SearchServices.upgrade",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.search/searchservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "resourceType": "Microsoft.Search/searchServices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "resourceName": "SearchService"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}/privatelinkresources",
+            "operationName": "listSupported",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/privateLinkResources",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L388",
+            "operationQualifiedName": "Microsoft.Search.SearchServices.listSupported",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.search/searchservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.search/searchservices/{}",
+            "resourceType": "Microsoft.Search/searchServices",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+            "resourceName": "SearchService"
+          }
+        ]
+      }
+    ],
+    "operation": {
+      "name": "queryKeysDelete",
+      "qualifiedName": "Microsoft.Search.SearchServices.queryKeysDelete",
+      "interfaceName": "SearchServices",
+      "verb": "delete",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/deleteQueryKey/{key}"
+    },
+    "diagnosticVariant": "invalid-operation-type",
+    "inferredOperationScope": "resource",
+    "diagnosticVerb": "DELETE",
+    "operationDecorator": "@legacyResourceOperation",
+    "allowedOperationTypes": [
+      "delete"
+    ],
+    "recommendation": {
+      "kind": "correct-generic-operation-type",
+      "text": "If the resource classification and HTTP verb are intended, correct operationType on `@legacyResourceOperation` to `\"delete\"`. Choose the value matching actual semantics (GET permits read, list, or action), retain the exact resource model arguments, and inspect inherited template registrations. Do not add a public decorator alone: every generic decorator's operationType is checked. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `DELETE /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/deleteQueryKey/{key}`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `DELETE`.",
+        "1 resolved resource record(s) contain the exact semantic operation."
+      ]
+    },
+    "suggestedFix": "If the resource classification and HTTP verb are intended, correct operationType on `@legacyResourceOperation` to `\"delete\"`. Choose the value matching actual semantics (GET permits read, list, or action), retain the exact resource model arguments, and inspect inherited template registrations. Do not add a public decorator alone: every generic decorator's operationType is checked. The suggested remediation has not been validated."
+  }
+]

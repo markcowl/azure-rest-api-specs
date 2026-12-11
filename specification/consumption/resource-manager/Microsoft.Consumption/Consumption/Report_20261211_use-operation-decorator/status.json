@@ -1,0 +1,96 @@
+{
+  "service": "consumption",
+  "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+  "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "4cc015901d05fa33f72a4c24f0fcd6b1ba441e64",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "b7e108264a8db553a12f6485bfc793c54a8e8eedca688eb8ab8190c10b574c03",
+  "projectInputHash": "b71b7a6e070c5c6a19f943383887bb6cbdb9132f703f2eda5337120be1960186",
+  "toolVersion": "1.6.0",
+  "toolSourceCommit": "463089a06815cea83d7f4acf9cecedcccb31af29",
+  "toolSourceHash": "025b4ee5bf7e1aaf0dc98edf66761ffed4686ec2c50e12036eac43c83af4ff17",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "c205b3432beb609eeffbdd650625e094b82bade32288ff3197d4e1a0d91ff76b",
+    "sourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "ruleSourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_use-operation-decorator",
+  "status": "succeeded-findings",
+  "resourceCount": 7,
+  "operationCount": 7,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 1,
+  "targetDiagnostics": [
+    {
+      "findingId": "UOD-A2B27C4378D592D0",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Provider operations must be decorated with @providerOperation or @armResourceCollectionAction.",
+      "sourceFile": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp",
+      "line": 594,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/routes.tsp#L594",
+      "projectRoot": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption",
+      "entrypoint": "specification/consumption/resource-manager/Microsoft.Consumption/Consumption/main.tsp",
+      "service": "consumption",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "get",
+        "qualifiedName": "Microsoft.Consumption.ReservationRecommendationDetailsOperationGroup.get",
+        "interfaceName": "ReservationRecommendationDetailsOperationGroup",
+        "verb": "get",
+        "path": "/{resourceScope}/providers/Microsoft.Consumption/reservationRecommendationDetails"
+      },
+      "diagnosticVariant": "missing-provider-decorator",
+      "inferredOperationScope": "provider",
+      "requiredDecorators": [
+        "@providerOperation",
+        "@armResourceCollectionAction"
+      ],
+      "recommendation": {
+        "kind": "review-provider-operation-decorator",
+        "text": "Only if this is genuinely provider-scoped, use `@providerOperation` or `@armResourceCollectionAction`, or a matching provider template. If it belongs to a resource, correct its resource parameter metadata and use the matching resource operation decorator/template instead. Review inherited decorators before changing the declaration. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /{resourceScope}/providers/Microsoft.Consumption/reservationRecommendationDetails`.",
+          "The rule classified this operation as provider-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Only if this is genuinely provider-scoped, use `@providerOperation` or `@armResourceCollectionAction`, or a matching provider template. If it belongs to a resource, correct its resource parameter metadata and use the matching resource operation decorator/template instead. Review inherited decorators before changing the declaration. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "afea79f1d431d9045f3717637bc89ff53f403b905b1437254721229a29298ae2",
+    "operationsCsv": "fe7dbb1db53114d6b8f022a3d72df751d63cdb87d1d4ee7c41cc636b95a891ae",
+    "diagnosticsJson": "71137b819ad5c8504fb52696d23b3d4eaba7921ad55f7d9d534756fa1bc74b87",
+    "readmeMd": "abc9c7d8dfa7f7a7fb5ec5134ac1374e705f929d4ab15b2d62f7e5d9765db89b",
+    "statusJson": "f1ec25e4b386bb41199f1931f5953a7e712887bd2ab76f7537af1e972c4a349c"
+  }
+}

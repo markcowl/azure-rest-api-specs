@@ -1,0 +1,141 @@
+{
+  "service": "eventgrid",
+  "projectRoot": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid",
+  "entrypoint": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "4cc015901d05fa33f72a4c24f0fcd6b1ba441e64",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "b7e108264a8db553a12f6485bfc793c54a8e8eedca688eb8ab8190c10b574c03",
+  "projectInputHash": "2459a6cb4bd5795e8bb71042fddad8b75911a08f6d4c67208b457226f92d5a77",
+  "toolVersion": "1.6.0",
+  "toolSourceCommit": "463089a06815cea83d7f4acf9cecedcccb31af29",
+  "toolSourceHash": "025b4ee5bf7e1aaf0dc98edf66761ffed4686ec2c50e12036eac43c83af4ff17",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "c205b3432beb609eeffbdd650625e094b82bade32288ff3197d4e1a0d91ff76b",
+    "sourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "ruleSourceCommit": "a679959957692c8dcd7244e9ee177b2fcd9c8603",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_use-operation-decorator",
+  "status": "succeeded-findings",
+  "resourceCount": 27,
+  "operationCount": 161,
+  "diagnosticCount": 2,
+  "findingCount": 2,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 2,
+  "targetDiagnostics": [
+    {
+      "findingId": "UOD-7D5CA5578C723DC3",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource PUT operation decorator @legacyResourceOperation must use operationType \"createOrUpdate\".",
+      "sourceFile": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/PrivateEndpointConnection.tsp",
+      "line": 76,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/PrivateEndpointConnection.tsp#L76",
+      "projectRoot": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid",
+      "entrypoint": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/main.tsp",
+      "service": "eventgrid",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "update",
+        "qualifiedName": "Microsoft.EventGrid.PrivateEndpointConnections.update",
+        "interfaceName": "PrivateEndpointConnections",
+        "verb": "put",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/{parentType}/{parentName}/privateEndpointConnections/{privateEndpointConnectionName}"
+      },
+      "diagnosticVariant": "invalid-operation-type",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "PUT",
+      "operationDecorator": "@legacyResourceOperation",
+      "allowedOperationTypes": [
+        "createOrUpdate"
+      ],
+      "recommendation": {
+        "kind": "correct-generic-operation-type",
+        "text": "If the resource classification and HTTP verb are intended, correct operationType on `@legacyResourceOperation` to `\"createOrUpdate\"`. Choose the value matching actual semantics (GET permits read, list, or action), retain the exact resource model arguments, and inspect inherited template registrations. Do not add a public decorator alone: every generic decorator's operationType is checked. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `PUT /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/{parentType}/{parentName}/privateEndpointConnections/{privateEndpointConnectionName}`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `PUT`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "If the resource classification and HTTP verb are intended, correct operationType on `@legacyResourceOperation` to `\"createOrUpdate\"`. Choose the value matching actual semantics (GET permits read, list, or action), retain the exact resource model arguments, and inspect inherited template registrations. Do not add a public decorator alone: every generic decorator's operationType is checked. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "UOD-4E9F567B1B91850F",
+      "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      "severity": "warning",
+      "message": "Resource DELETE operation decorator @legacyResourceOperation must use operationType \"delete\".",
+      "sourceFile": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/PrivateEndpointConnection.tsp",
+      "line": 104,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/PrivateEndpointConnection.tsp#L104",
+      "projectRoot": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid",
+      "entrypoint": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/main.tsp",
+      "service": "eventgrid",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "delete",
+        "qualifiedName": "Microsoft.EventGrid.PrivateEndpointConnections.delete",
+        "interfaceName": "PrivateEndpointConnections",
+        "verb": "delete",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/{parentType}/{parentName}/privateEndpointConnections/{privateEndpointConnectionName}"
+      },
+      "diagnosticVariant": "invalid-operation-type",
+      "inferredOperationScope": "resource",
+      "diagnosticVerb": "DELETE",
+      "operationDecorator": "@legacyResourceOperation",
+      "allowedOperationTypes": [
+        "delete"
+      ],
+      "recommendation": {
+        "kind": "correct-generic-operation-type",
+        "text": "If the resource classification and HTTP verb are intended, correct operationType on `@legacyResourceOperation` to `\"delete\"`. Choose the value matching actual semantics (GET permits read, list, or action), retain the exact resource model arguments, and inspect inherited template registrations. Do not add a public decorator alone: every generic decorator's operationType is checked. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `DELETE /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/{parentType}/{parentName}/privateEndpointConnections/{privateEndpointConnectionName}`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `DELETE`.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "If the resource classification and HTTP verb are intended, correct operationType on `@legacyResourceOperation` to `\"delete\"`. Choose the value matching actual semantics (GET permits read, list, or action), retain the exact resource model arguments, and inspect inherited template registrations. Do not add a public decorator alone: every generic decorator's operationType is checked. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 2,
+    "total": 2
+  },
+  "outputHashes": {
+    "resourcesCsv": "40f951a3d6057e699a3d46d80baec1f950e1a430a8a0c844e47b35ffbb178a98",
+    "operationsCsv": "bc8a7cf63e3ae316db1ce1a93d9759e5f3b75ec7393f812855e50958601a8ccf",
+    "diagnosticsJson": "e25c3ff485db376e95a2da77ef3474d49a1856c6ba5e89fc5dd44fffa82c2546",
+    "readmeMd": "150b62a8a00b19b699dbc02fda837fb276dd768af89ca9afdaaf03ad599f9f07",
+    "statusJson": "e8f93aa145e3f698d769b2dd74d239d8b79c8a3220bbed57b0fe65820385a76b"
+  }
+}

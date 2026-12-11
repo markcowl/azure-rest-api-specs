@@ -1,0 +1,41 @@
+[
+  {
+    "findingId": "UOD-DE15DC9D719AB48C",
+    "code": "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+    "severity": "warning",
+    "message": "Provider PUT operation must use GET or POST.",
+    "sourceFile": "specification/confluent/resource-manager/Microsoft.Confluent/Confluent/routes.tsp",
+    "line": 39,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/confluent/resource-manager/Microsoft.Confluent/Confluent/routes.tsp#L39",
+    "projectRoot": "specification/confluent/resource-manager/Microsoft.Confluent/Confluent",
+    "entrypoint": "specification/confluent/resource-manager/Microsoft.Confluent/Confluent/main.tsp",
+    "service": "confluent",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "create",
+      "qualifiedName": "Microsoft.Confluent.MarketplaceAgreementsOperationGroup.create",
+      "interfaceName": "MarketplaceAgreementsOperationGroup",
+      "verb": "put",
+      "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Confluent/agreements/default"
+    },
+    "diagnosticVariant": "invalid-provider-verb",
+    "inferredOperationScope": "provider",
+    "diagnosticVerb": "PUT",
+    "recommendation": {
+      "kind": "review-provider-operation-verb",
+      "text": "Confirm provider scope and the intended wire contract. A provider operation must use GET or POST; do not change the HTTP verb merely to silence the rule. If the reported `PUT` operation is resource-scoped, correct its classification and use the matching resource decorator/template. Otherwise review the provider API design. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `PUT /subscriptions/{subscriptionId}/providers/Microsoft.Confluent/agreements/default`.",
+        "The rule classified this operation as provider-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `PUT`.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Confirm provider scope and the intended wire contract. A provider operation must use GET or POST; do not change the HTTP verb merely to silence the rule. If the reported `PUT` operation is resource-scoped, correct its classification and use the matching resource decorator/template. Otherwise review the provider API design. The suggested remediation has not been validated."
+  }
+]
