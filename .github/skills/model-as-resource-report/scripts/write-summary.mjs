@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 // Writes a compact SUMMARY.md for a model-as-resource report from its manifest.
 // Usage: node write-summary.mjs <aggregate-report-dir> [--tool-commit <sha>] [--gaps <gaps.json>]
-// gaps.json (optional): { "source": url, "operations": [{ "verb", "path", "operation", "reason"? }] }.
+// gaps.json (optional) also writes BICEP-GAP.md:
+//   { "source": url, "otherRuleReport"?: url, "otherRuleSourceSha"?: sha,
+//     "causes": { <id>: { "title", "verdict", "why", "linterFix", "specFix" } },
+//     "operations": [{ "resource", "bicep": url, "verb", "path", "operation", "sourceUrl",
+//                      "cause"?: <id>, "otherRule"?: { "rule", "findingId", "variant", "url" } }] }
+// Every operation that is not flagged must name a documented cause.
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -74,30 +79,118 @@ const lines = [
 ];
 
 if (values.gaps) {
-  const { source, operations: gaps } = JSON.parse(await readFile(values.gaps, "utf8"));
+  const gapData = JSON.parse(await readFile(values.gaps, "utf8"));
   const found = new Map();
   for (const f of findings) {
     if (f.operation?.path) {
       found.set(`${f.operation.verb.toUpperCase()} ${norm(f.operation.path)}`, f);
     }
   }
-  const hits = gaps.filter((g) => found.has(`${g.verb} ${norm(g.path)}`));
+  const gaps = gapData.operations.map((g) => ({
+    ...g,
+    finding: found.get(`${g.verb} ${norm(g.path)}`),
+  }));
+  for (const g of gaps) {
+    if (!g.finding && !gapData.causes?.[g.cause]) {
+      throw new Error(`Missed gap operation ${g.verb} ${g.path} has no documented cause.`);
+    }
+  }
+  const missed = gaps.filter((g) => !g.finding);
+  const covered = gaps.length - missed.length;
+  const byCause = Object.entries(gapData.causes ?? {}).map(([id, cause]) => ({
+    id,
+    cause,
+    items: missed.filter((g) => g.cause === id),
+  }));
   lines.push(
     "## Coverage of the Bicep-parity rule gap",
     "",
-    `${hits.length} of ${gaps.length} operations listed in the Bicep-parity [rule gap](${source}) are flagged.`,
+    `${covered} of ${gaps.length} operations listed in the Bicep-parity [rule gap](${gapData.source}) are flagged. ` +
+      `[Per-operation details](BICEP-GAP.md) link every operation to its Bicep issue and finding.`,
     "",
-    "| Operation | Result |",
-    "| --- | --- |",
-    ...gaps.map((g) => {
-      const f = found.get(`${g.verb} ${norm(g.path)}`);
-      const result = f
-        ? `[${f.findingId}](../../../${f.projectRoot}/${reportDirectory}/README.md#${f.findingId.toLowerCase()}) \`${f.recommendedDecorator}\``
-        : `not flagged: ${g.reason ?? "outside rule scope"}`;
-      return `| \`${g.verb}\` \`${g.operation}\` | ${result} |`;
-    }),
+    "| Missed: cause | Operations | Verdict |",
+    "| --- | ---: | --- |",
+    ...byCause.map(
+      ({ id, cause, items }) =>
+        `| [${cause.title}](BICEP-GAP.md#${id}) | ${items.length} | ${cause.verdict} |`,
+    ),
     "",
   );
+  await writeFile(join(dir, "BICEP-GAP.md"), bicepGapPage(gapData, gaps, covered, byCause));
+}
+
+function bicepGapPage(gapData, gaps, covered, byCause) {
+  const findingLink = (f) =>
+    `[${f.findingId}](../../../${f.projectRoot}/${reportDirectory}/README.md#${f.findingId.toLowerCase()})`;
+  const op = (g) => `[\`${g.verb} ${g.operation}\`](${g.sourceUrl})`;
+  const bicep = (g) => `[\`${g.resource}\`](${g.bicep})`;
+  const page = [
+    "# model-as-resource: Bicep-parity gap coverage",
+    "",
+    `[← summary](SUMMARY.md) · [Bicep-parity rule gap](${gapData.source})`,
+    "",
+    `The Bicep-parity report lists ${gaps.length} operations (${new Set(gaps.map((g) => g.resource)).size} resource types) ` +
+      `that encode an unregistered resource but were not flagged by provider-or-resource-operation. ` +
+      `model-as-resource flags **${covered}**; ${gaps.length - covered} are not flagged, for the reasons below.`,
+    "",
+    "Operation links point to the source cited by the Bicep report (specs commit " +
+      "`7008c2cc8b`); finding links point to this report " +
+      `(specs commit \`${sourceSha.slice(0, 10)}\`).`,
+    "",
+    "## Missed operations by cause",
+    "",
+  ];
+  for (const { id, cause, items } of byCause) {
+    page.push(
+      `<a id="${id}"></a>`,
+      "",
+      `### ${cause.title} (${items.length})`,
+      "",
+      `**Verdict:** ${cause.verdict}`,
+      "",
+      `**Why it is not flagged:** ${cause.why}`,
+      "",
+      `**Linter fix:** ${cause.linterFix}`,
+      "",
+      `**Spec fix:** ${cause.specFix}`,
+      "",
+      "| Bicep issue | Operation | Other rule |",
+      "| --- | --- | --- |",
+      ...items.map(
+        (g) =>
+          `| ${bicep(g)} | ${op(g)} | ${
+            g.otherRule
+              ? `[${g.otherRule.rule} ${g.otherRule.findingId}](${g.otherRule.url}) (\`${g.otherRule.variant}\`)`
+              : "none"
+          } |`,
+      ),
+      "",
+    );
+  }
+  page.push(
+    "## Flagged operations",
+    "",
+    "| Bicep issue | Operation | Finding |",
+    "| --- | --- | --- |",
+    ...gaps
+      .filter((g) => g.finding)
+      .map(
+        (g) =>
+          `| ${bicep(g)} | ${op(g)} | ${findingLink(g.finding)} \`${g.finding.recommendedDecorator}\` |`,
+      ),
+    "",
+    "## Method",
+    "",
+    "- Operations are matched to findings by HTTP verb and route, with path parameters normalized.",
+    "- Causes were confirmed by compiling each spec and inspecting the operation's resolved route, ARM operation kind, " +
+      "and the serialized `id`/`name`/`type` properties of its success response, against the rule source.",
+    gapData.otherRuleReport
+      ? `- Other-rule links are from the [use-operation-decorator report](${gapData.otherRuleReport}) ` +
+          `(specs commit \`${String(gapData.otherRuleSourceSha).slice(0, 10)}\`).`
+      : "",
+    "",
+  );
+  return page.join("\n");
 }
 
 const affected = manifest.projects
