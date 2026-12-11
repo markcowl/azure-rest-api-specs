@@ -40,6 +40,19 @@ Use the common workflow in
    child resource, creating intermediate resources if needed. Prefer keeping
    published wire routes intact. Recommendations are not validated service
    fixes.
+7. Compare with the Bicep parity report's "Action attached to an ancestor
+   resource" candidates. Download its `manifest.json`, `poro-gaps.json`, and
+   `findings.json` into a local directory and run:
+
+   ```text
+   node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --report-directory <report> --bicep-parity <local-bicep-report-dir> --bicep-parity-url https://github.com/<owner>/<repo>/blob/<commit>/<Bicep-report-dir>
+   ```
+
+   This adds summary statistics to the executive summary, a **Bicep parity**
+   block to every finding, and a section explaining each unreported candidate.
+   Every unreported candidate and rule-only finding must have a non-`unexplained`
+   reason. Rerun it after any regeneration; a plain rerun recompiles enriched
+   projects instead of reusing them.
 
 The rule uses `resolveArmResources` and inspects registered POST actions only.
 Fixed singleton `literal/literal` pairs, unrelated routes, other verbs, and

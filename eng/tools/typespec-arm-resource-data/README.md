@@ -28,6 +28,7 @@ node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --ru
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --rule use-operation-decorator --project Microsoft.Example --report-directory Report_operation_decorator
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --rule model-as-resource --report-directory Report_model_as_resource
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --rule arm-resource-action-attachment --project Microsoft.Example --report-directory Report_action_attachment --arm-library-package-version 0.75.0 --arm-library-package-sha256 <sha256> --arm-library-source-commit <commit>
+node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --report-directory Report_action_attachment --bicep-parity <local-bicep-report-dir> --bicep-parity-url https://github.com/<owner>/<repo>/blob/<commit>/<Bicep-report-dir>
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --operation-summary --report-directory Report_provider_operation
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --operation-categories --report-directory Report_provider_operation --tool-source-commit reusable-arm-tools --resume
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --report-directory Report_20261105 --source-ref upstream/main --tool-source-commit HEAD
