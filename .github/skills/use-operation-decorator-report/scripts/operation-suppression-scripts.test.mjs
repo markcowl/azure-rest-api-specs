@@ -113,7 +113,7 @@ async function fixture(t, text = source) {
       inventory,
       ...args,
     ]);
-  const verify = () =>
+  const verify = (...args) =>
     run("verify-operation-suppressions.mjs", [
       "--root",
       root,
@@ -123,9 +123,49 @@ async function fixture(t, text = source) {
       inventory,
       "--output",
       join(root, "verification.json"),
+      ...args,
     ]);
-  return { root, manifest, finding, save, suppress, verify, inventory };
+  return { root, manifest, finding, save, suppress, verify, inventory, git };
 }
+
+test("records an explicit upstream comparison without relabeling the report source or permitting API edits", async (t) => {
+  const f = await fixture(t);
+  const applied = f.suppress("--apply");
+  assert.equal(applied.status, 0, applied.stderr);
+  const changed = await readFile(join(f.root, sourceFile), "utf8");
+  const upstream = (text) =>
+    text.replace(
+      "Keep this existing directive.",
+      "Reviewed upstream justification.",
+    );
+  await writeFile(join(f.root, sourceFile), upstream(source));
+  f.git("add", sourceFile);
+  f.git(
+    "-c",
+    "user.name=Test",
+    "-c",
+    "user.email=test@example.invalid",
+    "commit",
+    "--quiet",
+    "-m",
+    "Upstream directive",
+  );
+  const comparisonSha = f.git("rev-parse", "HEAD").trim();
+  await writeFile(join(f.root, sourceFile), upstream(changed));
+  assert.notEqual(f.verify().status, 0);
+  const verified = f.verify("--comparison-ref", comparisonSha);
+  assert.equal(verified.status, 0, verified.stderr);
+  const evidence = JSON.parse(
+    await readFile(join(f.root, "verification.json"), "utf8"),
+  );
+  assert.equal(evidence.sourceSha, f.manifest.sourceSha);
+  assert.equal(evidence.comparisonSourceSha, comparisonSha);
+  await writeFile(
+    join(f.root, sourceFile),
+    upstream(changed).replace("@get", "@post"),
+  );
+  assert.notEqual(f.verify("--comparison-ref", comparisonSha).status, 0);
+});
 
 test("deduplicates operation diagnostics, preserves existing directives, and rejects API changes", async (t) => {
   const f = await fixture(t);

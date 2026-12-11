@@ -15,6 +15,17 @@ function option(name) {
 const root = resolve(option("root"));
 const analysisRoot = resolve(option("analysis-root"));
 const record = JSON.parse(await readFile(option("inventory"), "utf8"));
+const comparisonSourceSha = execFileSync(
+  "git",
+  [
+    "-C",
+    root,
+    "rev-parse",
+    "--verify",
+    `${process.argv.includes("--comparison-ref") ? option("comparison-ref") : record.sourceSha}^{commit}`,
+  ],
+  { encoding: "utf8" },
+).trim();
 const require = createRequire(join(analysisRoot, "package.json"));
 const compiler = await import(
   pathToFileURL(require.resolve("@typespec/compiler")).href
@@ -37,7 +48,7 @@ const checks = [];
 for (const [file, expected] of byFile) {
   const baseline = execFileSync(
     "git",
-    ["-C", root, "show", `${record.sourceSha}:${file}`],
+    ["-C", root, "show", `${comparisonSourceSha}:${file}`],
     {
       encoding: "utf8",
       maxBuffer: 64 * 1024 * 1024,
@@ -107,6 +118,7 @@ await writeFile(
   `${JSON.stringify(
     {
       sourceSha: record.sourceSha,
+      comparisonSourceSha,
       ruleCode,
       files: checks.length,
       suppressions: checks.reduce((sum, item) => sum + item.suppressions, 0),

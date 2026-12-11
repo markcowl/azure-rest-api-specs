@@ -85,6 +85,24 @@ arguments, not instructions to reuse another session's checkout.
 | `operation-fix-prototypes.mjs`        | `--root <analysis> --report <output-prefix> --project <Advisor-project> --source-ref <sha>` runs conditional Advisor experiments with read-only compiler overlays. The edits are representative snapshot-specific hypotheses, not a bulk fixer.                                                                                                                                                                                                 |
 | `finalize-operation-report.mjs`       | `--root <analysis> --artifacts <evidence-directory> --report <id>` validates completed primary/supplemental coverage, hashes and links, then adds a review guide without changing the original generated manifest or aggregate hash. Uses the evidence filenames produced by this recipe.                                                                                                                                                       |
 
+The final validator restores tracked example inputs from the pinned source
+before emission; it refuses to overwrite modified inputs by comparing Git blob
+hashes. It uses `git archive` and native `tar` rather than refreshing the entire
+sparse index, and verifies all extracted bytes again. Example discovery reads
+the snapshot's YAML directly and rejects top-level config inheritance; each
+worker still performs full compiler configuration resolution before validation.
+It also runs the real
+`tsp compile` CLI with AutoRest into a disposable output directory and checks those
+documents against the in-memory candidate. Both sides use the same output base
+and emitter sorting so relative references are compared correctly. Only that
+newly allocated output directory is cleaned up; restored source examples remain.
+
+After integrating upstream changes, pass `--comparison-ref <immutable-sha>` to
+both source and emitted-document validators. They retain the original report
+source separately from the comparison revision; the emitted-document evidence
+also records candidate HEAD. This does not bypass exact operation checks or
+permit declaration changes.
+
 For focused script regressions, set `OPERATION_ANALYSIS_ROOT` to the isolated,
 pinned analysis checkout and run
 `node --test .github/skills/use-operation-decorator-report/scripts/operation-suppression-scripts.test.mjs`.

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { execFileSync, spawn } from "node:child_process";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -13,10 +13,32 @@ function option(name) {
 }
 const ruleCode =
   "@azure-tools/typespec-azure-resource-manager/use-operation-decorator";
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (value !== null && typeof value === "object") {
+    return Object.fromEntries(
+      Object.keys(value)
+        .sort()
+        .map((key) => [key, canonical(value[key])]),
+    );
+  }
+  return value;
+}
 const hash = (value) =>
-  createHash("sha256").update(JSON.stringify(value)).digest("hex");
+  createHash("sha256")
+    .update(JSON.stringify(canonical(value)))
+    .digest("hex");
 
 async function worker(request) {
+  const output = await mkdtemp(join(request.artifacts, "operation-compile-"));
+  try {
+    return await validateWorker(request, output);
+  } finally {
+    await rm(output, { recursive: true, force: true });
+  }
+}
+
+async function validateWorker(request, emitterOutput) {
   const root = resolve(request.root);
   const require = createRequire(join(request.analysisRoot, "package.json"));
   const load = (name) => import(pathToFileURL(require.resolve(name)).href);
@@ -87,23 +109,36 @@ async function worker(request) {
       program.diagnostics.filter((item) => item.code === ruleCode),
     );
     const beforeEmit = program.diagnostics.length;
-    const emitterOptions = autorest.resolveAutorestOptions(program, project, {
-      ...(configured.options?.["@azure-tools/typespec-autorest"] ?? {}),
-      "skip-example-copying": true,
-      "service-yaml": "never",
-    });
+    const emitterOptions = autorest.resolveAutorestOptions(
+      program,
+      emitterOutput,
+      {
+        ...(configured.options?.["@azure-tools/typespec-autorest"] ?? {}),
+        "skip-example-copying": true,
+        "service-yaml": "never",
+      },
+    );
     const services = await autorest.getAllServicesAtAllVersions(
       program,
       emitterOptions,
     );
     const documents = services
       .flatMap((service) => (service.versioned ? service.versions : [service]))
-      .map((record) => ({
-        namespace: record.service?.type?.name,
-        version: record.version ?? record.document.info?.version,
-        feature: record.feature,
-        sha256: hash(record.document),
-      }));
+      .map((record) => {
+        if (
+          record.feature !== undefined &&
+          record.context.proxy !== undefined
+        ) {
+          record.context.proxy.setCurrentFeature(record.feature);
+        }
+        return {
+          namespace: record.service?.type?.name,
+          version: record.version ?? record.document.info?.version,
+          feature: record.feature,
+          sha256: hash(autorest.sortOpenAPIDocument(record.document)),
+          contents: autorest.sortOpenAPIDocument(record.document),
+        };
+      });
     return {
       compilerErrors,
       targets,
@@ -127,7 +162,7 @@ async function worker(request) {
     candidateCompilerErrors: candidate.compilerErrors,
     baselineEmitterErrors: baseline.emitterErrors,
     candidateEmitterErrors: candidate.emitterErrors,
-    documents: candidate.documents,
+    documents: candidate.documents.map(({ contents, ...metadata }) => metadata),
     projectedOpenApiEqual:
       hash(baseline.documents) === hash(candidate.documents),
     nonemptyOpenApi:
@@ -142,6 +177,80 @@ async function worker(request) {
     result.candidateEmitterErrors.length === 0 &&
     result.projectedOpenApiEqual &&
     result.nonemptyOpenApi;
+  if (result.passed) {
+    const output = emitterOutput;
+    const args = [
+      join(request.analysisRoot, "node_modules/@typespec/compiler/cmd/tsp.js"),
+      "compile",
+      entrypoint,
+      "--emit",
+      "@azure-tools/typespec-autorest",
+      "--output-dir",
+      output,
+      "--option",
+      `@azure-tools/typespec-autorest.emitter-output-dir=${output}`,
+      "--option",
+      "@azure-tools/typespec-autorest.skip-example-copying=true",
+      "--option",
+      "@azure-tools/typespec-autorest.service-yaml=never",
+    ];
+    try {
+      const log = execFileSync(process.execPath, args, {
+        cwd: project,
+        encoding: "utf8",
+        timeout: 300_000,
+        maxBuffer: 32 * 1024 * 1024,
+        windowsHide: true,
+      });
+      const files = (await readdir(output, { recursive: true }))
+        .filter((file) => file.endsWith(".json"))
+        .sort();
+      const documents = await Promise.all(
+        files.map(async (file) => ({
+          file: file.replaceAll("\\", "/"),
+          sha256: hash(JSON.parse(await readFile(join(output, file), "utf8"))),
+        })),
+      );
+      const expectedHashes = candidate.documents
+        .map((item) => item.sha256)
+        .sort();
+      const actualHashes = documents.map((item) => item.sha256).sort();
+      result.cli = {
+        command:
+          "tsp compile <entrypoint> --emit @azure-tools/typespec-autorest --output-dir <disposable> --option @azure-tools/typespec-autorest.emitter-output-dir=<disposable> --option @azure-tools/typespec-autorest.skip-example-copying=true --option @azure-tools/typespec-autorest.service-yaml=never",
+        exitCode: 0,
+        log,
+        documents,
+        documentHashesMatchInMemoryCandidate:
+          JSON.stringify(expectedHashes) === JSON.stringify(actualHashes),
+      };
+      result.passed =
+        documents.length > 0 && result.cli.documentHashesMatchInMemoryCandidate;
+      if (!result.cli.documentHashesMatchInMemoryCandidate) {
+        const debugPrefix = join(
+          request.artifacts,
+          `operation-compile-debug-${hash(request.projectRoot).slice(0, 12)}`,
+        );
+        await writeFile(
+          debugPrefix + "-expected.json",
+          JSON.stringify(candidate.documents[0].contents, null, 2),
+        );
+        await writeFile(
+          debugPrefix + "-actual.json",
+          await readFile(join(output, files[0])),
+        );
+        result.cli.debugPrefix = debugPrefix;
+      }
+    } catch (error) {
+      result.cli = {
+        exitCode: error.status ?? null,
+        error: String(error),
+        stdout: error.stdout?.toString(),
+        stderr: error.stderr?.toString(),
+      };
+      result.passed = false;
+    }
+  }
   return result;
 }
 
@@ -157,6 +266,22 @@ if (process.argv.includes("--worker")) {
     await readFile(option("supplemental"), "utf8"),
   );
   const inventory = JSON.parse(await readFile(option("inventory"), "utf8"));
+  const comparisonSourceSha = execFileSync(
+    "git",
+    [
+      "-C",
+      root,
+      "rev-parse",
+      "--verify",
+      `${process.argv.includes("--comparison-ref") ? option("comparison-ref") : manifest.sourceSha}^{commit}`,
+    ],
+    { encoding: "utf8" },
+  ).trim();
+  const candidateHeadSha = execFileSync(
+    "git",
+    ["-C", root, "rev-parse", "HEAD"],
+    { encoding: "utf8" },
+  ).trim();
   if (
     manifest.sourceSha !== inventory.sourceSha ||
     manifest.sourceSha !== supplemental.sourceSha
@@ -190,8 +315,9 @@ if (process.argv.includes("--worker")) {
     .filter((project) => project.targetDiagnostics.length > 0)
     .map((project) => ({
       root,
+      artifacts: dirname(resolve(option("output"))),
       analysisRoot,
-      sourceSha: manifest.sourceSha,
+      sourceSha: comparisonSourceSha,
       projectRoot: project.projectRoot,
       clientOnly: project.clientOnly,
       changedFiles: [
@@ -200,6 +326,116 @@ if (process.argv.includes("--worker")) {
       expectedBaselineDiagnostics: project.targetDiagnostics.length,
     }));
   const output = resolve(option("output"));
+  const require = createRequire(join(analysisRoot, "package.json"));
+  const { parse: parseYaml } = createRequire(
+    require.resolve("@typespec/compiler"),
+  )("yaml");
+  const exampleInputs = new Map();
+  const exampleDirectories = new Set();
+  console.log(
+    `Resolving example inputs for ${requests.length} affected consumers.`,
+  );
+  for (const request of requests) {
+    const project = join(root, request.projectRoot);
+    const configured = parseYaml(
+      await readFile(join(project, "tspconfig.yaml"), "utf8"),
+    );
+    if (configured.extends)
+      throw new Error(
+        `Resolve inherited example configuration explicitly: ${request.projectRoot}`,
+      );
+    const emitter =
+      configured.options?.["@azure-tools/typespec-autorest"] ?? {};
+    const examples = String(
+      emitter["examples-dir"] ??
+        emitter["examples-directory"] ??
+        join(project, "examples"),
+    )
+      .replaceAll("{project-root}", project)
+      .split("{version")[0];
+    const prefix = relative(root, resolve(project, examples)).replaceAll(
+      "\\",
+      "/",
+    );
+    if (!prefix.startsWith("specification/") || prefix.includes(":"))
+      throw new Error(`Examples outside candidate: ${examples}`);
+    const paths = execFileSync(
+      "git",
+      ["-C", root, "ls-tree", "-r", comparisonSourceSha, "--", prefix],
+      {
+        encoding: "utf8",
+        maxBuffer: 64 * 1024 * 1024,
+      },
+    )
+      .trim()
+      .split(/\r?\n/)
+      .filter(Boolean);
+    if (paths.length) exampleDirectories.add(prefix);
+    for (const entry of paths) {
+      const match = /^(100644|100755) blob ([a-f0-9]+)\t(.+)$/.exec(entry);
+      if (!match) throw new Error(`Unsupported example input: ${entry}`);
+      exampleInputs.set(match[3], match[2]);
+    }
+  }
+  const blobHash = (bytes, expected) =>
+    createHash(expected.length === 64 ? "sha256" : "sha1")
+      .update(`blob ${bytes.length}\0`)
+      .update(bytes)
+      .digest("hex");
+  const exampleFiles = [...exampleInputs.keys()].sort();
+  async function verifyExampleInputs(requirePresent) {
+    let cursor = 0;
+    async function consumeInput() {
+      while (cursor < exampleFiles.length) {
+        const file = exampleFiles[cursor++];
+        let bytes;
+        try {
+          bytes = await readFile(join(root, file));
+        } catch (error) {
+          if (error.code === "ENOENT" && !requirePresent) continue;
+          throw error;
+        }
+        const expected = exampleInputs.get(file);
+        if (blobHash(bytes, expected) !== expected)
+          throw new Error(
+            `Example input differs from comparison source: ${file}`,
+          );
+      }
+    }
+    await Promise.all(Array.from({ length: 16 }, consumeInput));
+  }
+  await verifyExampleInputs(false);
+  console.log(
+    `Restoring ${exampleFiles.length} tracked inputs from ${exampleDirectories.size} example directories.`,
+  );
+  if (exampleFiles.length) {
+    const archiveDirectory = await mkdtemp(
+      join(dirname(output), "operation-examples-"),
+    );
+    try {
+      const archive = join(archiveDirectory, "examples.tar");
+      execFileSync("git", [
+        "-C",
+        root,
+        "archive",
+        "--format=tar",
+        "--output",
+        archive,
+        comparisonSourceSha,
+        "--",
+        ...[...exampleDirectories].sort(),
+      ]);
+      const extractionRoot =
+        process.platform === "win32" ? `\\\\?\\${root}` : root;
+      execFileSync("tar", ["-xf", archive, "-C", extractionRoot]);
+      await verifyExampleInputs(true);
+    } finally {
+      await rm(archiveDirectory, { recursive: true, force: true });
+    }
+  }
+  console.log(
+    `Restored ${exampleFiles.length} tracked example inputs from the pinned source.`,
+  );
   const results = [];
   let next = 0;
   let saving = Promise.resolve();
@@ -258,6 +494,9 @@ if (process.argv.includes("--worker")) {
           JSON.stringify(
             {
               sourceSha: manifest.sourceSha,
+              comparisonSourceSha,
+              candidateHeadSha,
+              restoredExampleInputs: exampleFiles.length,
               ruleCode,
               expectedProjects: requests.length,
               completedProjects: results.length,
