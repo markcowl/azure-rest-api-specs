@@ -97,3 +97,14 @@ with `--root`, `--report`, and `--output`. That mode takes the selected rule and
 the primary manifest; do not use its rule-specific suppression mode. Preserve the primary
 manifest's skipped status, publish supplemental findings separately, and disclose possible
 overlap with main-bearing child projects.
+
+## Summary
+
+After the scan, write the compact `SUMMARY.md` (decorator totals, fix guidance, affected-spec table and optional gap coverage):
+
+```console
+node .github/skills/model-as-resource-report/scripts/write-summary.mjs documentation/typespec-arm-resource-data/<REPORT_ID> --tool-commit <tool-sha> [--gaps gaps.json]
+```
+
+`gaps.json` is `{ "source": url, "operations": [{ "verb", "path", "operation", "reason" }] }`; operations are matched by verb and normalized path.
+
