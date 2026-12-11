@@ -120,6 +120,16 @@ not just nonoverlapping parent folders: it deliberately excludes nested projects
 from a parent's scan. Reconcile all new directive identities against the exact
 operation inventory and leave human approval required.
 
+`finalize-operation-suppression-validation.mjs --artifacts <evidence-directory>
+--root <candidate> --report-directory <existing-report-directory>
+--tool-source-commit <helper-commit>` reconciles the complete affected-consumer
+set against both manifests, the exact-operation inventory, source equivalence,
+candidate HEAD, and normal suppression checks before writing three supplemental
+validation JSON files. Supply `--retry <successful-worker-result.json>` for each
+failed original worker that was revalidated after a harness correction. It keeps
+those original failed attempts, replaces raw CLI logs with hashes/byte counts,
+adds immutable source links, and does not change the original manifest or hashes.
+
 For focused script regressions, set `OPERATION_ANALYSIS_ROOT` to the isolated,
 pinned analysis checkout and run
 `node --test .github/skills/use-operation-decorator-report/scripts/operation-suppression-scripts.test.mjs`.

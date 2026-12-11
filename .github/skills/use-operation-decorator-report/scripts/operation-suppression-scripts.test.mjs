@@ -257,3 +257,133 @@ test("refuses to apply an incomplete report", async (t) => {
   );
   assert.equal(await readFile(join(f.root, sourceFile), "utf8"), source);
 });
+
+test("finalization requires complete successful evidence, retains failed attempts, and omits private logs", async (t) => {
+  const f = await fixture(t);
+  const sha = f.manifest.sourceSha;
+  f.manifest.projects[0].projectRoot = "specification/test";
+  await f.save();
+  const directory = join(
+    f.root,
+    "documentation/typespec-arm-resource-data",
+    report,
+  );
+  const document = { namespace: "Test", version: "v1", sha256: "a".repeat(64) };
+  const successful = {
+    projectRoot: "specification/test",
+    entrypoint: "main.tsp",
+    expectedBaselineDiagnostics: 1,
+    baselineDiagnostics: 1,
+    remainingDiagnostics: [],
+    baselineCompilerErrors: [],
+    candidateCompilerErrors: [],
+    baselineEmitterErrors: [],
+    candidateEmitterErrors: [],
+    documents: [document],
+    projectedOpenApiEqual: true,
+    nonemptyOpenApi: true,
+    passed: true,
+    cli: {
+      exitCode: 0,
+      documentHashesMatchInMemoryCandidate: true,
+      documents: [{ file: "openapi.json", sha256: document.sha256 }],
+      log: `${f.root}: private local compiler log`,
+    },
+  };
+  const original = {
+    sourceSha: sha,
+    comparisonSourceSha: sha,
+    candidateHeadSha: sha,
+    expectedProjects: 1,
+    completedProjects: 1,
+    projects: [{ ...successful, passed: false }],
+  };
+  const checked = {
+    sourceFile,
+    justification: "Back compat: Test.",
+    location: { line: 1 },
+  };
+  for (const [path, data] of [
+    [
+      join(directory, "client-supplement.json"),
+      { sourceSha: sha, projects: [] },
+    ],
+    [
+      join(f.root, "operation-suppressions-applied.json"),
+      {
+        sourceSha: sha,
+        uniqueOperations: 1,
+        records: [{ sourceFile, reason: checked.justification }],
+      },
+    ],
+    [join(f.root, "operation-suppression-validation-upstream.json"), original],
+    [
+      join(f.root, "operation-normal-suppression-diff-owning-projects.json"),
+      {
+        baseRevision: sha,
+        headRevision: sha,
+        counts: { new: 1, removed: 0, changed: 0 },
+        checkedSuppressions: { requiresApproval: true, counts: { new: 1 } },
+        newSuppressions: [checked],
+        removedSuppressions: [],
+        changedSuppressions: [],
+      },
+    ],
+    [
+      join(f.root, "operation-suppression-source-equivalence-upstream.json"),
+      {
+        sourceSha: sha,
+        comparisonSourceSha: sha,
+        suppressions: 1,
+        files: 1,
+        checks: [
+          {
+            sourceFile,
+            operationScoped: true,
+            syntaxValid: true,
+            formattedSourceWithoutNewDirectivesMatchesBaseline: true,
+          },
+        ],
+      },
+    ],
+    [join(f.root, "retry.json"), successful],
+  ])
+    await writeFile(path, JSON.stringify(data));
+  const run = (...args) =>
+    spawnSync(
+      process.execPath,
+      [
+        join(scripts, "finalize-operation-suppression-validation.mjs"),
+        "--artifacts",
+        f.root,
+        "--root",
+        f.root,
+        "--report-directory",
+        directory,
+        "--tool-source-commit",
+        sha,
+        ...args,
+      ],
+      { encoding: "utf8" },
+    );
+  assert.notEqual(run().status, 0);
+  const result = run("--retry", join(f.root, "retry.json"));
+  assert.equal(result.status, 0, result.stderr);
+  const output = join(directory, "suppression-validation.json");
+  const text = await readFile(output, "utf8");
+  const evidence = JSON.parse(text);
+  assert.equal(evidence.passed, true);
+  assert.equal(evidence.revalidated[0].initial.passed, false);
+  assert.equal(evidence.projects[0].cli.log, undefined);
+  assert.equal(
+    evidence.projects[0].cli.logEvidence.bytes,
+    Buffer.byteLength(successful.cli.log),
+  );
+  original.projects = [];
+  await writeFile(
+    join(f.root, "operation-suppression-validation-upstream.json"),
+    JSON.stringify(original),
+  );
+  assert.notEqual(run("--retry", join(f.root, "retry.json")).status, 0);
+  assert.equal(await readFile(output, "utf8"), text);
+});
