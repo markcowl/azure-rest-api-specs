@@ -103,6 +103,20 @@ source separately from the comparison revision; the emitted-document evidence
 also records candidate HEAD. This does not bypass exact operation checks or
 permit declaration changes.
 
+Compiler configuration is resolved with the same disposable output overrides
+as the real CLI, including templates containing `{emitter-output-dir}`.
+Custom AutoRest `output-file` templates with leading parent segments are
+normalized inside the disposable output folder on both comparison sides;
+resolved absolute paths must stay inside that folder, and nested parent traversal
+is rejected. Workers record the
+validator source hash and any output-file override. This changes artifact
+placement, not service source or API shape.
+
+For the repository suppression-diff CLI, include every owning TypeSpec project,
+not just nonoverlapping parent folders: it deliberately excludes nested projects
+from a parent's scan. Reconcile all new directive identities against the exact
+operation inventory and leave human approval required.
+
 For focused script regressions, set `OPERATION_ANALYSIS_ROOT` to the isolated,
 pinned analysis checkout and run
 `node --test .github/skills/use-operation-decorator-report/scripts/operation-suppression-scripts.test.mjs`.

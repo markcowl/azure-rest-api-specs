@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { execFileSync, spawn } from "node:child_process";
 import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 function option(name) {
@@ -39,6 +39,9 @@ async function worker(request) {
 }
 
 async function validateWorker(request, emitterOutput) {
+  const validatorSourceSha256 = createHash("sha256")
+    .update(await readFile(process.argv[1]))
+    .digest("hex");
   const root = resolve(request.root);
   const require = createRequire(join(request.analysisRoot, "package.json"));
   const load = (name) => import(pathToFileURL(require.resolve(name)).href);
@@ -61,6 +64,14 @@ async function validateWorker(request, emitterOutput) {
     {
       entrypoint,
       cwd: project,
+      overrides: {
+        outputDir: emitterOutput,
+        options: {
+          "@azure-tools/typespec-autorest": {
+            "emitter-output-dir": emitterOutput,
+          },
+        },
+      },
     },
   );
   if (configDiagnostics.some((item) => item.severity === "error")) {
@@ -77,6 +88,41 @@ async function validateWorker(request, emitterOutput) {
     linterRuleSetOverrides: undefined,
     linterRuleSet: { enable: { [ruleCode]: true } },
   };
+  const configuredOutputFile =
+    configured.options?.["@azure-tools/typespec-autorest"]?.["output-file"];
+  if (
+    configuredOutputFile !== undefined &&
+    typeof configuredOutputFile !== "string"
+  ) {
+    throw new Error("AutoRest output-file must be a string.");
+  }
+  const relativeOutputFile =
+    configuredOutputFile !== undefined && isAbsolute(configuredOutputFile)
+      ? relative(emitterOutput, configuredOutputFile)
+      : configuredOutputFile;
+  if (
+    configuredOutputFile !== undefined &&
+    isAbsolute(configuredOutputFile) &&
+    (relativeOutputFile === ".." ||
+      relativeOutputFile.replaceAll("\\", "/").startsWith("../") ||
+      isAbsolute(relativeOutputFile))
+  ) {
+    throw new Error(
+      "Resolved AutoRest output-file escapes the disposable folder.",
+    );
+  }
+  const outputFile = relativeOutputFile
+    ?.replaceAll("\\", "/")
+    .replace(/^(?:\.\.?\/)+/, "");
+  if (
+    outputFile !== undefined &&
+    (!outputFile ||
+      isAbsolute(outputFile) ||
+      outputFile.split("/").includes(".."))
+  )
+    throw new Error("AutoRest output-file contains nested parent traversal.");
+  const outputFileOptions =
+    outputFile === undefined ? {} : { "output-file": outputFile };
   const baselineHost = {
     ...host,
     async readFile(path) {
@@ -114,6 +160,7 @@ async function validateWorker(request, emitterOutput) {
       emitterOutput,
       {
         ...(configured.options?.["@azure-tools/typespec-autorest"] ?? {}),
+        ...outputFileOptions,
         "skip-example-copying": true,
         "service-yaml": "never",
       },
@@ -153,6 +200,7 @@ async function validateWorker(request, emitterOutput) {
   const baseline = await inspect(baselineHost);
   const candidate = await inspect(host);
   const result = {
+    validatorSourceSha256,
     projectRoot: request.projectRoot,
     entrypoint: request.clientOnly ? "client.tsp" : "main.tsp",
     expectedBaselineDiagnostics: request.expectedBaselineDiagnostics,
@@ -193,6 +241,12 @@ async function validateWorker(request, emitterOutput) {
       "@azure-tools/typespec-autorest.skip-example-copying=true",
       "--option",
       "@azure-tools/typespec-autorest.service-yaml=never",
+      ...(outputFile === undefined
+        ? []
+        : [
+            "--option",
+            `@azure-tools/typespec-autorest.output-file=${outputFile}`,
+          ]),
     ];
     try {
       const log = execFileSync(process.execPath, args, {
@@ -219,6 +273,7 @@ async function validateWorker(request, emitterOutput) {
         command:
           "tsp compile <entrypoint> --emit @azure-tools/typespec-autorest --output-dir <disposable> --option @azure-tools/typespec-autorest.emitter-output-dir=<disposable> --option @azure-tools/typespec-autorest.skip-example-copying=true --option @azure-tools/typespec-autorest.service-yaml=never",
         exitCode: 0,
+        outputFileOverride: outputFile,
         log,
         documents,
         documentHashesMatchInMemoryCandidate:
@@ -226,7 +281,10 @@ async function validateWorker(request, emitterOutput) {
       };
       result.passed =
         documents.length > 0 && result.cli.documentHashesMatchInMemoryCandidate;
-      if (!result.cli.documentHashesMatchInMemoryCandidate) {
+      if (
+        !result.cli.documentHashesMatchInMemoryCandidate &&
+        files.length > 0
+      ) {
         const debugPrefix = join(
           request.artifacts,
           `operation-compile-debug-${hash(request.projectRoot).slice(0, 12)}`,
