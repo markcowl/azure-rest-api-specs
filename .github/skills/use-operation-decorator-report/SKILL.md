@@ -111,6 +111,9 @@ resolved absolute paths must stay inside that folder, and nested parent traversa
 is rejected. Workers record the
 validator source hash and any output-file override. This changes artifact
 placement, not service source or API shape.
+For multi-service aggregators, a custom filename lacking `{service-name}` gets
+a service-name prefix on both sides, so same-version services cannot overwrite
+one another during the real CLI check.
 
 For the repository suppression-diff CLI, include every owning TypeSpec project,
 not just nonoverlapping parent folders: it deliberately excludes nested projects

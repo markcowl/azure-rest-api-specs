@@ -121,8 +121,6 @@ async function validateWorker(request, emitterOutput) {
       outputFile.split("/").includes(".."))
   )
     throw new Error("AutoRest output-file contains nested parent traversal.");
-  const outputFileOptions =
-    outputFile === undefined ? {} : { "output-file": outputFile };
   const baselineHost = {
     ...host,
     async readFile(path) {
@@ -155,12 +153,20 @@ async function validateWorker(request, emitterOutput) {
       program.diagnostics.filter((item) => item.code === ruleCode),
     );
     const beforeEmit = program.diagnostics.length;
+    const outputFileOverride =
+      outputFile !== undefined &&
+      compiler.listServices(program).length > 1 &&
+      !outputFile.includes("{service-name}")
+        ? `{service-name}/${outputFile}`
+        : outputFile;
     const emitterOptions = autorest.resolveAutorestOptions(
       program,
       emitterOutput,
       {
         ...(configured.options?.["@azure-tools/typespec-autorest"] ?? {}),
-        ...outputFileOptions,
+        ...(outputFileOverride === undefined
+          ? {}
+          : { "output-file": outputFileOverride }),
         "skip-example-copying": true,
         "service-yaml": "never",
       },
@@ -187,6 +193,7 @@ async function validateWorker(request, emitterOutput) {
         };
       });
     return {
+      outputFileOverride,
       compilerErrors,
       targets,
       documents,
@@ -199,6 +206,7 @@ async function validateWorker(request, emitterOutput) {
   }
   const baseline = await inspect(baselineHost);
   const candidate = await inspect(host);
+  const outputFileOverride = candidate.outputFileOverride;
   const result = {
     validatorSourceSha256,
     projectRoot: request.projectRoot,
@@ -241,11 +249,11 @@ async function validateWorker(request, emitterOutput) {
       "@azure-tools/typespec-autorest.skip-example-copying=true",
       "--option",
       "@azure-tools/typespec-autorest.service-yaml=never",
-      ...(outputFile === undefined
+      ...(outputFileOverride === undefined
         ? []
         : [
             "--option",
-            `@azure-tools/typespec-autorest.output-file=${outputFile}`,
+            `@azure-tools/typespec-autorest.output-file=${outputFileOverride}`,
           ]),
     ];
     try {
@@ -273,7 +281,7 @@ async function validateWorker(request, emitterOutput) {
         command:
           "tsp compile <entrypoint> --emit @azure-tools/typespec-autorest --output-dir <disposable> --option @azure-tools/typespec-autorest.emitter-output-dir=<disposable> --option @azure-tools/typespec-autorest.skip-example-copying=true --option @azure-tools/typespec-autorest.service-yaml=never",
         exitCode: 0,
-        outputFileOverride: outputFile,
+        outputFileOverride,
         log,
         documents,
         documentHashesMatchInMemoryCandidate:
