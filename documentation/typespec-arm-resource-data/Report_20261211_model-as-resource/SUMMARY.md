@@ -37,41 +37,13 @@ resource); it is not a parsing failure.
 
 ## Coverage of the Bicep-parity rule gap
 
-21 of 31 operations listed in the Bicep-parity [rule gap](https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/lint-correlation.md#rule-gap-unregistered-resources-poro-does-not-flag-23) are flagged.
+35 of 54 operations listed in the Bicep-parity [rule gap](https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/lint-correlation.md#rule-gap-unregistered-resources-poro-does-not-flag-23) are flagged. [Per-operation details](BICEP-GAP.md) link every operation to its Bicep issue and finding.
 
-| Operation | Result |
-| --- | --- |
-| `GET` `gatewayApiListByService` | [MAR-17A2675CD8C4FE58](../../../specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/Report_20261211_model-as-resource/README.md#mar-17a2675cd8c4fe58) `@armResourceList` |
-| `PUT` `gatewayApiCreateOrUpdate` | [MAR-4760F912944ADCFC](../../../specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/Report_20261211_model-as-resource/README.md#mar-4760f912944adcfc) `@armResourceCreateOrUpdate` |
-| `GET` `notificationRecipientEmailListByNotification` | [MAR-69E1501F4D02EAE1](../../../specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/Report_20261211_model-as-resource/README.md#mar-69e1501f4d02eae1) `@armResourceList` |
-| `PUT` `notificationRecipientEmailCreateOrUpdate` | [MAR-C721BAFEEF39B506](../../../specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/Report_20261211_model-as-resource/README.md#mar-c721bafeef39b506) `@armResourceCreateOrUpdate` |
-| `GET` `listByNotification` | [MAR-97CAB01F6AE78B51](../../../specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/Report_20261211_model-as-resource/README.md#mar-97cab01f6ae78b51) `@armResourceList` |
-| `PUT` `notificationRecipientUserCreateOrUpdate` | [MAR-D27070DDA689E384](../../../specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/Report_20261211_model-as-resource/README.md#mar-d27070dda689e384) `@armResourceCreateOrUpdate` |
-| `GET` `getContent` | not flagged: route ends in a static singleton segment, not a {name} or collection |
-| `PUT` `replaceContent` | not flagged: route ends in a static singleton segment, not a {name} or collection |
-| `GET` `runbookDraftGet` | not flagged: route ends in a static singleton segment, not a {name} or collection |
-| `PUT` `create` | not flagged: route ends in a static singleton segment, not a {name} or collection |
-| `GET` `testJobGet` | not flagged: route ends in a static singleton segment, not a {name} or collection |
-| `GET` `list` | [MAR-571170832F78E8AC](../../../specification/confluent/resource-manager/Microsoft.Confluent/Confluent/Report_20261211_model-as-resource/README.md#mar-571170832f78e8ac) `@armResourceList` |
-| `PUT` `create` | not flagged: route ends in a static singleton segment, not a {name} or collection |
-| `GET` `list` | [MAR-7BAEA408FF7EBF4C](../../../specification/datadog/resource-manager/Microsoft.Datadog/Datadog/Report_20261211_model-as-resource/README.md#mar-7baea408ff7ebf4c) `@armResourceList` |
-| `PUT` `createOrUpdate` | not flagged: route ends in a static singleton segment, not a {name} or collection |
-| `PUT` `updateAccessPolicy` | [MAR-D0EF08BB2D789131](../../../specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Report_20261211_model-as-resource/README.md#mar-d0ef08bb2d789131) `@armResourceCreateOrUpdate` |
-| `GET` `getVirtualMachineScaleSetNetworkInterface` | [MAR-4B858DC8668D8106](../../../specification/network/resource-manager/Microsoft.Network/Network/Report_20261211_model-as-resource/README.md#mar-4b858dc8668d8106) `@armResourceRead` |
-| `GET` `listVirtualMachineScaleSetVMNetworkInterfaces` | [MAR-620C4D09F1DE00D2](../../../specification/network/resource-manager/Microsoft.Network/Network/Report_20261211_model-as-resource/README.md#mar-620c4d09f1de00d2) `@armResourceList` |
-| `GET` `getVirtualMachineScaleSetIpConfiguration` | [MAR-B1D6F7ACF3ACB3B7](../../../specification/network/resource-manager/Microsoft.Network/Network/Report_20261211_model-as-resource/README.md#mar-b1d6f7acf3acb3b7) `@armResourceRead` |
-| `GET` `listVirtualMachineScaleSetIpConfigurations` | [MAR-AD93F520C301E46D](../../../specification/network/resource-manager/Microsoft.Network/Network/Report_20261211_model-as-resource/README.md#mar-ad93f520c301e46d) `@armResourceList` |
-| `GET` `getVirtualMachineScaleSetPublicIPAddress` | [MAR-4F9607C55D335EBD](../../../specification/network/resource-manager/Microsoft.Network/Network/Report_20261211_model-as-resource/README.md#mar-4f9607c55d335ebd) `@armResourceRead` |
-| `GET` `listVirtualMachineScaleSetVMPublicIPAddresses` | [MAR-12BBDD73471EE88F](../../../specification/network/resource-manager/Microsoft.Network/Network/Report_20261211_model-as-resource/README.md#mar-12bbdd73471ee88f) `@armResourceList` |
-| `PUT` `expressRouteConnectionsCreateOrUpdate` | [MAR-EA109DFE55DCAC48](../../../specification/network/resource-manager/Microsoft.Network/Network/Report_20261211_model-as-resource/README.md#mar-ea109dfe55dcac48) `@armResourceCreateOrUpdate` |
-| `GET` `expressRouteConnectionsGet` | [MAR-340BBCD359B834B9](../../../specification/network/resource-manager/Microsoft.Network/Network/Report_20261211_model-as-resource/README.md#mar-340bbcd359b834b9) `@armResourceRead` |
-| `GET` `list` | not flagged: list items lack a `type` property, so the response is not a resource page |
-| `PUT` `networkVirtualApplianceConnectionsCreateOrUpdate` | [MAR-F15CF4A8BABDF394](../../../specification/network/resource-manager/Microsoft.Network/Network/Report_20261211_model-as-resource/README.md#mar-f15cf4a8babdf394) `@armResourceCreateOrUpdate` |
-| `GET` `networkVirtualApplianceConnectionsGet` | [MAR-B155D536F05DF847](../../../specification/network/resource-manager/Microsoft.Network/Network/Report_20261211_model-as-resource/README.md#mar-b155d536f05df847) `@armResourceRead` |
-| `GET` `networkVirtualApplianceConnectionsList` | not flagged: list items lack a `type` property, so the response is not a resource page |
-| `PUT` `create` | [MAR-1C8E7A20B1E60CEA](../../../specification/network/resource-manager/Microsoft.Network/Network/Report_20261211_model-as-resource/README.md#mar-1c8e7a20b1e60cea) `@armResourceCreateOrUpdate` |
-| `GET` `packetCapturesGet` | [MAR-19AD520190ACBA3B](../../../specification/network/resource-manager/Microsoft.Network/Network/Report_20261211_model-as-resource/README.md#mar-19ad520190acba3b) `@armResourceRead` |
-| `GET` `packetCapturesList` | not flagged: list items lack a `type` property, so the response is not a resource page |
+| Missed: cause | Operations | Verdict |
+| --- | ---: | --- |
+| [Resource with a fixed instance name](BICEP-GAP.md#static-instance-name) | 6 | Linter design gap (covered by use-operation-decorator) |
+| [Collection GET whose items have no `type`](BICEP-GAP.md#list-items-lack-type) | 8 | Linter design gap (not covered by any rule) |
+| [Operations that are not resource-shaped](BICEP-GAP.md#not-resource-shaped) | 5 | Bicep report false positive (for this rule) |
 
 ## Affected specs
 

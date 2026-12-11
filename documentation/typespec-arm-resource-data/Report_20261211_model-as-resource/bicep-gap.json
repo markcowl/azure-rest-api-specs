@@ -1,0 +1,577 @@
+{
+  "source": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/lint-correlation.md#rule-gap-unregistered-resources-poro-does-not-flag-23",
+  "otherRuleReport": "https://github.com/markcowl/azure-rest-api-specs/blob/2ee1b5509b4d5388529fc56bbbccf1215b4fbd0c/documentation/typespec-arm-resource-data/Report_20261211_use-operation-decorator/README.md",
+  "otherRuleSourceSha": "4cc015901d05fa33f72a4c24f0fcd6b1ba441e64",
+  "causes": {
+    "static-instance-name": {
+      "title": "Resource with a fixed instance name",
+      "verdict": "Linter design gap (covered by use-operation-decorator)",
+      "why": "The route ends in a fixed name (`agreements/default`, `config/appsettings`, `config/functionappsettings`) instead of a `{name}` parameter. The rule only treats a path as a resource instance when it ends in a `{name}` segment, as specified. The PUT bodies are full ARM resources (`id`, `name` and `type` are all serialized), so these are real singleton/fixed-name resources and the Bicep findings are valid.",
+      "linterFix": "Extend instance detection: when the final segment is a fixed name, treat the path as an instance if the operation's request or 200 response body is resource-shaped (`id`, `name`, `type`). The shape guard keeps non-resource singletons (see the Automation group) clean. The companion `use-operation-decorator` rule already reports all six PUTs.",
+      "specFix": "Register the resource: a `ProxyResource` with `@singleton(\"default\")` for agreements, or a name parameter restricted to the fixed names (`appsettings`, `functionappsettings`) for staticSites `config`, then use `ArmResourceCreateOrReplaceSync`/`@armResourceCreateOrUpdate` (and read/list templates for the matching GETs), keeping the route and payload unchanged."
+    },
+    "list-items-lack-type": {
+      "title": "Collection GET whose items have no `type`",
+      "verdict": "Linter design gap (not covered by any rule)",
+      "why": "The list response items are legacy Network models that declare `id` (mostly via `SubResource`) and `name`, but never `type`. The rule requires `id`, `name` and `type` on list items. The matching instance GET/PUT operations for the same resources are flagged (instance GETs use the fallback \"a PUT exists at the same path\"), so these resources are real and the Bicep findings are valid; only the list operations are missed. Neither use-operation-decorator nor the action-verb rule reports them, because a GET action is allowed.",
+      "linterFix": "Add the analogous list fallback: report a collection GET as `@armResourceList` when a PUT exists at `<collection>/{name}` and the items declare `id` and `name`. This mirrors the existing instance-GET fallback and does not depend on `type`.",
+      "specFix": "When registering the child resource (as the instance findings require), replace the action with `ArmResourceListByParent` or `@armResourceList`, keeping the legacy list model so the response schema is unchanged."
+    },
+    "not-resource-shaped": {
+      "title": "Operations that are not resource-shaped",
+      "verdict": "Bicep report false positive (for this rule)",
+      "why": "These Automation runbook-draft operations have fixed-name routes (`draft`, `draft/content`, `draft/testJob`) and none of their bodies is an ARM resource: `draft/content` is `text/plain` content, and `RunbookDraft` and `TestJob` have no `id`, `name` or `type`. Registering them as ARM resources would describe a wire shape the service does not return. The Bicep report lists them because the Bicep generator treats every PUT path as a resource type.",
+      "linterFix": "None for model-as-resource: not flagging them is intended. The testJob PUT is still reported by use-operation-decorator (resource-route PUT without a resource decorator); review it there and suppress with a justification if it stays an action.",
+      "specFix": "No change needed for this rule. Reclassify these entries in the Bicep parity report as Bicep-specific (not a TypeSpec modeling gap), or exclude PUT paths whose bodies are not resource-shaped."
+    }
+  },
+  "operations": [
+    {
+      "resource": "Microsoft.ApiManagement/service/gateways/apis",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/apimanagement__resource-manager__Microsoft.ApiManagement__ApiManagement.md#register-resource-1",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/gateways/{gatewayId}/apis",
+      "operation": "gatewayApiListByService",
+      "source": "Microsoft.ApiManagement/ApiManagement/GatewayContract.tsp:267",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GatewayContract.tsp#L267"
+    },
+    {
+      "resource": "Microsoft.ApiManagement/service/gateways/apis",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/apimanagement__resource-manager__Microsoft.ApiManagement__ApiManagement.md#register-resource-1",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/gateways/{gatewayId}/apis/{apiId}",
+      "operation": "gatewayApiCreateOrUpdate",
+      "source": "Microsoft.ApiManagement/ApiManagement/GatewayContract.tsp:320",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GatewayContract.tsp#L320"
+    },
+    {
+      "resource": "Microsoft.ApiManagement/service/notifications/recipientEmails",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/apimanagement__resource-manager__Microsoft.ApiManagement__ApiManagement.md#register-resource-2",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/notifications/{notificationName}/recipientEmails",
+      "operation": "notificationRecipientEmailListByNotification",
+      "source": "Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp:327",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L327"
+    },
+    {
+      "resource": "Microsoft.ApiManagement/service/notifications/recipientEmails",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/apimanagement__resource-manager__Microsoft.ApiManagement__ApiManagement.md#register-resource-2",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/notifications/{notificationName}/recipientEmails/{email}",
+      "operation": "notificationRecipientEmailCreateOrUpdate",
+      "source": "Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp:352",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L352"
+    },
+    {
+      "resource": "Microsoft.ApiManagement/service/notifications/recipientUsers",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/apimanagement__resource-manager__Microsoft.ApiManagement__ApiManagement.md#register-resource-3",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/notifications/{notificationName}/recipientUsers",
+      "operation": "listByNotification",
+      "source": "Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp:275",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L275"
+    },
+    {
+      "resource": "Microsoft.ApiManagement/service/notifications/recipientUsers",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/apimanagement__resource-manager__Microsoft.ApiManagement__ApiManagement.md#register-resource-3",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/notifications/{notificationName}/recipientUsers/{userId}",
+      "operation": "notificationRecipientUserCreateOrUpdate",
+      "source": "Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp:300",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L300"
+    },
+    {
+      "resource": "Microsoft.Automation/automationAccounts/runbooks/draft",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/automation__resource-manager__Microsoft.Automation__Automation.md#register-resource-1",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/runbooks/{runbookName}/draft/content",
+      "operation": "getContent",
+      "source": "Microsoft.Automation/Automation/Runbook.tsp:103",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/automation/resource-manager/Microsoft.Automation/Automation/Runbook.tsp#L103",
+      "cause": "not-resource-shaped"
+    },
+    {
+      "resource": "Microsoft.Automation/automationAccounts/runbooks/draft",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/automation__resource-manager__Microsoft.Automation__Automation.md#register-resource-1",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/runbooks/{runbookName}/draft/content",
+      "operation": "replaceContent",
+      "source": "Microsoft.Automation/Automation/Runbook.tsp:129",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/automation/resource-manager/Microsoft.Automation/Automation/Runbook.tsp#L129",
+      "cause": "not-resource-shaped"
+    },
+    {
+      "resource": "Microsoft.Automation/automationAccounts/runbooks/draft",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/automation__resource-manager__Microsoft.Automation__Automation.md#register-resource-1",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/runbooks/{runbookName}/draft",
+      "operation": "runbookDraftGet",
+      "source": "Microsoft.Automation/Automation/Runbook.tsp:159",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/automation/resource-manager/Microsoft.Automation/Automation/Runbook.tsp#L159",
+      "cause": "not-resource-shaped"
+    },
+    {
+      "resource": "Microsoft.Automation/automationAccounts/runbooks/draft",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/automation__resource-manager__Microsoft.Automation__Automation.md#register-resource-1",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/runbooks/{runbookName}/draft/testJob",
+      "operation": "create",
+      "source": "Microsoft.Automation/Automation/Runbook.tsp:263",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/automation/resource-manager/Microsoft.Automation/Automation/Runbook.tsp#L263",
+      "cause": "not-resource-shaped",
+      "otherRule": {
+        "rule": "use-operation-decorator",
+        "findingId": "UOD-4E3B1E07A9A5BAE0",
+        "variant": "missing-resource-decorator",
+        "url": "https://github.com/markcowl/azure-rest-api-specs/blob/2ee1b5509b4d5388529fc56bbbccf1215b4fbd0c/specification/automation/resource-manager/Microsoft.Automation/Automation/Report_20261211_use-operation-decorator/README.md#uod-4e3b1e07a9a5bae0"
+      }
+    },
+    {
+      "resource": "Microsoft.Automation/automationAccounts/runbooks/draft",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/automation__resource-manager__Microsoft.Automation__Automation.md#register-resource-1",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/runbooks/{runbookName}/draft/testJob",
+      "operation": "testJobGet",
+      "source": "Microsoft.Automation/Automation/Runbook.tsp:277",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/automation/resource-manager/Microsoft.Automation/Automation/Runbook.tsp#L277",
+      "cause": "not-resource-shaped"
+    },
+    {
+      "resource": "Microsoft.Confluent/agreements",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/confluent__resource-manager__Microsoft.Confluent__Confluent.md#register-resource-1",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Confluent/agreements",
+      "operation": "list",
+      "source": "Microsoft.Confluent/Confluent/routes.tsp:25",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/confluent/resource-manager/Microsoft.Confluent/Confluent/routes.tsp#L25"
+    },
+    {
+      "resource": "Microsoft.Confluent/agreements",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/confluent__resource-manager__Microsoft.Confluent__Confluent.md#register-resource-1",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Confluent/agreements/default",
+      "operation": "create",
+      "source": "Microsoft.Confluent/Confluent/routes.tsp:39",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/confluent/resource-manager/Microsoft.Confluent/Confluent/routes.tsp#L39",
+      "cause": "static-instance-name",
+      "otherRule": {
+        "rule": "use-operation-decorator",
+        "findingId": "UOD-DE15DC9D719AB48C",
+        "variant": "invalid-provider-verb",
+        "url": "https://github.com/markcowl/azure-rest-api-specs/blob/2ee1b5509b4d5388529fc56bbbccf1215b4fbd0c/specification/confluent/resource-manager/Microsoft.Confluent/Confluent/Report_20261211_use-operation-decorator/README.md#uod-de15dc9d719ab48c"
+      }
+    },
+    {
+      "resource": "Microsoft.Datadog/agreements",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/datadog__resource-manager__Microsoft.Datadog__Datadog.md#register-resource-1",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Datadog/agreements",
+      "operation": "list",
+      "source": "Microsoft.Datadog/Datadog/routes.tsp:26",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datadog/resource-manager/Microsoft.Datadog/Datadog/routes.tsp#L26"
+    },
+    {
+      "resource": "Microsoft.Datadog/agreements",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/datadog__resource-manager__Microsoft.Datadog__Datadog.md#register-resource-1",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Datadog/agreements/default",
+      "operation": "createOrUpdate",
+      "source": "Microsoft.Datadog/Datadog/routes.tsp:38",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/datadog/resource-manager/Microsoft.Datadog/Datadog/routes.tsp#L38",
+      "cause": "static-instance-name",
+      "otherRule": {
+        "rule": "use-operation-decorator",
+        "findingId": "UOD-45137CA08810CB22",
+        "variant": "invalid-provider-verb",
+        "url": "https://github.com/markcowl/azure-rest-api-specs/blob/2ee1b5509b4d5388529fc56bbbccf1215b4fbd0c/specification/datadog/resource-manager/Microsoft.Datadog/Datadog/Report_20261211_use-operation-decorator/README.md#uod-45137ca08810cb22"
+      }
+    },
+    {
+      "resource": "Microsoft.KeyVault/vaults/accessPolicies",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/keyvault__resource-manager__Microsoft.KeyVault__KeyVault.md#register-resource-1",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/accessPolicies/{operationKind}",
+      "operation": "updateAccessPolicy",
+      "source": "Microsoft.KeyVault/KeyVault/Vault.tsp:146",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Vault.tsp#L146"
+    },
+    {
+      "resource": "Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-1",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{virtualMachineScaleSetName}/virtualMachines/{virtualmachineIndex}/networkInterfaces/{networkInterfaceName}",
+      "operation": "getVirtualMachineScaleSetNetworkInterface",
+      "source": "Microsoft.Network/Network/VmssNetworkInterface.tsp:96",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VmssNetworkInterface.tsp#L96"
+    },
+    {
+      "resource": "Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-1",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{virtualMachineScaleSetName}/virtualMachines/{virtualmachineIndex}/networkInterfaces",
+      "operation": "listVirtualMachineScaleSetVMNetworkInterfaces",
+      "source": "Microsoft.Network/Network/VmssNetworkInterface.tsp:135",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VmssNetworkInterface.tsp#L135"
+    },
+    {
+      "resource": "Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces/ipConfigurations",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-2",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{virtualMachineScaleSetName}/virtualMachines/{virtualmachineIndex}/networkInterfaces/{networkInterfaceName}/ipConfigurations/{ipConfigurationName}",
+      "operation": "getVirtualMachineScaleSetIpConfiguration",
+      "source": "Microsoft.Network/Network/VmssNetworkInterfaceIpConfiguration.tsp:45",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VmssNetworkInterfaceIpConfiguration.tsp#L45"
+    },
+    {
+      "resource": "Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces/ipConfigurations",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-2",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.Compute/virtualMachineScaleSets/{virtualMachineScaleSetName}/virtualMachines/{virtualmachineIndex}/networkInterfaces/{networkInterfaceName}/ipConfigurations",
+      "operation": "listVirtualMachineScaleSetIpConfigurations",
+      "source": "Microsoft.Network/Network/VmssNetworkInterfaceIpConfiguration.tsp:90",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VmssNetworkInterfaceIpConfiguration.tsp#L90"
+    },
+    {
+      "resource": "Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces/ipconfigurations/publicipaddresses",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-3",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{virtualMachineScaleSetName}/virtualMachines/{virtualmachineIndex}/networkInterfaces/{networkInterfaceName}/ipconfigurations/{ipConfigurationName}/publicipaddresses/{publicIpAddressName}",
+      "operation": "getVirtualMachineScaleSetPublicIPAddress",
+      "source": "Microsoft.Network/Network/VmssPublicIPAddress.tsp:85",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VmssPublicIPAddress.tsp#L85"
+    },
+    {
+      "resource": "Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkInterfaces/ipconfigurations/publicipaddresses",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-3",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{virtualMachineScaleSetName}/virtualMachines/{virtualmachineIndex}/networkInterfaces/{networkInterfaceName}/ipconfigurations/{ipConfigurationName}/publicipaddresses",
+      "operation": "listVirtualMachineScaleSetVMPublicIPAddresses",
+      "source": "Microsoft.Network/Network/VmssPublicIPAddress.tsp:136",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VmssPublicIPAddress.tsp#L136"
+    },
+    {
+      "resource": "Microsoft.Network/expressRouteGateways/expressRouteConnections",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-4",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}/expressRouteConnections/{connectionName}",
+      "operation": "expressRouteConnectionsCreateOrUpdate",
+      "source": "Microsoft.Network/Network/ExpressRouteGateway.tsp:164",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/ExpressRouteGateway.tsp#L164"
+    },
+    {
+      "resource": "Microsoft.Network/expressRouteGateways/expressRouteConnections",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-4",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}/expressRouteConnections/{connectionName}",
+      "operation": "expressRouteConnectionsGet",
+      "source": "Microsoft.Network/Network/ExpressRouteGateway.tsp:184",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/ExpressRouteGateway.tsp#L184"
+    },
+    {
+      "resource": "Microsoft.Network/expressRouteGateways/expressRouteConnections",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-4",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteGateways/{expressRouteGatewayName}/expressRouteConnections",
+      "operation": "list",
+      "source": "Microsoft.Network/Network/ExpressRouteGateway.tsp:217",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/ExpressRouteGateway.tsp#L217",
+      "cause": "list-items-lack-type"
+    },
+    {
+      "resource": "Microsoft.Network/networkVirtualAppliances/networkVirtualApplianceConnections",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-5",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkVirtualAppliances/{networkVirtualApplianceName}/networkVirtualApplianceConnections/{connectionName}",
+      "operation": "networkVirtualApplianceConnectionsCreateOrUpdate",
+      "source": "Microsoft.Network/Network/NetworkVirtualAppliance.tsp:72",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/NetworkVirtualAppliance.tsp#L72"
+    },
+    {
+      "resource": "Microsoft.Network/networkVirtualAppliances/networkVirtualApplianceConnections",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-5",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkVirtualAppliances/{networkVirtualApplianceName}/networkVirtualApplianceConnections/{connectionName}",
+      "operation": "networkVirtualApplianceConnectionsGet",
+      "source": "Microsoft.Network/Network/NetworkVirtualAppliance.tsp:91",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/NetworkVirtualAppliance.tsp#L91"
+    },
+    {
+      "resource": "Microsoft.Network/networkVirtualAppliances/networkVirtualApplianceConnections",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-5",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkVirtualAppliances/{networkVirtualApplianceName}/networkVirtualApplianceConnections",
+      "operation": "networkVirtualApplianceConnectionsList",
+      "source": "Microsoft.Network/Network/NetworkVirtualAppliance.tsp:123",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/NetworkVirtualAppliance.tsp#L123",
+      "cause": "list-items-lack-type"
+    },
+    {
+      "resource": "Microsoft.Network/networkWatchers/packetCaptures",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-7",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/packetCaptures/{packetCaptureName}",
+      "operation": "create",
+      "source": "Microsoft.Network/Network/NetworkWatcher.tsp:376",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/NetworkWatcher.tsp#L376"
+    },
+    {
+      "resource": "Microsoft.Network/networkWatchers/packetCaptures",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-7",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/packetCaptures/{packetCaptureName}",
+      "operation": "packetCapturesGet",
+      "source": "Microsoft.Network/Network/NetworkWatcher.tsp:394",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/NetworkWatcher.tsp#L394"
+    },
+    {
+      "resource": "Microsoft.Network/networkWatchers/packetCaptures",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-7",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkWatchers/{networkWatcherName}/packetCaptures",
+      "operation": "packetCapturesList",
+      "source": "Microsoft.Network/Network/NetworkWatcher.tsp:462",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/NetworkWatcher.tsp#L462",
+      "cause": "list-items-lack-type"
+    },
+    {
+      "resource": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-8",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateEndpoints/{privateEndpointName}/privateDnsZoneGroups/{privateDnsZoneGroupName}",
+      "operation": "privateDnsZoneGroupsGet",
+      "source": "Microsoft.Network/Network/PrivateEndpoint.tsp:128",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/PrivateEndpoint.tsp#L128"
+    },
+    {
+      "resource": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-8",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateEndpoints/{privateEndpointName}/privateDnsZoneGroups/{privateDnsZoneGroupName}",
+      "operation": "privateDnsZoneGroupsCreateOrUpdate",
+      "source": "Microsoft.Network/Network/PrivateEndpoint.tsp:143",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/PrivateEndpoint.tsp#L143"
+    },
+    {
+      "resource": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-8",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateEndpoints/{privateEndpointName}/privateDnsZoneGroups",
+      "operation": "privateDnsZoneGroupsList",
+      "source": "Microsoft.Network/Network/PrivateEndpoint.tsp:165",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/PrivateEndpoint.tsp#L165",
+      "cause": "list-items-lack-type"
+    },
+    {
+      "resource": "Microsoft.Network/routeFilters/routeFilterRules",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-9",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/routeFilters/{routeFilterName}/routeFilterRules/{ruleName}",
+      "operation": "routeFilterRulesGet",
+      "source": "Microsoft.Network/Network/RouteFilter.tsp:167",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/RouteFilter.tsp#L167"
+    },
+    {
+      "resource": "Microsoft.Network/routeFilters/routeFilterRules",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-9",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/routeFilters/{routeFilterName}/routeFilterRules/{ruleName}",
+      "operation": "routeFilterRulesCreateOrUpdate",
+      "source": "Microsoft.Network/Network/RouteFilter.tsp:182",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/RouteFilter.tsp#L182"
+    },
+    {
+      "resource": "Microsoft.Network/routeFilters/routeFilterRules",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-9",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/routeFilters/{routeFilterName}/routeFilterRules",
+      "operation": "listByRouteFilter",
+      "source": "Microsoft.Network/Network/RouteFilter.tsp:204",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/RouteFilter.tsp#L204",
+      "cause": "list-items-lack-type"
+    },
+    {
+      "resource": "Microsoft.Network/virtualHubs/hubVirtualNetworkConnections",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-10",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/hubVirtualNetworkConnections/{connectionName}",
+      "operation": "hubVirtualNetworkConnectionsCreateOrUpdate",
+      "source": "Microsoft.Network/Network/VirtualHub.tsp:199",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VirtualHub.tsp#L199"
+    },
+    {
+      "resource": "Microsoft.Network/virtualHubs/hubVirtualNetworkConnections",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-10",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/hubVirtualNetworkConnections/{connectionName}",
+      "operation": "hubVirtualNetworkConnectionsGet",
+      "source": "Microsoft.Network/Network/VirtualHub.tsp:237",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VirtualHub.tsp#L237"
+    },
+    {
+      "resource": "Microsoft.Network/virtualHubs/hubVirtualNetworkConnections",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-10",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/hubVirtualNetworkConnections",
+      "operation": "hubVirtualNetworkConnectionsList",
+      "source": "Microsoft.Network/Network/VirtualHub.tsp:251",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VirtualHub.tsp#L251",
+      "cause": "list-items-lack-type"
+    },
+    {
+      "resource": "Microsoft.Network/virtualHubs/routeTables",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-11",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/routeTables/{routeTableName}",
+      "operation": "virtualHubRouteTableV2sGet",
+      "source": "Microsoft.Network/Network/VirtualHub.tsp:263",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VirtualHub.tsp#L263"
+    },
+    {
+      "resource": "Microsoft.Network/virtualHubs/routeTables",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-11",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/routeTables/{routeTableName}",
+      "operation": "virtualHubRouteTableV2sCreateOrUpdate",
+      "source": "Microsoft.Network/Network/VirtualHub.tsp:277",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VirtualHub.tsp#L277"
+    },
+    {
+      "resource": "Microsoft.Network/virtualHubs/routeTables",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-11",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualHubs/{virtualHubName}/routeTables",
+      "operation": "virtualHubRouteTableV2sList",
+      "source": "Microsoft.Network/Network/VirtualHub.tsp:315",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VirtualHub.tsp#L315",
+      "cause": "list-items-lack-type"
+    },
+    {
+      "resource": "Microsoft.Network/vpnGateways/vpnConnections",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-12",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/vpnGateways/{gatewayName}/vpnConnections/{connectionName}",
+      "operation": "vpnConnectionsGet",
+      "source": "Microsoft.Network/Network/VpnGateway.tsp:211",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VpnGateway.tsp#L211"
+    },
+    {
+      "resource": "Microsoft.Network/vpnGateways/vpnConnections",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-12",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/vpnGateways/{gatewayName}/vpnConnections/{connectionName}",
+      "operation": "vpnConnectionsCreateOrUpdate",
+      "source": "Microsoft.Network/Network/VpnGateway.tsp:225",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VpnGateway.tsp#L225"
+    },
+    {
+      "resource": "Microsoft.Network/vpnGateways/vpnConnections",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/network__resource-manager__Microsoft.Network__Network.md#register-resource-12",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/vpnGateways/{gatewayName}/vpnConnections",
+      "operation": "listByVpnGateway",
+      "source": "Microsoft.Network/Network/VpnGateway.tsp:299",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/network/resource-manager/Microsoft.Network/Network/VpnGateway.tsp#L299",
+      "cause": "list-items-lack-type"
+    },
+    {
+      "resource": "Microsoft.RecoveryServices/vaults/operationResults",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/recoveryservices__resource-manager__Microsoft.RecoveryServices__RecoveryServices.md#register-resource-1",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/operationResults/{operationId}",
+      "operation": "getOperationResult",
+      "source": "Microsoft.RecoveryServices/RecoveryServices/Vault.tsp:319",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices/Vault.tsp#L319"
+    },
+    {
+      "resource": "Microsoft.Sql/servers/databases/dataMaskingPolicies/rules",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/sql__resource-manager__Microsoft.Sql__SQL.md#register-resource-1",
+      "verb": "GET",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/dataMaskingPolicies/{dataMaskingPolicyName}/rules",
+      "operation": "listByDatabase",
+      "source": "Microsoft.Sql/SQL/DataMaskingPolicy.tsp:122",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/DataMaskingPolicy.tsp#L122"
+    },
+    {
+      "resource": "Microsoft.Sql/servers/databases/dataMaskingPolicies/rules",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/sql__resource-manager__Microsoft.Sql__SQL.md#register-resource-1",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/dataMaskingPolicies/{dataMaskingPolicyName}/rules/{dataMaskingRuleName}",
+      "operation": "dataMaskingRulesCreateOrUpdate",
+      "source": "Microsoft.Sql/SQL/DataMaskingPolicy.tsp:144",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/sql/resource-manager/Microsoft.Sql/SQL/DataMaskingPolicy.tsp#L144"
+    },
+    {
+      "resource": "Microsoft.Web/sites/functions/keys",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/web__resource-manager__Microsoft.Web__AppService.md#register-resource-1",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/functions/{functionName}/keys/{keyName}",
+      "operation": "createOrUpdateFunctionSecret",
+      "source": "Microsoft.Web/AppService/FunctionEnvelope.tsp:207",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/FunctionEnvelope.tsp#L207"
+    },
+    {
+      "resource": "Microsoft.Web/staticSites/builds/config",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/web__resource-manager__Microsoft.Web__AppService.md#register-resource-2",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/staticSites/{name}/builds/{environmentName}/config/appsettings",
+      "operation": "createOrUpdateStaticSiteBuildAppSettings",
+      "source": "Microsoft.Web/AppService/StaticSiteBuildARMResource.tsp:79",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/StaticSiteBuildARMResource.tsp#L79",
+      "cause": "static-instance-name",
+      "otherRule": {
+        "rule": "use-operation-decorator",
+        "findingId": "UOD-288CCA459A56B14D",
+        "variant": "missing-resource-decorator",
+        "url": "https://github.com/markcowl/azure-rest-api-specs/blob/2ee1b5509b4d5388529fc56bbbccf1215b4fbd0c/specification/web/resource-manager/Microsoft.Web/AppService/Report_20261211_use-operation-decorator/README.md#uod-288cca459a56b14d"
+      }
+    },
+    {
+      "resource": "Microsoft.Web/staticSites/builds/config",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/web__resource-manager__Microsoft.Web__AppService.md#register-resource-2",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/staticSites/{name}/builds/{environmentName}/config/functionappsettings",
+      "operation": "createOrUpdateStaticSiteBuildFunctionAppSettings",
+      "source": "Microsoft.Web/AppService/StaticSiteBuildARMResource.tsp:93",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/StaticSiteBuildARMResource.tsp#L93",
+      "cause": "static-instance-name",
+      "otherRule": {
+        "rule": "use-operation-decorator",
+        "findingId": "UOD-69E836351CEA09B4",
+        "variant": "missing-resource-decorator",
+        "url": "https://github.com/markcowl/azure-rest-api-specs/blob/2ee1b5509b4d5388529fc56bbbccf1215b4fbd0c/specification/web/resource-manager/Microsoft.Web/AppService/Report_20261211_use-operation-decorator/README.md#uod-69e836351cea09b4"
+      }
+    },
+    {
+      "resource": "Microsoft.Web/staticSites/config",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/web__resource-manager__Microsoft.Web__AppService.md#register-resource-3",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/staticSites/{name}/config/appsettings",
+      "operation": "createOrUpdateStaticSiteAppSettings",
+      "source": "Microsoft.Web/AppService/StaticSiteARMResource.tsp:217",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/StaticSiteARMResource.tsp#L217",
+      "cause": "static-instance-name",
+      "otherRule": {
+        "rule": "use-operation-decorator",
+        "findingId": "UOD-2EC351C1D90CBA0A",
+        "variant": "missing-resource-decorator",
+        "url": "https://github.com/markcowl/azure-rest-api-specs/blob/2ee1b5509b4d5388529fc56bbbccf1215b4fbd0c/specification/web/resource-manager/Microsoft.Web/AppService/Report_20261211_use-operation-decorator/README.md#uod-2ec351c1d90cba0a"
+      }
+    },
+    {
+      "resource": "Microsoft.Web/staticSites/config",
+      "bicep": "https://github.com/markcowl/azure-rest-api-specs/blob/bicep-parity-report/Report_20261208_arm-bicep-parity/specs/web__resource-manager__Microsoft.Web__AppService.md#register-resource-3",
+      "verb": "PUT",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/staticSites/{name}/config/functionappsettings",
+      "operation": "createOrUpdateStaticSiteFunctionAppSettings",
+      "source": "Microsoft.Web/AppService/StaticSiteARMResource.tsp:231",
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7008c2cc8b5b77327e48462429d2091e4ce22425/specification/web/resource-manager/Microsoft.Web/AppService/StaticSiteARMResource.tsp#L231",
+      "cause": "static-instance-name",
+      "otherRule": {
+        "rule": "use-operation-decorator",
+        "findingId": "UOD-BDADBE3D0C38C86F",
+        "variant": "missing-resource-decorator",
+        "url": "https://github.com/markcowl/azure-rest-api-specs/blob/2ee1b5509b4d5388529fc56bbbccf1215b4fbd0c/specification/web/resource-manager/Microsoft.Web/AppService/Report_20261211_use-operation-decorator/README.md#uod-bdadbe3d0c38c86f"
+      }
+    }
+  ]
+}
