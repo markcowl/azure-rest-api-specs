@@ -107,4 +107,3 @@ node .github/skills/model-as-resource-report/scripts/write-summary.mjs documenta
 ```
 
 `gaps.json` is `{ "source": url, "operations": [{ "verb", "path", "operation", "reason" }] }`; operations are matched by verb and normalized path.
-

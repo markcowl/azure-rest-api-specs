@@ -9,7 +9,7 @@ export const useOperationDecoratorRuleCode =
   "@azure-tools/typespec-azure-resource-manager/use-operation-decorator";
 export const modelAsResourceRuleCode =
   "@azure-tools/typespec-azure-resource-manager/model-as-resource";
-export const modelAsResourceRuleBehaviorCommit = "d5ab09676a9fac4dbbf378968579fdc988ad7cc2";
+export const modelAsResourceRuleBehaviorCommit = "3abf43345f3a2c8316249f81e018aea06473ea3f";
 export const useOperationDecoratorRuleBehaviorCommit = "a679959957692c8dcd7244e9ee177b2fcd9c8603";
 export const referenceToolCommit = "e031a833499cbff6878ebd81c10f44fd1bfb6afc";
 export const verifiedRuleBehaviorCommit = "6a4865808cd7429cdb1ae1758ecc6b24212f89c9";
