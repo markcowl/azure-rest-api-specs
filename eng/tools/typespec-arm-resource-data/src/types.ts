@@ -1,3 +1,5 @@
+import type { BicepParity } from "./bicep-parity.ts";
+
 export const targetRuleCode =
   "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict";
 export const targetRuleShortName = "no-resource-name-conflict";
@@ -397,6 +399,7 @@ export interface Manifest {
   aggregateOutputHashes: {
     readmeMd: string;
   };
+  bicepParity?: BicepParity;
   projects: ProjectResult[];
 }
 

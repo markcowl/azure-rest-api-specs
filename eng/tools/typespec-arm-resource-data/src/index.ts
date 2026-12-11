@@ -2,7 +2,12 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import type { CategoryWorkerRequest } from "./category-worker.ts";
-import { runReports, writeOperationCategories, writeOperationSummary } from "./runner.ts";
+import {
+  runReports,
+  writeBicepParity,
+  writeOperationCategories,
+  writeOperationSummary,
+} from "./runner.ts";
 import { readWorkerRequest, runWorker } from "./worker.ts";
 
 const usage = `Usage: typespec-arm-resource-data [options]
@@ -15,10 +20,16 @@ Options:
   --resume               Reuse outputs whose source, inputs, dependencies, tool, and hashes match.
   --operation-summary    Write a compact SUMMARY.md from an existing operation-rule report.
   --operation-categories Classify an existing operation-rule report and write grouped findings.
+  --bicep-parity <path>  Compare an existing arm-resource-action-attachment report with a local
+                         copy of a Bicep parity report directory and enrich its READMEs.
+  --bicep-parity-url <url>
+                         Pinned GitHub URL of that Bicep parity report directory (required
+                         with --bicep-parity).
   --rule <code>          Fully-qualified rule code or supported short name
                          (default: no-resource-name-conflict).
                          Also supports provider-or-resource-operation and
-                         use-operation-decorator and model-as-resource.
+                         use-operation-decorator, model-as-resource, and
+                         arm-resource-action-attachment.
   --source-ref <ref>     Git ref used for source links and metadata (default: HEAD).
   --tool-source-commit <ref>
                          Git ref containing the report tool used for generation (default: HEAD).
@@ -67,6 +78,8 @@ export async function main(): Promise<void> {
       resume: { type: "boolean", default: false },
       "operation-summary": { type: "boolean", default: false },
       "operation-categories": { type: "boolean", default: false },
+      "bicep-parity": { type: "string" },
+      "bicep-parity-url": { type: "string" },
       rule: { type: "string" },
       "source-ref": { type: "string", default: "HEAD" },
       "tool-source-commit": { type: "string", default: "HEAD" },
@@ -89,6 +102,25 @@ export async function main(): Promise<void> {
   }
   if (parsed.values["operation-summary"] && parsed.values["operation-categories"]) {
     throw new Error("--operation-summary and --operation-categories cannot be combined.");
+  }
+  if (parsed.values["bicep-parity"] !== undefined || parsed.values["bicep-parity-url"]) {
+    if (
+      !parsed.values["bicep-parity"] ||
+      !parsed.values["bicep-parity-url"] ||
+      parsed.values["operation-summary"] ||
+      parsed.values["operation-categories"]
+    ) {
+      throw new Error(
+        "--bicep-parity and --bicep-parity-url must be used together, without other report modes.",
+      );
+    }
+    await writeBicepParity(
+      resolve(parsed.values.root),
+      parsed.values["report-directory"],
+      parsed.values["bicep-parity"],
+      parsed.values["bicep-parity-url"],
+    );
+    return;
   }
   if (parsed.values["operation-summary"]) {
     await writeOperationSummary(resolve(parsed.values.root), parsed.values["report-directory"]);

@@ -64,7 +64,10 @@ unchanged.
 For an action-attachment report, select `--rule arm-resource-action-attachment` and provide an
 explicit ARM source commit or package provenance. The rule has no verified behavior baseline until
 it is published. Fixed literal/literal singleton pairs are outside its scope; its findings are
-recommendations, not validated service fixes.
+recommendations, not validated service fixes. Add `--bicep-parity <dir> --bicep-parity-url <url>`
+to an existing action-attachment report to compare it with a Bicep parity report's ancestor-action
+candidates. This adds executive-summary statistics, explains each unreported candidate, and adds a
+Bicep parity entry to every finding.
 
 See the [tool README](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/eng/tools/typespec-arm-resource-data/README.md)
 for provenance options, output details, and additional examples.

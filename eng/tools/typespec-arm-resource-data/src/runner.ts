@@ -7,10 +7,17 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import {
   createOperationExecutiveSummary,
+  createProjectReadme,
   createReadme,
   createSummary,
   operationSummaryMarker,
 } from "./aggregate.ts";
+import {
+  correlateBicepParity,
+  type BicepFolder,
+  type BicepGap,
+  type BicepParityInputs,
+} from "./bicep-parity.ts";
 import {
   classifyProject,
   createCategorizedSummary,
@@ -26,6 +33,7 @@ import { discoverProjects, filterProjects } from "./discovery.ts";
 import { atomicWriteFile, hashFiles, replaceDirectory } from "./io.ts";
 import { sha256 } from "./report.ts";
 import {
+  actionAttachmentRuleCode,
   getRuleDefinition,
   providerOrResourceRuleCode,
   referenceToolCommit,
@@ -396,6 +404,12 @@ export async function canResume(
     ) {
       return undefined;
     }
+    if (
+      result.outputHashes.readmeMd &&
+      sha256(createProjectReadme(result)) !== result.outputHashes.readmeMd
+    ) {
+      return undefined;
+    }
     return (await validateStoredResult(repositoryRoot, result, request.reportDirectory))
       ? result
       : undefined;
@@ -661,6 +675,93 @@ export async function writeOperationSummary(
   const summary = createOperationExecutiveSummary(manifest);
   await validateGeneratedReport(root, manifest);
   await atomicWriteFile(join(directory, "SUMMARY.md"), summary);
+}
+
+export async function readBicepParityInputs(
+  directory: string,
+  reportUrl: string,
+): Promise<BicepParityInputs> {
+  if (!/^https:\/\/github\.com\/[^/]+\/[^/]+\/(blob|tree)\/[^/]+\/.+[^/]$/.test(reportUrl)) {
+    throw new Error(
+      "--bicep-parity-url must be an https GitHub URL of the Bicep report directory.",
+    );
+  }
+  const files = ["manifest.json", "poro-gaps.json", "findings.json"] as const;
+  const contents = await Promise.all(files.map((file) => readFile(join(directory, file), "utf8")));
+  const [bicepManifest, poroGaps, bicepFindings] = contents.map((content): unknown =>
+    JSON.parse(content),
+  ) as [
+    { date?: string; specsCommit?: string; bicepTypesCommit?: string },
+    { gaps?: BicepGap[] },
+    { folders?: BicepFolder[] },
+  ];
+  if (
+    !bicepManifest.date ||
+    !/^[0-9a-f]{40}$/.test(bicepManifest.specsCommit ?? "") ||
+    !/^[0-9a-f]{40}$/.test(bicepManifest.bicepTypesCommit ?? "") ||
+    !Array.isArray(poroGaps.gaps) ||
+    !Array.isArray(bicepFindings.folders)
+  ) {
+    throw new Error(`${directory} does not contain a supported Bicep parity report.`);
+  }
+  return {
+    reportUrl,
+    reportDate: bicepManifest.date,
+    specsCommit: bicepManifest.specsCommit!,
+    bicepTypesCommit: bicepManifest.bicepTypesCommit!,
+    inputHashes: Object.fromEntries(files.map((file, index) => [file, sha256(contents[index])])),
+    gaps: poroGaps.gaps,
+    folders: bicepFindings.folders,
+  };
+}
+
+export async function writeBicepParity(
+  repositoryRoot: string,
+  reportDirectory: string,
+  bicepDirectory: string,
+  bicepReportUrl: string,
+): Promise<Manifest> {
+  const root = resolve(repositoryRoot);
+  const report = validateReportDirectoryName(reportDirectory);
+  const directory = aggregateOutputDirectory(root, report);
+  const manifest = JSON.parse(await readFile(join(directory, "manifest.json"), "utf8")) as Manifest;
+  if (
+    manifest.reportDirectory !== report ||
+    manifest.reportId !== report ||
+    manifest.analysis.ruleCode !== actionAttachmentRuleCode
+  ) {
+    throw new Error("Bicep parity enrichment requires an arm-resource-action-attachment report.");
+  }
+  delete manifest.bicepParity;
+  const inputs = await readBicepParityInputs(resolve(bicepDirectory), bicepReportUrl);
+  const operationsByProject = new Map<string, ReturnType<typeof operationRowsFromCsv>>();
+  for (const project of manifest.projects) {
+    if (!project.outputHashes.operationsCsv) continue;
+    const output = projectOutputDirectory(root, project.projectRoot, report);
+    const csv = await readFile(join(output, "operations.csv"), "utf8");
+    if (sha256(csv) !== project.outputHashes.operationsCsv) {
+      throw new Error(`operations.csv hash does not match for ${project.projectRoot}.`);
+    }
+    operationsByProject.set(project.projectRoot, operationRowsFromCsv(csv));
+  }
+  const parity = correlateBicepParity(manifest, operationsByProject, inputs);
+  for (const project of manifest.projects) {
+    if (!project.outputHashes.readmeMd) continue;
+    const output = projectOutputDirectory(root, project.projectRoot, report);
+    const readme = createProjectReadme(project, parity);
+    project.outputHashes.readmeMd = sha256(readme);
+    project.outputHashes.statusJson = "";
+    project.outputHashes.statusJson = sha256(`${JSON.stringify(project, null, 2)}\n`);
+    await atomicWriteFile(join(output, "README.md"), readme);
+    await atomicWriteFile(join(output, "status.json"), `${JSON.stringify(project, null, 2)}\n`);
+  }
+  manifest.bicepParity = parity;
+  const readme = createReadme(manifest, report);
+  manifest.aggregateOutputHashes.readmeMd = sha256(readme);
+  await atomicWriteFile(join(directory, "README.md"), readme);
+  await atomicWriteFile(join(directory, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+  await validateGeneratedReport(root, manifest);
+  return manifest;
 }
 
 export async function writeOperationCategories(

@@ -1,4 +1,11 @@
 import {
+  bicepParityAffectedTag,
+  bicepParityExecutiveSummary,
+  bicepParityFindingLines,
+  bicepParityNotReportedSection,
+  type BicepParity,
+} from "./bicep-parity.ts";
+import {
   getRuleDefinition,
   modelAsResourceRuleCode,
   providerOrResourceRuleCode,
@@ -119,7 +126,7 @@ function projectAggregateLink(project: ProjectResult, reportDirectory: string): 
   return "../".repeat(depth) + `documentation/typespec-arm-resource-data/${suffix}README.md`;
 }
 
-function findingDetails(finding: TargetRuleDiagnostic): string {
+function findingDetails(finding: TargetRuleDiagnostic, bicepParity?: BicepParity): string {
   const resources =
     finding.correlatedResources.length === 0
       ? ["- No resolved resource records matched."]
@@ -165,6 +172,7 @@ function findingDetails(finding: TargetRuleDiagnostic): string {
       }  `,
       `**Recommendation (${finding.recommendation.kind}):** ${finding.recommendation.text}`,
       "",
+      ...bicepParityFindingLines(bicepParity, finding.findingId),
       ...(operation?.httpResolutionError
         ? [`HTTP metadata could not be resolved: ${operation.httpResolutionError}`, ""]
         : []),
@@ -213,7 +221,7 @@ function findingDetails(finding: TargetRuleDiagnostic): string {
   ].join("\n");
 }
 
-export function createProjectReadme(project: ProjectResult): string {
+export function createProjectReadme(project: ProjectResult, bicepParity?: BicepParity): string {
   const rule = getRuleDefinition(project.analysis.ruleCode);
   return [
     `# ${rule.shortName} details`,
@@ -232,7 +240,7 @@ export function createProjectReadme(project: ProjectResult): string {
     "",
     ...(project.targetDiagnostics.length === 0
       ? ["- None", ""]
-      : project.targetDiagnostics.flatMap((finding) => [findingDetails(finding)])),
+      : project.targetDiagnostics.flatMap((finding) => [findingDetails(finding, bicepParity)])),
   ].join("\n");
 }
 
@@ -426,7 +434,11 @@ export function createReadme(
                     : "";
                 return (
                   `- \`${operation?.qualifiedName ?? operation?.name ?? "operation unavailable"}\`` +
-                  `${http} (${finding.findingId}; ${finding.diagnosticVariant ?? "unknown"}) — ` +
+                  `${http} (${finding.findingId}; ${finding.diagnosticVariant ?? "unknown"}${
+                    manifest.bicepParity
+                      ? bicepParityAffectedTag(manifest.bicepParity, finding.findingId)
+                      : ""
+                  }) — ` +
                   `[spec details](${details}) · ` +
                   `[finding details](${details}#${finding.findingId.toLowerCase()})`
                 );
@@ -518,6 +530,9 @@ export function createReadme(
     `Correlation matched ${summary.matchedDiagnostics} findings, partially matched ` +
       `${summary.partialDiagnostics}, and left ${summary.unmatchedDiagnostics} unmatched.`,
     "",
+    ...(manifest.bicepParity
+      ? bicepParityExecutiveSummary(manifest.bicepParity, manifest.sourceSha)
+      : []),
     "## Coverage",
     "",
     `- Discovered projects: ${summary.discovered}`,
@@ -552,6 +567,7 @@ export function createReadme(
     "## Affected specs",
     "",
     ...affectedSpecs,
+    ...(manifest.bicepParity ? bicepParityNotReportedSection(manifest.bicepParity) : []),
     "## Unmatched or partially matched diagnostics",
     "",
     ...(partial.length === 0

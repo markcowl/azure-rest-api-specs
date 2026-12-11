@@ -16,3 +16,6 @@ and report each operation with immutable source links, full POST path, current
 resource owner, and recommendations to correct the route or attach to the
 terminal child resource, creating intermediate resource models as needed.
 Do not modify service specs or imply recommended fixes have been validated.
+Then enrich the report with `--bicep-parity` and `--bicep-parity-url` so the
+executive summary has match statistics against the Bicep parity report and every
+finding states whether it matches a Bicep candidate and, if not, why.
