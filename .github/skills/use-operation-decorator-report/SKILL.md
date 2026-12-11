@@ -69,3 +69,31 @@ format changed `.tsp` files, run suppression checks, and verify API output is
 unchanged. Report all blocked, failed, skipped, and timed-out projects separately;
 incomplete coverage must never be described as suppressing every repository
 violation.
+
+## Follow-up scripts
+
+The `scripts` directory preserves the December 2026 report recipe. Run with the
+same pinned Node and package graph as the primary report. Paths below are
+arguments, not instructions to reuse another session's checkout.
+
+| Script                                | Purpose and required inputs                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verify-operation-toolchain.mjs`      | Positional analysis root, tarball directory, output JSON. Verifies every packed regular file against the installed package. The package list and source commits are snapshot-specific; repin them for another rule revision.                                                                                                                                                                                                                    |
+| `operation-rule-followup.mjs`         | `--mode supplement --root <analysis> --report <id> --output <json>` explicitly compiles the manifest's client-only projects. `--mode suppress --root <analysis> --candidate <isolated-source> --report <id> --supplemental <json> --output <inventory>` maps exact diagnostics to parsed operation nodes. Default is dry-run; `--apply` writes only after all files pass preflight.                                                             |
+| `verify-operation-suppressions.mjs`   | `--root <candidate> --analysis-root <analysis> --inventory <applied-inventory> --output <json>` requires operation-scoped exact-code directives and canonical source equality after removing only the generated directives. This is not emitted API parity evidence.                                                                                                                                                                            |
+| `validate-operation-suppressions.mjs` | `--root <candidate> --analysis-root <analysis> --manifest <primary-manifest> --supplemental <json> --inventory <applied-inventory> --output <json>` recompiles every primary/supplemental project with observed findings, requires zero remaining diagnostics or compiler/emitter errors, and compares complete in-memory AutoRest documents for every projected version before/after. It does not rerun projects that had no observed finding. |
+| `operation-fix-prototypes.mjs`        | `--root <analysis> --report <output-prefix> --project <Advisor-project> --source-ref <sha>` runs conditional Advisor experiments with read-only compiler overlays. The edits are representative snapshot-specific hypotheses, not a bulk fixer.                                                                                                                                                                                                 |
+| `finalize-operation-report.mjs`       | `--root <analysis> --artifacts <evidence-directory> --report <id>` validates completed primary/supplemental coverage, hashes and links, then adds a review guide without changing the original generated manifest or aggregate hash. Uses the evidence filenames produced by this recipe.                                                                                                                                                       |
+
+For focused script regressions, set `OPERATION_ANALYSIS_ROOT` to the isolated,
+pinned analysis checkout and run
+`node --test .github/skills/use-operation-decorator-report/scripts/operation-suppression-scripts.test.mjs`.
+The tests use disposable Git fixtures and cover duplicate diagnostics, existing
+directives, wrong targets, multi-declaration lines, all-file preflight, and
+rejection of accidental API edits.
+
+After applying suppressions, run `tsp format` on every changed `.tsp` file before
+source-equivalence and projected-document validation. Keep package/dependency
+overrides and all generated report evidence outside the suppression-only diff.
+Review the raw validation result: identical documents do not turn an invalid
+resource-model hypothesis into an approved API design.
