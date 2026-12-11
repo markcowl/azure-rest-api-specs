@@ -18,14 +18,20 @@ import type {
   DiagnosticOperation,
   DuplicateResourceErrorGroup,
   NameClashGroup,
-  OperationDiagnosticVariant,
+  ParsedOperationDiagnostic,
   OperationRow,
   ProjectInventory,
   RecommendationKind,
   ResourceRow,
   TargetRuleDiagnostic,
 } from "./types.ts";
-import { providerOrResourceRuleCode, targetRuleCode, type RuleCode } from "./types.ts";
+import {
+  providerOrResourceRuleCode,
+  targetRuleCode,
+  useOperationDecoratorRuleCode,
+  type RuleCode,
+} from "./types.ts";
+import { parseOperationDecoratorDiagnostic } from "./operation-decorator.ts";
 
 const resourceColumns: (keyof ResourceRow)[] = [
   "resourceKey",
@@ -495,11 +501,7 @@ function createRecommendation(finding: {
   return { kind, text, evidence };
 }
 
-function parseOperationDiagnostic(message: string): {
-  variant: OperationDiagnosticVariant;
-  inferredOperationKind?: string;
-  referencedModelName?: string;
-} {
+function parseOperationDiagnostic(message: string): ParsedOperationDiagnostic {
   if (
     message ===
     "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template."
@@ -577,13 +579,12 @@ const resourceDecoratorsByVerb: Record<string, string> = {
   post: "`@armResourceAction`",
 };
 
-function createOperationRecommendation(finding: {
-  variant: OperationDiagnosticVariant;
-  inferredOperationKind?: string;
-  referencedModelName?: string;
-  operation?: DiagnosticOperation;
-  correlatedResources: TargetRuleDiagnostic["correlatedResources"];
-}): TargetRuleDiagnostic["recommendation"] {
+function createOperationRecommendation(
+  finding: ParsedOperationDiagnostic & {
+    operation?: DiagnosticOperation;
+    correlatedResources: TargetRuleDiagnostic["correlatedResources"];
+  },
+): TargetRuleDiagnostic["recommendation"] {
   const evidence: string[] = [];
   if (finding.operation?.verb && finding.operation.path) {
     evidence.push(
@@ -598,6 +599,14 @@ function createOperationRecommendation(finding: {
   if (finding.referencedModelName !== undefined) {
     evidence.push(`The diagnostic names the referenced model \`${finding.referencedModelName}\`.`);
   }
+  if (finding.inferredOperationScope) {
+    evidence.push(
+      `The rule classified this operation as ${finding.inferredOperationScope}-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.`,
+    );
+  }
+  if (finding.diagnosticVerb) {
+    evidence.push(`The diagnostic reports HTTP verb \`${finding.diagnosticVerb}\`.`);
+  }
   if (finding.correlatedResources.length > 0) {
     evidence.push(
       `${finding.correlatedResources.length} resolved resource record(s) contain the exact semantic operation.`,
@@ -611,6 +620,41 @@ function createOperationRecommendation(finding: {
   let kind: RecommendationKind;
   let text: string;
   switch (finding.variant) {
+    case "missing-resource-decorator":
+      kind = "correct-resource-operation-decorator";
+      text =
+        "Confirm this is a resource operation and preserve its intended wire contract. " +
+        `For the reported verb, use ${finding.requiredDecorators?.map((value) => `\`${value}\``).join(" or ")} ` +
+        "with the exact appropriate resource model(s), or use a matching standard template. " +
+        `For a generic decorator, select operationType ${finding.allowedOperationTypes?.map((value) => `\`"${value}"\``).join(" or ")}. ` +
+        "Inspect inherited decorators and correct conflicting registrations rather than stacking decorators. " +
+        "If the operation is genuinely provider-scoped, review its parameter and decorator classification first.";
+      break;
+    case "missing-provider-decorator":
+      kind = "review-provider-operation-decorator";
+      text =
+        "Only if this is genuinely provider-scoped, use `@providerOperation` or " +
+        "`@armResourceCollectionAction`, or a matching provider template. If it belongs to a " +
+        "resource, correct its resource parameter metadata and use the matching resource operation " +
+        "decorator/template instead. Review inherited decorators before changing the declaration.";
+      break;
+    case "invalid-provider-verb":
+      kind = "review-provider-operation-verb";
+      text =
+        "Confirm provider scope and the intended wire contract. A provider operation must use GET " +
+        "or POST; do not change the HTTP verb merely to silence the rule. If the reported " +
+        `\`${finding.diagnosticVerb}\` operation is resource-scoped, correct its classification and ` +
+        "use the matching resource decorator/template. Otherwise review the provider API design.";
+      break;
+    case "invalid-operation-type":
+      kind = "correct-generic-operation-type";
+      text =
+        `If the resource classification and HTTP verb are intended, correct operationType on ` +
+        `\`${finding.operationDecorator}\` to ${finding.allowedOperationTypes?.map((value) => `\`"${value}"\``).join(" or ")}. ` +
+        "Choose the value matching actual semantics (GET permits read, list, or action), retain " +
+        "the exact resource model arguments, and inspect inherited template registrations. " +
+        "Do not add a public decorator alone: every generic decorator's operationType is checked.";
+      break;
     case "missing-resource": {
       kind = "associate-resource-operation";
       const decorator =
@@ -669,11 +713,16 @@ function collectOperationDiagnostics(
   repositoryRoot: string,
   sourceSha: string,
   program: Program | undefined,
+  ruleCode: RuleCode,
 ): TargetRuleDiagnostic[] {
   const findings = diagnostics
-    .filter((diagnostic) => diagnostic.code === providerOrResourceRuleCode)
+    .filter((diagnostic) => diagnostic.code === ruleCode)
     .map((diagnostic): TargetRuleDiagnostic => {
-      const parsed = parseOperationDiagnostic(diagnostic.message);
+      const { variant, ...details } =
+        ruleCode === useOperationDecoratorRuleCode
+          ? parseOperationDecoratorDiagnostic(diagnostic.message)
+          : parseOperationDiagnostic(diagnostic.message);
+      const parsed = { variant, ...details };
       const target = operationTarget(
         diagnostic.target === NoTarget ? undefined : diagnostic.target,
       );
@@ -715,7 +764,7 @@ function collectOperationDiagnostics(
         correlatedResources,
       });
       return {
-        findingId: `PORO-${sha256(key).slice(0, 16).toUpperCase()}`,
+        findingId: `${ruleCode === useOperationDecoratorRuleCode ? "UOD" : "PORO"}-${sha256(key).slice(0, 16).toUpperCase()}`,
         code: String(diagnostic.code),
         severity: diagnostic.severity,
         message: diagnostic.message,
@@ -728,23 +777,27 @@ function collectOperationDiagnostics(
         service: project.service,
         resourceName: logicalNames.length === 1 ? logicalNames[0] : "",
         conflictingInstancePaths: [],
-        correlationState: associations.length > 0 ? "matched" : "unmatched",
+        correlationState:
+          associations.length > 0 &&
+          !(ruleCode === useOperationDecoratorRuleCode && variant === "unexpected-message")
+            ? "matched"
+            : "unmatched",
         correlatedResources,
-        ...(associations.length > 0
-          ? {}
-          : {
-              correlationReason: target
-                ? "No resolved resource operation has the same semantic Operation target; route or name similarity was not used."
-                : "The diagnostic target was not an available semantic Operation.",
-            }),
+        ...(ruleCode === useOperationDecoratorRuleCode && variant === "unexpected-message"
+          ? {
+              correlationReason:
+                "The diagnostic message did not match the pinned rule contract; raw evidence is retained without interpreting its variant.",
+            }
+          : associations.length > 0
+            ? {}
+            : {
+                correlationReason: target
+                  ? "No resolved resource operation has the same semantic Operation target; route or name similarity was not used."
+                  : "The diagnostic target was not an available semantic Operation.",
+              }),
         ...(operation ? { operation } : {}),
-        diagnosticVariant: parsed.variant,
-        ...(parsed.inferredOperationKind
-          ? { inferredOperationKind: parsed.inferredOperationKind }
-          : {}),
-        ...(parsed.referencedModelName !== undefined
-          ? { referencedModelName: parsed.referencedModelName }
-          : {}),
+        diagnosticVariant: variant,
+        ...details,
         recommendation,
         suggestedFix: recommendation.text,
       };
@@ -791,7 +844,7 @@ export function collectTargetDiagnostics(
   ruleCode: RuleCode = targetRuleCode,
   program?: Program,
 ): TargetRuleDiagnostic[] {
-  if (ruleCode === providerOrResourceRuleCode) {
+  if (ruleCode === providerOrResourceRuleCode || ruleCode === useOperationDecoratorRuleCode) {
     return collectOperationDiagnostics(
       diagnostics,
       rows,
@@ -799,6 +852,7 @@ export function collectTargetDiagnostics(
       repositoryRoot,
       sourceSha,
       program,
+      ruleCode,
     );
   }
   const findings = diagnostics

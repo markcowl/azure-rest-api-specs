@@ -9,9 +9,11 @@ import { classifyProject, createCategorizedSummary } from "../src/categories.ts"
 import {
   providerOrResourceRuleBehaviorCommit,
   providerOrResourceRuleCode,
+  getRuleDefinition,
   targetRuleCode,
   targetRuleDocumentationUrl,
   verifiedRuleBehaviorCommit,
+  useOperationDecoratorRuleCode,
   type AnalysisConfiguration,
   type Manifest,
   type ProjectResult,
@@ -178,6 +180,52 @@ function manifest(projects: ProjectResult[]): Manifest {
 }
 
 describe("Markdown aggregation", () => {
+  it("renders operation decorator findings with operation identity and the selected rule source", () => {
+    const rule = getRuleDefinition(useOperationDecoratorRuleCode);
+    const operationAnalysis: AnalysisConfiguration = {
+      ...analysis,
+      ruleCode: rule.code,
+      ruleSourceCommit: rule.verifiedBehaviorCommit,
+      operationCorrelationMode: rule.operationCorrelationMode,
+    };
+    const diagnostic: TargetRuleDiagnostic = {
+      ...finding,
+      findingId: "UOD-ABC123",
+      code: rule.code,
+      diagnosticVariant: "invalid-provider-verb",
+      diagnosticVerb: "PUT",
+      inferredOperationScope: "provider",
+      message: "Provider PUT operation must use GET or POST.",
+      operation: {
+        name: "update",
+        qualifiedName: "Example.update",
+        verb: "put",
+        path: "/provider",
+      },
+    };
+    const project = result({
+      analysis: operationAnalysis,
+      targetDiagnostics: [diagnostic],
+    });
+    const original = manifest([project]);
+    const report: Manifest = {
+      ...original,
+      analysis: operationAnalysis,
+      targetRule: { ...original.targetRule, ...rule, enabledByDefault: false },
+    };
+    const details = createProjectReadme(project);
+    const aggregate = createReadme(report);
+    expect(details).toContain("## Findings");
+    expect(details).toContain("**Operation:** [`Example.update`]");
+    expect(details).toContain("invalid-provider-verb");
+    expect(aggregate).toContain("`Example.update` — `PUT /provider` (UOD-ABC123;");
+    expect(aggregate).toContain("1 affected projects");
+    expect(aggregate).toContain(
+      `/blob/${rule.verifiedBehaviorCommit}/packages/typespec-azure-resource-manager/src/rules/use-operation-decorator.ts`,
+    );
+    expect(aggregate).not.toContain("src/rules/provider-or-resource-operation");
+  });
+
   it("links categorized findings from both default and named aggregate locations", () => {
     const original = result({
       reportDirectory: "resource-data",

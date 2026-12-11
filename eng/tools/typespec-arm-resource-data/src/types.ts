@@ -5,11 +5,17 @@ export const targetRuleDocumentationUrl =
   "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/no-resource-name-conflict/";
 export const providerOrResourceRuleCode =
   "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation";
+export const useOperationDecoratorRuleCode =
+  "@azure-tools/typespec-azure-resource-manager/use-operation-decorator";
+export const useOperationDecoratorRuleBehaviorCommit = "a679959957692c8dcd7244e9ee177b2fcd9c8603";
 export const referenceToolCommit = "e031a833499cbff6878ebd81c10f44fd1bfb6afc";
 export const verifiedRuleBehaviorCommit = "6a4865808cd7429cdb1ae1758ecc6b24212f89c9";
 export const providerOrResourceRuleBehaviorCommit = "7258d2c4b20b3213437edb14b42803dd32398a11";
 
-export type RuleCode = typeof targetRuleCode | typeof providerOrResourceRuleCode;
+export type RuleCode =
+  | typeof targetRuleCode
+  | typeof providerOrResourceRuleCode
+  | typeof useOperationDecoratorRuleCode;
 export type OperationCorrelationMode = "logical-name-and-path" | "semantic-operation-identity";
 
 export interface RuleDefinition {
@@ -27,6 +33,14 @@ const ruleDefinitions: RuleDefinition[] = [
     documentationUrl: targetRuleDocumentationUrl,
     verifiedBehaviorCommit: verifiedRuleBehaviorCommit,
     operationCorrelationMode: "logical-name-and-path",
+  },
+  {
+    code: useOperationDecoratorRuleCode,
+    shortName: "use-operation-decorator",
+    documentationUrl:
+      "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-operation-decorator/",
+    verifiedBehaviorCommit: useOperationDecoratorRuleBehaviorCommit,
+    operationCorrelationMode: "semantic-operation-identity",
   },
   {
     code: providerOrResourceRuleCode,
@@ -164,6 +178,10 @@ export type RecommendationKind =
   | "associate-resource-operation"
   | "register-resource-model"
   | "resolve-mixed-registration"
+  | "correct-resource-operation-decorator"
+  | "review-provider-operation-decorator"
+  | "review-provider-operation-verb"
+  | "correct-generic-operation-type"
   | "indeterminate";
 
 export interface FindingRecommendation {
@@ -197,9 +215,27 @@ export type OperationDiagnosticVariant =
   | "missing-resource"
   | "unregistered-resource"
   | "mixed-registration"
+  | "missing-resource-decorator"
+  | "missing-provider-decorator"
+  | "invalid-provider-verb"
+  | "invalid-operation-type"
   | "unexpected-message";
 
-export interface TargetRuleDiagnostic {
+export interface OperationDiagnosticDetails {
+  inferredOperationKind?: string;
+  referencedModelName?: string;
+  diagnosticVerb?: string;
+  requiredDecorators?: string[];
+  allowedOperationTypes?: string[];
+  operationDecorator?: string;
+  inferredOperationScope?: "resource" | "provider";
+}
+
+export interface ParsedOperationDiagnostic extends OperationDiagnosticDetails {
+  variant: OperationDiagnosticVariant;
+}
+
+export interface TargetRuleDiagnostic extends OperationDiagnosticDetails {
   findingId: string;
   code: string;
   severity: string;
@@ -219,8 +255,6 @@ export interface TargetRuleDiagnostic {
   triggerOperation?: TriggerOperation;
   operation?: DiagnosticOperation;
   diagnosticVariant?: OperationDiagnosticVariant;
-  inferredOperationKind?: string;
-  referencedModelName?: string;
   recommendation: FindingRecommendation;
   suggestedFix: string;
 }

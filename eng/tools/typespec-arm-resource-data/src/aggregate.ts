@@ -140,7 +140,7 @@ function findingDetails(finding: TargetRuleDiagnostic): string {
                   )} — \`${operation.operationVerb.toUpperCase()}\` (${operation.operationKind})`,
               )),
         ]);
-  if (finding.code === providerOrResourceRuleCode) {
+  if (getRuleDefinition(finding.code).operationCorrelationMode === "semantic-operation-identity") {
     const operation = finding.operation;
     const location = finding.sourceFile
       ? `${finding.sourceFile}:${finding.line}:${finding.column}`
@@ -225,7 +225,9 @@ export function createProjectReadme(project: ProjectResult): string {
     `- [Aggregate report](${projectAggregateLink(project, project.reportDirectory)})`,
     `- [Machine-readable diagnostics](diagnostics.json)`,
     "",
-    rule.code === providerOrResourceRuleCode ? "## Findings" : "## Conflicts",
+    rule.operationCorrelationMode === "semantic-operation-identity"
+      ? "## Findings"
+      : "## Conflicts",
     "",
     ...(project.targetDiagnostics.length === 0
       ? ["- None", ""]
@@ -403,7 +405,8 @@ export function createReadme(
       notIncluded +
       inventoryMissing >
     0;
-  const operationRule = manifest.analysis.ruleCode === providerOrResourceRuleCode;
+  const operationRule =
+    manifest.analysis.operationCorrelationMode === "semantic-operation-identity";
   const affectedSpecs =
     findings.length === 0
       ? ["- None", ""]
@@ -491,7 +494,7 @@ export function createReadme(
     `- Rule: \`${manifest.targetRule.code}\``,
     ...(operationRule
       ? [
-          `- Rule documentation (draft source): https://github.com/Azure/typespec-azure/blob/${manifest.analysis.ruleSourceCommit}/packages/typespec-azure-resource-manager/src/rules/provider-or-resource-operation.md`,
+          `- Rule documentation (draft source): https://github.com/Azure/typespec-azure/blob/${manifest.analysis.ruleSourceCommit}/packages/typespec-azure-resource-manager/src/rules/${manifest.targetRule.shortName}.${manifest.analysis.ruleCode === providerOrResourceRuleCode ? "md" : "ts"}`,
           `- Published documentation URL (may be unavailable before release): ${manifest.targetRule.documentationUrl}`,
         ]
       : [`- Rule documentation: ${manifest.targetRule.documentationUrl}`]),
