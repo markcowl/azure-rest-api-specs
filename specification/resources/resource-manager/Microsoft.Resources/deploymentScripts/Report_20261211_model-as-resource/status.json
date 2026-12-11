@@ -1,0 +1,206 @@
+{
+  "service": "resources",
+  "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/deploymentScripts",
+  "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/deploymentScripts/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "78bdbb361d9757517ece4e8e6bda175bf5b4bc13bc94953b97a6e9602efd0f30",
+  "projectInputHash": "dedba21473cbba18d77d75be0b8a28b438775159c806eac119b32d93e77286bf",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "5c5aad79334c7a36a43c2f4bec0a3f028f3da48e",
+  "toolSourceHash": "f3fb5d1ccf643f8ee9e3646363abd286a47344bbc084c3ca7884ca344d956ba1",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "48682f5ae67468f8eea2bda245745ec9722ea6533f1fde56bc72236960958e6a",
+    "sourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 2,
+  "operationCount": 8,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "DeploymentScript"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-ED667E088C6ADF7A",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/resources/resource-manager/Microsoft.Resources/deploymentScripts/DeploymentScript.tsp",
+      "line": 131,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/resources/resource-manager/Microsoft.Resources/deploymentScripts/DeploymentScript.tsp#L131",
+      "projectRoot": "specification/resources/resource-manager/Microsoft.Resources/deploymentScripts",
+      "entrypoint": "specification/resources/resource-manager/Microsoft.Resources/deploymentScripts/main.tsp",
+      "service": "resources",
+      "resourceName": "DeploymentScript",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.resources/deploymentscripts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts/{}",
+          "resourceType": "Microsoft.Resources/deploymentScripts",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}",
+          "resourceName": "DeploymentScript",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/resources/resource-manager/Microsoft.Resources/deploymentScripts/DeploymentScript.tsp#L33",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/resources/resource-manager/Microsoft.Resources/deploymentScripts/DeploymentScript.tsp#L33",
+          "operations": [
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/resources/resource-manager/Microsoft.Resources/deploymentScripts/DeploymentScript.tsp#L101",
+              "operationQualifiedName": "DeploymentScriptsClient.DeploymentScripts.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.resources/deploymentscripts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts/{}",
+              "resourceType": "Microsoft.Resources/deploymentScripts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}",
+              "resourceName": "DeploymentScript"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/resources/resource-manager/Microsoft.Resources/deploymentScripts/DeploymentScript.tsp#L109",
+              "operationQualifiedName": "DeploymentScriptsClient.DeploymentScripts.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.resources/deploymentscripts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts/{}",
+              "resourceType": "Microsoft.Resources/deploymentScripts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}",
+              "resourceName": "DeploymentScript"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.resources/deploymentscripts",
+              "operationName": "listBySubscription",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deploymentScripts",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/resources/resource-manager/Microsoft.Resources/deploymentScripts/DeploymentScript.tsp#L118",
+              "operationQualifiedName": "DeploymentScriptsClient.DeploymentScripts.listBySubscription",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.resources/deploymentscripts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts/{}",
+              "resourceType": "Microsoft.Resources/deploymentScripts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}",
+              "resourceName": "DeploymentScript"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts/{}/logs",
+              "operationName": "getLogs",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}/logs",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/resources/resource-manager/Microsoft.Resources/deploymentScripts/DeploymentScript.tsp#L126",
+              "operationQualifiedName": "DeploymentScriptsClient.DeploymentScripts.getLogs",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.resources/deploymentscripts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts/{}",
+              "resourceType": "Microsoft.Resources/deploymentScripts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}",
+              "resourceName": "DeploymentScript"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts/{}",
+              "operationName": "create",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/resources/resource-manager/Microsoft.Resources/deploymentScripts/DeploymentScript.tsp#L72",
+              "operationQualifiedName": "DeploymentScriptsClient.DeploymentScripts.create",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.resources/deploymentscripts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts/{}",
+              "resourceType": "Microsoft.Resources/deploymentScripts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}",
+              "resourceName": "DeploymentScript"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/resources/resource-manager/Microsoft.Resources/deploymentScripts/DeploymentScript.tsp#L82",
+              "operationQualifiedName": "DeploymentScriptsClient.DeploymentScripts.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.resources/deploymentscripts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts/{}",
+              "resourceType": "Microsoft.Resources/deploymentScripts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}",
+              "resourceName": "DeploymentScript"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/resources/resource-manager/Microsoft.Resources/deploymentScripts/DeploymentScript.tsp#L93",
+              "operationQualifiedName": "DeploymentScriptsClient.DeploymentScripts.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.resources/deploymentscripts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.resources/deploymentscripts/{}",
+              "resourceType": "Microsoft.Resources/deploymentScripts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}",
+              "resourceName": "DeploymentScript"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "getLogs",
+        "qualifiedName": "DeploymentScriptsClient.DeploymentScripts.getLogs",
+        "interfaceName": "DeploymentScripts",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}/logs"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Resources/deploymentScripts/{scriptName}/logs`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "dcfdb065bcd6c403d6d6e8d76ba2309801fa9fe3453aa33d7b4ec57fdfd3a1fb",
+    "operationsCsv": "1d382f4790c35544785e5aa6f5d506d53c324402eba899f4c4ba4f2c8baee052",
+    "diagnosticsJson": "e7f952107a39967bc3f90824aa2b8287acefb09d6cd00024a497e70e812c66b6",
+    "readmeMd": "805e39321912e9874cc989c6242fe9fa47bbd46ec899b76fb2b4d51784d3cacf",
+    "statusJson": "9dca4a2151af94339221840639fad8bb8f14adb27f9b70d131f88de8becaadcf"
+  }
+}

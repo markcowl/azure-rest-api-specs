@@ -1,0 +1,289 @@
+[
+  {
+    "findingId": "MAR-D1F45500B21D7A61",
+    "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "severity": "warning",
+    "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+    "sourceFile": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp",
+    "line": 26,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L26",
+    "projectRoot": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits",
+    "entrypoint": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/main.tsp",
+    "service": "billingbenefits",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listAll",
+      "qualifiedName": "Microsoft.BillingBenefits.SavingsPlanOperationGroup.listAll",
+      "interfaceName": "SavingsPlanOperationGroup",
+      "verb": "get",
+      "path": "/providers/Microsoft.BillingBenefits/savingsPlans"
+    },
+    "diagnosticVariant": "model-as-resource",
+    "diagnosticVerb": "GET",
+    "recommendedDecorator": "@armResourceList",
+    "inferredOperationScope": "resource",
+    "recommendation": {
+      "kind": "correct-resource-operation-decorator",
+      "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/Microsoft.BillingBenefits/savingsPlans`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `GET`.",
+        "The rule recommends `@armResourceList` from the matched route and response shape.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "MAR-4990B54E9C75142B",
+    "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "severity": "warning",
+    "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+    "sourceFile": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp",
+    "line": 79,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L79",
+    "projectRoot": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits",
+    "entrypoint": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/main.tsp",
+    "service": "billingbenefits",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "scopeList",
+      "qualifiedName": "Microsoft.BillingBenefits.DiscountsOperationGroup.scopeList",
+      "interfaceName": "DiscountsOperationGroup",
+      "verb": "get",
+      "path": "/{scope}/providers/Microsoft.BillingBenefits/applicableDiscounts"
+    },
+    "diagnosticVariant": "model-as-resource",
+    "diagnosticVerb": "GET",
+    "recommendedDecorator": "@armResourceList",
+    "inferredOperationScope": "resource",
+    "recommendation": {
+      "kind": "correct-resource-operation-decorator",
+      "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /{scope}/providers/Microsoft.BillingBenefits/applicableDiscounts`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `GET`.",
+        "The rule recommends `@armResourceList` from the matched route and response shape.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "MAR-584D151564CBD1C6",
+    "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "severity": "warning",
+    "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+    "sourceFile": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp",
+    "line": 115,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L115",
+    "projectRoot": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits",
+    "entrypoint": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/main.tsp",
+    "service": "billingbenefits",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listFromApplicableMacc",
+      "qualifiedName": "Microsoft.BillingBenefits.ContributorsOperationGroup.listFromApplicableMacc",
+      "interfaceName": "ContributorsOperationGroup",
+      "verb": "get",
+      "path": "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.BillingBenefits/applicableMaccs/{systemId}/providers/microsoft.BillingBenefits/applicableContributors"
+    },
+    "diagnosticVariant": "model-as-resource",
+    "diagnosticVerb": "GET",
+    "recommendedDecorator": "@armResourceList",
+    "inferredOperationScope": "resource",
+    "recommendation": {
+      "kind": "correct-resource-operation-decorator",
+      "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.BillingBenefits/applicableMaccs/{systemId}/providers/microsoft.BillingBenefits/applicableContributors`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `GET`.",
+        "The rule recommends `@armResourceList` from the matched route and response shape.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "MAR-F9F4EE1A77B28B53",
+    "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "severity": "warning",
+    "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+    "sourceFile": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp",
+    "line": 170,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L170",
+    "projectRoot": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits",
+    "entrypoint": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/main.tsp",
+    "service": "billingbenefits",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "list",
+      "qualifiedName": "Microsoft.BillingBenefits.ApplicableMaccsOperationGroup.list",
+      "interfaceName": "ApplicableMaccsOperationGroup",
+      "verb": "get",
+      "path": "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.BillingBenefits/applicableMaccs"
+    },
+    "diagnosticVariant": "model-as-resource",
+    "diagnosticVerb": "GET",
+    "recommendedDecorator": "@armResourceList",
+    "inferredOperationScope": "resource",
+    "recommendation": {
+      "kind": "correct-resource-operation-decorator",
+      "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.BillingBenefits/applicableMaccs`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `GET`.",
+        "The rule recommends `@armResourceList` from the matched route and response shape.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "MAR-F5CF205D9112D405",
+    "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "severity": "warning",
+    "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+    "sourceFile": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp",
+    "line": 200,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L200",
+    "projectRoot": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits",
+    "entrypoint": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/main.tsp",
+    "service": "billingbenefits",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listApplicable",
+      "qualifiedName": "Microsoft.BillingBenefits.CreditsOperationGroup.listApplicable",
+      "interfaceName": "CreditsOperationGroup",
+      "verb": "get",
+      "path": "/{scope}/providers/Microsoft.BillingBenefits/applicableCredits"
+    },
+    "diagnosticVariant": "model-as-resource",
+    "diagnosticVerb": "GET",
+    "recommendedDecorator": "@armResourceList",
+    "inferredOperationScope": "resource",
+    "recommendation": {
+      "kind": "correct-resource-operation-decorator",
+      "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /{scope}/providers/Microsoft.BillingBenefits/applicableCredits`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `GET`.",
+        "The rule recommends `@armResourceList` from the matched route and response shape.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "MAR-7E4D966E0591C7F3",
+    "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "severity": "warning",
+    "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+    "sourceFile": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp",
+    "line": 219,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L219",
+    "projectRoot": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits",
+    "entrypoint": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/main.tsp",
+    "service": "billingbenefits",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "scopeList",
+      "qualifiedName": "Microsoft.BillingBenefits.ConditionalCreditsOperationGroup.scopeList",
+      "interfaceName": "ConditionalCreditsOperationGroup",
+      "verb": "get",
+      "path": "/{scope}/providers/Microsoft.BillingBenefits/applicableConditionalCredits"
+    },
+    "diagnosticVariant": "model-as-resource",
+    "diagnosticVerb": "GET",
+    "recommendedDecorator": "@armResourceList",
+    "inferredOperationScope": "resource",
+    "recommendation": {
+      "kind": "correct-resource-operation-decorator",
+      "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /{scope}/providers/Microsoft.BillingBenefits/applicableConditionalCredits`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `GET`.",
+        "The rule recommends `@armResourceList` from the matched route and response shape.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "MAR-92DD2787A9B70082",
+    "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "severity": "warning",
+    "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+    "sourceFile": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp",
+    "line": 242,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/routes.tsp#L242",
+    "projectRoot": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits",
+    "entrypoint": "specification/billingbenefits/resource-manager/Microsoft.BillingBenefits/BillingBenefits/main.tsp",
+    "service": "billingbenefits",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listFromApplicableConditionalCredit",
+      "qualifiedName": "Microsoft.BillingBenefits.ConditionalCreditContributorsOperationGroup.listFromApplicableConditionalCredit",
+      "interfaceName": "ConditionalCreditContributorsOperationGroup",
+      "verb": "get",
+      "path": "/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.BillingBenefits/applicableConditionalCredits/{systemId}/providers/microsoft.BillingBenefits/applicableContributors"
+    },
+    "diagnosticVariant": "model-as-resource",
+    "diagnosticVerb": "GET",
+    "recommendedDecorator": "@armResourceList",
+    "inferredOperationScope": "resource",
+    "recommendation": {
+      "kind": "correct-resource-operation-decorator",
+      "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.BillingBenefits/applicableConditionalCredits/{systemId}/providers/microsoft.BillingBenefits/applicableContributors`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `GET`.",
+        "The rule recommends `@armResourceList` from the matched route and response shape.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+  }
+]

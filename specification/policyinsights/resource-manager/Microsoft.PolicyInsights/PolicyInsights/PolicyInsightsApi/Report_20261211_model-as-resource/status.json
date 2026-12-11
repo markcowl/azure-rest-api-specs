@@ -1,0 +1,96 @@
+{
+  "service": "policyinsights",
+  "projectRoot": "specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi",
+  "entrypoint": "specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "78bdbb361d9757517ece4e8e6bda175bf5b4bc13bc94953b97a6e9602efd0f30",
+  "projectInputHash": "1787e74ddf085bec559fd01a745e8de3763f5e290f748433bac6131cf49a4be7",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "5c5aad79334c7a36a43c2f4bec0a3f028f3da48e",
+  "toolSourceHash": "f3fb5d1ccf643f8ee9e3646363abd286a47344bbc084c3ca7884ca344d956ba1",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "48682f5ae67468f8eea2bda245745ec9722ea6533f1fde56bc72236960958e6a",
+    "sourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 8,
+  "operationCount": 53,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 1,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-49B808C7EFBB0AEE",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/routes.tsp",
+      "line": 2121,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/routes.tsp#L2121",
+      "projectRoot": "specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi",
+      "entrypoint": "specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/main.tsp",
+      "service": "policyinsights",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "PolicyInsightsApi.PolicyMetadataNonResourceOperationGroup.list",
+        "interfaceName": "PolicyMetadataNonResourceOperationGroup",
+        "verb": "get",
+        "path": "/providers/Microsoft.PolicyInsights/policyMetadata"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /providers/Microsoft.PolicyInsights/policyMetadata`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "f628601b733b42818c56b46d85b0e3d467a7c776a4abdbc42bc8ec43e25f3b37",
+    "operationsCsv": "2dbc19d583c4a2e7c0e821e271f0e5cd222ed2ac2536b832f722f3dd3176878f",
+    "diagnosticsJson": "0a60234b2f77ff9a5db2db3dd3377726b94b8e57cd7500f077710b49f99872a9",
+    "readmeMd": "e45fc2b04335ee82241e88a8b51f5a2e74fc68b809b79d6c56a413117fd5851a",
+    "statusJson": "5c5a251038bd6dc0eb39bdf60b7d74ccbda0384adb796621a1404b0077a0dcc2"
+  }
+}

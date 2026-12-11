@@ -1,0 +1,125 @@
+[
+  {
+    "findingId": "MAR-B765F50F0129C313",
+    "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "severity": "warning",
+    "message": "This GET operation looks like a resource operation. Use @armResourceRead or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+    "sourceFile": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway/AIGatewayOperations.tsp",
+    "line": 121,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway/AIGatewayOperations.tsp#L121",
+    "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway",
+    "entrypoint": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway/main.tsp",
+    "service": "apimanagement",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "get",
+      "qualifiedName": "Microsoft.ApiManagement.AiGatewayPrivateLinkResources.get",
+      "interfaceName": "AiGatewayPrivateLinkResources",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/privateLinkResources/{privateLinkResourceName}"
+    },
+    "diagnosticVariant": "model-as-resource",
+    "diagnosticVerb": "GET",
+    "recommendedDecorator": "@armResourceRead",
+    "inferredOperationScope": "resource",
+    "recommendation": {
+      "kind": "correct-resource-operation-decorator",
+      "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceRead` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/privateLinkResources/{privateLinkResourceName}`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `GET`.",
+        "The rule recommends `@armResourceRead` from the matched route and response shape.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceRead` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "MAR-64A2B5458A283FDC",
+    "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "severity": "warning",
+    "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+    "sourceFile": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway/AIGatewayOperations.tsp",
+    "line": 122,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway/AIGatewayOperations.tsp#L122",
+    "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway",
+    "entrypoint": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway/main.tsp",
+    "service": "apimanagement",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listByAiGateway",
+      "qualifiedName": "Microsoft.ApiManagement.AiGatewayPrivateLinkResources.listByAiGateway",
+      "interfaceName": "AiGatewayPrivateLinkResources",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/privateLinkResources"
+    },
+    "diagnosticVariant": "model-as-resource",
+    "diagnosticVerb": "GET",
+    "recommendedDecorator": "@armResourceList",
+    "inferredOperationScope": "resource",
+    "recommendation": {
+      "kind": "correct-resource-operation-decorator",
+      "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/privateLinkResources`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `GET`.",
+        "The rule recommends `@armResourceList` from the matched route and response shape.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+  },
+  {
+    "findingId": "MAR-9213464938FD44C0",
+    "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "severity": "warning",
+    "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+    "sourceFile": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway/AIGatewayOperations.tsp",
+    "line": 304,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway/AIGatewayOperations.tsp#L304",
+    "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway",
+    "entrypoint": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway/main.tsp",
+    "service": "apimanagement",
+    "resourceName": "",
+    "conflictingInstancePaths": [],
+    "correlationState": "unmatched",
+    "correlatedResources": [],
+    "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+    "operation": {
+      "name": "listByWorkspace",
+      "qualifiedName": "Microsoft.ApiManagement.AiGatewayWorkspaceModelOperations.listByWorkspace",
+      "interfaceName": "AiGatewayWorkspaceModelOperations",
+      "verb": "get",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/workspaces/{workspaceName}/models"
+    },
+    "diagnosticVariant": "model-as-resource",
+    "diagnosticVerb": "GET",
+    "recommendedDecorator": "@armResourceList",
+    "inferredOperationScope": "resource",
+    "recommendation": {
+      "kind": "correct-resource-operation-decorator",
+      "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/aigateways/{aiGatewayName}/workspaces/{workspaceName}/models`.",
+        "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+        "The diagnostic reports HTTP verb `GET`.",
+        "The rule recommends `@armResourceList` from the matched route and response shape.",
+        "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+      ]
+    },
+    "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+  }
+]

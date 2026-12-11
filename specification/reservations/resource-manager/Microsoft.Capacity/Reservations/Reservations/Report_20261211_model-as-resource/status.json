@@ -1,0 +1,247 @@
+{
+  "service": "reservations",
+  "projectRoot": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations",
+  "entrypoint": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "78bdbb361d9757517ece4e8e6bda175bf5b4bc13bc94953b97a6e9602efd0f30",
+  "projectInputHash": "cf09e818f4b41bced2191a0459e0a31bf9ff75141792df727c7c0f730754b865",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "5c5aad79334c7a36a43c2f4bec0a3f028f3da48e",
+  "toolSourceHash": "f3fb5d1ccf643f8ee9e3646363abd286a47344bbc084c3ca7884ca344d956ba1",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "48682f5ae67468f8eea2bda245745ec9722ea6533f1fde56bc72236960958e6a",
+    "sourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 2,
+  "operationCount": 15,
+  "diagnosticCount": 2,
+  "findingCount": 2,
+  "affectedLogicalNames": [
+    "ReservationResponse"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 1,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-FB20D184A2900588",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/ReservationResponse.tsp",
+      "line": 157,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/ReservationResponse.tsp#L157",
+      "projectRoot": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations",
+      "entrypoint": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/main.tsp",
+      "service": "reservations",
+      "resourceName": "ReservationResponse",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.capacity/reservationorders/reservations|/providers/microsoft.capacity/reservationorders/{}/reservations/{}",
+          "resourceType": "Microsoft.Capacity/reservationOrders/reservations",
+          "resourceInstancePath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}",
+          "resourceName": "ReservationResponse",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/ReservationResponse.tsp#L14",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/ReservationResponse.tsp#L14",
+          "operations": [
+            {
+              "operationKey": "post|/providers/microsoft.capacity/reservationorders/{}/reservations/{}/availablescopes",
+              "operationName": "availableScopes",
+              "operationVerb": "post",
+              "operationPath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}/availableScopes",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/ReservationResponse.tsp#L102",
+              "operationQualifiedName": "Reservations.ReservationResponses.availableScopes",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.capacity/reservationorders/reservations|/providers/microsoft.capacity/reservationorders/{}/reservations/{}",
+              "resourceType": "Microsoft.Capacity/reservationOrders/reservations",
+              "resourceInstancePath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}",
+              "resourceName": "ReservationResponse"
+            },
+            {
+              "operationKey": "post|/providers/microsoft.capacity/reservationorders/{}/reservations/{}/archive",
+              "operationName": "archive",
+              "operationVerb": "post",
+              "operationPath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}/archive",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/ReservationResponse.tsp#L120",
+              "operationQualifiedName": "Reservations.ReservationResponses.archive",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.capacity/reservationorders/reservations|/providers/microsoft.capacity/reservationorders/{}/reservations/{}",
+              "resourceType": "Microsoft.Capacity/reservationOrders/reservations",
+              "resourceInstancePath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}",
+              "resourceName": "ReservationResponse"
+            },
+            {
+              "operationKey": "post|/providers/microsoft.capacity/reservationorders/{}/reservations/{}/unarchive",
+              "operationName": "unarchive",
+              "operationVerb": "post",
+              "operationPath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}/unarchive",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/ReservationResponse.tsp#L134",
+              "operationQualifiedName": "Reservations.ReservationResponses.unarchive",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.capacity/reservationorders/reservations|/providers/microsoft.capacity/reservationorders/{}/reservations/{}",
+              "resourceType": "Microsoft.Capacity/reservationOrders/reservations",
+              "resourceInstancePath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}",
+              "resourceName": "ReservationResponse"
+            },
+            {
+              "operationKey": "get|/providers/microsoft.capacity/reservationorders/{}/reservations/{}/revisions",
+              "operationName": "listRevisions",
+              "operationVerb": "get",
+              "operationPath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}/revisions",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/ReservationResponse.tsp#L149",
+              "operationQualifiedName": "Reservations.ReservationResponses.listRevisions",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.capacity/reservationorders/reservations|/providers/microsoft.capacity/reservationorders/{}/reservations/{}",
+              "resourceType": "Microsoft.Capacity/reservationOrders/reservations",
+              "resourceInstancePath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}",
+              "resourceName": "ReservationResponse"
+            },
+            {
+              "operationKey": "get|/providers/microsoft.capacity/reservationorders/{}/reservations/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/ReservationResponse.tsp#L54",
+              "operationQualifiedName": "Reservations.ReservationResponses.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.capacity/reservationorders/reservations|/providers/microsoft.capacity/reservationorders/{}/reservations/{}",
+              "resourceType": "Microsoft.Capacity/reservationOrders/reservations",
+              "resourceInstancePath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}",
+              "resourceName": "ReservationResponse"
+            },
+            {
+              "operationKey": "patch|/providers/microsoft.capacity/reservationorders/{}/reservations/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/ReservationResponse.tsp#L73",
+              "operationQualifiedName": "Reservations.ReservationResponses.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.capacity/reservationorders/reservations|/providers/microsoft.capacity/reservationorders/{}/reservations/{}",
+              "resourceType": "Microsoft.Capacity/reservationOrders/reservations",
+              "resourceInstancePath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}",
+              "resourceName": "ReservationResponse"
+            },
+            {
+              "operationKey": "get|/providers/microsoft.capacity/reservationorders/{}/reservations",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/ReservationResponse.tsp#L90",
+              "operationQualifiedName": "Reservations.ReservationResponses.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.capacity/reservationorders/reservations|/providers/microsoft.capacity/reservationorders/{}/reservations/{}",
+              "resourceType": "Microsoft.Capacity/reservationOrders/reservations",
+              "resourceInstancePath": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}",
+              "resourceName": "ReservationResponse"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "listRevisions",
+        "qualifiedName": "Reservations.ReservationResponses.listRevisions",
+        "interfaceName": "ReservationResponses",
+        "verb": "get",
+        "path": "/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}/revisions"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}/revisions`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "MAR-18C0F2CA03FAF0B2",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/routes.tsp",
+      "line": 25,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/routes.tsp#L25",
+      "projectRoot": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations",
+      "entrypoint": "specification/reservations/resource-manager/Microsoft.Capacity/Reservations/Reservations/main.tsp",
+      "service": "reservations",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listAll",
+        "qualifiedName": "Reservations.ReservationOperationGroup.listAll",
+        "interfaceName": "ReservationOperationGroup",
+        "verb": "get",
+        "path": "/providers/Microsoft.Capacity/reservations"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /providers/Microsoft.Capacity/reservations`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 2,
+    "total": 2
+  },
+  "outputHashes": {
+    "resourcesCsv": "39a2f63a668a9097e9ff44fe62b59416b85d2a1584b9a3609f280dd25e2fbf5b",
+    "operationsCsv": "e6f56036d8d62d9bc27069e51b0144ee3ce364cd57aec11396b1472803183ce1",
+    "diagnosticsJson": "0512388c4b32fabd68df1dd85d889e24f539e707d8d1c4699685e0207cb65858",
+    "readmeMd": "09a95f915ac4d5fa9981a521ccbbdcf4989e4669addcd395f574691342925240",
+    "statusJson": "05545c9a5c07028c3964e650027b999a17ec9c4d3e6c37f3bc40bd7710f191c5"
+  }
+}

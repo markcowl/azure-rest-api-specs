@@ -1,0 +1,206 @@
+{
+  "service": "devcenter",
+  "projectRoot": "specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter",
+  "entrypoint": "specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "78bdbb361d9757517ece4e8e6bda175bf5b4bc13bc94953b97a6e9602efd0f30",
+  "projectInputHash": "719424922d550a8088ae0a17b061ac5a3ddd772b65628442f298221b2a937fd4",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "5c5aad79334c7a36a43c2f4bec0a3f028f3da48e",
+  "toolSourceHash": "f3fb5d1ccf643f8ee9e3646363abd286a47344bbc084c3ca7884ca344d956ba1",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "48682f5ae67468f8eea2bda245745ec9722ea6533f1fde56bc72236960958e6a",
+    "sourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 29,
+  "operationCount": 124,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "DevCenter"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-569D550A45F55F1A",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/DevCenter.tsp",
+      "line": 81,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/DevCenter.tsp#L81",
+      "projectRoot": "specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter",
+      "entrypoint": "specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/main.tsp",
+      "service": "devcenter",
+      "resourceName": "DevCenter",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.devcenter/devcenters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters/{}",
+          "resourceType": "Microsoft.DevCenter/devcenters",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}",
+          "resourceName": "DevCenter",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/DevCenter.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/DevCenter.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/DevCenter.tsp#L29",
+              "operationQualifiedName": "Microsoft.DevCenter.DevCenters.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devcenter/devcenters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters/{}",
+              "resourceType": "Microsoft.DevCenter/devcenters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}",
+              "resourceName": "DevCenter"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/DevCenter.tsp#L32",
+              "operationQualifiedName": "Microsoft.DevCenter.DevCenters.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devcenter/devcenters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters/{}",
+              "resourceType": "Microsoft.DevCenter/devcenters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}",
+              "resourceName": "DevCenter"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/DevCenter.tsp#L35",
+              "operationQualifiedName": "Microsoft.DevCenter.DevCenters.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devcenter/devcenters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters/{}",
+              "resourceType": "Microsoft.DevCenter/devcenters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}",
+              "resourceName": "DevCenter"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/DevCenter.tsp#L49",
+              "operationQualifiedName": "Microsoft.DevCenter.DevCenters.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devcenter/devcenters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters/{}",
+              "resourceType": "Microsoft.DevCenter/devcenters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}",
+              "resourceName": "DevCenter"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/DevCenter.tsp#L55",
+              "operationQualifiedName": "Microsoft.DevCenter.DevCenters.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devcenter/devcenters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters/{}",
+              "resourceType": "Microsoft.DevCenter/devcenters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}",
+              "resourceName": "DevCenter"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.devcenter/devcenters",
+              "operationName": "listBySubscription",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.DevCenter/devcenters",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/DevCenter.tsp#L66",
+              "operationQualifiedName": "Microsoft.DevCenter.DevCenters.listBySubscription",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devcenter/devcenters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters/{}",
+              "resourceType": "Microsoft.DevCenter/devcenters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}",
+              "resourceName": "DevCenter"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters/{}/images",
+              "operationName": "listByDevCenter",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}/images",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/DevCenter.tsp#L77",
+              "operationQualifiedName": "Microsoft.DevCenter.DevCenters.listByDevCenter",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devcenter/devcenters|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devcenter/devcenters/{}",
+              "resourceType": "Microsoft.DevCenter/devcenters",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}",
+              "resourceName": "DevCenter"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "listByDevCenter",
+        "qualifiedName": "Microsoft.DevCenter.DevCenters.listByDevCenter",
+        "interfaceName": "DevCenters",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}/images"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}/images`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "6d0536709b1fdb98237644e172f91d2466f73784d7e2becf9ce2e3dea6a03725",
+    "operationsCsv": "8d8c3298b1fb76b885c17038b8fa4d3dc4a4666d7271d2a922190a91ed0686a0",
+    "diagnosticsJson": "74a919cab739d701d5f70806b668ff94aae66b383b0f2276038f77df299ef332",
+    "readmeMd": "4df873dc77776ae4fa40d67a3d031d5a4d34c147559397f5f71ab54f4f5f4683",
+    "statusJson": "584d69acb51d75c8616f31fd2a3f417a51c850066f755ebbcc7176b8e94fc324"
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "service": "eventgrid",
+  "projectRoot": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid",
+  "entrypoint": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "78bdbb361d9757517ece4e8e6bda175bf5b4bc13bc94953b97a6e9602efd0f30",
+  "projectInputHash": "60c3c5fd3d55cc868ece694e3cb3f914097e9a86b6db3b34141dc7fdae450361",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "5c5aad79334c7a36a43c2f4bec0a3f028f3da48e",
+  "toolSourceHash": "f3fb5d1ccf643f8ee9e3646363abd286a47344bbc084c3ca7884ca344d956ba1",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "48682f5ae67468f8eea2bda245745ec9722ea6533f1fde56bc72236960958e6a",
+    "sourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 27,
+  "operationCount": 161,
+  "diagnosticCount": 7,
+  "findingCount": 7,
+  "affectedLogicalNames": [
+    "TopicTypeInfo"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 6,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-C38FFE80BC722803",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/routes.tsp",
+      "line": 48,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/routes.tsp#L48",
+      "projectRoot": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid",
+      "entrypoint": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/main.tsp",
+      "service": "eventgrid",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listGlobalBySubscriptionForTopicType",
+        "qualifiedName": "Microsoft.EventGrid.EventSubscriptionsOperationGroup.listGlobalBySubscriptionForTopicType",
+        "interfaceName": "EventSubscriptionsOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.EventGrid/topicTypes/{topicTypeName}/eventSubscriptions"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.EventGrid/topicTypes/{topicTypeName}/eventSubscriptions`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "MAR-4828732E255D46F7",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/routes.tsp",
+      "line": 80,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/routes.tsp#L80",
+      "projectRoot": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid",
+      "entrypoint": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/main.tsp",
+      "service": "eventgrid",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listGlobalByResourceGroupForTopicType",
+        "qualifiedName": "Microsoft.EventGrid.EventSubscriptionsOperationGroup.listGlobalByResourceGroupForTopicType",
+        "interfaceName": "EventSubscriptionsOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topicTypes/{topicTypeName}/eventSubscriptions"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/topicTypes/{topicTypeName}/eventSubscriptions`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "MAR-53D0F238FB500B13",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/routes.tsp",
+      "line": 112,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/routes.tsp#L112",
+      "projectRoot": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid",
+      "entrypoint": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/main.tsp",
+      "service": "eventgrid",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listRegionalBySubscription",
+        "qualifiedName": "Microsoft.EventGrid.EventSubscriptionsOperationGroup.listRegionalBySubscription",
+        "interfaceName": "EventSubscriptionsOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.EventGrid/locations/{location}/eventSubscriptions"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.EventGrid/locations/{location}/eventSubscriptions`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "MAR-130B42E673B299AA",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/routes.tsp",
+      "line": 139,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/routes.tsp#L139",
+      "projectRoot": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid",
+      "entrypoint": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/main.tsp",
+      "service": "eventgrid",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listRegionalByResourceGroup",
+        "qualifiedName": "Microsoft.EventGrid.EventSubscriptionsOperationGroup.listRegionalByResourceGroup",
+        "interfaceName": "EventSubscriptionsOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/locations/{location}/eventSubscriptions"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/locations/{location}/eventSubscriptions`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "MAR-8FB5318F9B01C71D",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/routes.tsp",
+      "line": 166,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/routes.tsp#L166",
+      "projectRoot": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid",
+      "entrypoint": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/main.tsp",
+      "service": "eventgrid",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listRegionalBySubscriptionForTopicType",
+        "qualifiedName": "Microsoft.EventGrid.EventSubscriptionsOperationGroup.listRegionalBySubscriptionForTopicType",
+        "interfaceName": "EventSubscriptionsOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.EventGrid/locations/{location}/topicTypes/{topicTypeName}/eventSubscriptions"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.EventGrid/locations/{location}/topicTypes/{topicTypeName}/eventSubscriptions`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "MAR-341E827793872A46",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/routes.tsp",
+      "line": 200,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/routes.tsp#L200",
+      "projectRoot": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid",
+      "entrypoint": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/main.tsp",
+      "service": "eventgrid",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listRegionalByResourceGroupForTopicType",
+        "qualifiedName": "Microsoft.EventGrid.EventSubscriptionsOperationGroup.listRegionalByResourceGroupForTopicType",
+        "interfaceName": "EventSubscriptionsOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/locations/{location}/topicTypes/{topicTypeName}/eventSubscriptions"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventGrid/locations/{location}/topicTypes/{topicTypeName}/eventSubscriptions`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "MAR-CA352EC93F0128F2",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/TopicTypeInfo.tsp",
+      "line": 55,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/TopicTypeInfo.tsp#L55",
+      "projectRoot": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid",
+      "entrypoint": "specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/main.tsp",
+      "service": "eventgrid",
+      "resourceName": "TopicTypeInfo",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.eventgrid/topictypes|/providers/microsoft.eventgrid/topictypes/{}",
+          "resourceType": "Microsoft.EventGrid/topicTypes",
+          "resourceInstancePath": "/providers/Microsoft.EventGrid/topicTypes/{topicTypeName}",
+          "resourceName": "TopicTypeInfo",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/TopicTypeInfo.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/TopicTypeInfo.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "get|/providers/microsoft.eventgrid/topictypes/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/providers/Microsoft.EventGrid/topicTypes/{topicTypeName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/TopicTypeInfo.tsp#L29",
+              "operationQualifiedName": "Microsoft.EventGrid.TopicTypeInfos.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.eventgrid/topictypes|/providers/microsoft.eventgrid/topictypes/{}",
+              "resourceType": "Microsoft.EventGrid/topicTypes",
+              "resourceInstancePath": "/providers/Microsoft.EventGrid/topicTypes/{topicTypeName}",
+              "resourceName": "TopicTypeInfo"
+            },
+            {
+              "operationKey": "get|/providers/microsoft.eventgrid/topictypes",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/providers/Microsoft.EventGrid/topicTypes",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/TopicTypeInfo.tsp#L38",
+              "operationQualifiedName": "Microsoft.EventGrid.TopicTypeInfos.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.eventgrid/topictypes|/providers/microsoft.eventgrid/topictypes/{}",
+              "resourceType": "Microsoft.EventGrid/topicTypes",
+              "resourceInstancePath": "/providers/Microsoft.EventGrid/topicTypes/{topicTypeName}",
+              "resourceName": "TopicTypeInfo"
+            },
+            {
+              "operationKey": "get|/providers/microsoft.eventgrid/topictypes/{}/eventtypes",
+              "operationName": "listEventTypes",
+              "operationVerb": "get",
+              "operationPath": "/providers/Microsoft.EventGrid/topicTypes/{topicTypeName}/eventTypes",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/TopicTypeInfo.tsp#L48",
+              "operationQualifiedName": "Microsoft.EventGrid.TopicTypeInfos.listEventTypes",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.eventgrid/topictypes|/providers/microsoft.eventgrid/topictypes/{}",
+              "resourceType": "Microsoft.EventGrid/topicTypes",
+              "resourceInstancePath": "/providers/Microsoft.EventGrid/topicTypes/{topicTypeName}",
+              "resourceName": "TopicTypeInfo"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "listEventTypes",
+        "qualifiedName": "Microsoft.EventGrid.TopicTypeInfos.listEventTypes",
+        "interfaceName": "TopicTypeInfos",
+        "verb": "get",
+        "path": "/providers/Microsoft.EventGrid/topicTypes/{topicTypeName}/eventTypes"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /providers/Microsoft.EventGrid/topicTypes/{topicTypeName}/eventTypes`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 7,
+    "total": 7
+  },
+  "outputHashes": {
+    "resourcesCsv": "6c475d63cf8de41e8d72d85f256b671d5f1fef8c933b48daaff18e25ab9c5353",
+    "operationsCsv": "dea177ab80e1956273a6048dc628a7b69bfa0b55df5046a270e244d62087aa1a",
+    "diagnosticsJson": "9ef1c39d6efab716a00c1eed6fd5ba211f64d71046e8b6bf174eb9002272d659",
+    "readmeMd": "7b4d97b77eb0679e9c2bcbe821e14b43b1c97c037d5065212233e94c291cf5f6",
+    "statusJson": "c6a32382ef6802b58c6f9c04158e6b23ded3867822b8cf54d1afa34da58a043d"
+  }
+}

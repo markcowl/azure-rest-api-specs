@@ -1,0 +1,383 @@
+{
+  "service": "azurefleet",
+  "projectRoot": "specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet",
+  "entrypoint": "specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "78bdbb361d9757517ece4e8e6bda175bf5b4bc13bc94953b97a6e9602efd0f30",
+  "projectInputHash": "759c86ac1e3ee2941664bb72d527133be73ee07f7606cf6eeb7bc7429c5a0f93",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "5c5aad79334c7a36a43c2f4bec0a3f028f3da48e",
+  "toolSourceHash": "f3fb5d1ccf643f8ee9e3646363abd286a47344bbc084c3ca7884ca344d956ba1",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "48682f5ae67468f8eea2bda245745ec9722ea6533f1fde56bc72236960958e6a",
+    "sourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 1,
+  "operationCount": 8,
+  "diagnosticCount": 2,
+  "findingCount": 2,
+  "affectedLogicalNames": [
+    "Fleet"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 2,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-C8976E533D3EA696",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp",
+      "line": 656,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L656",
+      "projectRoot": "specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet",
+      "entrypoint": "specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/main.tsp",
+      "service": "azurefleet",
+      "resourceName": "Fleet",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+          "resourceType": "Microsoft.AzureFleet/fleets",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+          "resourceName": "Fleet",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L634",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L636",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L643",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L646",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L648",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.azurefleet/fleets",
+              "operationName": "listBySubscription",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.AzureFleet/fleets",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L650",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.listBySubscription",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}/virtualmachinescalesets",
+              "operationName": "listVirtualMachineScaleSets",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{name}/virtualMachineScaleSets",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L652",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.listVirtualMachineScaleSets",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}/virtualmachines",
+              "operationName": "listVirtualMachines",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{name}/virtualMachines",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L662",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.listVirtualMachines",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "listVirtualMachineScaleSets",
+        "qualifiedName": "Microsoft.AzureFleet.Fleets.listVirtualMachineScaleSets",
+        "interfaceName": "Fleets",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{name}/virtualMachineScaleSets"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{name}/virtualMachineScaleSets`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "MAR-FF949DE61CB23320",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp",
+      "line": 667,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L667",
+      "projectRoot": "specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet",
+      "entrypoint": "specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/main.tsp",
+      "service": "azurefleet",
+      "resourceName": "Fleet",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+          "resourceType": "Microsoft.AzureFleet/fleets",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+          "resourceName": "Fleet",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L634",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L636",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L643",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L646",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L648",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.azurefleet/fleets",
+              "operationName": "listBySubscription",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.AzureFleet/fleets",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L650",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.listBySubscription",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}/virtualmachinescalesets",
+              "operationName": "listVirtualMachineScaleSets",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{name}/virtualMachineScaleSets",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L652",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.listVirtualMachineScaleSets",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}/virtualmachines",
+              "operationName": "listVirtualMachines",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{name}/virtualMachines",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/azurefleet/resource-manager/Microsoft.AzureFleet/AzureFleet/fleet.tsp#L662",
+              "operationQualifiedName": "Microsoft.AzureFleet.Fleets.listVirtualMachines",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.azurefleet/fleets|/subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}",
+              "resourceType": "Microsoft.AzureFleet/fleets",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}",
+              "resourceName": "Fleet"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "listVirtualMachines",
+        "qualifiedName": "Microsoft.AzureFleet.Fleets.listVirtualMachines",
+        "interfaceName": "Fleets",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{name}/virtualMachines"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{name}/virtualMachines`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 2,
+    "total": 2
+  },
+  "outputHashes": {
+    "resourcesCsv": "3bfa72a6485eafc3e15ae71151118c91798b8b3be70cea81546ac1b865202e33",
+    "operationsCsv": "4c11f62e596f3813ae80e4f787ad4d37a8f23baeeecebdca3d4feca96085e51a",
+    "diagnosticsJson": "e92fda6203f9eed5e5c927d9ff503132f1ba92e5a3c90ba8e91a978aaa43248b",
+    "readmeMd": "f6e7aea881bcec242ce364caf3b30b8118c75dd836dc03ffd63f5287b8ab202f",
+    "statusJson": "d22a0f324b1398879e0950de4a7db34f64fa955124d55ce3e12a099d056fcef6"
+  }
+}

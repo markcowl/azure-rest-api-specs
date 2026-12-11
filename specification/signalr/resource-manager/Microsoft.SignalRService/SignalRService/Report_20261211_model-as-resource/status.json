@@ -1,0 +1,262 @@
+{
+  "service": "signalr",
+  "projectRoot": "specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService",
+  "entrypoint": "specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "78bdbb361d9757517ece4e8e6bda175bf5b4bc13bc94953b97a6e9602efd0f30",
+  "projectInputHash": "420d3dd356e5ce3e988e86a8ec1ece43708f6cb2c18434474d83b1d772508d3d",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "5c5aad79334c7a36a43c2f4bec0a3f028f3da48e",
+  "toolSourceHash": "f3fb5d1ccf643f8ee9e3646363abd286a47344bbc084c3ca7884ca344d956ba1",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "48682f5ae67468f8eea2bda245745ec9722ea6533f1fde56bc72236960958e6a",
+    "sourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 7,
+  "operationCount": 37,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "SignalRResource"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-B43C20DDAD44ADC2",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp",
+      "line": 151,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L151",
+      "projectRoot": "specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService",
+      "entrypoint": "specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/main.tsp",
+      "service": "signalr",
+      "resourceName": "SignalRResource",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.signalrservice/signalr|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+          "resourceType": "Microsoft.SignalRService/signalR",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+          "resourceName": "SignalRResource",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L14",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L14",
+          "operations": [
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}/listkeys",
+              "operationName": "listKeys",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}/listKeys",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L104",
+              "operationQualifiedName": "Microsoft.SignalRService.SignalRResources.listKeys",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.signalrservice/signalr|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "resourceType": "Microsoft.SignalRService/signalR",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "resourceName": "SignalRResource"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}/regeneratekey",
+              "operationName": "regenerateKey",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}/regenerateKey",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L113",
+              "operationQualifiedName": "Microsoft.SignalRService.SignalRResources.regenerateKey",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.signalrservice/signalr|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "resourceType": "Microsoft.SignalRService/signalR",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "resourceName": "SignalRResource"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}/restart",
+              "operationName": "restart",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}/restart",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L128",
+              "operationQualifiedName": "Microsoft.SignalRService.SignalRResources.restart",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.signalrservice/signalr|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "resourceType": "Microsoft.SignalRService/signalR",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "resourceName": "SignalRResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}/skus",
+              "operationName": "listSkus",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}/skus",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L134",
+              "operationQualifiedName": "Microsoft.SignalRService.SignalRResources.listSkus",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.signalrservice/signalr|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "resourceType": "Microsoft.SignalRService/signalR",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "resourceName": "SignalRResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}/privatelinkresources",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}/privateLinkResources",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L145",
+              "operationQualifiedName": "Microsoft.SignalRService.SignalRResources.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.signalrservice/signalr|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "resourceType": "Microsoft.SignalRService/signalR",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "resourceName": "SignalRResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L50",
+              "operationQualifiedName": "Microsoft.SignalRService.SignalRResources.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.signalrservice/signalr|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "resourceType": "Microsoft.SignalRService/signalR",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "resourceName": "SignalRResource"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L55",
+              "operationQualifiedName": "Microsoft.SignalRService.SignalRResources.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.signalrservice/signalr|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "resourceType": "Microsoft.SignalRService/signalR",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "resourceName": "SignalRResource"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L70",
+              "operationQualifiedName": "Microsoft.SignalRService.SignalRResources.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.signalrservice/signalr|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "resourceType": "Microsoft.SignalRService/signalR",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "resourceName": "SignalRResource"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L76",
+              "operationQualifiedName": "Microsoft.SignalRService.SignalRResources.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.signalrservice/signalr|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "resourceType": "Microsoft.SignalRService/signalR",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "resourceName": "SignalRResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L88",
+              "operationQualifiedName": "Microsoft.SignalRService.SignalRResources.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.signalrservice/signalr|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "resourceType": "Microsoft.SignalRService/signalR",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "resourceName": "SignalRResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.signalrservice/signalr",
+              "operationName": "listBySubscription",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.SignalRService/signalR",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SignalRResource.tsp#L96",
+              "operationQualifiedName": "Microsoft.SignalRService.SignalRResources.listBySubscription",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.signalrservice/signalr|/subscriptions/{}/resourcegroups/{}/providers/microsoft.signalrservice/signalr/{}",
+              "resourceType": "Microsoft.SignalRService/signalR",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}",
+              "resourceName": "SignalRResource"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "list",
+        "qualifiedName": "Microsoft.SignalRService.SignalRResources.list",
+        "interfaceName": "SignalRResources",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}/privateLinkResources"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}/privateLinkResources`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "c46b89be1e449a5369ce18b63d88cc3a47d9df3d77a9c8bbc16524d91ac30715",
+    "operationsCsv": "0418301aedc07dcf5d5dcdece603467ecd78f722e5e2f6653ad8c5dc75c7f6aa",
+    "diagnosticsJson": "178f1dd32cb4adc0c4540c92fccc9f4e6e40a33e2e69e82ba030aba480b70f1f",
+    "readmeMd": "98b8a7074e0bf88bc360a71425070f09304acf89cf47c5c0d2b2056800dcd6b1",
+    "statusJson": "4bd6e34a646dd5c7f6c22fadab6c9c91567239bb2ed1df2a3a02ca2c3992022c"
+  }
+}

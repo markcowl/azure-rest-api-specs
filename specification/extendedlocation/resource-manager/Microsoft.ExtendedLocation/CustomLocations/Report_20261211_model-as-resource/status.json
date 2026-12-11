@@ -1,0 +1,220 @@
+{
+  "service": "extendedlocation",
+  "projectRoot": "specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations",
+  "entrypoint": "specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f",
+  "sourceLockHash": "747027dc2897a40a07b85bd4030b8f9a91490a6fdb43c87bc24edd22178f94d6",
+  "reportLockHash": "78bdbb361d9757517ece4e8e6bda175bf5b4bc13bc94953b97a6e9602efd0f30",
+  "projectInputHash": "8fb65628d39276b3cacf30fbead3a2f6d6232c4b0b5f16f9302d726a37669f66",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "5c5aad79334c7a36a43c2f4bec0a3f028f3da48e",
+  "toolSourceHash": "f3fb5d1ccf643f8ee9e3646363abd286a47344bbc084c3ca7884ca344d956ba1",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "48682f5ae67468f8eea2bda245745ec9722ea6533f1fde56bc72236960958e6a",
+    "sourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "3abf43345f3a2c8316249f81e018aea06473ea3f",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261211_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 2,
+  "operationCount": 13,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "customLocation"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-D90942EB76BA77DD",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/CustomLocation.tsp",
+      "line": 101,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/CustomLocation.tsp#L101",
+      "projectRoot": "specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations",
+      "entrypoint": "specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/main.tsp",
+      "service": "extendedlocation",
+      "resourceName": "customLocation",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.extendedlocation/customlocations|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}",
+          "resourceType": "Microsoft.ExtendedLocation/customLocations",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}",
+          "resourceName": "customLocation",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/CustomLocation.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/CustomLocation.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}/findtargetresourcegroup",
+              "operationName": "findTargetResourceGroup",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}/findTargetResourceGroup",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/CustomLocation.tsp#L107",
+              "operationQualifiedName": "Microsoft.ExtendedLocation.CustomLocations.findTargetResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.extendedlocation/customlocations|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}",
+              "resourceType": "Microsoft.ExtendedLocation/customLocations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}",
+              "resourceName": "customLocation"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/CustomLocation.tsp#L36",
+              "operationQualifiedName": "Microsoft.ExtendedLocation.CustomLocations.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.extendedlocation/customlocations|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}",
+              "resourceType": "Microsoft.ExtendedLocation/customLocations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}",
+              "resourceName": "customLocation"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/CustomLocation.tsp#L43",
+              "operationQualifiedName": "Microsoft.ExtendedLocation.CustomLocations.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.extendedlocation/customlocations|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}",
+              "resourceType": "Microsoft.ExtendedLocation/customLocations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}",
+              "resourceName": "customLocation"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/CustomLocation.tsp#L50",
+              "operationQualifiedName": "Microsoft.ExtendedLocation.CustomLocations.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.extendedlocation/customlocations|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}",
+              "resourceType": "Microsoft.ExtendedLocation/customLocations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}",
+              "resourceName": "customLocation"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/CustomLocation.tsp#L61",
+              "operationQualifiedName": "Microsoft.ExtendedLocation.CustomLocations.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.extendedlocation/customlocations|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}",
+              "resourceType": "Microsoft.ExtendedLocation/customLocations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}",
+              "resourceName": "customLocation"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/CustomLocation.tsp#L73",
+              "operationQualifiedName": "Microsoft.ExtendedLocation.CustomLocations.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.extendedlocation/customlocations|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}",
+              "resourceType": "Microsoft.ExtendedLocation/customLocations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}",
+              "resourceName": "customLocation"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.extendedlocation/customlocations",
+              "operationName": "listBySubscription",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.ExtendedLocation/customLocations",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/CustomLocation.tsp#L83",
+              "operationQualifiedName": "Microsoft.ExtendedLocation.CustomLocations.listBySubscription",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.extendedlocation/customlocations|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}",
+              "resourceType": "Microsoft.ExtendedLocation/customLocations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}",
+              "resourceName": "customLocation"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}/enabledresourcetypes",
+              "operationName": "listEnabledResourceTypes",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}/enabledResourceTypes",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/9dbb58b1e5d96ed1fb3e9df7ca3a8defbfea4c3f/specification/extendedlocation/resource-manager/Microsoft.ExtendedLocation/CustomLocations/CustomLocation.tsp#L93",
+              "operationQualifiedName": "Microsoft.ExtendedLocation.CustomLocations.listEnabledResourceTypes",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.extendedlocation/customlocations|/subscriptions/{}/resourcegroups/{}/providers/microsoft.extendedlocation/customlocations/{}",
+              "resourceType": "Microsoft.ExtendedLocation/customLocations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}",
+              "resourceName": "customLocation"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "listEnabledResourceTypes",
+        "qualifiedName": "Microsoft.ExtendedLocation.CustomLocations.listEnabledResourceTypes",
+        "interfaceName": "CustomLocations",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}/enabledResourceTypes"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}/enabledResourceTypes`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "ccd0b6ff1ccb0779be4ae539056288d0afa12cd922678cefaa6155239d207518",
+    "operationsCsv": "260b41ceb56a9f84a99d7a411e4b7fcd9756b7646d6f13bffe7d633718f3162f",
+    "diagnosticsJson": "72dee18a8a413708ae4b32361433cfeea2cd99aa9971e3faca9ebfb2aa34919c",
+    "readmeMd": "72d441125444939b28e8c624ec335753040a0e099ec9a20dafd36a6f5d131170",
+    "statusJson": "11ced074b38222f44a4f59d72ffe9ea77720b753c3631482041da01ef762c006"
+  }
+}
