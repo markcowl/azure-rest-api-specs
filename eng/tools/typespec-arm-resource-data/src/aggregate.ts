@@ -1,5 +1,6 @@
 import {
   getRuleDefinition,
+  modelAsResourceRuleCode,
   providerOrResourceRuleCode,
   type Manifest,
   type ManifestSummary,
@@ -595,11 +596,13 @@ export function createReadme(
         "not successfully assessed. They are not classified as clean."
       : "Every discovered project was assessed; no failed, timed-out, skipped, or blocked projects remain.",
     "",
-    operationRule
-      ? "Resource-shape classification is heuristic: GET list inference requires a registered terminal resource type, instance paths may be inferred without a registered model, singleton inference relies on registration, and explicit provider classification exempts path inference. `@Legacy.customAzureResource` alone does not register a model. Recommendations are conditional, require review, and have not been validated."
-      : "Recommendations are derived from the resolved resources, associated operations, HTTP verbs, " +
-        "and linked TypeSpec declarations. A recommendation is explicitly marked indeterminate when " +
-        "that evidence does not establish one safe remediation.",
+    manifest.analysis.ruleCode === modelAsResourceRuleCode
+      ? "Resource-shape classification is heuristic: instance PUT, PATCH, and DELETE use route shape; instance GET additionally requires a 200 response and either a resource-shaped body or a PUT at the same path; collection GET requires a 200 response with a value array of resource-shaped models. Registered lifecycle/list operations and POST are excluded. Confirm intended semantics before selecting the exact registered resource model and decorator or standard ARM template. Recommendations are conditional, have not been validated, and do not authorize HTTP verb or wire-contract changes."
+      : operationRule
+        ? "Resource-shape classification is heuristic: GET list inference requires a registered terminal resource type, instance paths may be inferred without a registered model, singleton inference relies on registration, and explicit provider classification exempts path inference. `@Legacy.customAzureResource` alone does not register a model. Recommendations are conditional, require review, and have not been validated."
+        : "Recommendations are derived from the resolved resources, associated operations, HTTP verbs, " +
+          "and linked TypeSpec declarations. A recommendation is explicitly marked indeterminate when " +
+          "that evidence does not establish one safe remediation.",
     "",
     "The generation timestamp is the only intentionally time-varying field in a rerun at the same " +
       "source, lockfile, tool source, and installed package versions.",

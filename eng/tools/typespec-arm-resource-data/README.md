@@ -9,7 +9,9 @@ without running its other rules and retains compiler and ruleset errors. The def
 `@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation` with `--rule` to
 report operation classification violations instead, or select
 `@azure-tools/typespec-azure-resource-manager/use-operation-decorator` to report incorrect or
-missing ARM operation decorators. All three rules also accept their short names.
+missing ARM operation decorators, or
+`@azure-tools/typespec-azure-resource-manager/model-as-resource` to report resource-shaped
+operations missing ARM resource-operation decorators. All four rules also accept their short names.
 
 Project discovery is dynamic on every run. It queries Git for tracked
 `specification/**/tspconfig.yaml` files, accepts resource-manager roots at any nesting depth, and
@@ -21,6 +23,7 @@ node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --se
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --project Microsoft.Compute/Compute/Compute --concurrency 2
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --rule provider-or-resource-operation --report-directory Report_provider_operation
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --rule use-operation-decorator --project Microsoft.Example --report-directory Report_operation_decorator
+node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --rule model-as-resource --report-directory Report_model_as_resource
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --operation-summary --report-directory Report_provider_operation
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --operation-categories --report-directory Report_provider_operation --tool-source-commit reusable-arm-tools --resume
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --report-directory Report_20261105 --source-ref upstream/main --tool-source-commit HEAD
@@ -46,6 +49,7 @@ outputs, and the actual tool source hash match; incomplete checks remain visible
 Use the same installed compiler and ARM package as the original run.
 `--operation-summary` and `--operation-categories` remain specific to
 `provider-or-resource-operation`; they do not categorize `use-operation-decorator` findings.
+They do not categorize `model-as-resource` findings.
 
 Original rule diagnostics have exactly one category. The wrong-resource and wrong-operation-decorator
 categories are a separate, conservative audit of operations already associated with resources:
@@ -116,6 +120,17 @@ At this pinned baseline, standalone operation statements without an interface ca
 the rule requires its templated-interface helper to return exactly `false`, while that helper
 can return `undefined` for these declarations. A clean rule result does not establish that every
 operation was checked.
+
+The `model-as-resource` message contract is pinned to the exact Azure/typespec-azure
+`release/december-2026` source commit recorded in the report manifest. It identifies a GET, PUT,
+PATCH, or DELETE operation whose route and successful response shape resemble a resource
+operation, and recommends the matching `@armResourceRead`, `@armResourceList`,
+`@armResourceCreateOrUpdate`, `@armResourceUpdate`, or `@armResourceDelete` decorator. GET read
+and list operations are distinguished by the suggested decorator. The parser accepts only the
+known verb/decorator pairs; changed or unknown wording remains a raw, unmatched finding.
+Recommendations are conditional: confirm intended resource semantics and the exact registered
+model or standard template before editing. A route or response-shape match does not prove that an
+action is incorrectly modeled, and changing the HTTP verb is not an automatic fix.
 
 Rule scope classification uses decorators and parameter metadata, not necessarily the intended
 API role. In particular, the resource branch is also the fallback when provider scope is not

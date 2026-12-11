@@ -11,6 +11,11 @@ The output must be comparable in rigor and navigability to
 [`Report_20261106`][reference-report]. This is an assessment workflow, not authorization to fix
 service specifications.
 
+If a rule-specific report skill is available for `RULE_CODE`, load it before
+analysis. It supplies the pinned message contract and remediation caveats; it
+does not override this prompt's coverage, provenance, isolation, or validation
+requirements.
+
 ## Required parameters
 
 Fill these values before doing work. Values in angle brackets are placeholders. Defaults may be

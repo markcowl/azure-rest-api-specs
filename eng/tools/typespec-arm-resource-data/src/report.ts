@@ -29,9 +29,11 @@ import {
   providerOrResourceRuleCode,
   targetRuleCode,
   useOperationDecoratorRuleCode,
+  modelAsResourceRuleCode,
   type RuleCode,
 } from "./types.ts";
 import { parseOperationDecoratorDiagnostic } from "./operation-decorator.ts";
+import { parseModelAsResourceDiagnostic } from "./model-as-resource-diagnostic.ts";
 
 const resourceColumns: (keyof ResourceRow)[] = [
   "resourceKey",
@@ -607,6 +609,11 @@ function createOperationRecommendation(
   if (finding.diagnosticVerb) {
     evidence.push(`The diagnostic reports HTTP verb \`${finding.diagnosticVerb}\`.`);
   }
+  if (finding.variant === "model-as-resource" && finding.recommendedDecorator) {
+    evidence.push(
+      `The rule recommends \`${finding.recommendedDecorator}\` from the matched route and response shape.`,
+    );
+  }
   if (finding.correlatedResources.length > 0) {
     evidence.push(
       `${finding.correlatedResources.length} resolved resource record(s) contain the exact semantic operation.`,
@@ -654,6 +661,15 @@ function createOperationRecommendation(
         "Choose the value matching actual semantics (GET permits read, list, or action), retain " +
         "the exact resource model arguments, and inspect inherited template registrations. " +
         "Do not add a public decorator alone: every generic decorator's operationType is checked.";
+      break;
+    case "model-as-resource":
+      kind = "correct-resource-operation-decorator";
+      text =
+        "Review whether this operation is intended to be a resource lifecycle or list operation. " +
+        `If so, use \`${finding.recommendedDecorator}\` with the exact appropriate registered resource ` +
+        "model, or use a matching standard ARM resource operation template. If it is genuinely an " +
+        "action, preserve its current route and HTTP verb and review whether the inferred resource " +
+        "shape is intentional; changing the verb is not an automatic fix.";
       break;
     case "missing-resource": {
       kind = "associate-resource-operation";
@@ -721,7 +737,9 @@ function collectOperationDiagnostics(
       const { variant, ...details } =
         ruleCode === useOperationDecoratorRuleCode
           ? parseOperationDecoratorDiagnostic(diagnostic.message)
-          : parseOperationDiagnostic(diagnostic.message);
+          : ruleCode === modelAsResourceRuleCode
+            ? parseModelAsResourceDiagnostic(diagnostic.message)
+            : parseOperationDiagnostic(diagnostic.message);
       const parsed = { variant, ...details };
       const target = operationTarget(
         diagnostic.target === NoTarget ? undefined : diagnostic.target,
@@ -764,7 +782,7 @@ function collectOperationDiagnostics(
         correlatedResources,
       });
       return {
-        findingId: `${ruleCode === useOperationDecoratorRuleCode ? "UOD" : "PORO"}-${sha256(key).slice(0, 16).toUpperCase()}`,
+        findingId: `${ruleCode === useOperationDecoratorRuleCode ? "UOD" : ruleCode === modelAsResourceRuleCode ? "MAR" : "PORO"}-${sha256(key).slice(0, 16).toUpperCase()}`,
         code: String(diagnostic.code),
         severity: diagnostic.severity,
         message: diagnostic.message,
@@ -779,11 +797,15 @@ function collectOperationDiagnostics(
         conflictingInstancePaths: [],
         correlationState:
           associations.length > 0 &&
-          !(ruleCode === useOperationDecoratorRuleCode && variant === "unexpected-message")
+          !(
+            (ruleCode === useOperationDecoratorRuleCode || ruleCode === modelAsResourceRuleCode) &&
+            variant === "unexpected-message"
+          )
             ? "matched"
             : "unmatched",
         correlatedResources,
-        ...(ruleCode === useOperationDecoratorRuleCode && variant === "unexpected-message"
+        ...((ruleCode === useOperationDecoratorRuleCode || ruleCode === modelAsResourceRuleCode) &&
+        variant === "unexpected-message"
           ? {
               correlationReason:
                 "The diagnostic message did not match the pinned rule contract; raw evidence is retained without interpreting its variant.",
@@ -844,7 +866,11 @@ export function collectTargetDiagnostics(
   ruleCode: RuleCode = targetRuleCode,
   program?: Program,
 ): TargetRuleDiagnostic[] {
-  if (ruleCode === providerOrResourceRuleCode || ruleCode === useOperationDecoratorRuleCode) {
+  if (
+    ruleCode === providerOrResourceRuleCode ||
+    ruleCode === useOperationDecoratorRuleCode ||
+    ruleCode === modelAsResourceRuleCode
+  ) {
     return collectOperationDiagnostics(
       diagnostics,
       rows,

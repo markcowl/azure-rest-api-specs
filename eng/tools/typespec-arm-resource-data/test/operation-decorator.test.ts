@@ -15,8 +15,11 @@ import { parseOperationDecoratorDiagnostic } from "../src/operation-decorator.ts
 import { collectRows, collectTargetDiagnostics, type ReportRows } from "../src/report.ts";
 import {
   getRuleDefinition,
+  modelAsResourceRuleBehaviorCommit,
+  modelAsResourceRuleCode,
   useOperationDecoratorRuleBehaviorCommit,
   useOperationDecoratorRuleCode,
+  type RuleCode,
   type ProjectInventory,
 } from "../src/types.ts";
 import { runWorker, type WorkerRequest } from "../src/worker.ts";
@@ -132,7 +135,7 @@ describe("operation decorator extraction and correlation", () => {
 import "@azure-tools/typespec-azure-resource-manager";
 using TypeSpec.Http;
 using Azure.ResourceManager;
-@armProviderNamespace("Microsoft.Test") namespace Microsoft.Test;
+@armProviderNamespace("Microsoft.Test") @service namespace Microsoft.Test;
 model Widget is ProxyResource<{}> { ...ResourceNameParameter<Widget>; }
 @armResourceOperations interface Widgets { read is ArmResourceRead<Widget>; }
 `,
@@ -152,10 +155,14 @@ model Widget is ProxyResource<{}> { ...ResourceNameParameter<Widget>; }
     if (fixture) await rm(fixture, { recursive: true, force: true });
   });
 
-  function collect(messages: string[], target: Diagnostic["target"] = operation) {
+  function collect(
+    messages: string[],
+    target: Diagnostic["target"] = operation,
+    ruleCode: RuleCode = useOperationDecoratorRuleCode,
+  ) {
     return collectTargetDiagnostics(
       messages.map((message): Diagnostic => ({
-        code: useOperationDecoratorRuleCode,
+        code: ruleCode,
         severity: "warning",
         message,
         target,
@@ -164,7 +171,7 @@ model Widget is ProxyResource<{}> { ...ResourceNameParameter<Widget>; }
       project,
       root,
       sourceSha,
-      useOperationDecoratorRuleCode,
+      ruleCode,
       program,
     );
   }
@@ -238,7 +245,113 @@ model Widget is ProxyResource<{}> { ...ResourceNameParameter<Widget>; }
     expect(collect([invalidType], NoTarget)[0].operation).toBeUndefined();
   });
 
+  it("correlates model-as-resource findings only to the same semantic operation", () => {
+    const message =
+      "This GET operation looks like a resource operation. Use @armResourceRead or the corresponding standard ARM resource operation template instead of an action or unregistered operation.";
+    const [finding] = collect([message], operation, modelAsResourceRuleCode);
+    expect(finding).toMatchObject({
+      code: modelAsResourceRuleCode,
+      message,
+      diagnosticVariant: "model-as-resource",
+      diagnosticVerb: "GET",
+      recommendedDecorator: "@armResourceRead",
+      correlationState: "matched",
+      recommendation: { kind: "correct-resource-operation-decorator" },
+    });
+    expect(finding.operation).toMatchObject({ verb: "get" });
+    expect(finding.correlatedResources).toHaveLength(1);
+    expect(finding.recommendation.text).toContain("@armResourceRead");
+    expect(finding.recommendation.text).toContain("has not been validated");
+  });
+
+  it("does not correlate model-as-resource findings from message text alone", () => {
+    const [finding] = collect(
+      ["Future model-as-resource wording."],
+      operation,
+      modelAsResourceRuleCode,
+    );
+    expect(finding).toMatchObject({
+      diagnosticVariant: "unexpected-message",
+      correlationState: "unmatched",
+      recommendation: { kind: "indeterminate" },
+    });
+    expect(finding.correlatedResources).toHaveLength(1);
+    expect(finding.correlationReason).toContain("pinned rule contract");
+  });
+
   const installedRule = $linter.rules.find((rule) => rule.name === "use-operation-decorator");
+  it.runIf($linter.rules.some((rule) => rule.name === "model-as-resource"))(
+    "captures model-as-resource through the worker and keeps registered reads clean",
+    async () => {
+      const rule = getRuleDefinition("model-as-resource");
+      const request: WorkerRequest = {
+        repositoryRoot: root,
+        project,
+        sourceSha,
+        sourceLockHash: "source-lock",
+        reportLockHash: "report-lock",
+        projectInputHash: "inputs",
+        toolVersion: "1.7.0",
+        toolSourceCommit: "tool",
+        toolSourceHash: "tool-hash",
+        compilerVersion: "installed",
+        armLibraryVersion: "installed",
+        rulesetVersion: "installed",
+        analysis: {
+          ruleCode: rule.code,
+          ruleSourceCommit: modelAsResourceRuleBehaviorCommit,
+          sourceCommitEvidence: "rule-baseline",
+          operationCorrelationMode: rule.operationCorrelationMode,
+          linterConfiguration: "selected-rule-only",
+          configuredRulesetValidation: "without-running-rules",
+        },
+        reportDirectory: "model-as-resource-report",
+      };
+      const setup = await readFile(join(fixture, "main.tsp"), "utf8");
+      await writeFile(
+        join(fixture, "tspconfig.yaml"),
+        `linter:\n  extends:\n    - "@azure-tools/typespec-azure-resource-manager/all"\n  disable:\n    "${modelAsResourceRuleCode}": "Test explicit selected-rule enable"\n`,
+      );
+      await writeFile(
+        join(fixture, "main.tsp"),
+        setup +
+          `
+interface Actions {
+  @get
+  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/widgets/{widgetName}/parts/{partName}")
+  @armResourceAction(Widget)
+  inspect(@path subscriptionId: string, @path resourceGroupName: string, @path widgetName: string, @path partName: string): Widget;
+}
+`,
+      );
+      try {
+        const positive = await runWorker(request);
+        expect(
+          positive.status,
+          positive.error
+            ? await readFile(join(fixture, "model-as-resource-report", "errors.md"), "utf8")
+            : undefined,
+        ).toBe("succeeded-findings");
+        expect(positive.targetDiagnostics).toHaveLength(1);
+        expect(positive.targetDiagnostics[0]).toMatchObject({
+          code: modelAsResourceRuleCode,
+          diagnosticVariant: "model-as-resource",
+          diagnosticVerb: "GET",
+          recommendedDecorator: "@armResourceRead",
+          operation: { name: "inspect", verb: "get" },
+        });
+        expect(positive.targetDiagnostics[0].findingId).toMatch(/^MAR-/);
+        expect(createProjectReadme(positive)).toContain("@armResourceRead");
+        await writeFile(join(fixture, "main.tsp"), setup);
+        const negative = await runWorker(request);
+        expect(negative.status).toBe("succeeded-clean");
+        expect(negative.targetDiagnostics).toEqual([]);
+      } finally {
+        await writeFile(join(fixture, "main.tsp"), setup);
+        await writeFile(join(fixture, "tspconfig.yaml"), "");
+      }
+    },
+  );
   const currentContractAvailable =
     installedRule !== undefined &&
     "providerDecorator" in installedRule.messages &&
@@ -255,7 +368,7 @@ model Widget is ProxyResource<{}> { ...ResourceNameParameter<Widget>; }
         sourceLockHash: "source-lock",
         reportLockHash: "report-lock",
         projectInputHash: "inputs",
-        toolVersion: "1.6.0",
+        toolVersion: "1.7.0",
         toolSourceCommit: "tool",
         toolSourceHash: "tool-hash",
         compilerVersion: "installed",

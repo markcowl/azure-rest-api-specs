@@ -873,7 +873,7 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
   try {
     const previous = JSON.parse(await readFile(manifestPath, "utf8")) as Manifest;
     if (
-      previous.schemaVersion === 8 &&
+      previous.schemaVersion === 9 &&
       previous.sourceSha === sourceSha &&
       previous.sourceLockHash === sourceLockHash &&
       previous.reportLockHash === reportLockHash &&
@@ -983,7 +983,7 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
       left.projectRoot.localeCompare(right.projectRoot),
     );
     return {
-      schemaVersion: 8,
+      schemaVersion: 9,
       repository: "Azure/azure-rest-api-specs",
       sourceSha,
       sourceTimestamp,

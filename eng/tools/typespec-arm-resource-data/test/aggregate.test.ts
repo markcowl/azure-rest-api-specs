@@ -10,6 +10,7 @@ import {
   providerOrResourceRuleBehaviorCommit,
   providerOrResourceRuleCode,
   getRuleDefinition,
+  modelAsResourceRuleCode,
   targetRuleCode,
   targetRuleDocumentationUrl,
   verifiedRuleBehaviorCommit,
@@ -134,7 +135,7 @@ function result(overrides: Partial<ProjectResult> = {}): ProjectResult {
 
 function manifest(projects: ProjectResult[]): Manifest {
   return {
-    schemaVersion: 8,
+    schemaVersion: 9,
     repository: "Azure/azure-rest-api-specs",
     sourceSha: "abc",
     sourceTimestamp: "2026-11-24T00:00:00Z",
@@ -180,6 +181,25 @@ function manifest(projects: ProjectResult[]): Manifest {
 }
 
 describe("Markdown aggregation", () => {
+  it("explains model-as-resource inference without borrowing another rule's exclusions", () => {
+    const rule = getRuleDefinition(modelAsResourceRuleCode);
+    const original = manifest([]);
+    const report: Manifest = {
+      ...original,
+      analysis: {
+        ...analysis,
+        ruleCode: rule.code,
+        ruleSourceCommit: rule.verifiedBehaviorCommit,
+        operationCorrelationMode: rule.operationCorrelationMode,
+      },
+      targetRule: { ...original.targetRule, ...rule, enabledByDefault: false },
+    };
+    const rendered = createReadme(report);
+    expect(rendered).toContain("collection GET requires a 200 response with a value array");
+    expect(rendered).toContain("Registered lifecycle/list operations and POST are excluded");
+    expect(rendered).not.toContain("requires a registered terminal resource type");
+    expect(rendered).not.toContain("explicit provider classification exempts path inference");
+  });
   it("renders operation decorator findings with operation identity and the selected rule source", () => {
     const rule = getRuleDefinition(useOperationDecoratorRuleCode);
     const operationAnalysis: AnalysisConfiguration = {

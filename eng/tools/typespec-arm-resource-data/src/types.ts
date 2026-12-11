@@ -7,6 +7,9 @@ export const providerOrResourceRuleCode =
   "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation";
 export const useOperationDecoratorRuleCode =
   "@azure-tools/typespec-azure-resource-manager/use-operation-decorator";
+export const modelAsResourceRuleCode =
+  "@azure-tools/typespec-azure-resource-manager/model-as-resource";
+export const modelAsResourceRuleBehaviorCommit = "cc9be298a1cd0f561abde2aa2dabf81b92bfbe11";
 export const useOperationDecoratorRuleBehaviorCommit = "a679959957692c8dcd7244e9ee177b2fcd9c8603";
 export const referenceToolCommit = "e031a833499cbff6878ebd81c10f44fd1bfb6afc";
 export const verifiedRuleBehaviorCommit = "6a4865808cd7429cdb1ae1758ecc6b24212f89c9";
@@ -15,7 +18,8 @@ export const providerOrResourceRuleBehaviorCommit = "7258d2c4b20b3213437edb14b42
 export type RuleCode =
   | typeof targetRuleCode
   | typeof providerOrResourceRuleCode
-  | typeof useOperationDecoratorRuleCode;
+  | typeof useOperationDecoratorRuleCode
+  | typeof modelAsResourceRuleCode;
 export type OperationCorrelationMode = "logical-name-and-path" | "semantic-operation-identity";
 
 export interface RuleDefinition {
@@ -27,6 +31,14 @@ export interface RuleDefinition {
 }
 
 const ruleDefinitions: RuleDefinition[] = [
+  {
+    code: modelAsResourceRuleCode,
+    shortName: "model-as-resource",
+    documentationUrl:
+      "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/model-as-resource/",
+    verifiedBehaviorCommit: modelAsResourceRuleBehaviorCommit,
+    operationCorrelationMode: "semantic-operation-identity",
+  },
   {
     code: targetRuleCode,
     shortName: targetRuleShortName,
@@ -219,6 +231,7 @@ export type OperationDiagnosticVariant =
   | "missing-provider-decorator"
   | "invalid-provider-verb"
   | "invalid-operation-type"
+  | "model-as-resource"
   | "unexpected-message";
 
 export interface OperationDiagnosticDetails {
@@ -228,6 +241,7 @@ export interface OperationDiagnosticDetails {
   requiredDecorators?: string[];
   allowedOperationTypes?: string[];
   operationDecorator?: string;
+  recommendedDecorator?: string;
   inferredOperationScope?: "resource" | "provider";
 }
 
@@ -340,7 +354,7 @@ export interface InventoryReconciliation {
 }
 
 export interface Manifest {
-  schemaVersion: 8;
+  schemaVersion: 9;
   repository: string;
   sourceSha: string;
   sourceTimestamp: string;

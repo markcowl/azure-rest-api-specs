@@ -18,7 +18,7 @@ Options:
   --rule <code>          Fully-qualified rule code or supported short name
                          (default: no-resource-name-conflict).
                          Also supports provider-or-resource-operation and
-                         use-operation-decorator.
+                         use-operation-decorator and model-as-resource.
   --source-ref <ref>     Git ref used for source links and metadata (default: HEAD).
   --tool-source-commit <ref>
                          Git ref containing the report tool used for generation (default: HEAD).
