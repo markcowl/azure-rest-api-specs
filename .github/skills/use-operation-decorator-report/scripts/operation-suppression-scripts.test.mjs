@@ -196,6 +196,28 @@ test("deduplicates operation diagnostics, preserves existing directives, and rej
   assert.match(result.stderr, /Changes beyond generated suppressions/);
 });
 
+test("suppresses model-as-resource findings only when that rule is selected", async (t) => {
+  const f = await fixture(t);
+  const marCode =
+    "@azure-tools/typespec-azure-resource-manager/model-as-resource";
+  const args = ["--rule", "model-as-resource", "--report", report];
+  assert.notEqual(f.suppress(...args).status, 0);
+  f.manifest.projects[0].targetDiagnostics[0].code = marCode;
+  await f.save();
+  assert.notEqual(f.suppress().status, 0);
+  const applied = f.suppress(...args, "--apply");
+  assert.equal(applied.status, 0, applied.stderr);
+  const changed = await readFile(join(f.root, sourceFile), "utf8");
+  assert.ok(
+    changed.includes(
+      `#suppress "${marCode}" "Back compat: Preserve the published resource-shaped GET operation Test.Widgets.read`,
+    ),
+  );
+  assert.ok(!changed.includes(`#suppress "${code}"`));
+  const verified = f.verify();
+  assert.equal(verified.status, 0, verified.stderr);
+});
+
 test("rejects mismatched operation targets and multi-declaration lines", async (t) => {
   const f = await fixture(t);
   f.finding.operation.name = "different";

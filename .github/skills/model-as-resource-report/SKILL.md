@@ -66,6 +66,10 @@ when an alternate compatible toolchain is necessary.
   intended. Otherwise keep the action/resource classification question open for review.
 - Do not change HTTP verbs, API versions, route shape, request/response contracts, generated
   Swagger, project linter settings, or central rulesets as an automatic fix.
+- Avoid recommending spec fixes that are breaking changes (for example adding `type` to a
+  response model or changing a base model) unless the user specifically authorizes them. Default
+  to non-breaking remediations: a linter change, a narrow suppression, or a non-breaking
+  decorator/template edit with verified identical output.
 - Proposed edits are not validated fixes unless a disposable candidate is compiled and its API
   output is verified unchanged.
 - Report skipped, blocked, failed, and timed-out projects separately. Incomplete coverage must
@@ -93,10 +97,20 @@ rule failures without checking the actual rule scope and current source.
 
 To assess skipped client-only roots separately, reuse the existing
 `use-operation-decorator-report/scripts/operation-rule-followup.mjs` in `--mode supplement`
-with `--root`, `--report`, and `--output`. That mode takes the selected rule and provenance from
-the primary manifest; do not use its rule-specific suppression mode. Preserve the primary
-manifest's skipped status, publish supplemental findings separately, and disclose possible
-overlap with main-bearing child projects.
+with `--rule model-as-resource`, `--root`, `--report`, and `--output`. That mode takes
+provenance from the primary manifest. Preserve the primary manifest's skipped status, publish
+supplemental findings separately, and disclose possible overlap with main-bearing child projects.
+
+## Suppression candidate
+
+Only when requested, build a source-only candidate with the shared operation suppression
+scripts. Pass `--rule model-as-resource` to `operation-rule-followup.mjs --mode suppress`; the
+generated inventory records the rule code, and `verify-operation-suppressions.mjs` and
+`validate-operation-suppressions.mjs` read it from there. Follow the
+`use-operation-decorator-report` skill's candidate steps (dry run, `--apply`, `tsp format`,
+source equivalence, projected OpenAPI comparison with the rule explicitly enabled, and the
+repository suppression checker over every owning project root). Link the published report from
+the PR body.
 
 ## Summary
 

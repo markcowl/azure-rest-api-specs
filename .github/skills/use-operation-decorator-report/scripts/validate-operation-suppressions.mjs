@@ -11,8 +11,10 @@ function option(name) {
     throw new Error(`Missing --${name}.`);
   return process.argv[index + 1];
 }
-const ruleCode =
+const defaultRuleCode =
   "@azure-tools/typespec-azure-resource-manager/use-operation-decorator";
+// Set from the worker request or the applied inventory before use.
+let ruleCode = defaultRuleCode;
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
   if (value !== null && typeof value === "object") {
@@ -30,6 +32,7 @@ const hash = (value) =>
     .digest("hex");
 
 async function worker(request) {
+  ruleCode = request.ruleCode ?? defaultRuleCode;
   const output = await mkdtemp(join(request.artifacts, "operation-compile-"));
   try {
     return await validateWorker(request, output);
@@ -332,6 +335,7 @@ if (process.argv.includes("--worker")) {
     await readFile(option("supplemental"), "utf8"),
   );
   const inventory = JSON.parse(await readFile(option("inventory"), "utf8"));
+  ruleCode = inventory.ruleCode ?? defaultRuleCode;
   const comparisonSourceSha = execFileSync(
     "git",
     [
@@ -384,6 +388,7 @@ if (process.argv.includes("--worker")) {
       artifacts: dirname(resolve(option("output"))),
       analysisRoot,
       sourceSha: comparisonSourceSha,
+      ruleCode,
       projectRoot: project.projectRoot,
       clientOnly: project.clientOnly,
       changedFiles: [
