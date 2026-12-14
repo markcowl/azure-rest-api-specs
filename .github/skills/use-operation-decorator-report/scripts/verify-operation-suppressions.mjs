@@ -36,6 +36,7 @@ const ast = await import(
   ).href
 );
 const ruleCode =
+  record.ruleCode ??
   "@azure-tools/typespec-azure-resource-manager/use-operation-decorator";
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const byFile = new Map();

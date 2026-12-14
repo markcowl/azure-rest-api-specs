@@ -5,17 +5,25 @@ import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const ruleCode =
-  "@azure-tools/typespec-azure-resource-manager/use-operation-decorator";
-
 function option(name, fallback) {
   const index = process.argv.indexOf(`--${name}`);
   return index < 0 ? fallback : process.argv[index + 1];
 }
 
+const ruleName = option("rule", "use-operation-decorator");
+const ruleCode = `@azure-tools/typespec-azure-resource-manager/${ruleName}`;
+const suppressionReasons = {
+  "use-operation-decorator": (verb, qualifiedName) =>
+    `Back compat: Preserve the published ${verb} operation ${qualifiedName} and its existing wire contract while ARM operation registration is migrated.`,
+  "model-as-resource": (verb, qualifiedName) =>
+    `Back compat: Preserve the published resource-shaped ${verb} operation ${qualifiedName} and its existing wire contract while ARM resource operation registration is migrated.`,
+};
+if (!suppressionReasons[ruleName])
+  throw new Error(`Unsupported --rule ${ruleName}.`);
+
 const root = resolve(option("root", "."));
 const mode = option("mode", "supplement");
-const reportId = option("report", "Report_20261211_use-operation-decorator");
+const reportId = option("report", `Report_20261211_${ruleName}`);
 const output = resolve(option("output", "operation-followup.json"));
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const git = (...args) =>
@@ -304,7 +312,7 @@ async function suppress() {
         finding.diagnosticVerb ??
         "existing"
       ).toUpperCase();
-      const reason = `Back compat: Preserve the published ${verb} operation ${qualifiedName} and its existing wire contract while ARM operation registration is migrated.`;
+      const reason = suppressionReasons[ruleName](verb, qualifiedName);
       const key = `${file}:${operation.id.pos}`;
       const record = edits.get(position) ?? {
         key,
