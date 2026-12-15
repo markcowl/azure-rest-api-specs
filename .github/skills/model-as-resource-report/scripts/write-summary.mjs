@@ -27,10 +27,15 @@ const decorators = [
   "@armResourceDelete",
 ];
 const findings = manifest.projects.flatMap((p) => p.targetDiagnostics);
-if (findings.length !== summary.findings) throw new Error("Finding count mismatch.");
-const unknown = findings.filter((f) => f.diagnosticVariant !== "model-as-resource").length;
-const count = (list, d) => list.filter((f) => f.recommendedDecorator === d).length;
-const specLink = (p) => `../../../${p.projectRoot}/${reportDirectory}/README.md`;
+if (findings.length !== summary.findings)
+  throw new Error("Finding count mismatch.");
+const unknown = findings.filter(
+  (f) => f.diagnosticVariant !== "model-as-resource",
+).length;
+const count = (list, d) =>
+  list.filter((f) => f.recommendedDecorator === d).length;
+const specLink = (p) =>
+  `../../../${p.projectRoot}/${reportDirectory}/README.md`;
 const norm = (path) =>
   path
     .split("/")
@@ -83,7 +88,10 @@ if (values.gaps) {
   const found = new Map();
   for (const f of findings) {
     if (f.operation?.path) {
-      found.set(`${f.operation.verb.toUpperCase()} ${norm(f.operation.path)}`, f);
+      found.set(
+        `${f.operation.verb.toUpperCase()} ${norm(f.operation.path)}`,
+        f,
+      );
     }
   }
   const gaps = gapData.operations.map((g) => ({
@@ -92,16 +100,20 @@ if (values.gaps) {
   }));
   for (const g of gaps) {
     if (!g.finding && !gapData.causes?.[g.cause]) {
-      throw new Error(`Missed gap operation ${g.verb} ${g.path} has no documented cause.`);
+      throw new Error(
+        `Missed gap operation ${g.verb} ${g.path} has no documented cause.`,
+      );
     }
   }
   const missed = gaps.filter((g) => !g.finding);
   const covered = gaps.length - missed.length;
-  const byCause = Object.entries(gapData.causes ?? {}).map(([id, cause]) => ({
-    id,
-    cause,
-    items: missed.filter((g) => g.cause === id),
-  }));
+  const byCause = Object.entries(gapData.causes ?? {})
+    .map(([id, cause]) => ({
+      id,
+      cause,
+      items: missed.filter((g) => g.cause === id),
+    }))
+    .filter(({ items }) => items.length > 0);
   lines.push(
     "## Coverage of the Bicep-parity rule gap",
     "",
@@ -116,7 +128,10 @@ if (values.gaps) {
     ),
     "",
   );
-  await writeFile(join(dir, "BICEP-GAP.md"), bicepGapPage(gapData, gaps, covered, byCause));
+  await writeFile(
+    join(dir, "BICEP-GAP.md"),
+    bicepGapPage(gapData, gaps, covered, byCause),
+  );
 }
 
 function bicepGapPage(gapData, gaps, covered, byCause) {
@@ -195,7 +210,11 @@ function bicepGapPage(gapData, gaps, covered, byCause) {
 
 const affected = manifest.projects
   .filter((p) => p.findingCount > 0)
-  .sort((a, b) => b.findingCount - a.findingCount || a.projectRoot.localeCompare(b.projectRoot));
+  .sort(
+    (a, b) =>
+      b.findingCount - a.findingCount ||
+      a.projectRoot.localeCompare(b.projectRoot),
+  );
 lines.push(
   "## Affected specs",
   "",
