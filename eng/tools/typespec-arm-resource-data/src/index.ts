@@ -61,9 +61,29 @@ export async function main(): Promise<void> {
     await writeFile(args[2], JSON.stringify(result));
     return;
   }
+  if (args[0] === "--internal-worker-server") {
+    // Long-lived worker: load the compiler once and compile one project per IPC message.
+    process.on(
+      "message",
+      async (message: { id: number; input: string; output: string }) => {
+        try {
+          const result = await runWorker(
+            await readWorkerRequest(message.input),
+          );
+          await writeFile(message.output, JSON.stringify(result));
+          process.send!({ id: message.id, ok: true });
+        } catch (error) {
+          process.send!({ id: message.id, ok: false, error: String(error) });
+        }
+      },
+    );
+    return;
+  }
   if (args[0] === "--internal-category-worker") {
     const { runCategoryWorker } = await import("./category-worker.ts");
-    const request = JSON.parse(await readFile(args[1], "utf8")) as CategoryWorkerRequest;
+    const request = JSON.parse(
+      await readFile(args[1], "utf8"),
+    ) as CategoryWorkerRequest;
     const result = await runCategoryWorker(request);
     await writeFile(args[2], JSON.stringify(result));
     return;
@@ -100,10 +120,18 @@ export async function main(): Promise<void> {
     console.log(usage);
     return;
   }
-  if (parsed.values["operation-summary"] && parsed.values["operation-categories"]) {
-    throw new Error("--operation-summary and --operation-categories cannot be combined.");
+  if (
+    parsed.values["operation-summary"] &&
+    parsed.values["operation-categories"]
+  ) {
+    throw new Error(
+      "--operation-summary and --operation-categories cannot be combined.",
+    );
   }
-  if (parsed.values["bicep-parity"] !== undefined || parsed.values["bicep-parity-url"]) {
+  if (
+    parsed.values["bicep-parity"] !== undefined ||
+    parsed.values["bicep-parity-url"]
+  ) {
     if (
       !parsed.values["bicep-parity"] ||
       !parsed.values["bicep-parity-url"] ||
@@ -123,7 +151,10 @@ export async function main(): Promise<void> {
     return;
   }
   if (parsed.values["operation-summary"]) {
-    await writeOperationSummary(resolve(parsed.values.root), parsed.values["report-directory"]);
+    await writeOperationSummary(
+      resolve(parsed.values.root),
+      parsed.values["report-directory"],
+    );
     return;
   }
   const concurrency = Number(parsed.values.concurrency);
