@@ -75,6 +75,22 @@ violations (verdict Yes or Unknown). It writes an executive summary, a fix guide
 The [regeneration prompt](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/.github/prompts/generate-arm-bicep-parity-report.prompt.md)
 describes how to take a new snapshot.
 
+## Package feeds
+
+Never install from the public npm registry (`registry.npmjs.org`).
+
+- Default registry for every install: the CFS proxy, `https://packagefeedproxy.microsoft.io/npm/`.
+- Newly published `@typespec/*` and `@azure-tools/*` packages can stay quarantined in CFS for a while, so the install fails with `ERR_PNPM_FETCH_404`. Get those packages from the Azure SDK feed, `https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/`. Scope it to our package scopes rather than setting it as the global registry:
+
+  ```bash
+  pnpm install \
+    --config.registry=https://packagefeedproxy.microsoft.io/npm/ \
+    --config.@typespec:registry=https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/ \
+    --config.@azure-tools:registry=https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/
+  ```
+
+- After installing, run `git diff --stat pnpm-lock.yaml`. Revert any rewritten tarball URLs or integrity hashes for packages you did not mean to change.
+
 ## Reusable prompts
 
 - [Generate an arbitrary ARM linter-rule report](https://github.com/markcowl/azure-rest-api-specs/blob/reusable-arm-tools/.github/prompts/generate-arm-linter-rule-report.prompt.md)
