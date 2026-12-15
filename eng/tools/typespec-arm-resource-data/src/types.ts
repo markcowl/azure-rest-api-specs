@@ -11,7 +11,7 @@ export const useOperationDecoratorRuleCode =
   "@azure-tools/typespec-azure-resource-manager/use-operation-decorator";
 export const modelAsResourceRuleCode =
   "@azure-tools/typespec-azure-resource-manager/model-as-resource";
-export const modelAsResourceRuleBehaviorCommit = "3abf43345f3a2c8316249f81e018aea06473ea3f";
+export const modelAsResourceRuleBehaviorCommit = "8f13ba0f2f041734e0ed527b6f29f57b604a9272";
 export const actionAttachmentRuleCode =
   "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment";
 export const useOperationDecoratorRuleBehaviorCommit = "a679959957692c8dcd7244e9ee177b2fcd9c8603";
