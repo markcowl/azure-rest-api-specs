@@ -1,0 +1,383 @@
+{
+  "service": "networksecurity",
+  "projectRoot": "specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield",
+  "entrypoint": "specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "27731940fbefb9f976cc56b92e67d51983c471d6",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "6522684516da20056b1e61a55739e37484cb8485e91d7d9f2b9a0e859c329767",
+  "projectInputHash": "35db6dbb11e104c4ad3d11e99d2136b84fd499a8f4a84c0bebf512fa62306746",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "c117ef977fd9613f9672f58c3678b07f2ad96cf5",
+  "toolSourceHash": "abdce3ec423530d07c0abdf1db825132342acad3fec46405c9772d30be373fd3",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "2a3d7221009841a486eb61a3e647fcb8d8b043ac0f8413e5a487452761884e3f",
+    "sourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 5,
+  "operationCount": 23,
+  "diagnosticCount": 2,
+  "findingCount": 2,
+  "affectedLogicalNames": [
+    "NeuroShieldResource"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 2,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-26571D601F3F0C2F",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShieldFinding.tsp",
+      "line": 52,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShieldFinding.tsp#L52",
+      "projectRoot": "specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield",
+      "entrypoint": "specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/main.tsp",
+      "service": "networksecurity",
+      "resourceName": "NeuroShieldResource",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+          "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+          "resourceName": "NeuroShieldResource",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/models.tsp#L190",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/models.tsp#L190",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShield.tsp#L17",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShields.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShield.tsp#L28",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShields.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShield.tsp#L46",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShields.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShield.tsp#L64",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShields.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShield.tsp#L73",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShields.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.networksecurity/neuroshields",
+              "operationName": "listBySubscription",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.NetworkSecurity/neuroShields",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShield.tsp#L83",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShields.listBySubscription",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}/findings",
+              "operationName": "listByNeuroShield",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/findings",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShieldFinding.tsp#L44",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShieldFindings.listByNeuroShield",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}/mitigations",
+              "operationName": "listByNeuroShield",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/mitigations",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShieldMitigation.tsp#L44",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShieldMitigations.listByNeuroShield",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "listByNeuroShield",
+        "qualifiedName": "NeuroShield.Management.NeuroShieldFindings.listByNeuroShield",
+        "interfaceName": "NeuroShieldFindings",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/findings"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/findings`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "MAR-B73DDEC64826D3C5",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShieldMitigation.tsp",
+      "line": 52,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShieldMitigation.tsp#L52",
+      "projectRoot": "specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield",
+      "entrypoint": "specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/main.tsp",
+      "service": "networksecurity",
+      "resourceName": "NeuroShieldResource",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+          "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+          "resourceName": "NeuroShieldResource",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/models.tsp#L190",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/models.tsp#L190",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShield.tsp#L17",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShields.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShield.tsp#L28",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShields.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShield.tsp#L46",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShields.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShield.tsp#L64",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShields.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShield.tsp#L73",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShields.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.networksecurity/neuroshields",
+              "operationName": "listBySubscription",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.NetworkSecurity/neuroShields",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShield.tsp#L83",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShields.listBySubscription",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}/findings",
+              "operationName": "listByNeuroShield",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/findings",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShieldFinding.tsp#L44",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShieldFindings.listByNeuroShield",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}/mitigations",
+              "operationName": "listByNeuroShield",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/mitigations",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/networksecurity/resource-manager/Microsoft.NetworkSecurity/neuroShield/NeuroShieldMitigation.tsp#L44",
+              "operationQualifiedName": "NeuroShield.Management.NeuroShieldMitigations.listByNeuroShield",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.networksecurity/neuroshields|/subscriptions/{}/resourcegroups/{}/providers/microsoft.networksecurity/neuroshields/{}",
+              "resourceType": "Microsoft.NetworkSecurity/neuroShields",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
+              "resourceName": "NeuroShieldResource"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "listByNeuroShield",
+        "qualifiedName": "NeuroShield.Management.NeuroShieldMitigations.listByNeuroShield",
+        "interfaceName": "NeuroShieldMitigations",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/mitigations"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/mitigations`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 2,
+    "total": 2
+  },
+  "outputHashes": {
+    "resourcesCsv": "1cce628dabaff94c22262cdd46be7be77cd2987c99f946f3a6c44e7d7e8bd601",
+    "operationsCsv": "91e5fdf77ea285d07976683bc81beba72d5cc9b4142ccd12989163d6baac1467",
+    "diagnosticsJson": "f89269b2b610c12e9d5859a864f6ad798b33abc7233f61f35a56c0e4a1d64ce5",
+    "readmeMd": "e622698856cfb901ed19d4f646dcf689488cb8a76804cdfc9ce326492aa350d8",
+    "statusJson": "9f58f935efe264a54eada412a762d39cd0be290eb7f9e02fb0b2c3a05e56b08b"
+  }
+}

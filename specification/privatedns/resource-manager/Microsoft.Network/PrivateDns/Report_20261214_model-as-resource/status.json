@@ -1,0 +1,206 @@
+{
+  "service": "privatedns",
+  "projectRoot": "specification/privatedns/resource-manager/Microsoft.Network/PrivateDns",
+  "entrypoint": "specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "27731940fbefb9f976cc56b92e67d51983c471d6",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "6522684516da20056b1e61a55739e37484cb8485e91d7d9f2b9a0e859c329767",
+  "projectInputHash": "8ad5a42bbb25f23843a8df9e76bd44e813cf1243afc1edb710ce87d71f50df28",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "c117ef977fd9613f9672f58c3678b07f2ad96cf5",
+  "toolSourceHash": "abdce3ec423530d07c0abdf1db825132342acad3fec46405c9772d30be373fd3",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "2a3d7221009841a486eb61a3e647fcb8d8b043ac0f8413e5a487452761884e3f",
+    "sourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 2,
+  "operationCount": 12,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "PrivateZone"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-35AC8D293B56D83A",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/PrivateZone.tsp",
+      "line": 168,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/PrivateZone.tsp#L168",
+      "projectRoot": "specification/privatedns/resource-manager/Microsoft.Network/PrivateDns",
+      "entrypoint": "specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/main.tsp",
+      "service": "privatedns",
+      "resourceName": "PrivateZone",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.network/privatednszones|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones/{}",
+          "resourceType": "Microsoft.Network/privateDnsZones",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}",
+          "resourceName": "PrivateZone",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/PrivateZone.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/PrivateZone.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/PrivateZone.tsp#L107",
+              "operationQualifiedName": "Microsoft.Network.PrivateZones.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.network/privatednszones|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones/{}",
+              "resourceType": "Microsoft.Network/privateDnsZones",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}",
+              "resourceName": "PrivateZone"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/PrivateZone.tsp#L129",
+              "operationQualifiedName": "Microsoft.Network.PrivateZones.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.network/privatednszones|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones/{}",
+              "resourceType": "Microsoft.Network/privateDnsZones",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}",
+              "resourceName": "PrivateZone"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.network/privatednszones",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Network/privateDnsZones",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/PrivateZone.tsp#L145",
+              "operationQualifiedName": "Microsoft.Network.PrivateZones.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.network/privatednszones|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones/{}",
+              "resourceType": "Microsoft.Network/privateDnsZones",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}",
+              "resourceName": "PrivateZone"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones/{}/all",
+              "operationName": "recordSetsList",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/aLL",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/PrivateZone.tsp#L161",
+              "operationQualifiedName": "Microsoft.Network.PrivateZones.recordSetsList",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.network/privatednszones|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones/{}",
+              "resourceType": "Microsoft.Network/privateDnsZones",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}",
+              "resourceName": "PrivateZone"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/PrivateZone.tsp#L49",
+              "operationQualifiedName": "Microsoft.Network.PrivateZones.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.network/privatednszones|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones/{}",
+              "resourceType": "Microsoft.Network/privateDnsZones",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}",
+              "resourceName": "PrivateZone"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/PrivateZone.tsp#L55",
+              "operationQualifiedName": "Microsoft.Network.PrivateZones.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.network/privatednszones|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones/{}",
+              "resourceType": "Microsoft.Network/privateDnsZones",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}",
+              "resourceName": "PrivateZone"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/PrivateZone.tsp#L88",
+              "operationQualifiedName": "Microsoft.Network.PrivateZones.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.network/privatednszones|/subscriptions/{}/resourcegroups/{}/providers/microsoft.network/privatednszones/{}",
+              "resourceType": "Microsoft.Network/privateDnsZones",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}",
+              "resourceName": "PrivateZone"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "recordSetsList",
+        "qualifiedName": "Microsoft.Network.PrivateZones.recordSetsList",
+        "interfaceName": "PrivateZones",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/aLL"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/aLL`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "0c784aa9574b155816f9a479aa4712fe39e7c803b08166ee44307c054ac033a8",
+    "operationsCsv": "168341d24fa62e6658ab2e76eccab8fc26f96ee3b0d52f57e6cee518d2bd2eea",
+    "diagnosticsJson": "0f99303ba15aa4bffcb43402e1ef9401dcd08fa13bb66c900e07b52dc4af66d0",
+    "readmeMd": "7a433713bb73ebc75e96d7d1c63be78bd6aaefde2fa3e2416176ef9bf49fba2f",
+    "statusJson": "23f08810bff946d5e87e633de905a81738d52e26bc4934b9d621f7f370f0a481"
+  }
+}

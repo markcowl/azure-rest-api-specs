@@ -1,0 +1,137 @@
+{
+  "service": "compute",
+  "projectRoot": "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute",
+  "entrypoint": "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "27731940fbefb9f976cc56b92e67d51983c471d6",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "6522684516da20056b1e61a55739e37484cb8485e91d7d9f2b9a0e859c329767",
+  "projectInputHash": "c898ceae08056f2b51eab5f7c892a9886a394dc53c8c8684ddad02a15b686add",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "c117ef977fd9613f9672f58c3678b07f2ad96cf5",
+  "toolSourceHash": "abdce3ec423530d07c0abdf1db825132342acad3fec46405c9772d30be373fd3",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "2a3d7221009841a486eb61a3e647fcb8d8b043ac0f8413e5a487452761884e3f",
+    "sourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 26,
+  "operationCount": 174,
+  "diagnosticCount": 2,
+  "findingCount": 2,
+  "affectedLogicalNames": [],
+  "correlatedResourceCount": 0,
+  "matchedDiagnosticCount": 0,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 2,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-D8FF64D0E4DCE592",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/routes.tsp",
+      "line": 70,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/routes.tsp#L70",
+      "projectRoot": "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute",
+      "entrypoint": "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/main.tsp",
+      "service": "compute",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listByLocation",
+        "qualifiedName": "Compute.VirtualMachineScaleSetsOperationGroup.listByLocation",
+        "interfaceName": "VirtualMachineScaleSetsOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/virtualMachineScaleSets"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/virtualMachineScaleSets`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "MAR-FAC67AA92BB408E8",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/routes.tsp",
+      "line": 90,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/routes.tsp#L90",
+      "projectRoot": "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute",
+      "entrypoint": "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/main.tsp",
+      "service": "compute",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listByLocation",
+        "qualifiedName": "Compute.VirtualMachinesOperationGroup.listByLocation",
+        "interfaceName": "VirtualMachinesOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/virtualMachines"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/virtualMachines`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 2,
+    "total": 2
+  },
+  "outputHashes": {
+    "resourcesCsv": "e573fed1be42cc49bc06a9e3e39badebaf582a5c524dbae5e23f6f47ac2b5f4b",
+    "operationsCsv": "af7ae862bede107451370f2b866bed65a45263f3a06d5032dc71ca9051ffa109",
+    "diagnosticsJson": "0914f802e29b4887d2c91d59b405ee5c26852f4f10ea7f4781e035935d84e8a0",
+    "readmeMd": "404017122261226f6399f5e2cf0cf9fa821630b4da91766f9c70d1587b24b894",
+    "statusJson": "84055458a651520260636efd02198a8663e865be10518dce510457f8db569bdd"
+  }
+}

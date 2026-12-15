@@ -1,0 +1,206 @@
+{
+  "service": "chaos",
+  "projectRoot": "specification/chaos/resource-manager/Microsoft.Chaos/Chaos",
+  "entrypoint": "specification/chaos/resource-manager/Microsoft.Chaos/Chaos/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "27731940fbefb9f976cc56b92e67d51983c471d6",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "6522684516da20056b1e61a55739e37484cb8485e91d7d9f2b9a0e859c329767",
+  "projectInputHash": "01d9ac38c272439a75b1d50c57f432ea30237f8b7975459b52577e9773c30fbe",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "c117ef977fd9613f9672f58c3678b07f2ad96cf5",
+  "toolSourceHash": "abdce3ec423530d07c0abdf1db825132342acad3fec46405c9772d30be373fd3",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "2a3d7221009841a486eb61a3e647fcb8d8b043ac0f8413e5a487452761884e3f",
+    "sourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 21,
+  "operationCount": 77,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "PrivateAccess"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-F9B73C321F1D607F",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/chaos/resource-manager/Microsoft.Chaos/Chaos/privateAccess.tsp",
+      "line": 77,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/chaos/resource-manager/Microsoft.Chaos/Chaos/privateAccess.tsp#L77",
+      "projectRoot": "specification/chaos/resource-manager/Microsoft.Chaos/Chaos",
+      "entrypoint": "specification/chaos/resource-manager/Microsoft.Chaos/Chaos/main.tsp",
+      "service": "chaos",
+      "resourceName": "PrivateAccess",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.chaos/privateaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses/{}",
+          "resourceType": "Microsoft.Chaos/privateAccesses",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}",
+          "resourceName": "PrivateAccess",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/chaos/resource-manager/Microsoft.Chaos/Chaos/privateAccess.models.tsp#L14",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/chaos/resource-manager/Microsoft.Chaos/Chaos/privateAccess.models.tsp#L14",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/chaos/resource-manager/Microsoft.Chaos/Chaos/privateAccess.tsp#L20",
+              "operationQualifiedName": "Microsoft.Chaos.PrivateAccesses.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.chaos/privateaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses/{}",
+              "resourceType": "Microsoft.Chaos/privateAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}",
+              "resourceName": "PrivateAccess"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/chaos/resource-manager/Microsoft.Chaos/Chaos/privateAccess.tsp#L25",
+              "operationQualifiedName": "Microsoft.Chaos.PrivateAccesses.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.chaos/privateaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses/{}",
+              "resourceType": "Microsoft.Chaos/privateAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}",
+              "resourceName": "PrivateAccess"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/chaos/resource-manager/Microsoft.Chaos/Chaos/privateAccess.tsp#L30",
+              "operationQualifiedName": "Microsoft.Chaos.PrivateAccesses.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.chaos/privateaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses/{}",
+              "resourceType": "Microsoft.Chaos/privateAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}",
+              "resourceName": "PrivateAccess"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/chaos/resource-manager/Microsoft.Chaos/Chaos/privateAccess.tsp#L36",
+              "operationQualifiedName": "Microsoft.Chaos.PrivateAccesses.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.chaos/privateaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses/{}",
+              "resourceType": "Microsoft.Chaos/privateAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}",
+              "resourceName": "PrivateAccess"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/chaos/resource-manager/Microsoft.Chaos/Chaos/privateAccess.tsp#L41",
+              "operationQualifiedName": "Microsoft.Chaos.PrivateAccesses.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.chaos/privateaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses/{}",
+              "resourceType": "Microsoft.Chaos/privateAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}",
+              "resourceName": "PrivateAccess"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.chaos/privateaccesses",
+              "operationName": "listAll",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Chaos/privateAccesses",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/chaos/resource-manager/Microsoft.Chaos/Chaos/privateAccess.tsp#L56",
+              "operationQualifiedName": "Microsoft.Chaos.PrivateAccesses.listAll",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.chaos/privateaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses/{}",
+              "resourceType": "Microsoft.Chaos/privateAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}",
+              "resourceName": "PrivateAccess"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses/{}/privatelinkresources",
+              "operationName": "privateLinkResources",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}/privateLinkResources",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/chaos/resource-manager/Microsoft.Chaos/Chaos/privateAccess.tsp#L71",
+              "operationQualifiedName": "Microsoft.Chaos.PrivateAccesses.privateLinkResources",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.chaos/privateaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.chaos/privateaccesses/{}",
+              "resourceType": "Microsoft.Chaos/privateAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}",
+              "resourceName": "PrivateAccess"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "privateLinkResources",
+        "qualifiedName": "Microsoft.Chaos.PrivateAccesses.privateLinkResources",
+        "interfaceName": "PrivateAccesses",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}/privateLinkResources"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/privateAccesses/{privateAccessName}/privateLinkResources`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "4fc2b1481545c9b0aa9f4404cc3d888e022141c818e39e52188a5b664f71ec5d",
+    "operationsCsv": "bcf46dcb256967829c7f2b745fecbcc41873ccbd07f4d990f34cc830ab534dac",
+    "diagnosticsJson": "99257381d9e49d1f9bff55fec22a2a38ce2a542ca56724b6906dbef697f9c395",
+    "readmeMd": "9a0040dc4f8e896593442bf7b879370bbbed053ecbc0f6ae246b2d51c61259b0",
+    "statusJson": "0e99eb04838dcb504a73ba41437184b2627c572ec1cbb802e7dec08b7f346581"
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "service": "compute",
+  "projectRoot": "specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk",
+  "entrypoint": "specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "27731940fbefb9f976cc56b92e67d51983c471d6",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "6522684516da20056b1e61a55739e37484cb8485e91d7d9f2b9a0e859c329767",
+  "projectInputHash": "50d83b499fc3214303e6ee376884409859304287089df9fe5d5e35f1eaa1b439",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "c117ef977fd9613f9672f58c3678b07f2ad96cf5",
+  "toolSourceHash": "abdce3ec423530d07c0abdf1db825132342acad3fec46405c9772d30be373fd3",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "2a3d7221009841a486eb61a3e647fcb8d8b043ac0f8413e5a487452761884e3f",
+    "sourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 8,
+  "operationCount": 40,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "DiskAccess"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-1193F74EB06EDD3D",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk/DiskAccess.tsp",
+      "line": 105,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk/DiskAccess.tsp#L105",
+      "projectRoot": "specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk",
+      "entrypoint": "specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk/main.tsp",
+      "service": "compute",
+      "resourceName": "DiskAccess",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.compute/diskaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses/{}",
+          "resourceType": "Microsoft.Compute/diskAccesses",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}",
+          "resourceName": "DiskAccess",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk/DiskAccess.tsp#L14",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk/DiskAccess.tsp#L14",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk/DiskAccess.tsp#L35",
+              "operationQualifiedName": "ComputeDisk.DiskAccesses.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/diskaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses/{}",
+              "resourceType": "Microsoft.Compute/diskAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}",
+              "resourceName": "DiskAccess"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk/DiskAccess.tsp#L41",
+              "operationQualifiedName": "ComputeDisk.DiskAccesses.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/diskaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses/{}",
+              "resourceType": "Microsoft.Compute/diskAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}",
+              "resourceName": "DiskAccess"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk/DiskAccess.tsp#L57",
+              "operationQualifiedName": "ComputeDisk.DiskAccesses.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/diskaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses/{}",
+              "resourceType": "Microsoft.Compute/diskAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}",
+              "resourceName": "DiskAccess"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk/DiskAccess.tsp#L74",
+              "operationQualifiedName": "ComputeDisk.DiskAccesses.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/diskaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses/{}",
+              "resourceType": "Microsoft.Compute/diskAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}",
+              "resourceName": "DiskAccess"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk/DiskAccess.tsp#L83",
+              "operationQualifiedName": "ComputeDisk.DiskAccesses.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/diskaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses/{}",
+              "resourceType": "Microsoft.Compute/diskAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}",
+              "resourceName": "DiskAccess"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.compute/diskaccesses",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Compute/diskAccesses",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk/DiskAccess.tsp#L92",
+              "operationQualifiedName": "ComputeDisk.DiskAccesses.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/diskaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses/{}",
+              "resourceType": "Microsoft.Compute/diskAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}",
+              "resourceName": "DiskAccess"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses/{}/privatelinkresources",
+              "operationName": "getPrivateLinkResources",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}/privatelinkresources",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeDisk/DiskAccess.tsp#L98",
+              "operationQualifiedName": "ComputeDisk.DiskAccesses.getPrivateLinkResources",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/diskaccesses|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/diskaccesses/{}",
+              "resourceType": "Microsoft.Compute/diskAccesses",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}",
+              "resourceName": "DiskAccess"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "getPrivateLinkResources",
+        "qualifiedName": "ComputeDisk.DiskAccesses.getPrivateLinkResources",
+        "interfaceName": "DiskAccesses",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}/privatelinkresources"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/diskAccesses/{diskAccessName}/privatelinkresources`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "2e5ce3ac8977ac6ed9913d2bc4a406dae94bbb50338b5cf9510e1a87907d64c3",
+    "operationsCsv": "a32991135e50e92c366b2b894754c3c6b66c81b7ffa1b5f35d0b706afda31dc9",
+    "diagnosticsJson": "52eba7f3f9804e205ba0f3ed2e2a2bcbdf88faee332a99c00c30435ebb86d4a4",
+    "readmeMd": "40e761178917b4ed00a68f367b5f27bc94d7691c257341ee12ad2ca5861f1292",
+    "statusJson": "6d1696f652559f4f4ddb9cc496469283b9e6676db42cd1f6508c31c643a570e4"
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "service": "security",
+  "projectRoot": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI",
+  "entrypoint": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "27731940fbefb9f976cc56b92e67d51983c471d6",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "6522684516da20056b1e61a55739e37484cb8485e91d7d9f2b9a0e859c329767",
+  "projectInputHash": "4cd1e40c605f40f178fd3940e1ceac248d6b6116b7da56802866b1096bd471c8",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "c117ef977fd9613f9672f58c3678b07f2ad96cf5",
+  "toolSourceHash": "abdce3ec423530d07c0abdf1db825132342acad3fec46405c9772d30be373fd3",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "2a3d7221009841a486eb61a3e647fcb8d8b043ac0f8413e5a487452761884e3f",
+    "sourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 1,
+  "operationCount": 3,
+  "diagnosticCount": 4,
+  "findingCount": 4,
+  "affectedLogicalNames": [
+    "SecureScoreItem"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 3,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-D44EE96902D07447",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/routes.tsp",
+      "line": 29,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/routes.tsp#L29",
+      "projectRoot": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI",
+      "entrypoint": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/main.tsp",
+      "service": "security",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "SecureScoreAPI.SecureScoreControlsOperationGroup.list",
+        "interfaceName": "SecureScoreControlsOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/secureScoreControls"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.Security/secureScoreControls`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "MAR-39D5EA471CC9FEF8",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/routes.tsp",
+      "line": 54,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/routes.tsp#L54",
+      "projectRoot": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI",
+      "entrypoint": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/main.tsp",
+      "service": "security",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "list",
+        "qualifiedName": "SecureScoreAPI.SecureScoreControlDefinitionsOperationGroup.list",
+        "interfaceName": "SecureScoreControlDefinitionsOperationGroup",
+        "verb": "get",
+        "path": "/providers/Microsoft.Security/secureScoreControlDefinitions"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /providers/Microsoft.Security/secureScoreControlDefinitions`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "MAR-0BEB8C96D9A00A27",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/routes.tsp",
+      "line": 66,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/routes.tsp#L66",
+      "projectRoot": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI",
+      "entrypoint": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/main.tsp",
+      "service": "security",
+      "resourceName": "",
+      "conflictingInstancePaths": [],
+      "correlationState": "unmatched",
+      "correlatedResources": [],
+      "correlationReason": "No resolved resource operation has the same semantic Operation target; route or name similarity was not used.",
+      "operation": {
+        "name": "listBySubscription",
+        "qualifiedName": "SecureScoreAPI.SecureScoreControlDefinitionsOperationGroup.listBySubscription",
+        "interfaceName": "SecureScoreControlDefinitionsOperationGroup",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/secureScoreControlDefinitions"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.Security/secureScoreControlDefinitions`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "No resource association was established from the same semantic operation; absence from the resolved inventory is not proof of provider scope."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "MAR-A26BB134CC538A1C",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/SecureScoreItem.tsp",
+      "line": 62,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/SecureScoreItem.tsp#L62",
+      "projectRoot": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI",
+      "entrypoint": "specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/main.tsp",
+      "service": "security",
+      "resourceName": "SecureScoreItem",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.security/securescores|/subscriptions/{}/providers/microsoft.security/securescores/{}",
+          "resourceType": "Microsoft.Security/secureScores",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/secureScores/{secureScoreName}",
+          "resourceName": "SecureScoreItem",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/SecureScoreItem.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/SecureScoreItem.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.security/securescores/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/secureScores/{secureScoreName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/SecureScoreItem.tsp#L31",
+              "operationQualifiedName": "SecureScoreAPI.SecureScoreItems.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/securescores|/subscriptions/{}/providers/microsoft.security/securescores/{}",
+              "resourceType": "Microsoft.Security/secureScores",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/secureScores/{secureScoreName}",
+              "resourceName": "SecureScoreItem"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.security/securescores",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/secureScores",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/SecureScoreItem.tsp#L42",
+              "operationQualifiedName": "SecureScoreAPI.SecureScoreItems.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/securescores|/subscriptions/{}/providers/microsoft.security/securescores/{}",
+              "resourceType": "Microsoft.Security/secureScores",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/secureScores/{secureScoreName}",
+              "resourceName": "SecureScoreItem"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.security/securescores/{}/securescorecontrols",
+              "operationName": "listBySecureScore",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/secureScores/{secureScoreName}/secureScoreControls",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/security/resource-manager/Microsoft.Security/Security/SecureScoreAPI/SecureScoreItem.tsp#L54",
+              "operationQualifiedName": "SecureScoreAPI.SecureScoreItems.listBySecureScore",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/securescores|/subscriptions/{}/providers/microsoft.security/securescores/{}",
+              "resourceType": "Microsoft.Security/secureScores",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/secureScores/{secureScoreName}",
+              "resourceName": "SecureScoreItem"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "listBySecureScore",
+        "qualifiedName": "SecureScoreAPI.SecureScoreItems.listBySecureScore",
+        "interfaceName": "SecureScoreItems",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/secureScores/{secureScoreName}/secureScoreControls"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/providers/Microsoft.Security/secureScores/{secureScoreName}/secureScoreControls`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 4,
+    "total": 4
+  },
+  "outputHashes": {
+    "resourcesCsv": "8ba04fe960e449b63a29ce0aa82098f47a7c6782bc875f4e1da2d22f356a6051",
+    "operationsCsv": "37f41da29dae950ada4e00b76bf792f7f0c5c22011f2ae5bbbb1a334f28824ea",
+    "diagnosticsJson": "4f4901406ae230ff892dc42784a16cc08f383d3086f0fdb881c2da7d495dffd2",
+    "readmeMd": "bff2fa1ed5420a65403e7e4e618a3bf2da72864e87d4d946592952388916f841",
+    "statusJson": "b37cc7a8eec3259e6db48ea2ce06514183abd53539123dfa27897e1a930b084c"
+  }
+}

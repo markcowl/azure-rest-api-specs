@@ -1,0 +1,178 @@
+{
+  "service": "alertsmanagement",
+  "projectRoot": "specification/alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement",
+  "entrypoint": "specification/alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "27731940fbefb9f976cc56b92e67d51983c471d6",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "6522684516da20056b1e61a55739e37484cb8485e91d7d9f2b9a0e859c329767",
+  "projectInputHash": "aaa1fb6bd73f83cf1e87ae6a98e342e563d305f642a49e050b15393c6341d32e",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "c117ef977fd9613f9672f58c3678b07f2ad96cf5",
+  "toolSourceHash": "abdce3ec423530d07c0abdf1db825132342acad3fec46405c9772d30be373fd3",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "2a3d7221009841a486eb61a3e647fcb8d8b043ac0f8413e5a487452761884e3f",
+    "sourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 2,
+  "operationCount": 9,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "ServiceAlert"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-B1136B3B5566A15B",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement/Alert.tsp",
+      "line": 416,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement/Alert.tsp#L416",
+      "projectRoot": "specification/alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement",
+      "entrypoint": "specification/alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement/main.tsp",
+      "service": "alertsmanagement",
+      "resourceName": "ServiceAlert",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.alertsmanagement/alerts|/{}/providers/microsoft.alertsmanagement/alerts/{}",
+          "resourceType": "Microsoft.AlertsManagement/alerts",
+          "resourceInstancePath": "/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}",
+          "resourceName": "ServiceAlert",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement/Alert.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement/Alert.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "get|/{}/providers/microsoft.alertsmanagement/alerts/{}",
+              "operationName": "getById",
+              "operationVerb": "get",
+              "operationPath": "/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement/Alert.tsp#L251",
+              "operationQualifiedName": "Microsoft.AlertsManagement.AlertOperationGroup.getById",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.alertsmanagement/alerts|/{}/providers/microsoft.alertsmanagement/alerts/{}",
+              "resourceType": "Microsoft.AlertsManagement/alerts",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}",
+              "resourceName": "ServiceAlert"
+            },
+            {
+              "operationKey": "get|/{}/providers/microsoft.alertsmanagement/alerts",
+              "operationName": "getAll",
+              "operationVerb": "get",
+              "operationPath": "/{scope}/providers/Microsoft.AlertsManagement/alerts",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement/Alert.tsp#L261",
+              "operationQualifiedName": "Microsoft.AlertsManagement.AlertOperationGroup.getAll",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.alertsmanagement/alerts|/{}/providers/microsoft.alertsmanagement/alerts/{}",
+              "resourceType": "Microsoft.AlertsManagement/alerts",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}",
+              "resourceName": "ServiceAlert"
+            },
+            {
+              "operationKey": "post|/{}/providers/microsoft.alertsmanagement/alerts/{}/changestate",
+              "operationName": "changeState",
+              "operationVerb": "post",
+              "operationPath": "/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}/changestate",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement/Alert.tsp#L374",
+              "operationQualifiedName": "Microsoft.AlertsManagement.AlertOperationGroup.changeState",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.alertsmanagement/alerts|/{}/providers/microsoft.alertsmanagement/alerts/{}",
+              "resourceType": "Microsoft.AlertsManagement/alerts",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}",
+              "resourceName": "ServiceAlert"
+            },
+            {
+              "operationKey": "get|/{}/providers/microsoft.alertsmanagement/alerts/{}/history",
+              "operationName": "getHistory",
+              "operationVerb": "get",
+              "operationPath": "/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}/history",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement/Alert.tsp#L396",
+              "operationQualifiedName": "Microsoft.AlertsManagement.AlertOperationGroup.getHistory",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.alertsmanagement/alerts|/{}/providers/microsoft.alertsmanagement/alerts/{}",
+              "resourceType": "Microsoft.AlertsManagement/alerts",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}",
+              "resourceName": "ServiceAlert"
+            },
+            {
+              "operationKey": "get|/{}/providers/microsoft.alertsmanagement/alerts/{}/enrichments",
+              "operationName": "getEnrichments",
+              "operationVerb": "get",
+              "operationPath": "/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}/enrichments",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/alertsmanagement/resource-manager/Microsoft.AlertsManagement/AlertsManagement/Alert.tsp#L410",
+              "operationQualifiedName": "Microsoft.AlertsManagement.AlertOperationGroup.getEnrichments",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.alertsmanagement/alerts|/{}/providers/microsoft.alertsmanagement/alerts/{}",
+              "resourceType": "Microsoft.AlertsManagement/alerts",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}",
+              "resourceName": "ServiceAlert"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "getEnrichments",
+        "qualifiedName": "Microsoft.AlertsManagement.AlertOperationGroup.getEnrichments",
+        "interfaceName": "AlertOperationGroup",
+        "verb": "get",
+        "path": "/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}/enrichments"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}/enrichments`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "bd2da2ba085e26ea33e51716ce65a52c26ff571b6308615956d228691eae11f3",
+    "operationsCsv": "dfeb5cdb0d12976685a22eea04b5fbd8553c03c66d7c196071f836a675016513",
+    "diagnosticsJson": "a0a48f7005e42212cf41765fac90c821e56d8f0ed3e11b8e9948b914292f2598",
+    "readmeMd": "2fcecab49b3fae2a23dcfa27e9a5aea36d1d952329874c00f49b6ec1336fb4d5",
+    "statusJson": "1805114845643aa9d9ec9d165ed4902d0bbe63cb91625da6387c2ef464905629"
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "service": "storagesync",
+  "projectRoot": "specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync",
+  "entrypoint": "specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "27731940fbefb9f976cc56b92e67d51983c471d6",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "6522684516da20056b1e61a55739e37484cb8485e91d7d9f2b9a0e859c329767",
+  "projectInputHash": "b9ab406c7e9197944f61200a51474410c653507e82d524fe9fcb54c5643b1c3c",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "c117ef977fd9613f9672f58c3678b07f2ad96cf5",
+  "toolSourceHash": "abdce3ec423530d07c0abdf1db825132342acad3fec46405c9772d30be373fd3",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "2a3d7221009841a486eb61a3e647fcb8d8b043ac0f8413e5a487452761884e3f",
+    "sourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 7,
+  "operationCount": 42,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "StorageSyncService"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-BA35B886A5B2E43D",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/StorageSyncService.tsp",
+      "line": 180,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/StorageSyncService.tsp#L180",
+      "projectRoot": "specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync",
+      "entrypoint": "specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/main.tsp",
+      "service": "storagesync",
+      "resourceName": "StorageSyncService",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.storagesync/storagesyncservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices/{}",
+          "resourceType": "Microsoft.StorageSync/storageSyncServices",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}",
+          "resourceName": "StorageSyncService",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/StorageSyncService.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/StorageSyncService.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/StorageSyncService.tsp#L105",
+              "operationQualifiedName": "Microsoft.StorageSync.StorageSyncServices.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.storagesync/storagesyncservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices/{}",
+              "resourceType": "Microsoft.StorageSync/storageSyncServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}",
+              "resourceName": "StorageSyncService"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/StorageSyncService.tsp#L137",
+              "operationQualifiedName": "Microsoft.StorageSync.StorageSyncServices.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.storagesync/storagesyncservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices/{}",
+              "resourceType": "Microsoft.StorageSync/storageSyncServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}",
+              "resourceName": "StorageSyncService"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.storagesync/storagesyncservices",
+              "operationName": "listBySubscription",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.StorageSync/storageSyncServices",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/StorageSyncService.tsp#L155",
+              "operationQualifiedName": "Microsoft.StorageSync.StorageSyncServices.listBySubscription",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.storagesync/storagesyncservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices/{}",
+              "resourceType": "Microsoft.StorageSync/storageSyncServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}",
+              "resourceName": "StorageSyncService"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices/{}/privatelinkresources",
+              "operationName": "listByStorageSyncService",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/privateLinkResources",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/StorageSyncService.tsp#L173",
+              "operationQualifiedName": "Microsoft.StorageSync.StorageSyncServices.listByStorageSyncService",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.storagesync/storagesyncservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices/{}",
+              "resourceType": "Microsoft.StorageSync/storageSyncServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}",
+              "resourceName": "StorageSyncService"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/StorageSyncService.tsp#L29",
+              "operationQualifiedName": "Microsoft.StorageSync.StorageSyncServices.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.storagesync/storagesyncservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices/{}",
+              "resourceType": "Microsoft.StorageSync/storageSyncServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}",
+              "resourceName": "StorageSyncService"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices/{}",
+              "operationName": "create",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/StorageSyncService.tsp#L47",
+              "operationQualifiedName": "Microsoft.StorageSync.StorageSyncServices.create",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.storagesync/storagesyncservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices/{}",
+              "resourceType": "Microsoft.StorageSync/storageSyncServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}",
+              "resourceName": "StorageSyncService"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/storagesync/resource-manager/Microsoft.StorageSync/StorageSync/StorageSyncService.tsp#L72",
+              "operationQualifiedName": "Microsoft.StorageSync.StorageSyncServices.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.storagesync/storagesyncservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.storagesync/storagesyncservices/{}",
+              "resourceType": "Microsoft.StorageSync/storageSyncServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}",
+              "resourceName": "StorageSyncService"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "listByStorageSyncService",
+        "qualifiedName": "Microsoft.StorageSync.StorageSyncServices.listByStorageSyncService",
+        "interfaceName": "StorageSyncServices",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/privateLinkResources"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/privateLinkResources`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "c39d4ccd79addbaf8223239c1025e1a63e851017d8d5819c5becdf97568e506d",
+    "operationsCsv": "a574906871de8e36d3f2b060162579e833f1d8ce584a589d433ea8e08086183e",
+    "diagnosticsJson": "829508861e2458b51f05a4950e9729137cb0ef9fcaaff28377ca70e32b1bbf92",
+    "readmeMd": "0f2b70dc9e7b99cc9d9d82105d6fedc15d8aaccf8fb6a7d4f1f6a7a1ec0a4910",
+    "statusJson": "a919ad244a322d46f0c676a8c8184653a04a8172a20ba8fa2ea2a64646d59bdd"
+  }
+}

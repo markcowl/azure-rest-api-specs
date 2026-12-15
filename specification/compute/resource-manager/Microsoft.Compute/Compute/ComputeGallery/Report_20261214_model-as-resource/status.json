@@ -1,0 +1,220 @@
+{
+  "service": "compute",
+  "projectRoot": "specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery",
+  "entrypoint": "specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "27731940fbefb9f976cc56b92e67d51983c471d6",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "6522684516da20056b1e61a55739e37484cb8485e91d7d9f2b9a0e859c329767",
+  "projectInputHash": "7114e0e3e54c3ca4360e3e71a612e4cdb1bcd0f582288d745b1ac1f260966c7f",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "c117ef977fd9613f9672f58c3678b07f2ad96cf5",
+  "toolSourceHash": "abdce3ec423530d07c0abdf1db825132342acad3fec46405c9772d30be373fd3",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "2a3d7221009841a486eb61a3e647fcb8d8b043ac0f8413e5a487452761884e3f",
+    "sourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 9,
+  "operationCount": 48,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "Gallery"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-C4A5B789A9728A81",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/Gallery.tsp",
+      "line": 143,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/Gallery.tsp#L143",
+      "projectRoot": "specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery",
+      "entrypoint": "specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/main.tsp",
+      "service": "compute",
+      "resourceName": "Gallery",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.compute/galleries|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}",
+          "resourceType": "Microsoft.Compute/galleries",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}",
+          "resourceName": "Gallery",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/Gallery.tsp#L14",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/Gallery.tsp#L14",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/Gallery.tsp#L109",
+              "operationQualifiedName": "ComputeGallery.Galleries.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/galleries|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}",
+              "resourceType": "Microsoft.Compute/galleries",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}",
+              "resourceName": "Gallery"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.compute/galleries",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Compute/galleries",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/Gallery.tsp#L119",
+              "operationQualifiedName": "ComputeGallery.Galleries.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/galleries|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}",
+              "resourceType": "Microsoft.Compute/galleries",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}",
+              "resourceName": "Gallery"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}/softdeletedartifacttypes/{}/artifacts/{}/versions",
+              "operationName": "listByArtifactName",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/softdeletedartifacttypes/{artifactType}/artifacts/{artifactName}/versions",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/Gallery.tsp#L129",
+              "operationQualifiedName": "ComputeGallery.Galleries.listByArtifactName",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/galleries|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}",
+              "resourceType": "Microsoft.Compute/galleries",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}",
+              "resourceName": "Gallery"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}/share",
+              "operationName": "gallerySharingProfileUpdate",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/share",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/Gallery.tsp#L166",
+              "operationQualifiedName": "ComputeGallery.Galleries.gallerySharingProfileUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/galleries|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}",
+              "resourceType": "Microsoft.Compute/galleries",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}",
+              "resourceName": "Gallery"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/Gallery.tsp#L34",
+              "operationQualifiedName": "ComputeGallery.Galleries.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/galleries|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}",
+              "resourceType": "Microsoft.Compute/galleries",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}",
+              "resourceName": "Gallery"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/Gallery.tsp#L58",
+              "operationQualifiedName": "ComputeGallery.Galleries.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/galleries|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}",
+              "resourceType": "Microsoft.Compute/galleries",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}",
+              "resourceName": "Gallery"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/Gallery.tsp#L81",
+              "operationQualifiedName": "ComputeGallery.Galleries.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/galleries|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}",
+              "resourceType": "Microsoft.Compute/galleries",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}",
+              "resourceName": "Gallery"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/compute/resource-manager/Microsoft.Compute/Compute/ComputeGallery/Gallery.tsp#L95",
+              "operationQualifiedName": "ComputeGallery.Galleries.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.compute/galleries|/subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}",
+              "resourceType": "Microsoft.Compute/galleries",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}",
+              "resourceName": "Gallery"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "listByArtifactName",
+        "qualifiedName": "ComputeGallery.Galleries.listByArtifactName",
+        "interfaceName": "Galleries",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/softdeletedartifacttypes/{artifactType}/artifacts/{artifactName}/versions"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/softdeletedartifacttypes/{artifactType}/artifacts/{artifactName}/versions`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "3377830213ea0d4e6feb5438d69fe5b6452d0a32be1a6cac123a6fa305f3df12",
+    "operationsCsv": "a4d03bf6bd3b516bc0637e4baf62c7a92b2edaac043480700fd66c21fe097fe9",
+    "diagnosticsJson": "c3e4fc80deb774a0d393754ffc170b3db00eca5cd47375f108ea2f059c941daa",
+    "readmeMd": "70570966d54c8778698b19b69681af52d3397f3c1bda355a981e55ea1077e374",
+    "statusJson": "4394f0935641129d7d3c6a64d57716803578878e6015f6c124257a297679510d"
+  }
+}

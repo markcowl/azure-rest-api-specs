@@ -1,0 +1,220 @@
+{
+  "service": "nginx",
+  "projectRoot": "specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus",
+  "entrypoint": "specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "27731940fbefb9f976cc56b92e67d51983c471d6",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "6522684516da20056b1e61a55739e37484cb8485e91d7d9f2b9a0e859c329767",
+  "projectInputHash": "4af0f2f4c8899b5b3419a6292a062b7cd05dfff0e6858dd9b8d22c615dc48772",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "c117ef977fd9613f9672f58c3678b07f2ad96cf5",
+  "toolSourceHash": "abdce3ec423530d07c0abdf1db825132342acad3fec46405c9772d30be373fd3",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "2a3d7221009841a486eb61a3e647fcb8d8b043ac0f8413e5a487452761884e3f",
+    "sourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 5,
+  "operationCount": 25,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "NginxDeployment"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-2D6C3751767C5DB9",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/NginxDeployment.tsp",
+      "line": 93,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/NginxDeployment.tsp#L93",
+      "projectRoot": "specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus",
+      "entrypoint": "specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/main.tsp",
+      "service": "nginx",
+      "resourceName": "NginxDeployment",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "nginx.nginxplus/nginxdeployments|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}",
+          "resourceType": "Nginx.NginxPlus/nginxDeployments",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}",
+          "resourceName": "NginxDeployment",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/NginxDeployment.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/NginxDeployment.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/NginxDeployment.tsp#L40",
+              "operationQualifiedName": "Nginx.NginxPlus.NginxDeployments.get",
+              "operationColumn": 3,
+              "resourceKey": "nginx.nginxplus/nginxdeployments|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}",
+              "resourceType": "Nginx.NginxPlus/nginxDeployments",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}",
+              "resourceName": "NginxDeployment"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/NginxDeployment.tsp#L45",
+              "operationQualifiedName": "Nginx.NginxPlus.NginxDeployments.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "nginx.nginxplus/nginxdeployments|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}",
+              "resourceType": "Nginx.NginxPlus/nginxDeployments",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}",
+              "resourceName": "NginxDeployment"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/NginxDeployment.tsp#L53",
+              "operationQualifiedName": "Nginx.NginxPlus.NginxDeployments.update",
+              "operationColumn": 3,
+              "resourceKey": "nginx.nginxplus/nginxdeployments|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}",
+              "resourceType": "Nginx.NginxPlus/nginxDeployments",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}",
+              "resourceName": "NginxDeployment"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/NginxDeployment.tsp#L66",
+              "operationQualifiedName": "Nginx.NginxPlus.NginxDeployments.delete",
+              "operationColumn": 3,
+              "resourceKey": "nginx.nginxplus/nginxdeployments|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}",
+              "resourceType": "Nginx.NginxPlus/nginxDeployments",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}",
+              "resourceName": "NginxDeployment"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/NginxDeployment.tsp#L71",
+              "operationQualifiedName": "Nginx.NginxPlus.NginxDeployments.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "nginx.nginxplus/nginxdeployments|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}",
+              "resourceType": "Nginx.NginxPlus/nginxDeployments",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}",
+              "resourceName": "NginxDeployment"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/nginx.nginxplus/nginxdeployments",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Nginx.NginxPlus/nginxDeployments",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/NginxDeployment.tsp#L79",
+              "operationQualifiedName": "Nginx.NginxPlus.NginxDeployments.list",
+              "operationColumn": 3,
+              "resourceKey": "nginx.nginxplus/nginxdeployments|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}",
+              "resourceType": "Nginx.NginxPlus/nginxDeployments",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}",
+              "resourceName": "NginxDeployment"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}/wafpolicies",
+              "operationName": "wafPolicyList",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}/wafPolicies",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/NginxDeployment.tsp#L87",
+              "operationQualifiedName": "Nginx.NginxPlus.NginxDeployments.wafPolicyList",
+              "operationColumn": 3,
+              "resourceKey": "nginx.nginxplus/nginxdeployments|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}",
+              "resourceType": "Nginx.NginxPlus/nginxDeployments",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}",
+              "resourceName": "NginxDeployment"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}/listdefaultwafpolicies",
+              "operationName": "defaultWafPolicyList",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}/listDefaultWafPolicies",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/nginx/resource-manager/Nginx.NginxPlus/NginxPlus/NginxDeployment.tsp#L99",
+              "operationQualifiedName": "Nginx.NginxPlus.NginxDeployments.defaultWafPolicyList",
+              "operationColumn": 3,
+              "resourceKey": "nginx.nginxplus/nginxdeployments|/subscriptions/{}/resourcegroups/{}/providers/nginx.nginxplus/nginxdeployments/{}",
+              "resourceType": "Nginx.NginxPlus/nginxDeployments",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}",
+              "resourceName": "NginxDeployment"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "wafPolicyList",
+        "qualifiedName": "Nginx.NginxPlus.NginxDeployments.wafPolicyList",
+        "interfaceName": "NginxDeployments",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}/wafPolicies"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Nginx.NginxPlus/nginxDeployments/{deploymentName}/wafPolicies`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "4770dc7ff0012a7f62435cbed17192993dc1a0156107fe33df862402f085c263",
+    "operationsCsv": "d06d97f35f1b0316a8d1fd08807c86b8f6b44aa6f2c77b016efb949306bf4e3d",
+    "diagnosticsJson": "577b5e1b45b90b3490af12ad8040424ccd76cc2038ce6718ebf71a6dfc84c8ad",
+    "readmeMd": "8c4d235e1854448f7a1946b46e69c74d310564188df3958e8ed9958dd43e943c",
+    "statusJson": "29aedac1ce5be7a3bdd66b566abc27954201e74247328f95d6f5281ef9f18ad9"
+  }
+}

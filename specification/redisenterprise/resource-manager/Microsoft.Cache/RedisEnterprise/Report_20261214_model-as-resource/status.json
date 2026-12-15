@@ -1,0 +1,234 @@
+{
+  "service": "redisenterprise",
+  "projectRoot": "specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise",
+  "entrypoint": "specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "27731940fbefb9f976cc56b92e67d51983c471d6",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "6522684516da20056b1e61a55739e37484cb8485e91d7d9f2b9a0e859c329767",
+  "projectInputHash": "7f4d79b852bdc6846b0a816142d7b8fbffca840ceb748bbcdd7e252b1888305b",
+  "toolVersion": "1.7.0",
+  "toolSourceCommit": "c117ef977fd9613f9672f58c3678b07f2ad96cf5",
+  "toolSourceHash": "abdce3ec423530d07c0abdf1db825132342acad3fec46405c9772d30be373fd3",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "2a3d7221009841a486eb61a3e647fcb8d8b043ac0f8413e5a487452761884e3f",
+    "sourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "ruleSourceCommit": "8f13ba0f2f041734e0ed527b6f29f57b604a9272",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_model-as-resource",
+  "status": "succeeded-findings",
+  "resourceCount": 5,
+  "operationCount": 36,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "Cluster"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "MAR-8E149466C08F6611",
+      "code": "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+      "severity": "warning",
+      "message": "This GET operation looks like a resource operation. Use @armResourceList or the corresponding standard ARM resource operation template instead of an action or unregistered operation.",
+      "sourceFile": "specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/Cluster.tsp",
+      "line": 129,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/Cluster.tsp#L129",
+      "projectRoot": "specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise",
+      "entrypoint": "specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/main.tsp",
+      "service": "redisenterprise",
+      "resourceName": "Cluster",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.cache/redisenterprise|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+          "resourceType": "Microsoft.Cache/redisEnterprise",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+          "resourceName": "Cluster",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/Cluster.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/Cluster.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}/listskusforscaling",
+              "operationName": "listSkusForScaling",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}/listSkusForScaling",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/Cluster.tsp#L102",
+              "operationQualifiedName": "Microsoft.Cache.Clusters.listSkusForScaling",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cache/redisenterprise|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+              "resourceType": "Microsoft.Cache/redisEnterprise",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+              "resourceName": "Cluster"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}/unlinkmigratedendpoint",
+              "operationName": "unlinkMigratedEndpoint",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}/unlinkMigratedEndpoint",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/Cluster.tsp#L111",
+              "operationQualifiedName": "Microsoft.Cache.Clusters.unlinkMigratedEndpoint",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cache/redisenterprise|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+              "resourceType": "Microsoft.Cache/redisEnterprise",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+              "resourceName": "Cluster"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}/privatelinkresources",
+              "operationName": "listByCluster",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}/privateLinkResources",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/Cluster.tsp#L123",
+              "operationQualifiedName": "Microsoft.Cache.Clusters.listByCluster",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cache/redisenterprise|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+              "resourceType": "Microsoft.Cache/redisEnterprise",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+              "resourceName": "Cluster"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/Cluster.tsp#L51",
+              "operationQualifiedName": "Microsoft.Cache.Clusters.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cache/redisenterprise|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+              "resourceType": "Microsoft.Cache/redisEnterprise",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+              "resourceName": "Cluster"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+              "operationName": "create",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/Cluster.tsp#L56",
+              "operationQualifiedName": "Microsoft.Cache.Clusters.create",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cache/redisenterprise|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+              "resourceType": "Microsoft.Cache/redisEnterprise",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+              "resourceName": "Cluster"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/Cluster.tsp#L62",
+              "operationQualifiedName": "Microsoft.Cache.Clusters.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cache/redisenterprise|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+              "resourceType": "Microsoft.Cache/redisEnterprise",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+              "resourceName": "Cluster"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/Cluster.tsp#L74",
+              "operationQualifiedName": "Microsoft.Cache.Clusters.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cache/redisenterprise|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+              "resourceType": "Microsoft.Cache/redisEnterprise",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+              "resourceName": "Cluster"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/Cluster.tsp#L89",
+              "operationQualifiedName": "Microsoft.Cache.Clusters.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cache/redisenterprise|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+              "resourceType": "Microsoft.Cache/redisEnterprise",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+              "resourceName": "Cluster"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.cache/redisenterprise",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Cache/redisEnterprise",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/27731940fbefb9f976cc56b92e67d51983c471d6/specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/Cluster.tsp#L97",
+              "operationQualifiedName": "Microsoft.Cache.Clusters.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cache/redisenterprise|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}",
+              "resourceType": "Microsoft.Cache/redisEnterprise",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}",
+              "resourceName": "Cluster"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "listByCluster",
+        "qualifiedName": "Microsoft.Cache.Clusters.listByCluster",
+        "interfaceName": "Clusters",
+        "verb": "get",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}/privateLinkResources"
+      },
+      "diagnosticVariant": "model-as-resource",
+      "diagnosticVerb": "GET",
+      "recommendedDecorator": "@armResourceList",
+      "inferredOperationScope": "resource",
+      "recommendation": {
+        "kind": "correct-resource-operation-decorator",
+        "text": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redisEnterprise/{clusterName}/privateLinkResources`.",
+          "The rule classified this operation as resource-shaped using decorators and parameter metadata. This is not proof of intended scope; classification requires review.",
+          "The diagnostic reports HTTP verb `GET`.",
+          "The rule recommends `@armResourceList` from the matched route and response shape.",
+          "1 resolved resource record(s) contain the exact semantic operation."
+        ]
+      },
+      "suggestedFix": "Review whether this operation is intended to be a resource lifecycle or list operation. If so, use `@armResourceList` with the exact appropriate registered resource model, or use a matching standard ARM resource operation template. If it is genuinely an action, preserve its current route and HTTP verb and review whether the inferred resource shape is intentional; changing the verb is not an automatic fix. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "8198ae9c0ec14c0d97986b2b9be6ae9b47beaa73251ab58fa4f3086053b5c19f",
+    "operationsCsv": "f535bd0ad65191e62678534766b2a50745270d55de5ce4835ca96591fc41f350",
+    "diagnosticsJson": "5a89779c41284a6862e9a18ba3087054b0a05bdc3bc7a38e57ad962e57366f6c",
+    "readmeMd": "f41d2ac526ced4ad9f5783461d16e990a74e8aa11f47080eb67200af360927f4",
+    "statusJson": "8511938511c89f8d4e54cf7075610ff2bdbe24adba5948fde195056618b9e05c"
+  }
+}
