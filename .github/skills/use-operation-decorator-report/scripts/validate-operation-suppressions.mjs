@@ -323,7 +323,16 @@ async function validateWorker(request, emitterOutput) {
   return result;
 }
 
-if (process.argv.includes("--worker")) {
+if (process.argv.includes("--worker-server")) {
+  // Long-lived worker: load the compiler once and validate one project per IPC message.
+  process.on("message", async ({ id, request }) => {
+    try {
+      process.send({ id, ok: true, result: await worker(request) });
+    } catch (error) {
+      process.send({ id, ok: false, error: String(error?.stack ?? error) });
+    }
+  });
+} else if (process.argv.includes("--worker")) {
   let input = "";
   for await (const chunk of process.stdin) input += chunk;
   process.stdout.write(JSON.stringify(await worker(JSON.parse(input))));
@@ -510,36 +519,66 @@ if (process.argv.includes("--worker")) {
   const results = [];
   let next = 0;
   let saving = Promise.resolve();
-  async function run(request) {
-    return new Promise((resolveResult, reject) => {
-      const child = spawn(process.execPath, [process.argv[1], "--worker"], {
-        stdio: ["pipe", "pipe", "pipe"],
+  const idleWorkers = [];
+  let nextMessageId = 0;
+  function startWorker() {
+    const child = spawn(
+      process.execPath,
+      [process.argv[1], "--worker-server"],
+      {
+        stdio: ["ignore", "ignore", "pipe", "ipc"],
         windowsHide: true,
-      });
-      let stdout = "";
-      let stderr = "";
-      let timedOut = false;
-      const timer = setTimeout(() => {
-        timedOut = true;
-        child.kill();
-      }, 900_000);
-      child.stdout.on("data", (chunk) => (stdout += chunk));
-      child.stderr.on("data", (chunk) => (stderr += chunk));
-      child.on("error", reject);
-      child.on("exit", (code) => {
-        clearTimeout(timer);
-        if (timedOut || code !== 0)
-          return reject(
-            new Error(`Worker ${code}, timeout=${timedOut}: ${stderr}`),
-          );
-        try {
-          resolveResult(JSON.parse(stdout));
-        } catch (error) {
-          reject(error);
-        }
-      });
-      child.stdin.end(JSON.stringify(request));
+      },
+    );
+    const state = { child, uses: 0, stderr: "", pending: undefined };
+    child.stderr.on("data", (chunk) => {
+      state.stderr = (state.stderr + chunk).slice(-20_000);
     });
+    child.on("message", (message) => {
+      const pending = state.pending;
+      if (!pending || pending.id !== message.id) return;
+      state.pending = undefined;
+      if (message.ok) pending.resolve(message.result);
+      else pending.reject(new Error(message.error));
+    });
+    child.on("exit", (code) => {
+      state.pending?.reject(
+        new Error(`Worker ${code}, timeout=false: ${state.stderr}`),
+      );
+      state.pending = undefined;
+    });
+    return state;
+  }
+  async function run(request) {
+    const state = idleWorkers.pop() ?? startWorker();
+    state.uses++;
+    try {
+      const result = await new Promise((resolveResult, reject) => {
+        const id = nextMessageId++;
+        const timer = setTimeout(() => {
+          state.pending = undefined;
+          reject(new Error(`Worker timeout=true: ${state.stderr}`));
+        }, 900_000);
+        state.pending = {
+          id,
+          resolve: (value) => {
+            clearTimeout(timer);
+            resolveResult(value);
+          },
+          reject: (error) => {
+            clearTimeout(timer);
+            reject(error);
+          },
+        };
+        state.child.send({ id, request });
+      });
+      if (state.uses >= 20) state.child.kill();
+      else idleWorkers.push(state);
+      return result;
+    } catch (error) {
+      state.child.kill();
+      throw error;
+    }
   }
   async function consume() {
     while (next < requests.length) {
@@ -589,5 +628,6 @@ if (process.argv.includes("--worker")) {
     }
   }
   await Promise.all(Array.from({ length: 4 }, consume));
+  for (const state of idleWorkers) state.child.kill();
   if (results.some((item) => !item.passed)) process.exitCode = 1;
 }
