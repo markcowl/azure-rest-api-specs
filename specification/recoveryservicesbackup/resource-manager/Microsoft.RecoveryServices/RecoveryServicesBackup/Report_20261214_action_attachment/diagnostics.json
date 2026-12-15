@@ -1,0 +1,149 @@
+[
+  {
+    "findingId": "ARAA-521C6A4D3B2A8222",
+    "code": "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment",
+    "severity": "warning",
+    "message": "The action should be attached to the appropriate resource. The operation path contains the resource segment 'vaultCredentials/{certificateName}' beyond the instance path of resource 'CrossTenantVaultMapping'. Correct the path, or attach the action operation to the appropriate resource, creating intermediate resources if necessary.",
+    "sourceFile": "specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp",
+    "line": 1069,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L1069",
+    "projectRoot": "specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup",
+    "entrypoint": "specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/main.tsp",
+    "service": "recoveryservicesbackup",
+    "resourceName": "CrossTenantVaultMapping",
+    "conflictingInstancePaths": [],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.recoveryservices/vaults/backupcrosstenantvaultmappings|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}",
+        "resourceType": "Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}",
+        "resourceName": "CrossTenantVaultMapping",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L24",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L24",
+        "operations": [
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}/vaultcredentials/{}/generate",
+            "operationName": "generate",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/vaultCredentials/{certificateName}/generate",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L1062",
+            "operationQualifiedName": "Microsoft.RecoveryServices.CrossTenantVaultCredential.generate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.recoveryservices/vaults/backupcrosstenantvaultmappings|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}",
+            "resourceType": "Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}",
+            "resourceName": "CrossTenantVaultMapping"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L60",
+            "operationQualifiedName": "Microsoft.RecoveryServices.CrossTenantVaultMappings.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.recoveryservices/vaults/backupcrosstenantvaultmappings|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}",
+            "resourceType": "Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}",
+            "resourceName": "CrossTenantVaultMapping"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}",
+            "operationName": "createOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L65",
+            "operationQualifiedName": "Microsoft.RecoveryServices.CrossTenantVaultMappings.createOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.recoveryservices/vaults/backupcrosstenantvaultmappings|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}",
+            "resourceType": "Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}",
+            "resourceName": "CrossTenantVaultMapping"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L71",
+            "operationQualifiedName": "Microsoft.RecoveryServices.CrossTenantVaultMappings.list",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.recoveryservices/vaults/backupcrosstenantvaultmappings|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}",
+            "resourceType": "Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}",
+            "resourceName": "CrossTenantVaultMapping"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}/removecrosstenantvaultmapping",
+            "operationName": "remove",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/removeCrossTenantVaultMapping",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L77",
+            "operationQualifiedName": "Microsoft.RecoveryServices.CrossTenantVaultMappings.remove",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.recoveryservices/vaults/backupcrosstenantvaultmappings|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}",
+            "resourceType": "Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}",
+            "resourceName": "CrossTenantVaultMapping"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}/backupvalidateoperation",
+            "operationName": "validate",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/backupValidateOperation",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L822",
+            "operationQualifiedName": "Microsoft.RecoveryServices.OperationFromCrossTenantVault.validate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.recoveryservices/vaults/backupcrosstenantvaultmappings|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}",
+            "resourceType": "Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}",
+            "resourceName": "CrossTenantVaultMapping"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}/backuptriggervalidateoperation",
+            "operationName": "trigger",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/backupTriggerValidateOperation",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/CrossTenantVaultMappingResource.tsp#L845",
+            "operationQualifiedName": "Microsoft.RecoveryServices.ValidateOperationFromCrossTenantVault.trigger",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.recoveryservices/vaults/backupcrosstenantvaultmappings|/subscriptions/{}/resourcegroups/{}/providers/microsoft.recoveryservices/vaults/{}/backupcrosstenantvaultmappings/{}",
+            "resourceType": "Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}",
+            "resourceName": "CrossTenantVaultMapping"
+          }
+        ]
+      }
+    ],
+    "operation": {
+      "name": "generate",
+      "qualifiedName": "Microsoft.RecoveryServices.CrossTenantVaultCredential.generate",
+      "interfaceName": "CrossTenantVaultCredential",
+      "verb": "post",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/vaultCredentials/{certificateName}/generate"
+    },
+    "diagnosticVariant": "ancestor-resource-action",
+    "actionResourceSegment": "vaultCredentials/{certificateName}",
+    "referencedModelName": "CrossTenantVaultMapping",
+    "recommendation": {
+      "kind": "reattach-resource-action",
+      "text": "The action should be attached to the appropriate resource, using the last child type/{name} segment `vaultCredentials/{certificateName}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}/vaultCredentials/{certificateName}/generate`.",
+        "The diagnostic names the referenced model `CrossTenantVaultMapping`.",
+        "1 resolved resource record(s) contain the exact semantic operation.",
+        "Current registered owner(s): `Microsoft.RecoveryServices/vaults/backupCrossTenantVaultMappings` at `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupCrossTenantVaultMappings/{crossTenantVaultMappingName}`."
+      ]
+    },
+    "suggestedFix": "The action should be attached to the appropriate resource, using the last child type/{name} segment `vaultCredentials/{certificateName}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated."
+  }
+]

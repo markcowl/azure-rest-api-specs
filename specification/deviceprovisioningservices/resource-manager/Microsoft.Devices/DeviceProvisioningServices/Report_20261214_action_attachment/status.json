@@ -1,0 +1,232 @@
+{
+  "service": "deviceprovisioningservices",
+  "projectRoot": "specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices",
+  "entrypoint": "specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "7efda05c149aa3e70039cc4550335f58c321e763",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "a7f5b04e0d8fd694dd5c0949e0080beade9fd9bff4eea887cce484c5d4ee6228",
+  "projectInputHash": "3fe367d2dcd0f696bdbfb3eb486f7ba118c9140c7ec0f233a848a222f1b72416",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "210cfb7c6cbd194512918afa03721fd72cb13eb8",
+  "toolSourceHash": "af770f81e4b082ceea6c96d1c89dcaf6eda57bd50c3385c87d99a69c1901181a",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "0b8355ac90f4e13915527f3e43d9e68f24b406daea7e6f6fdcd2cfb85917d27e",
+    "sourceCommit": "acce8e3dbde6cb3c150d09fdeb74b963b0ebddf6"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment",
+    "ruleSourceCommit": "acce8e3dbde6cb3c150d09fdeb74b963b0ebddf6",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_action_attachment",
+  "status": "succeeded-findings",
+  "resourceCount": 5,
+  "operationCount": 22,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "ProvisioningServiceDescription"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "ARAA-80ECF0F6D9448D1A",
+      "code": "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment",
+      "severity": "warning",
+      "message": "The action should be attached to the appropriate resource. The operation path contains the resource segment 'keys/{keyName}' beyond the instance path of resource 'ProvisioningServiceDescription'. Correct the path, or attach the action operation to the appropriate resource, creating intermediate resources if necessary.",
+      "sourceFile": "specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/ProvisioningServiceDescription.tsp",
+      "line": 207,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/ProvisioningServiceDescription.tsp#L207",
+      "projectRoot": "specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices",
+      "entrypoint": "specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/main.tsp",
+      "service": "deviceprovisioningservices",
+      "resourceName": "ProvisioningServiceDescription",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.devices/provisioningservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+          "resourceType": "Microsoft.Devices/provisioningServices",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+          "resourceName": "ProvisioningServiceDescription",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/ProvisioningServiceDescription.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/ProvisioningServiceDescription.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/ProvisioningServiceDescription.tsp#L112",
+              "operationQualifiedName": "Microsoft.Devices.ProvisioningServiceDescriptions.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/provisioningservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+              "resourceType": "Microsoft.Devices/provisioningServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+              "resourceName": "ProvisioningServiceDescription"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/ProvisioningServiceDescription.tsp#L118",
+              "operationQualifiedName": "Microsoft.Devices.ProvisioningServiceDescriptions.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/provisioningservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+              "resourceType": "Microsoft.Devices/provisioningServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+              "resourceName": "ProvisioningServiceDescription"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/ProvisioningServiceDescription.tsp#L129",
+              "operationQualifiedName": "Microsoft.Devices.ProvisioningServiceDescriptions.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/provisioningservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+              "resourceType": "Microsoft.Devices/provisioningServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+              "resourceName": "ProvisioningServiceDescription"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/ProvisioningServiceDescription.tsp#L140",
+              "operationQualifiedName": "Microsoft.Devices.ProvisioningServiceDescriptions.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/provisioningservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+              "resourceType": "Microsoft.Devices/provisioningServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+              "resourceName": "ProvisioningServiceDescription"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/ProvisioningServiceDescription.tsp#L155",
+              "operationQualifiedName": "Microsoft.Devices.ProvisioningServiceDescriptions.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/provisioningservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+              "resourceType": "Microsoft.Devices/provisioningServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+              "resourceName": "ProvisioningServiceDescription"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.devices/provisioningservices",
+              "operationName": "listBySubscription",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Devices/provisioningServices",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/ProvisioningServiceDescription.tsp#L164",
+              "operationQualifiedName": "Microsoft.Devices.ProvisioningServiceDescriptions.listBySubscription",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/provisioningservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+              "resourceType": "Microsoft.Devices/provisioningServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+              "resourceName": "ProvisioningServiceDescription"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}/skus",
+              "operationName": "listValidSkus",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}/skus",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/ProvisioningServiceDescription.tsp#L173",
+              "operationQualifiedName": "Microsoft.Devices.ProvisioningServiceDescriptions.listValidSkus",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/provisioningservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+              "resourceType": "Microsoft.Devices/provisioningServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+              "resourceName": "ProvisioningServiceDescription"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}/listkeys",
+              "operationName": "listKeys",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}/listkeys",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/ProvisioningServiceDescription.tsp#L189",
+              "operationQualifiedName": "Microsoft.Devices.ProvisioningServiceDescriptions.listKeys",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/provisioningservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+              "resourceType": "Microsoft.Devices/provisioningServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+              "resourceName": "ProvisioningServiceDescription"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}/keys/{}/listkeys",
+              "operationName": "listKeysForKeyName",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}/keys/{keyName}/listkeys",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/deviceprovisioningservices/resource-manager/Microsoft.Devices/DeviceProvisioningServices/ProvisioningServiceDescription.tsp#L202",
+              "operationQualifiedName": "Microsoft.Devices.ProvisioningServiceDescriptions.listKeysForKeyName",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.devices/provisioningservices|/subscriptions/{}/resourcegroups/{}/providers/microsoft.devices/provisioningservices/{}",
+              "resourceType": "Microsoft.Devices/provisioningServices",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}",
+              "resourceName": "ProvisioningServiceDescription"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "listKeysForKeyName",
+        "qualifiedName": "Microsoft.Devices.ProvisioningServiceDescriptions.listKeysForKeyName",
+        "interfaceName": "ProvisioningServiceDescriptions",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}/keys/{keyName}/listkeys"
+      },
+      "diagnosticVariant": "ancestor-resource-action",
+      "actionResourceSegment": "keys/{keyName}",
+      "referencedModelName": "ProvisioningServiceDescription",
+      "recommendation": {
+        "kind": "reattach-resource-action",
+        "text": "The action should be attached to the appropriate resource, using the last child type/{name} segment `keys/{keyName}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}/keys/{keyName}/listkeys`.",
+          "The diagnostic names the referenced model `ProvisioningServiceDescription`.",
+          "1 resolved resource record(s) contain the exact semantic operation.",
+          "Current registered owner(s): `Microsoft.Devices/provisioningServices` at `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/provisioningServices/{provisioningServiceName}`."
+        ]
+      },
+      "suggestedFix": "The action should be attached to the appropriate resource, using the last child type/{name} segment `keys/{keyName}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "1c71937243be1370b22461cc94301e6be1f1a5ee222d75e6f008b41ea045bb52",
+    "operationsCsv": "cd2817a5d1ed73542e7d2d5a05c2cb3fa3394a4a173fcf2e4132713f08742a16",
+    "diagnosticsJson": "846f0e66901d279724f7f0e7545abc297227b664f084536031558c5e3ec98aa5",
+    "readmeMd": "40fa541517e4bfbfa6d0cc53f3a63189925730e3913a73dca3c9a72025d05fc9",
+    "statusJson": "d44800811732fa93e8acffb58c85fcc635a94696faa4329c4b0bd1a8546b595b"
+  }
+}

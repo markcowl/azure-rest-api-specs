@@ -1,0 +1,135 @@
+[
+  {
+    "findingId": "ARAA-98239D00A36EDD30",
+    "code": "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment",
+    "severity": "warning",
+    "message": "The action should be attached to the appropriate resource. The operation path contains the resource segment 'functions/{functionAppName}' beyond the instance path of resource 'Revision'. Correct the path, or attach the action operation to the appropriate resource, creating intermediate resources if necessary.",
+    "sourceFile": "specification/app/resource-manager/Microsoft.App/ContainerApps/Revision.tsp",
+    "line": 140,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/app/resource-manager/Microsoft.App/ContainerApps/Revision.tsp#L140",
+    "projectRoot": "specification/app/resource-manager/Microsoft.App/ContainerApps",
+    "entrypoint": "specification/app/resource-manager/Microsoft.App/ContainerApps/main.tsp",
+    "service": "app",
+    "resourceName": "Revision",
+    "conflictingInstancePaths": [],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.app/containerapps/revisions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/revisions/{}",
+        "resourceType": "Microsoft.App/containerApps/revisions",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}",
+        "resourceName": "Revision",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/app/resource-manager/Microsoft.App/ContainerApps/Revision.tsp#L15",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/app/resource-manager/Microsoft.App/ContainerApps/Revision.tsp#L15",
+        "operations": [
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/revisions/{}/providers/microsoft.app/functions/{}/invoke",
+            "operationName": "invokeFunctionsHost",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}/providers/Microsoft.App/functions/{functionAppName}/invoke",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/app/resource-manager/Microsoft.App/ContainerApps/Revision.tsp#L134",
+            "operationQualifiedName": "Microsoft.App.FunctionsExtension.invokeFunctionsHost",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.app/containerapps/revisions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/revisions/{}",
+            "resourceType": "Microsoft.App/containerApps/revisions",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}",
+            "resourceName": "Revision"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/revisions/{}",
+            "operationName": "getRevision",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/app/resource-manager/Microsoft.App/ContainerApps/Revision.tsp#L30",
+            "operationQualifiedName": "Microsoft.App.ContainerAppsRevisions.getRevision",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.app/containerapps/revisions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/revisions/{}",
+            "resourceType": "Microsoft.App/containerApps/revisions",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}",
+            "resourceName": "Revision"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/revisions",
+            "operationName": "listRevisions",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/app/resource-manager/Microsoft.App/ContainerApps/Revision.tsp#L37",
+            "operationQualifiedName": "Microsoft.App.ContainerAppsRevisions.listRevisions",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.app/containerapps/revisions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/revisions/{}",
+            "resourceType": "Microsoft.App/containerApps/revisions",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}",
+            "resourceName": "Revision"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/revisions/{}/activate",
+            "operationName": "activateRevision",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}/activate",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/app/resource-manager/Microsoft.App/ContainerApps/Revision.tsp#L55",
+            "operationQualifiedName": "Microsoft.App.ContainerAppsRevisions.activateRevision",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.app/containerapps/revisions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/revisions/{}",
+            "resourceType": "Microsoft.App/containerApps/revisions",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}",
+            "resourceName": "Revision"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/revisions/{}/deactivate",
+            "operationName": "deactivateRevision",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}/deactivate",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/app/resource-manager/Microsoft.App/ContainerApps/Revision.tsp#L69",
+            "operationQualifiedName": "Microsoft.App.ContainerAppsRevisions.deactivateRevision",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.app/containerapps/revisions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/revisions/{}",
+            "resourceType": "Microsoft.App/containerApps/revisions",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}",
+            "resourceName": "Revision"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/revisions/{}/restart",
+            "operationName": "restartRevision",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}/restart",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/app/resource-manager/Microsoft.App/ContainerApps/Revision.tsp#L83",
+            "operationQualifiedName": "Microsoft.App.ContainerAppsRevisions.restartRevision",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.app/containerapps/revisions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/revisions/{}",
+            "resourceType": "Microsoft.App/containerApps/revisions",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}",
+            "resourceName": "Revision"
+          }
+        ]
+      }
+    ],
+    "operation": {
+      "name": "invokeFunctionsHost",
+      "qualifiedName": "Microsoft.App.FunctionsExtension.invokeFunctionsHost",
+      "interfaceName": "FunctionsExtension",
+      "verb": "post",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}/providers/Microsoft.App/functions/{functionAppName}/invoke"
+    },
+    "diagnosticVariant": "ancestor-resource-action",
+    "actionResourceSegment": "functions/{functionAppName}",
+    "referencedModelName": "Revision",
+    "recommendation": {
+      "kind": "reattach-resource-action",
+      "text": "The action should be attached to the appropriate resource, using the last child type/{name} segment `functions/{functionAppName}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated.",
+      "evidence": [
+        "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}/providers/Microsoft.App/functions/{functionAppName}/invoke`.",
+        "The diagnostic names the referenced model `Revision`.",
+        "1 resolved resource record(s) contain the exact semantic operation.",
+        "Current registered owner(s): `Microsoft.App/containerApps/revisions` at `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/revisions/{revisionName}`."
+      ]
+    },
+    "suggestedFix": "The action should be attached to the appropriate resource, using the last child type/{name} segment `functions/{functionAppName}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated."
+  }
+]

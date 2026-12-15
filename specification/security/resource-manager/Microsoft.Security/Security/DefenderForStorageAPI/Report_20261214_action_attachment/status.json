@@ -1,0 +1,176 @@
+{
+  "service": "security",
+  "projectRoot": "specification/security/resource-manager/Microsoft.Security/Security/DefenderForStorageAPI",
+  "entrypoint": "specification/security/resource-manager/Microsoft.Security/Security/DefenderForStorageAPI/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "7efda05c149aa3e70039cc4550335f58c321e763",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "a7f5b04e0d8fd694dd5c0949e0080beade9fd9bff4eea887cce484c5d4ee6228",
+  "projectInputHash": "b5e587caa46bf65394ef7d4dece9b8119c28d677ff7618d31930365f1fd00aee",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "210cfb7c6cbd194512918afa03721fd72cb13eb8",
+  "toolSourceHash": "af770f81e4b082ceea6c96d1c89dcaf6eda57bd50c3385c87d99a69c1901181a",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "0b8355ac90f4e13915527f3e43d9e68f24b406daea7e6f6fdcd2cfb85917d27e",
+    "sourceCommit": "acce8e3dbde6cb3c150d09fdeb74b963b0ebddf6"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment",
+    "ruleSourceCommit": "acce8e3dbde6cb3c150d09fdeb74b963b0ebddf6",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_action_attachment",
+  "status": "succeeded-findings",
+  "resourceCount": 2,
+  "operationCount": 6,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "DefenderForStorageSetting"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "ARAA-527FEE0F0EC65DF1",
+      "code": "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment",
+      "severity": "warning",
+      "message": "The action should be attached to the appropriate resource. The operation path contains the resource segment 'malwareScans/{scanId}' beyond the instance path of resource 'DefenderForStorageSetting'. Correct the path, or attach the action operation to the appropriate resource, creating intermediate resources if necessary.",
+      "sourceFile": "specification/security/resource-manager/Microsoft.Security/Security/DefenderForStorageAPI/DefenderForStorageSetting.tsp",
+      "line": 156,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/security/resource-manager/Microsoft.Security/Security/DefenderForStorageAPI/DefenderForStorageSetting.tsp#L156",
+      "projectRoot": "specification/security/resource-manager/Microsoft.Security/Security/DefenderForStorageAPI",
+      "entrypoint": "specification/security/resource-manager/Microsoft.Security/Security/DefenderForStorageAPI/main.tsp",
+      "service": "security",
+      "resourceName": "DefenderForStorageSetting",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.security/defenderforstoragesettings|/{}/providers/microsoft.security/defenderforstoragesettings/{}",
+          "resourceType": "Microsoft.Security/defenderForStorageSettings",
+          "resourceInstancePath": "/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}",
+          "resourceName": "DefenderForStorageSetting",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/security/resource-manager/Microsoft.Security/Security/DefenderForStorageAPI/DefenderForStorageSetting.tsp#L17",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/security/resource-manager/Microsoft.Security/Security/DefenderForStorageAPI/DefenderForStorageSetting.tsp#L17",
+          "operations": [
+            {
+              "operationKey": "get|/{}/providers/microsoft.security/defenderforstoragesettings/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/security/resource-manager/Microsoft.Security/Security/DefenderForStorageAPI/DefenderForStorageSetting.tsp#L117",
+              "operationQualifiedName": "DefenderForStorageAPI.DefenderForStorageSettings.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/defenderforstoragesettings|/{}/providers/microsoft.security/defenderforstoragesettings/{}",
+              "resourceType": "Microsoft.Security/defenderForStorageSettings",
+              "resourceInstancePath": "/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}",
+              "resourceName": "DefenderForStorageSetting"
+            },
+            {
+              "operationKey": "put|/{}/providers/microsoft.security/defenderforstoragesettings/{}",
+              "operationName": "create",
+              "operationVerb": "put",
+              "operationPath": "/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/security/resource-manager/Microsoft.Security/Security/DefenderForStorageAPI/DefenderForStorageSetting.tsp#L126",
+              "operationQualifiedName": "DefenderForStorageAPI.DefenderForStorageSettings.create",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/defenderforstoragesettings|/{}/providers/microsoft.security/defenderforstoragesettings/{}",
+              "resourceType": "Microsoft.Security/defenderForStorageSettings",
+              "resourceInstancePath": "/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}",
+              "resourceName": "DefenderForStorageSetting"
+            },
+            {
+              "operationKey": "get|/{}/providers/microsoft.security/defenderforstoragesettings",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/security/resource-manager/Microsoft.Security/Security/DefenderForStorageAPI/DefenderForStorageSetting.tsp#L136",
+              "operationQualifiedName": "DefenderForStorageAPI.DefenderForStorageSettings.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/defenderforstoragesettings|/{}/providers/microsoft.security/defenderforstoragesettings/{}",
+              "resourceType": "Microsoft.Security/defenderForStorageSettings",
+              "resourceInstancePath": "/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}",
+              "resourceName": "DefenderForStorageSetting"
+            },
+            {
+              "operationKey": "post|/{}/providers/microsoft.security/defenderforstoragesettings/{}/malwarescans/{}/cancelmalwarescan",
+              "operationName": "cancelMalwareScan",
+              "operationVerb": "post",
+              "operationPath": "/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}/malwareScans/{scanId}/cancelMalwareScan",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/security/resource-manager/Microsoft.Security/Security/DefenderForStorageAPI/DefenderForStorageSetting.tsp#L147",
+              "operationQualifiedName": "DefenderForStorageAPI.DefenderForStorageSettings.cancelMalwareScan",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/defenderforstoragesettings|/{}/providers/microsoft.security/defenderforstoragesettings/{}",
+              "resourceType": "Microsoft.Security/defenderForStorageSettings",
+              "resourceInstancePath": "/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}",
+              "resourceName": "DefenderForStorageSetting"
+            },
+            {
+              "operationKey": "post|/{}/providers/microsoft.security/defenderforstoragesettings/{}/startmalwarescan",
+              "operationName": "startMalwareScan",
+              "operationVerb": "post",
+              "operationPath": "/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}/startMalwareScan",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/security/resource-manager/Microsoft.Security/Security/DefenderForStorageAPI/DefenderForStorageSetting.tsp#L163",
+              "operationQualifiedName": "DefenderForStorageAPI.DefenderForStorageSettings.startMalwareScan",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/defenderforstoragesettings|/{}/providers/microsoft.security/defenderforstoragesettings/{}",
+              "resourceType": "Microsoft.Security/defenderForStorageSettings",
+              "resourceInstancePath": "/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}",
+              "resourceName": "DefenderForStorageSetting"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "cancelMalwareScan",
+        "qualifiedName": "DefenderForStorageAPI.DefenderForStorageSettings.cancelMalwareScan",
+        "interfaceName": "DefenderForStorageSettings",
+        "verb": "post",
+        "path": "/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}/malwareScans/{scanId}/cancelMalwareScan"
+      },
+      "diagnosticVariant": "ancestor-resource-action",
+      "actionResourceSegment": "malwareScans/{scanId}",
+      "referencedModelName": "DefenderForStorageSetting",
+      "recommendation": {
+        "kind": "reattach-resource-action",
+        "text": "The action should be attached to the appropriate resource, using the last child type/{name} segment `malwareScans/{scanId}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}/malwareScans/{scanId}/cancelMalwareScan`.",
+          "The diagnostic names the referenced model `DefenderForStorageSetting`.",
+          "1 resolved resource record(s) contain the exact semantic operation.",
+          "Current registered owner(s): `Microsoft.Security/defenderForStorageSettings` at `/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}`."
+        ]
+      },
+      "suggestedFix": "The action should be attached to the appropriate resource, using the last child type/{name} segment `malwareScans/{scanId}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "28d24d4d55c8fadc246394d36066452203fbd58ee88138cc31bfb77e5644babd",
+    "operationsCsv": "93d1f467c1a2a9b2cb3f22a14fcc4bce9fc1343c7c65170e4d4907ea140f2b58",
+    "diagnosticsJson": "6e09e4300882198273182628967335b070a39a784592d9ac97be9f457796db02",
+    "readmeMd": "25ae0868894de0c6e9c7023b2561e66be73f48f8625c8598e383e46d807d8649",
+    "statusJson": "87fc4229c6637e06c4efa85e84036aa36100f9701fc58edbaa6344f5174f47ff"
+  }
+}

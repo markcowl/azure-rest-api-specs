@@ -1,0 +1,324 @@
+{
+  "service": "authorization",
+  "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview",
+  "entrypoint": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "7efda05c149aa3e70039cc4550335f58c321e763",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "a7f5b04e0d8fd694dd5c0949e0080beade9fd9bff4eea887cce484c5d4ee6228",
+  "projectInputHash": "f21089f3538d936bc7c8802be083e4aff4ba28f5227b4e5d9619c6b937ca4994",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "210cfb7c6cbd194512918afa03721fd72cb13eb8",
+  "toolSourceHash": "af770f81e4b082ceea6c96d1c89dcaf6eda57bd50c3385c87d99a69c1901181a",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "0b8355ac90f4e13915527f3e43d9e68f24b406daea7e6f6fdcd2cfb85917d27e",
+    "sourceCommit": "acce8e3dbde6cb3c150d09fdeb74b963b0ebddf6"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment",
+    "ruleSourceCommit": "acce8e3dbde6cb3c150d09fdeb74b963b0ebddf6",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_action_attachment",
+  "status": "succeeded-findings",
+  "resourceCount": 11,
+  "operationCount": 52,
+  "diagnosticCount": 2,
+  "findingCount": 2,
+  "affectedLogicalNames": [
+    "AccessReviewHistoryDefinition",
+    "SubscriptionsAccessReviewHistoryDefinitions"
+  ],
+  "correlatedResourceCount": 2,
+  "matchedDiagnosticCount": 2,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "ARAA-705689B2DD175A6D",
+      "code": "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment",
+      "severity": "warning",
+      "message": "The action should be attached to the appropriate resource. The operation path contains the resource segment 'instances/{instanceId}' beyond the instance path of resource 'AccessReviewHistoryDefinition'. Correct the path, or attach the action operation to the appropriate resource, creating intermediate resources if necessary.",
+      "sourceFile": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp",
+      "line": 106,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L106",
+      "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview",
+      "entrypoint": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/main.tsp",
+      "service": "authorization",
+      "resourceName": "SubscriptionsAccessReviewHistoryDefinitions",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/subscriptions/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+          "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+          "resourceName": "SubscriptionsAccessReviewHistoryDefinitions",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "post|/subscriptions/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}/instances/{}/generatedownloaduri",
+              "operationName": "generateDownloadUri",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}/instances/{instanceId}/generateDownloadUri",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L101",
+              "operationQualifiedName": "Microsoft.AttributeNamespaces.AccessReviewHistoryDefinitions.generateDownloadUri",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/subscriptions/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "resourceName": "SubscriptionsAccessReviewHistoryDefinitions"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}/instances",
+              "operationName": "accessReviewHistoryDefinitionInstancesList",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}/instances",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L121",
+              "operationQualifiedName": "Microsoft.AttributeNamespaces.AccessReviewHistoryDefinitions.accessReviewHistoryDefinitionInstancesList",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/subscriptions/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "resourceName": "SubscriptionsAccessReviewHistoryDefinitions"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "operationName": "getById",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L50",
+              "operationQualifiedName": "Microsoft.AttributeNamespaces.AccessReviewHistoryDefinitions.getById",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/subscriptions/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "resourceName": "SubscriptionsAccessReviewHistoryDefinitions"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "operationName": "create",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L60",
+              "operationQualifiedName": "Microsoft.AttributeNamespaces.AccessReviewHistoryDefinitions.create",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/subscriptions/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "resourceName": "SubscriptionsAccessReviewHistoryDefinitions"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "operationName": "deleteById",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L74",
+              "operationQualifiedName": "Microsoft.AttributeNamespaces.AccessReviewHistoryDefinitions.deleteById",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/subscriptions/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "resourceName": "SubscriptionsAccessReviewHistoryDefinitions"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.authorization/accessreviewhistorydefinitions",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L84",
+              "operationQualifiedName": "Microsoft.AttributeNamespaces.AccessReviewHistoryDefinitions.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/subscriptions/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "resourceName": "SubscriptionsAccessReviewHistoryDefinitions"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "generateDownloadUri",
+        "qualifiedName": "Microsoft.AttributeNamespaces.AccessReviewHistoryDefinitions.generateDownloadUri",
+        "interfaceName": "AccessReviewHistoryDefinitions",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}/instances/{instanceId}/generateDownloadUri"
+      },
+      "diagnosticVariant": "ancestor-resource-action",
+      "actionResourceSegment": "instances/{instanceId}",
+      "referencedModelName": "AccessReviewHistoryDefinition",
+      "recommendation": {
+        "kind": "reattach-resource-action",
+        "text": "The action should be attached to the appropriate resource, using the last child type/{name} segment `instances/{instanceId}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}/instances/{instanceId}/generateDownloadUri`.",
+          "The diagnostic names the referenced model `AccessReviewHistoryDefinition`.",
+          "1 resolved resource record(s) contain the exact semantic operation.",
+          "Current registered owner(s): `Microsoft.Authorization/accessReviewHistoryDefinitions` at `/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}`."
+        ]
+      },
+      "suggestedFix": "The action should be attached to the appropriate resource, using the last child type/{name} segment `instances/{instanceId}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated."
+    },
+    {
+      "findingId": "ARAA-667DEA935D253531",
+      "code": "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment",
+      "severity": "warning",
+      "message": "The action should be attached to the appropriate resource. The operation path contains the resource segment 'instances/{instanceId}' beyond the instance path of resource 'AccessReviewHistoryDefinition'. Correct the path, or attach the action operation to the appropriate resource, creating intermediate resources if necessary.",
+      "sourceFile": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp",
+      "line": 220,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L220",
+      "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview",
+      "entrypoint": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/main.tsp",
+      "service": "authorization",
+      "resourceName": "AccessReviewHistoryDefinition",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+          "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+          "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+          "resourceName": "AccessReviewHistoryDefinition",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "get|/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "operationName": "getById",
+              "operationVerb": "get",
+              "operationPath": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L164",
+              "operationQualifiedName": "Microsoft.AttributeNamespaces.ScopeAccessReviewHistoryDefinitions.getById",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "resourceName": "AccessReviewHistoryDefinition"
+            },
+            {
+              "operationKey": "put|/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "operationName": "create",
+              "operationVerb": "put",
+              "operationPath": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L174",
+              "operationQualifiedName": "Microsoft.AttributeNamespaces.ScopeAccessReviewHistoryDefinitions.create",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "resourceName": "AccessReviewHistoryDefinition"
+            },
+            {
+              "operationKey": "delete|/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "operationName": "deleteById",
+              "operationVerb": "delete",
+              "operationPath": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L188",
+              "operationQualifiedName": "Microsoft.AttributeNamespaces.ScopeAccessReviewHistoryDefinitions.deleteById",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "resourceName": "AccessReviewHistoryDefinition"
+            },
+            {
+              "operationKey": "get|/{}/providers/microsoft.authorization/accessreviewhistorydefinitions",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L198",
+              "operationQualifiedName": "Microsoft.AttributeNamespaces.ScopeAccessReviewHistoryDefinitions.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "resourceName": "AccessReviewHistoryDefinition"
+            },
+            {
+              "operationKey": "post|/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}/instances/{}/generatedownloaduri",
+              "operationName": "generateDownloadUri",
+              "operationVerb": "post",
+              "operationPath": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}/instances/{instanceId}/generateDownloadUri",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L215",
+              "operationQualifiedName": "Microsoft.AttributeNamespaces.ScopeAccessReviewHistoryDefinitions.generateDownloadUri",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "resourceName": "AccessReviewHistoryDefinition"
+            },
+            {
+              "operationKey": "get|/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}/instances",
+              "operationName": "scopeAccessReviewHistoryDefinitionInstancesList",
+              "operationVerb": "get",
+              "operationPath": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}/instances",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/AccessReviewHistoryDefinition.tsp#L235",
+              "operationQualifiedName": "Microsoft.AttributeNamespaces.ScopeAccessReviewHistoryDefinitions.scopeAccessReviewHistoryDefinitionInstancesList",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/accessreviewhistorydefinitions|/{}/providers/microsoft.authorization/accessreviewhistorydefinitions/{}",
+              "resourceType": "Microsoft.Authorization/accessReviewHistoryDefinitions",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}",
+              "resourceName": "AccessReviewHistoryDefinition"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "generateDownloadUri",
+        "qualifiedName": "Microsoft.AttributeNamespaces.ScopeAccessReviewHistoryDefinitions.generateDownloadUri",
+        "interfaceName": "ScopeAccessReviewHistoryDefinitions",
+        "verb": "post",
+        "path": "/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}/instances/{instanceId}/generateDownloadUri"
+      },
+      "diagnosticVariant": "ancestor-resource-action",
+      "actionResourceSegment": "instances/{instanceId}",
+      "referencedModelName": "AccessReviewHistoryDefinition",
+      "recommendation": {
+        "kind": "reattach-resource-action",
+        "text": "The action should be attached to the appropriate resource, using the last child type/{name} segment `instances/{instanceId}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}/instances/{instanceId}/generateDownloadUri`.",
+          "The diagnostic names the referenced model `AccessReviewHistoryDefinition`.",
+          "1 resolved resource record(s) contain the exact semantic operation.",
+          "Current registered owner(s): `Microsoft.Authorization/accessReviewHistoryDefinitions` at `/{scope}/providers/Microsoft.Authorization/accessReviewHistoryDefinitions/{historyDefinitionId}`."
+        ]
+      },
+      "suggestedFix": "The action should be attached to the appropriate resource, using the last child type/{name} segment `instances/{instanceId}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 2,
+    "total": 2
+  },
+  "outputHashes": {
+    "resourcesCsv": "aaa3526c70ce10b077a0579d07231696cbee3727b8adce3062eddb4b61d1f337",
+    "operationsCsv": "b502299757502a9545574f2a60e1538ed08cba23791cfc2906a5d66d83e28524",
+    "diagnosticsJson": "758927ce12b5f79507981d33af38523451ac00b32e5564b71e0d1939a27f161f",
+    "readmeMd": "112743ffd09266fd1f8b5b07904f95b91c16c5174ca00d0c3e9881a01cca191d",
+    "statusJson": "e1de6b02340d245864461b4292b1076a0a68576727322f427da983edcba3e112"
+  }
+}

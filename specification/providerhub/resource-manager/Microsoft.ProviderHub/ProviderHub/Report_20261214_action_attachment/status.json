@@ -1,0 +1,218 @@
+{
+  "service": "providerhub",
+  "projectRoot": "specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub",
+  "entrypoint": "specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "7efda05c149aa3e70039cc4550335f58c321e763",
+  "sourceLockHash": "0a9e7c83390df51ed0689ab3f95222521a34f6517f59b65e84543d6561d00e83",
+  "reportLockHash": "a7f5b04e0d8fd694dd5c0949e0080beade9fd9bff4eea887cce484c5d4ee6228",
+  "projectInputHash": "08071c1f69269c1b215f598f0edfea4e73789f4922ac6b7a9b4207c6bf355e54",
+  "toolVersion": "1.5.0",
+  "toolSourceCommit": "210cfb7c6cbd194512918afa03721fd72cb13eb8",
+  "toolSourceHash": "af770f81e4b082ceea6c96d1c89dcaf6eda57bd50c3385c87d99a69c1901181a",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.0",
+  "rulesetVersion": "0.74.0",
+  "armLibraryProvenance": {
+    "kind": "local-package",
+    "packageVersion": "0.75.0",
+    "packageSha256": "0b8355ac90f4e13915527f3e43d9e68f24b406daea7e6f6fdcd2cfb85917d27e",
+    "sourceCommit": "acce8e3dbde6cb3c150d09fdeb74b963b0ebddf6"
+  },
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment",
+    "ruleSourceCommit": "acce8e3dbde6cb3c150d09fdeb74b963b0ebddf6",
+    "sourceCommitEvidence": "local-package-declared",
+    "operationCorrelationMode": "semantic-operation-identity",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261214_action_attachment",
+  "status": "succeeded-findings",
+  "resourceCount": 20,
+  "operationCount": 76,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "ProviderRegistration"
+  ],
+  "correlatedResourceCount": 1,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "ARAA-A82AE41B4A804D71",
+      "code": "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment",
+      "severity": "warning",
+      "message": "The action should be attached to the appropriate resource. The operation path contains the resource segment 'resourceActions/{resourceActionName}' beyond the instance path of resource 'ProviderRegistration'. Correct the path, or attach the action operation to the appropriate resource, creating intermediate resources if necessary.",
+      "sourceFile": "specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/ProviderRegistration.tsp",
+      "line": 101,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/ProviderRegistration.tsp#L101",
+      "projectRoot": "specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub",
+      "entrypoint": "specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/main.tsp",
+      "service": "providerhub",
+      "resourceName": "ProviderRegistration",
+      "conflictingInstancePaths": [],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.providerhub/providerregistrations|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}",
+          "resourceType": "Microsoft.ProviderHub/providerRegistrations",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}",
+          "resourceName": "ProviderRegistration",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/ProviderRegistration.tsp#L14",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/ProviderRegistration.tsp#L14",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/ProviderRegistration.tsp#L33",
+              "operationQualifiedName": "Microsoft.ProviderHub.ProviderRegistrations.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.providerhub/providerregistrations|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}",
+              "resourceType": "Microsoft.ProviderHub/providerRegistrations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}",
+              "resourceName": "ProviderRegistration"
+            },
+            {
+              "operationKey": "put|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/ProviderRegistration.tsp#L41",
+              "operationQualifiedName": "Microsoft.ProviderHub.ProviderRegistrations.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.providerhub/providerregistrations|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}",
+              "resourceType": "Microsoft.ProviderHub/providerRegistrations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}",
+              "resourceName": "ProviderRegistration"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/ProviderRegistration.tsp#L49",
+              "operationQualifiedName": "Microsoft.ProviderHub.ProviderRegistrations.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.providerhub/providerregistrations|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}",
+              "resourceType": "Microsoft.ProviderHub/providerRegistrations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}",
+              "resourceName": "ProviderRegistration"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/ProviderRegistration.tsp#L57",
+              "operationQualifiedName": "Microsoft.ProviderHub.ProviderRegistrations.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.providerhub/providerregistrations|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}",
+              "resourceType": "Microsoft.ProviderHub/providerRegistrations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}",
+              "resourceName": "ProviderRegistration"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}/generatemanifest",
+              "operationName": "generateManifest",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/generateManifest",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/ProviderRegistration.tsp#L66",
+              "operationQualifiedName": "Microsoft.ProviderHub.ProviderRegistrations.generateManifest",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.providerhub/providerregistrations|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}",
+              "resourceType": "Microsoft.ProviderHub/providerRegistrations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}",
+              "resourceName": "ProviderRegistration"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}/checkinmanifest",
+              "operationName": "checkinManifest",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/checkinManifest",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/ProviderRegistration.tsp#L77",
+              "operationQualifiedName": "Microsoft.ProviderHub.ProviderRegistrations.checkinManifest",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.providerhub/providerregistrations|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}",
+              "resourceType": "Microsoft.ProviderHub/providerRegistrations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}",
+              "resourceName": "ProviderRegistration"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}/generateoperations",
+              "operationName": "generateOperations",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/generateOperations",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/ProviderRegistration.tsp#L88",
+              "operationQualifiedName": "Microsoft.ProviderHub.ProviderRegistrations.generateOperations",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.providerhub/providerregistrations|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}",
+              "resourceType": "Microsoft.ProviderHub/providerRegistrations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}",
+              "resourceName": "ProviderRegistration"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}/resourceactions/{}/deleteresources",
+              "operationName": "deleteResources",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourceActions/{resourceActionName}/deleteResources",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/7efda05c149aa3e70039cc4550335f58c321e763/specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/ProviderRegistration.tsp#L98",
+              "operationQualifiedName": "Microsoft.ProviderHub.ProviderRegistrations.deleteResources",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.providerhub/providerregistrations|/subscriptions/{}/providers/microsoft.providerhub/providerregistrations/{}",
+              "resourceType": "Microsoft.ProviderHub/providerRegistrations",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}",
+              "resourceName": "ProviderRegistration"
+            }
+          ]
+        }
+      ],
+      "operation": {
+        "name": "deleteResources",
+        "qualifiedName": "Microsoft.ProviderHub.ProviderRegistrations.deleteResources",
+        "interfaceName": "ProviderRegistrations",
+        "verb": "post",
+        "path": "/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourceActions/{resourceActionName}/deleteResources"
+      },
+      "diagnosticVariant": "ancestor-resource-action",
+      "actionResourceSegment": "resourceActions/{resourceActionName}",
+      "referencedModelName": "ProviderRegistration",
+      "recommendation": {
+        "kind": "reattach-resource-action",
+        "text": "The action should be attached to the appropriate resource, using the last child type/{name} segment `resourceActions/{resourceActionName}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated.",
+        "evidence": [
+          "The semantic operation resolves to `POST /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourceActions/{resourceActionName}/deleteResources`.",
+          "The diagnostic names the referenced model `ProviderRegistration`.",
+          "1 resolved resource record(s) contain the exact semantic operation.",
+          "Current registered owner(s): `Microsoft.ProviderHub/providerRegistrations` at `/subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}`."
+        ]
+      },
+      "suggestedFix": "The action should be attached to the appropriate resource, using the last child type/{name} segment `resourceActions/{resourceActionName}` in the operation path. If the route is correct, attach the action to that child resource and register intermediate resources if necessary; if the extra segments are accidental, correct the route instead. Preserve the intended wire contract. The suggested remediation has not been validated."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "7ae638864e2818a0f74f7583c4404e0ba31acef017750bda86b598126bdd7be1",
+    "operationsCsv": "2085fc37e14ae1fc0e0ffc08a193b9dd2ee51f9a6d481e502eda1a55d06306c9",
+    "diagnosticsJson": "92e9b138da639c463dd8b5a5fa8ff89fd43a105571cc781dd33ae0a60be9802c",
+    "readmeMd": "aa45e146876481088fd3f316a780265fa0d03fccb962b27d091e41f93737f163",
+    "statusJson": "b0080253f43e0ab5a0769ead0ddcd4b81ef628d2a5b4938a615c418006593778"
+  }
+}
