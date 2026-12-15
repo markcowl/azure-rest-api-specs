@@ -219,10 +219,11 @@ async function suppress() {
           !successful(item.status) && item.status !== "skipped-client-only",
       ) ||
       supplemental.projects.some((item) => !successful(item.status)) ||
-      supplemental.projects.length !==
-        manifest.projects.filter(
-          (item) => item.status === "skipped-client-only",
-        ).length
+      (!process.argv.includes("--skip-client-only") &&
+        supplemental.projects.length !==
+          manifest.projects.filter(
+            (item) => item.status === "skipped-client-only",
+          ).length)
     ) {
       throw new Error(
         "Complete successful primary and supplemental coverage is required before --apply.",
