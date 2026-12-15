@@ -142,3 +142,23 @@ source-equivalence and projected-document validation. Keep package/dependency
 overrides and all generated report evidence outside the suppression-only diff.
 Review the raw validation result: identical documents do not turn an invalid
 resource-model hypothesis into an approved API design.
+
+## Reusing verified snapshots
+
+Once suppressions have been verified, retain that snapshot and its evidence.
+Do not repeatedly merge target branches, restart scans, or repeat suppression
+validation merely because upstream advances. Perform another assessment only
+when the user requests it or relevant changed inputs require it. Keep historical
+and partial results labeled with their actual revisions and runtime provenance.
+
+For large specification repositories, fetch only required refs and use shallow,
+blob-filtered independent clones with sparse paths for the required projects,
+imports, and tooling. Never reuse another session's Git storage or checkout.
+
+`scripts/operation-verify-cleared.mjs --root <candidate> --analysis-root <analysis>
+--manifest <primary-manifest> --supplemental <client-manifest> --output <evidence>`
+provides a lightweight no-emit check of the consumers with observed findings.
+Use nonempty, reconciled manifests and require an output record with
+`passed: true` and matching expected/completed counts. This checks compiler
+errors and remaining selected-rule findings; it is not emitted API parity
+evidence or a reason to rerun already accepted verification.
