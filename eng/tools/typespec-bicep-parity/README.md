@@ -45,7 +45,9 @@ is unknown), **rule gap** (the unregistered-resource pattern, not flagged by the
    specs repository's installed compiler and ARM library, with emitters disabled. It calls
    `resolveArmResources` once per service version and records resources, operations, models,
    provider operations, and the full HTTP operation list, which is used to detect dropped operations.
-   The run is resumable: existing outputs are reused unless `--force` is passed.
+   With `--rules`, the same compile enables those linter rules (even when disabled by default) and records each
+   diagnostic's rule, message, target, source line, and HTTP verb/path. The run is resumable: existing outputs are
+   reused unless `--force` is passed.
 3. **compare** (`src/compare.ts`): applies the TypeSpec→Bicep mapping (scopes from the operation
    kind plus the pre-`providers` instance path, names from `@key`/`@singleton`, the body from the PUT
    request and GET response, functions from POST `list*` actions) and emits raw findings.
@@ -60,7 +62,9 @@ is unknown), **rule gap** (the unregistered-resource pattern, not flagged by the
 6. **report** (`src/report.ts`): writes `README.md` (executive summary), `fix-guide.md`,
    `specs/<spec>.md` (one page per spec with every issue), `lint-correlation.md` and `poro/<project>.md` (PORO correlation), `poro-gaps.md`/`poro-gaps.json`
    (PORO coverage gaps, from `src/poro-gaps.ts`: every operation behind an encoding issue whose cause is in the
-   rule's scope but which the rule does not report, with the reason it is silent and a proposed rule change), `emitter.md`,
+   rule's scope but which the rule does not report, with the reason it is silent and a proposed rule change),
+   `rules.md`/`rules/<rule>.md`/`rules.json` (with `--rules`, from `src/rule-correlation.ts`: which encoding issues and
+   zero-resource specs each enabled rule flags, the encoding issues no rule flags, and findings with no parity issue), `emitter.md`,
    `coverage.md`, `prevention.md` (proposed lint rules and checks), `methodology.md`, `worklist.json`,
    `findings.json`, `burndown.md`/`burndown.csv`/`burndown-*.svg` (plan), `issues-by-spec.csv`, `manifest.json`, an appendable `history.csv`, and a static
    `dashboard/index.html`. `breakdown.md` puts every Bicep `types.json` in exactly one category; issue
@@ -114,11 +118,26 @@ node eng/tools/typespec-bicep-parity/cmd/typespec-bicep-parity.js all \
 | `--holidays <MM-dd,...>` | non-working days for the plan (default `12-21,12-22,12-23,12-24,12-25,12-31,01-01`) |
 | `--replan` | recompute the burndown baseline instead of reusing `burndown-plan.json` |
 | `--lint <categories.json>` | `provider-or-resource-operation` lint report used for the lint verdicts |
+| `--rules <rule,...>` | linter rules to enable during `extract` and correlate in `rules.md` (short names are ARM rules) |
+| `--arm-library <label>`, `--arm-library-commit <sha>` | label of the installed ARM library for the report, and the typespec-azure commit for rule documentation links |
 
 `check` validates a generated report and exits non-zero on errors: the `breakdown.md` total must equal the number of
 `types.json` files in bicep-types-az, every relative link must resolve, and the history row must exist. It warns about
 extract failures, a lint report for a different specs commit, *unexplained* PORO gaps, and library/design issues
 without a tracking issue (`defaultTracking` and `trackingTitles` in `src/diagnose.ts`).
+
+### Unreleased ARM library
+
+To run against an unreleased ARM library (for example a release branch with new rules), use a dedicated specs
+checkout, install its dependencies, then build and install the library from a typespec-azure checkout:
+
+```powershell
+pwsh eng/tools/typespec-bicep-parity/scripts/install-arm-build.ps1 -TypeSpecAzure <typespec-azure> -Specs <specs>
+```
+
+It compiles `typespec-azure-resource-manager` against the specs checkout's installed compiler packages and installs it
+as `<version>-dev.<commit>`. Pass `-Rules`, `-ArmLibrary` and `-ArmLibraryCommit` to `refresh.ps1`; the extract cache
+is redone when the installed ARM version or the rules change.
 
 To verify a spec fix, check out the PR branch in `--specs`, then run
 `extract --filter <project> --force` followed by `report`. The issue should disappear from that

@@ -86,6 +86,20 @@ export interface ExtractedVersion {
   error?: string;
 }
 
+/** A diagnostic from one of the explicitly enabled linter rules (`--rules`). */
+export interface ExtractedRuleDiagnostic {
+  /** Rule short name, e.g. `model-as-resource`. */
+  rule: string;
+  message: string;
+  targetKind?: string;
+  targetName?: string;
+  interface?: string;
+  /** Spec-relative `path#Lline` of the diagnostic target. */
+  source?: string;
+  verb?: string;
+  path?: string;
+}
+
 export interface ExtractedProject {
   projectDir: string;
   compilerErrors: string[];
@@ -102,12 +116,16 @@ export interface ExtractedProject {
    * although the resource model is available in some version (a library-side projection drop).
    */
   unversionedOnly: { resourceType: string; namespace: string; model: string; source?: string }[];
+  /** Fully-qualified rules enabled for this extraction; absent when no rules were requested. */
+  rules?: string[];
+  ruleDiagnostics?: ExtractedRuleDiagnostic[];
   error?: string;
   durationMs: number;
 }
 
 async function main(): Promise<void> {
-  const [specsRoot, projectArgument, outFile] = process.argv.slice(2);
+  const [specsRoot, projectArgument, outFile, rulesArgument] = process.argv.slice(2);
+  const rules = (rulesArgument ?? "").split(",").filter(Boolean);
   const started = Date.now();
   const projectDir = resolve(specsRoot, projectArgument);
   const result: ExtractedProject = {
@@ -135,9 +153,22 @@ async function main(): Promise<void> {
       ...options,
       emit: [],
       noEmit: true,
-      linterRuleSet: undefined,
+      linterRuleSet: rules.length ? { enable: Object.fromEntries(rules.map((rule) => [rule, true])) } : undefined,
     });
+    const ruleDiagnostics: any[] = [];
+    if (rules.length) {
+      result.rules = rules;
+      const available = new Set(
+        (arm.$linter?.rules ?? []).map((rule: any) => `@azure-tools/typespec-azure-resource-manager/${rule.name}`),
+      );
+      const missing = rules.filter((rule) => !available.has(rule));
+      if (missing.length) throw new Error(`Installed ARM library lacks rules: ${missing.join(", ")}`);
+    }
     for (const diagnostic of program.diagnostics) {
+      if (rules.includes(String(diagnostic.code))) {
+        ruleDiagnostics.push(diagnostic);
+        continue;
+      }
       if (diagnostic.severity === "error") {
         result.compilerErrors.push(`${diagnostic.code}: ${diagnostic.message}`);
       } else result.warningCount++;
@@ -395,6 +426,43 @@ async function main(): Promise<void> {
       }
     } catch {
       // HTTP enumeration is best-effort.
+    }
+    if (rules.length) {
+      result.ruleDiagnostics = ruleDiagnostics.map((diagnostic: any) => {
+        const target = diagnostic.target;
+        const type = target && typeof target === "object" && "kind" in target ? target : undefined;
+        let verb: string | undefined;
+        let path: string | undefined;
+        if (type?.kind === "Operation") {
+          try {
+            const [httpOperation] = http.getHttpOperation(program, type);
+            verb = httpOperation.verb;
+            path = httpOperation.path;
+          } catch {
+            // Not an HTTP operation.
+          }
+        }
+        let source = type ? sourceOf(type, type.sourceOperation, type.interface) : undefined;
+        if (!source && target?.file) {
+          try {
+            const location = compiler.getSourceLocation(target);
+            const rel = relative(specsAbs, resolve(location.file.path)).replaceAll("\\", "/");
+            if (!rel.startsWith("..")) source = `${rel}#L${location.file.getLineAndCharacterOfPosition(location.pos).line + 1}`;
+          } catch {
+            // Location unavailable.
+          }
+        }
+        return {
+          rule: String(diagnostic.code).split("/").pop()!,
+          message: diagnostic.message,
+          targetKind: type?.kind,
+          targetName: type?.name !== undefined ? String(type.name) : undefined,
+          interface: type?.interface?.name,
+          source,
+          verb,
+          path,
+        };
+      });
     }
     result.providers = [
       ...new Set<string>((unversioned.resources ?? []).map((resource: any) => resource.providerNamespace)),

@@ -34,6 +34,12 @@ The tool is [`eng/tools/typespec-bicep-parity`](../../../eng/tools/typespec-bice
    ```
 
    Add `-Date yyyy-MM-dd` to name a snapshot, `-Replan` / `-PlanStart` only when asked to re-plan.
+   To correlate ARM linter rules, pass `-Rules <rule,...>` with exactly the rules the user names (or the rules the
+   named PRs add or correct; never guess). For an unreleased ARM library, use a dedicated specs clone and
+   `scripts/install-arm-build.ps1` first, then pass `-ArmLibrary` and `-ArmLibraryCommit` (prompt section
+   *Unreleased ARM library and new rules*).
+   Each snapshot is its own `Report_<yyyyMMdd>_arm-bicep-parity` directory; keep earlier ones side by side and update
+   the branch root `README.md` index (one line per report with a brief description).
 3. Resolve every `check` warning (extract failures, lint commit mismatch, unexplained PORO gaps, untracked
    library/design issues). File untracked issues with [references/issue-filing.md](references/issue-filing.md).
 4. Do the manual review in the prompt (spot checks, 20% deltas), then rerun with `-Publish`.

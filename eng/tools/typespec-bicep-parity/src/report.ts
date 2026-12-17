@@ -7,6 +7,7 @@ import { causeInfo, consultTitles, defaultTracking, diagnose, trackingTitles, ve
 import { burndownCurve, burndownSvg, Calendar, loadOrCreateBaseline, nextMonday, scheduleEncoding, scheduleSerial, type PlanItem, type Scheduled } from "./schedule.ts";
 import { guides } from "./guide.ts";
 import { gapReasonInfo, gapReasons, poroCoverage, type PoroGap } from "./poro-gaps.ts";
+import { correlateRules, ruleInfo, type RuleFinding } from "./rule-correlation.ts";
 
 const issueLink = (url: string) => `[${url.replace(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/issues\//, "$1#")}](${url})`;
 import {
@@ -38,6 +39,10 @@ export interface ReportOptions {
   planStart?: string;
   /** Non-working days (MM-dd) for the burndown plan. */
   holidays?: string[];
+  /** Label of the ARM library used for the extract, e.g. `0.75.1-dev (release/december-2026 @ d22795788e)`. */
+  armLibrary?: string;
+  /** typespec-azure commit for rule documentation links. */
+  armLibraryCommit?: string;
   /** Recompute the burndown baseline instead of reusing burndown-plan.json next to the history file. */
   replan?: boolean;
 }
@@ -140,7 +145,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
   await rm(join(out, "generator.md"), { force: true });
   const specsCommit = head(options.specs);
   const bicepCommit = head(options.bicep);
-  const manifest = { date: options.date, specsCommit, bicepTypesCommit: bicepCommit, tool: "eng/tools/typespec-bicep-parity", lint: options.lint ? "provider-or-resource-operation (Azure/typespec-azure#6221)" : undefined };
+  const manifest = { date: options.date, specsCommit, bicepTypesCommit: bicepCommit, tool: "eng/tools/typespec-bicep-parity", armLibrary: options.armLibrary, lint: options.lint ? "provider-or-resource-operation (Azure/typespec-azure#6221)" : undefined };
   const specUrl = (path: string) => {
     const [file, line] = path.split("#");
     return `https://github.com/Azure/azure-rest-api-specs/blob/${specsCommit}/${file}${line ? `#${line}` : ""}`;
@@ -810,6 +815,165 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     await writeFile(join(out, "poro-gaps.json"), `${JSON.stringify({ manifest, inScope: cov.inScope, flaggedByRule: cov.flaggedByRule, gaps: cov.gaps.map((g) => ({ spec: g.issue.spec, issue: g.issue.key, verb: g.op.verb, path: g.op.path, name: g.op.name, source: g.op.source, cause: g.cause, reason: g.reason, expected: g.expected, auditFinds: g.auditFinds, decorators: g.decorators, armResource: g.armResource, detail: g.detail })), miscategorized: cov.miscategorized.map((g) => ({ spec: g.issue.spec, verb: g.op.verb, path: g.op.path, cause: g.cause, reported: g.otherFindings.map((f) => f.category) })) }, null, 1)}\n`);
   }
 
+  // ---------- ARM rule correlation (extract --rules) ----------
+  let rulesSummary = "";
+  await rm(join(out, "rules"), { recursive: true, force: true });
+  const rc = correlateRules(issues, options.work, (issue) => verdictOf(issue) === "encoding");
+  if (rc.rules.length) {
+    await mkdir(join(out, "rules"), { recursive: true });
+    const prLinks = (prs: number[]) => prs.map((n) => `[#${n}](https://github.com/Azure/typespec-azure/pull/${n})`).join(", ");
+    const ruleDoc = (rule: string) => `https://github.com/Azure/typespec-azure/blob/${options.armLibraryCommit ?? "main"}/packages/typespec-azure-resource-manager/src/rules/${rule}.md`;
+    const issueRef = (key: string) => {
+      const issue = issues.find((i) => i.key === key)!;
+      return `[\`${issue.bicepType ?? issue.fixType}\`](${issueAnchors.get(key) ?? specPage(issue.spec)})`;
+    };
+    const issueRefFrom = (base: string, key: string) => issueRef(key).replace(/\]\((?!https?:)/, `](${base}`);
+    const flaggedEnc = rc.encoding.filter((i) => rc.flagged.has(i.key));
+    const missedEnc = rc.encoding.filter((i) => !rc.flagged.has(i.key));
+    const specsOfIssues = (l: Issue[]) => new Set(l.map((i) => i.spec)).size;
+    const zeroRows = [...rc.zeroSpecs].sort((a, b) => a[0].localeCompare(b[0]));
+    const zeroFindings = (spec: string) => rc.findings.filter((f) => f.project === spec);
+    const zeroFlagged = zeroRows.filter(([spec]) => zeroFindings(spec).length);
+    const unlinked = rc.findings.filter((f) => !f.issueKeys.length);
+    const byRule = (rule: string, l = rc.findings) => l.filter((f) => f.rule === rule);
+    const findingLine = (f: RuleFinding, base: string) =>
+      `- ${f.verb ? `${f.verb.toUpperCase()} \`${f.path}\`` : `${f.targetKind ?? "target"} \`${f.targetName ?? "?"}\``}${f.source ? ` · ${srcLink(f.source).replace(/\]\((?!https?:)/, `](${base}`)}` : ""}` +
+      ` · ${f.issueKeys.length ? `parity issue ${[...new Set(f.issueKeys)].map((k) => issueRefFrom(base, k)).join(", ")}` : "no parity issue"}\n  - ${f.message}`;
+    const byProjectLines = (list: RuleFinding[], base: string) => {
+      const m = new Map<string, RuleFinding[]>();
+      for (const f of list) m.set(f.project, [...(m.get(f.project) ?? []), f]);
+      return [...m].sort((a, b) => a[0].localeCompare(b[0])).flatMap(([p, l]) => ["", `### ${projectRef(p, base)} (${l.length})`, "", ...l.map((f) => findingLine(f, base))]);
+    };
+    rulesSummary =
+      `- **New ARM rules** (${rc.rules.map((r) => `\`${r}\``).join(", ")}): flag **${flaggedEnc.length} of ${rc.encoding.length}** encoding issues on the issue's own operation or model (${specsOfIssues(flaggedEnc)} of ${specsOfIssues(rc.encoding)} specs) and **${zeroFlagged.length} of ${zeroRows.length}** zero-resource specs; ` +
+      `${missedEnc.length} encoding issues are not flagged; ${unlinked.length} of ${rc.findings.length} findings point at no parity issue → [rule correlation](rules.md).`;
+    const causes = [...new Set(rc.encoding.map((i) => i.diagnosis?.cause).filter(Boolean))] as Cause[];
+    const page = [
+      "# ARM rule correlation",
+      "",
+      "[← summary](README.md) · [PORO correlation](lint-correlation.md) · [PORO coverage gaps](poro-gaps.md)",
+      "",
+      `Every TypeSpec project was compiled once with these rules explicitly enabled (all are disabled by default) using \`@azure-tools/typespec-azure-resource-manager\` ${options.armLibrary ?? "(installed version)"}. ` +
+        "A finding is **on an issue** when it is in the issue's TypeSpec project and targets one of the issue's operations (same verb and path, or same source line) or its resource model.",
+      "",
+      "## Rules",
+      "",
+      table(
+        ["Rule", "Change", "Findings", "Projects", "On parity issues"],
+        rc.rules.map((rule) => {
+          const l = byRule(rule);
+          const info = ruleInfo[rule];
+          return [
+            `[${rule}](rules/${rule}.md) ([doc](${ruleDoc(rule)}))`,
+            info ? `${info.change} (${prLinks(info.pr)})` : "—",
+            l.length,
+            new Set(l.map((f) => f.project)).size,
+            l.filter((f) => f.issueKeys.length).length,
+          ];
+        }),
+      ),
+      "",
+      ...rc.rules.filter((r) => ruleInfo[r]).map((r) => `- **${r}:** ${ruleInfo[r].summary}`),
+      "",
+      `<a id="encoding"></a>`,
+      `## Encoding issues (${flaggedEnc.length} of ${rc.encoding.length} flagged)`,
+      "",
+      table(
+        ["Cause", "Issues", "Flagged", "Not flagged", "Flagging rules"],
+        causes
+          .map((c) => [c, rc.encoding.filter((i) => i.diagnosis?.cause === c)] as const)
+          .sort((a, b) => b[1].length - a[1].length)
+          .map(([c, l]) => {
+            const hit = l.filter((i) => rc.flagged.has(i.key));
+            const counts = new Map<string, number>();
+            for (const i of hit) for (const r of rc.flagged.get(i.key)!) counts.set(r, (counts.get(r) ?? 0) + 1);
+            return [
+              causeInfo[c]?.title ?? c,
+              l.length,
+              hit.length,
+              l.length - hit.length ? `[${l.length - hit.length}](#missed-${c})` : 0,
+              [...counts].sort((a, b) => b[1] - a[1]).map(([r, n]) => `${r} (${n})`).join(", ") || "—",
+            ];
+          }),
+      ),
+      "",
+      `<a id="zero-resources"></a>`,
+      `## Zero-resource specs (${zeroFlagged.length} of ${zeroRows.length} flagged)`,
+      "",
+      "TypeSpec api-versions that register no ARM resources, so Bicep falls back to swagger.",
+      "",
+      table(
+        ["Spec", "Bicep folders", "Findings by rule"],
+        zeroRows.map(([spec, l]) => {
+          const fs = zeroFindings(spec);
+          const counts = rc.rules.map((r) => [r, byRule(r, fs).length] as const).filter(([, n]) => n);
+          return [projectRef(spec), [...new Set(l.flatMap((i) => i.folders))].sort().join(", "), counts.map(([r, n]) => `[${r}](rules/${r}.md) (${n})`).join(", ") || "**none**"];
+        }),
+      ),
+      "",
+      `<a id="missed"></a>`,
+      `## Encoding issues no rule flags (${missedEnc.length})`,
+      "",
+      "Candidates for rule changes or new checks. Each line links to the issue detail and its TypeSpec source.",
+      ...causes.flatMap((c) => {
+        const l = missedEnc.filter((i) => i.diagnosis?.cause === c);
+        if (!l.length) return [];
+        return [
+          "",
+          `<a id="missed-${c}"></a>`,
+          `### ${causeInfo[c]?.title ?? c} (${l.length})`,
+          "",
+          ...l.map((i) => {
+            const src = issueSource(i);
+            return `- ${issueRef(i.key)} — ${projectRef(i.spec)}${src ? ` · ${srcLink(src)}` : ""} — ${i.diagnosis?.reason ?? i.problem}`;
+          }),
+        ];
+      }),
+      "",
+      `<a id="unlinked"></a>`,
+      `## Findings with no parity issue (${unlinked.length})`,
+      "",
+      "Findings in projects or on operations where the Bicep comparison found no difference (or the project has no Bicep folder). They may be real encoding problems Bicep doesn't surface, or rule false positives; each rule page lists them.",
+      "",
+      table(
+        ["Rule", "Findings", "Projects"],
+        rc.rules.map((r) => {
+          const l = byRule(r, unlinked);
+          return [`[${r}](rules/${r}.md#no-parity-issue)`, l.length, new Set(l.map((f) => f.project)).size];
+        }),
+      ),
+      "",
+    ];
+    await writeFile(join(out, "rules.md"), page.join("\n"));
+    for (const rule of rc.rules) {
+      const l = byRule(rule);
+      const linked = l.filter((f) => f.issueKeys.length);
+      const rest = l.filter((f) => !f.issueKeys.length);
+      const rulePage = [
+        `# ${rule} findings (${l.length})`,
+        "",
+        `[← rule correlation](../rules.md) · [rule documentation](${ruleDoc(rule)})`,
+        "",
+        ...(ruleInfo[rule] ? [`${ruleInfo[rule].summary} ${ruleInfo[rule].change === "new" ? "New" : "Corrected"} in ${prLinks(ruleInfo[rule].pr)}.`, ""] : []),
+        `<a id="on-parity-issues"></a>`,
+        `## On parity issues (${linked.length})`,
+        ...byProjectLines(linked, "../"),
+        ...(linked.length ? [] : ["", "None."]),
+        "",
+        `<a id="no-parity-issue"></a>`,
+        `## No parity issue (${rest.length})`,
+        ...byProjectLines(rest, "../"),
+        ...(rest.length ? [] : ["", "None."]),
+        "",
+      ];
+      await writeFile(join(out, "rules", `${rule}.md`), rulePage.join("\n"));
+    }
+    await writeFile(
+      join(out, "rules.json"),
+      `${JSON.stringify({ manifest, rules: rc.rules, armLibrary: options.armLibrary, encodingIssues: rc.encoding.length, flagged: [...rc.flagged].map(([key, rules]) => ({ key, rules })), findings: rc.findings }, null, 1)}\n`,
+    );
+  }
+
   // ---------- burndown plan (per bucket) ----------
   const trackingUrls = { ...defaultTracking, ...(options.tracking ?? {}) };
   const planOptions = { start: options.planStart ?? nextMonday(options.date), holidays: options.holidays ?? ["12-21", "12-22", "12-23", "12-24", "12-25", "12-31", "01-01"] };
@@ -1047,6 +1211,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     `- **${bySpec.size} TypeSpec projects need API-neutral encoding changes** (${plural(workIssues(tsIssues).length, "issue")}; one PR per spec). By complexity: ${complexitySpecs("simple")} simple, ${complexitySpecs("moderate")} moderate, ${complexitySpecs("complex")} complex specs.`,
     `- **${poroCount(tsIssues, "covered")} of these issues are fixed by resolving \`provider-or-resource-operation\` violations**; ${poroCount(tsIssues, "rule-gap")} more are the same pattern but not flagged by the rule (rule gap); ${poroCount(tsIssues, "related")} have a related violation with unknown effect; ${poroCount(tsIssues, "bicep-specific")} are Bicep-specific → [PORO correlation](lint-correlation.md).`,
     ...(poroGapSummary ? [poroGapSummary] : []),
+    ...(rulesSummary ? [rulesSummary] : []),
     `- **${plural(libraryIssues.length + namespaceIssues.length, "library issue")} to file** (${namespaceIssues.length} also need${namespaceIssues.length === 1 ? "s" : ""} a spec fix: resource model in a versioned library namespace) → [below](#library-changes).`,
     `- **${needsConsultation.length} issues need consultation** outside a spec PR (${consults.map((c) => `${consultIssues(c).length} ${c}`).join(", ")}) → [below](#needs-consultation). Verdicts for every issue → [below](#verdicts).`,
     `- **${none.length} of ${folders.length} Bicep folders have no TypeSpec**; ${missingVersions.length} more have Bicep api-versions TypeSpec doesn't describe → [missing APIs](coverage.md).`,
@@ -1226,7 +1391,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     }),
     "## More",
     "",
-    "[Fix guide](fix-guide.md) · [Missing APIs & correlation](coverage.md) · [Emitter changes](emitter.md) · [PORO correlation](lint-correlation.md) · [PORO coverage gaps](poro-gaps.md) · [Prevention checks](prevention.md) · [Methodology](methodology.md) · [Burndown plan](burndown.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [issues-by-spec.csv](issues-by-spec.csv) · [worklist.json](worklist.json)",
+    "[Fix guide](fix-guide.md) · [Missing APIs & correlation](coverage.md) · [Emitter changes](emitter.md) · [PORO correlation](lint-correlation.md) · [PORO coverage gaps](poro-gaps.md) · [ARM rule correlation](rules.md) · [Prevention checks](prevention.md) · [Methodology](methodology.md) · [Burndown plan](burndown.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [issues-by-spec.csv](issues-by-spec.csv) · [worklist.json](worklist.json)",
     "",
   ];
   await writeFile(join(out, "README.md"), readme.join("\n"));

@@ -73,3 +73,20 @@ Generate one with [`generate-arm-linter-rule-report.prompt.md`](generate-arm-lin
 
 Pass its `categories.json` with `-Lint`. When the rule changes (for example to close gaps listed in `poro-gaps.md`),
 regenerate the lint report and the parity report together so the coverage-gap counts reflect the new rule.
+
+## Unreleased ARM library and new rules
+
+To evaluate ARM library changes before they are released (for example new linter rules that are disabled by default):
+
+1. Identify the rules from the PRs the user names: rules a PR adds (new `src/rules/*.ts`) and existing rules it
+   corrects. Do not add rules the PRs don't touch.
+2. Make dedicated clones (never worktrees): azure-rest-api-specs at the snapshot commit, and typespec-azure at the
+   branch with the changes. Install the specs dependencies (CFS registry), then
+   `pwsh eng/tools/typespec-bicep-parity/scripts/install-arm-build.ps1 -TypeSpecAzure <typespec-azure> -Specs <specs>`.
+   The specs checkout's compiler must be the version the typespec-azure branch's `core` submodule targets.
+3. Run `refresh.ps1` with a new `-Work`, `-Rules <rule,...>`, `-ArmLibrary "<version> (<branch> @ <sha>)"` and
+   `-ArmLibraryCommit <sha>`. The PORO lint report can be regenerated against the same install so `lint-correlation.md`
+   and `poro-gaps.md` use the new rule (see *Refreshing the PORO lint report*).
+4. Review `rules.md`: encoding issues each rule flags, the zero-resource specs, encoding issues no rule flags (candidate
+   rule changes), and findings with no parity issue (spot-check a few for false positives).
+5. Add the report to the branch root `README.md` index with a brief description, including the library build.

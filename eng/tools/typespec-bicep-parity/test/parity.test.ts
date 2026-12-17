@@ -6,7 +6,9 @@ import { test } from "node:test";
 import { brokenLinks, countTypesFiles } from "../src/check.ts";
 import { parseTypesJson } from "../src/bicep.ts";
 import { functionOwner, pathToType } from "../src/compare.ts";
+import { ruleCodes } from "../src/cli.ts";
 import { diagnoseOp } from "../src/diagnose.ts";
+import { findingMatches } from "../src/rule-correlation.ts";
 import { Calendar, scheduleEncoding, scheduleSerial } from "../src/schedule.ts";
 import { typePattern } from "../src/worklist.ts";
 import { AllScopes, deriveScope, normalizeScopes, parseLogSources, Scope } from "../src/scopes.ts";
@@ -151,4 +153,26 @@ test("check counts nested types.json folders and finds broken relative links", (
   writeFileSync(join(out, "specs", "x.md"), "[up](../README.md)");
   assert.deepEqual(brokenLinks(out), ["README.md → specs/y.md"]);
   rmSync(root, { recursive: true, force: true });
+});
+test("ruleCodes qualifies short ARM rule names and keeps qualified codes", () => {
+  assert.deepEqual(ruleCodes(" model-as-resource, @azure-tools/typespec-azure-core/foo ,"), [
+    "@azure-tools/typespec-azure-resource-manager/model-as-resource",
+    "@azure-tools/typespec-azure-core/foo",
+  ]);
+  assert.deepEqual(ruleCodes(undefined), []);
+});
+
+test("findingMatches joins rule findings to issues by project and operation, source or model", () => {
+  const project = "specification/foo/resource-manager/Microsoft.Foo/Foo";
+  const issue = {
+    spec: project,
+    ops: [{ verb: "post", path: "/subscriptions/{subscriptionId}/providers/Microsoft.Foo/bars/{barName}/listKeys", source: `${project}/main.tsp#L10` }],
+    registration: { modelSource: `${project}/models.tsp#L3` },
+  } as any;
+  const finding = (extra: object) => ({ rule: "r", message: "m", project, ...extra });
+  assert.ok(findingMatches(finding({ verb: "post", path: "/subscriptions/{sub}/providers/Microsoft.Foo/bars/{name}/listKeys" }), issue));
+  assert.ok(findingMatches(finding({ source: `${project}/main.tsp#L10` }), issue));
+  assert.ok(findingMatches(finding({ targetKind: "Model", source: `${project}/models.tsp#L3` }), issue));
+  assert.ok(!findingMatches(finding({ source: `${project}/main.tsp#L11` }), issue));
+  assert.ok(!findingMatches({ ...finding({ source: `${project}/main.tsp#L10` }), project: "specification/other" }, issue));
 });

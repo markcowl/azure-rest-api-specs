@@ -54,9 +54,9 @@ async function inventory(options: { bicep: string; specs: string; work: string }
   return folders;
 }
 
-async function runWorker(specs: string, project: string, outFile: string, timeoutMs: number): Promise<void> {
+async function runWorker(specs: string, project: string, outFile: string, timeoutMs: number, rules: string[]): Promise<void> {
   await new Promise<void>((resolvePromise) => {
-    const child = spawn(process.execPath, ["--max-old-space-size=8192", join(here, "extract-worker.ts"), specs, project, outFile], {
+    const child = spawn(process.execPath, ["--max-old-space-size=8192", join(here, "extract-worker.ts"), specs, project, outFile, rules.join(",")], {
       stdio: ["ignore", "ignore", "pipe"],
     });
     let stderr = "";
@@ -89,6 +89,7 @@ async function extract(options: {
   timeoutMs: number;
   filter?: string;
   force: boolean;
+  rules: string[];
 }): Promise<void> {
   const data = JSON.parse(await readFile(join(options.work, "inventory.json"), "utf8")) as {
     folders: InventoryFolder[];
@@ -106,12 +107,21 @@ async function extract(options: {
     while (next < projects.length) {
       const project = projects[next++];
       const outFile = join(outDir, `${project.replaceAll("/", "__")}.json`);
-      if (options.force || !existsSync(outFile)) await runWorker(options.specs, project, outFile, options.timeoutMs);
+      if (options.force || !existsSync(outFile)) await runWorker(options.specs, project, outFile, options.timeoutMs, options.rules);
       done++;
       if (done % 10 === 0 || done === projects.length) console.log(`extract: ${done}/${projects.length}`);
     }
   });
   await Promise.all(workers);
+}
+
+/** Fully-qualified rule codes from a comma list; short names are ARM rules. */
+export function ruleCodes(list: string | undefined): string[] {
+  return (list ?? "")
+    .split(",")
+    .map((rule) => rule.trim())
+    .filter(Boolean)
+    .map((rule) => (rule.includes("/") ? rule : `@azure-tools/typespec-azure-resource-manager/${rule}`));
 }
 
 export async function main(argv = process.argv.slice(2)): Promise<void> {
@@ -130,6 +140,9 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
       date: { type: "string" },
       history: { type: "string" },
       lint: { type: "string" },
+      rules: { type: "string" },
+      "arm-library": { type: "string" },
+      "arm-library-commit": { type: "string" },
       "plan-start": { type: "string" },
       holidays: { type: "string", default: "12-21,12-22,12-23,12-24,12-25,12-31,01-01" },
       replan: { type: "boolean", default: false },
@@ -150,6 +163,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
       timeoutMs: Number(values.timeout) * 1000,
       filter: values.filter,
       force: values.force,
+      rules: ruleCodes(values.rules),
     });
   }
   if (stage === "compare" || stage === "report" || stage === "all") {
@@ -168,6 +182,8 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
         planStart: values["plan-start"],
         holidays: values.holidays.split(",").map((h) => h.trim()).filter(Boolean),
         replan: values.replan,
+        armLibrary: values["arm-library"],
+        armLibraryCommit: values["arm-library-commit"],
       });
     }
   }

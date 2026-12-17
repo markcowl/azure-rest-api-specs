@@ -24,6 +24,11 @@ param(
   [Parameter(Mandatory)] [string] $ReportBranch,
   # provider-or-resource-operation report (categories.json) for the same specs commit.
   [string] $Lint,
+  # Comma-separated ARM linter rules to enable during extract and correlate with the issues (rules.md).
+  [string] $Rules,
+  # Label for the installed ARM library (e.g. a local build from scripts/install-arm-build.ps1) and its typespec-azure commit.
+  [string] $ArmLibrary,
+  [string] $ArmLibraryCommit,
   [string] $Date = (Get-Date -Format 'yyyy-MM-dd'),
   [int] $Concurrency = 6,
   [int] $Timeout = 300,
@@ -57,19 +62,25 @@ if ($Install -or -not (Test-Path (Join-Path $Specs 'node_modules'))) {
 
 New-Item -ItemType Directory -Force $Work | Out-Null
 $specsCommit = (git -C $Specs rev-parse HEAD).Trim()
+$installedArm = (Get-Content (Join-Path $Specs 'node_modules/@azure-tools/typespec-azure-resource-manager/package.json') -Raw | ConvertFrom-Json).version
+# Extract results depend on the specs commit, the installed ARM library and the enabled rules.
+$stampValue = "$specsCommit|$installedArm|$Rules"
 $stamp = Join-Path $Work 'specs-commit.txt'
-$force = -not (Test-Path $stamp) -or (Get-Content $stamp -Raw).Trim() -ne $specsCommit
-if ($force) { Write-Host "Specs commit changed ($specsCommit): extract results will be redone." }
+$force = -not (Test-Path $stamp) -or (Get-Content $stamp -Raw).Trim() -ne $stampValue
+if ($force) { Write-Host "Inputs changed ($stampValue): extract results will be redone." }
 
 $common = @('--bicep', $Bicep, '--specs', $Specs, '--work', $Work, '--out', $out, '--date', $Date, '--history', $history,
   '--concurrency', "$Concurrency")
 if ($Lint) { $common += @('--lint', $Lint) }
+if ($Rules) { $common += @('--rules', $Rules) }
+$common += @('--arm-library', $(if ($ArmLibrary) { $ArmLibrary } else { $installedArm }))
+if ($ArmLibraryCommit) { $common += @('--arm-library-commit', $ArmLibraryCommit) }
 if ($PlanStart) { $common += @('--plan-start', $PlanStart) }
 if ($Replan) { $common += '--replan' }
 
 Invoke-Native node (@($tool, 'inventory') + $common)
 Invoke-Native node (@($tool, 'extract') + $common + @('--timeout', "$Timeout") + $(if ($force) { @('--force') } else { @() }))
-Set-Content $stamp $specsCommit
+Set-Content $stamp $stampValue
 
 # Retry failed extracts once with a longer timeout.
 $failed = Get-ChildItem (Join-Path $Work 'extract') -Filter *.json | Where-Object { (Get-Content $_.FullName -Raw | ConvertFrom-Json).error }
