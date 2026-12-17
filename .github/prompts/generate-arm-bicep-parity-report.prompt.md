@@ -84,9 +84,18 @@ To evaluate ARM library changes before they are released (for example new linter
    branch with the changes. Install the specs dependencies (CFS registry), then
    `pwsh eng/tools/typespec-bicep-parity/scripts/install-arm-build.ps1 -TypeSpecAzure <typespec-azure> -Specs <specs>`.
    The specs checkout's compiler must be the version the typespec-azure branch's `core` submodule targets.
-3. Run `refresh.ps1` with a new `-Work`, `-Rules <rule,...>`, `-ArmLibrary "<version> (<branch> @ <sha>)"` and
-   `-ArmLibraryCommit <sha>`. The PORO lint report can be regenerated against the same install so `lint-correlation.md`
+3. Build a library baseline: install the released package over the build (`npm pack` it from the CFS registry and copy
+   `dist`, `lib` and `package.json` into the installed package directory), run `extract` into a separate `-Work`
+   without rules, run `report` into a scratch directory with the same `--lint`, then reinstall the build.
+   Run `refresh.ps1` with a new `-Work`, `-Rules <rule,...>`, `-ArmLibrary "<version> (<branch> @ <sha>)"`,
+   `-ArmLibraryCommit <sha>` and `-LibraryBaseline <scratch report>`; `changes.md` then separates the library's effect
+   from the change since the previous snapshot. The PORO lint report can be regenerated against the same install so `lint-correlation.md`
    and `poro-gaps.md` use the new rule (see *Refreshing the PORO lint report*).
 4. Review `rules.md`: encoding issues each rule flags, the zero-resource specs, encoding issues no rule flags (candidate
    rule changes), and findings with no parity issue (spot-check a few for false positives).
-5. Add the report to the branch root `README.md` index with a brief description, including the library build.
+5. Copy the PORO lint run's `categories.json` and `manifest.json` into the report's `poro-lint/` directory.
+6. Add the report to the branch root `README.md` index with a brief description, including the library build, and
+   an at-a-glance table (previous snapshot, released library, new build).
+7. The lint tool calls `pnpm`; if the global pnpm can't switch to the version the specs repo pins, put a `pnpm.cmd` shim
+   first on `PATH` that sets the CFS registry (`pnpm_config_registry`) and runs `npx -y pnpm@<pinned version> %*`.
+   If `pnpm-lock.yaml` changes, restore it before continuing.

@@ -9,6 +9,7 @@ import { functionOwner, pathToType } from "../src/compare.ts";
 import { ruleCodes } from "../src/cli.ts";
 import { diagnoseOp } from "../src/diagnose.ts";
 import { findingMatches } from "../src/rule-correlation.ts";
+import { diffSnapshots } from "../src/diff.ts";
 import { Calendar, scheduleEncoding, scheduleSerial } from "../src/schedule.ts";
 import { typePattern } from "../src/worklist.ts";
 import { AllScopes, deriveScope, normalizeScopes, parseLogSources, Scope } from "../src/scopes.ts";
@@ -175,4 +176,18 @@ test("findingMatches joins rule findings to issues by project and operation, sou
   assert.ok(findingMatches(finding({ targetKind: "Model", source: `${project}/models.tsp#L3` }), issue));
   assert.ok(!findingMatches(finding({ source: `${project}/main.tsp#L11` }), issue));
   assert.ok(!findingMatches({ ...finding({ source: `${project}/main.tsp#L10` }), project: "specification/other" }, issue));
+});
+test("diffSnapshots counts resolved and introduced issues by key", () => {
+  const dir = mkdtempSync(join(tmpdir(), "parity-diff-"));
+  try {
+    const issue = (key: string, verdict: string) => ({ key, spec: "specification/a", fixType: "list-function", problem: key, diagnosis: { verdict } });
+    writeFileSync(join(dir, "base.json"), JSON.stringify({ issues: [issue("a", "encoding"), issue("b", "library-bug")] }));
+    writeFileSync(join(dir, "head.json"), JSON.stringify({ issues: [issue("a", "encoding"), issue("c", "emitter")] }));
+    const md = diffSnapshots({ label: "base", worklist: join(dir, "base.json") }, { label: "head", worklist: join(dir, "head.json") }, { title: "T", intro: "" });
+    assert.match(md, /### Resolved \(1\)/);
+    assert.match(md, /### Introduced \(1\)/);
+    assert.match(md, /^- resolveArmResources bug .* · `list-function` · `—` — a — b$/m);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

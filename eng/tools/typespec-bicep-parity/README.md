@@ -104,7 +104,7 @@ node eng/tools/typespec-bicep-parity/cmd/typespec-bicep-parity.js all \
 
 | Option | Meaning |
 | --- | --- |
-| stage | `inventory`, `extract`, `compare`, `report`, `check`, or `all` (all stages, then `check`) |
+| stage | `inventory`, `extract`, `compare`, `report`, `check`, `all` (all stages, then `check`), or `diff` (`--base`/`--head` report directories → markdown at `--out`; `--append` to add a section) |
 | `--bicep` | bicep-types-az checkout |
 | `--specs` | azure-rest-api-specs checkout, ideally at the commit Bicep types were generated from |
 | `--work` | cache directory (`inventory.json`, `extract/*.json`) |
@@ -119,6 +119,8 @@ node eng/tools/typespec-bicep-parity/cmd/typespec-bicep-parity.js all \
 | `--replan` | recompute the burndown baseline instead of reusing `burndown-plan.json` |
 | `--lint <categories.json>` | `provider-or-resource-operation` lint report used for the lint verdicts |
 | `--rules <rule,...>` | linter rules to enable during `extract` and correlate in `rules.md` (short names are ARM rules) |
+| `--previous <report dir>` | previous snapshot, compared in `changes.md` (`refresh.ps1` defaults to the latest earlier `Report_*`) |
+| `--library-baseline <report dir>` | report built from the same inputs with the released ARM library; `changes.md` isolates the library's effect and the report keeps its `library-baseline-worklist.json` |
 | `--arm-library <label>`, `--arm-library-commit <sha>` | label of the installed ARM library for the report, and the typespec-azure commit for rule documentation links |
 
 `check` validates a generated report and exits non-zero on errors: the `breakdown.md` total must equal the number of
@@ -138,6 +140,10 @@ pwsh eng/tools/typespec-bicep-parity/scripts/install-arm-build.ps1 -TypeSpecAzur
 It compiles `typespec-azure-resource-manager` against the specs checkout's installed compiler packages and installs it
 as `<version>-dev.<commit>`. Pass `-Rules`, `-ArmLibrary` and `-ArmLibraryCommit` to `refresh.ps1`; the extract cache
 is redone when the installed ARM version or the rules change.
+
+To isolate the library's effect, also extract the same specs with the released library (reinstall it, run `extract`
+into a separate `--work` without `--rules`, then `report` into a scratch directory with the same `--lint`), reinstall
+the build, and pass the scratch report directory as `-LibraryBaseline`.
 
 To verify a spec fix, check out the PR branch in `--specs`, then run
 `extract --filter <project> --force` followed by `report`. The issue should disappear from that

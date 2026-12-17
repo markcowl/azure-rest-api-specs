@@ -142,6 +142,15 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
       lint: { type: "string" },
       rules: { type: "string" },
       "arm-library": { type: "string" },
+      base: { type: "string" },
+      head: { type: "string" },
+      "base-label": { type: "string" },
+      "head-label": { type: "string" },
+      title: { type: "string" },
+      intro: { type: "string" },
+      append: { type: "boolean", default: false },
+      previous: { type: "string" },
+      "library-baseline": { type: "string" },
       "arm-library-commit": { type: "string" },
       "plan-start": { type: "string" },
       holidays: { type: "string", default: "12-21,12-22,12-23,12-24,12-25,12-31,01-01" },
@@ -184,8 +193,32 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
         replan: values.replan,
         armLibrary: values["arm-library"],
         armLibraryCommit: values["arm-library-commit"],
+        previous: values.previous ? resolve(values.previous) : undefined,
+        libraryBaseline: values["library-baseline"] ? resolve(values["library-baseline"]) : undefined,
       });
     }
+  }
+  if (stage === "diff") {
+    // Compare two report directories (worklist.json); write or append markdown to --out.
+    const { diffSnapshots } = await import("./diff.ts");
+    const { appendFile } = await import("node:fs/promises");
+    const { dirname, relative } = await import("node:path");
+    if (!values.base || !values.head || !values.out) throw new Error("diff needs --base, --head and --out");
+    const out = resolve(values.out);
+    const side = (dir: string, label: string | undefined) => ({
+      label: label ?? dir,
+      worklist: join(resolve(dir), "worklist.json"),
+      link: existsSync(join(resolve(dir), "README.md")) ? relative(dirname(out), join(resolve(dir), "README.md")).replaceAll("\\", "/") : undefined,
+    });
+    const headManifest = JSON.parse(await readFile(join(resolve(values.head), "manifest.json"), "utf8"));
+    const markdown = diffSnapshots(side(values.base, values["base-label"]), side(values.head, values["head-label"]), {
+      title: values.title ?? "Changes",
+      intro: values.intro ?? "",
+      specUrl: (spec) => `https://github.com/Azure/azure-rest-api-specs/tree/${headManifest.specsCommit}/${spec}`,
+    });
+    if (values.append) await appendFile(out, `\n${markdown}`);
+    else await writeFile(out, markdown);
+    console.log(`diff written to ${out}`);
   }
   if (stage === "check" || stage === "all") {
     const { checkReport } = await import("./check.ts");

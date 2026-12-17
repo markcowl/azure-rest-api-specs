@@ -92,3 +92,18 @@ export function correlateRules(issues: Issue[], work: string, isEncoding: (issue
   for (const issue of issues.filter((i) => i.fixType === "swagger-fallback")) zeroSpecs.set(issue.spec, [...(zeroSpecs.get(issue.spec) ?? []), issue]);
   return { rules, findings, flagged, encoding: issues.filter(isEncoding), zeroSpecs };
 }
+
+/** Why a zero-resource project resolves no resources, from its extract. */
+export function zeroResourceCause(work: string, project: string): { cause: "library-namespace-drop" | "none-registered" | "registered-not-used"; detail: string } {
+  const file = join(work, "extract", `${project.replaceAll("/", "__")}.json`);
+  const extracted = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as ExtractedProject) : undefined;
+  const dropped = extracted?.unversionedOnly ?? [];
+  if (dropped.length)
+    return {
+      cause: "library-namespace-drop",
+      detail: `The unversioned resolveArmResources call returns ${dropped.map((d) => `\`${d.model}\` (${d.namespace})`).join(", ")}, but every versioned call drops it; the encoding is correct, so no spec rule can flag it.`,
+    };
+  const registered = extracted?.registeredModels ?? [];
+  if (!registered.length) return { cause: "none-registered", detail: "No model is registered as an ARM resource." };
+  return { cause: "registered-not-used", detail: `Registered models (${registered.map((m) => `\`${m}\``).join(", ")}) are not associated with the operations.` };
+}

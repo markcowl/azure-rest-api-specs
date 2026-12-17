@@ -2,12 +2,13 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import type { Findings, FolderResult, OpRef } from "./compare.ts";
+import { isInstancePath, type Findings, type FolderResult, type OpRef } from "./compare.ts";
 import { causeInfo, consultTitles, defaultTracking, diagnose, trackingTitles, verdictTitles, verdicts, type Cause, type Consult, type Verdict } from "./diagnose.ts";
 import { burndownCurve, burndownSvg, Calendar, loadOrCreateBaseline, nextMonday, scheduleEncoding, scheduleSerial, type PlanItem, type Scheduled } from "./schedule.ts";
 import { guides } from "./guide.ts";
 import { gapReasonInfo, gapReasons, poroCoverage, type PoroGap } from "./poro-gaps.ts";
-import { correlateRules, ruleInfo, type RuleFinding } from "./rule-correlation.ts";
+import { correlateRules, ruleInfo, zeroResourceCause, type RuleFinding } from "./rule-correlation.ts";
+import { diffSnapshots } from "./diff.ts";
 
 const issueLink = (url: string) => `[${url.replace(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/issues\//, "$1#")}](${url})`;
 import {
@@ -43,6 +44,10 @@ export interface ReportOptions {
   armLibrary?: string;
   /** typespec-azure commit for rule documentation links. */
   armLibraryCommit?: string;
+  /** Previous snapshot's report directory, compared in changes.md. */
+  previous?: string;
+  /** Report directory generated from the same inputs with the released ARM library, to isolate the library's effect. */
+  libraryBaseline?: string;
   /** Recompute the burndown baseline instead of reusing burndown-plan.json next to the history file. */
   replan?: boolean;
 }
@@ -825,7 +830,9 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     const ruleDoc = (rule: string) => `https://github.com/Azure/typespec-azure/blob/${options.armLibraryCommit ?? "main"}/packages/typespec-azure-resource-manager/src/rules/${rule}.md`;
     const issueRef = (key: string) => {
       const issue = issues.find((i) => i.key === key)!;
-      return `[\`${issue.bicepType ?? issue.fixType}\`](${issueAnchors.get(key) ?? specPage(issue.spec)})`;
+      const label = `\`${issue.bicepType ?? issue.fixType}\``;
+      const target = issueAnchors.get(key) ?? (pageSpecs.has(issue.spec) ? specPage(issue.spec) : undefined);
+      return target ? `[${label}](${target})` : `${label} (${verdictTitles[verdictOf(issue)]})`;
     };
     const issueRefFrom = (base: string, key: string) => issueRef(key).replace(/\]\((?!https?:)/, `](${base}`);
     const flaggedEnc = rc.encoding.filter((i) => rc.flagged.has(i.key));
@@ -835,6 +842,12 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     const zeroFindings = (spec: string) => rc.findings.filter((f) => f.project === spec);
     const zeroFlagged = zeroRows.filter(([spec]) => zeroFindings(spec).length);
     const unlinked = rc.findings.filter((f) => !f.issueKeys.length);
+    const unlinkedGroups = (l: RuleFinding[]) => {
+      const noBicep = l.filter((f) => !foldersBySpec.has(f.project));
+      const collection = l.filter((f) => foldersBySpec.has(f.project) && f.verb === "get" && f.path && !isInstancePath(f.path.split("?")[0]));
+      const other = l.filter((f) => !noBicep.includes(f) && !collection.includes(f));
+      return { noBicep, collection, other };
+    };
     const byRule = (rule: string, l = rc.findings) => l.filter((f) => f.rule === rule);
     const findingLine = (f: RuleFinding, base: string) =>
       `- ${f.verb ? `${f.verb.toUpperCase()} \`${f.path}\`` : `${f.targetKind ?? "target"} \`${f.targetName ?? "?"}\``}${f.source ? ` · ${srcLink(f.source).replace(/\]\((?!https?:)/, `](${base}`)}` : ""}` +
@@ -845,7 +858,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
       return [...m].sort((a, b) => a[0].localeCompare(b[0])).flatMap(([p, l]) => ["", `### ${projectRef(p, base)} (${l.length})`, "", ...l.map((f) => findingLine(f, base))]);
     };
     rulesSummary =
-      `- **New ARM rules** (${rc.rules.map((r) => `\`${r}\``).join(", ")}): flag **${flaggedEnc.length} of ${rc.encoding.length}** encoding issues on the issue's own operation or model (${specsOfIssues(flaggedEnc)} of ${specsOfIssues(rc.encoding)} specs) and **${zeroFlagged.length} of ${zeroRows.length}** zero-resource specs; ` +
+      `- **ARM rules** (${(["new", "corrected"] as const).map((c) => { const l = rc.rules.filter((r) => (ruleInfo[r]?.change ?? "new") === c); return l.length ? `${c}: ${l.map((r) => `\`${r}\``).join(", ")}` : ""; }).filter(Boolean).join("; ")}): flag **${flaggedEnc.length} of ${rc.encoding.length}** encoding issues on the issue's own operation or model (${specsOfIssues(flaggedEnc)} of ${specsOfIssues(rc.encoding)} specs) and **${zeroFlagged.length} of ${zeroRows.length}** zero-resource specs; ` +
       `${missedEnc.length} encoding issues are not flagged; ${unlinked.length} of ${rc.findings.length} findings point at no parity issue → [rule correlation](rules.md).`;
     const causes = [...new Set(rc.encoding.map((i) => i.diagnosis?.cause).filter(Boolean))] as Cause[];
     const page = [
@@ -903,11 +916,17 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
       "TypeSpec api-versions that register no ARM resources, so Bicep falls back to swagger.",
       "",
       table(
-        ["Spec", "Bicep folders", "Findings by rule"],
+        ["Spec", "Bicep folders", "Findings by rule", "Why no resources"],
         zeroRows.map(([spec, l]) => {
           const fs = zeroFindings(spec);
           const counts = rc.rules.map((r) => [r, byRule(r, fs).length] as const).filter(([, n]) => n);
-          return [projectRef(spec), [...new Set(l.flatMap((i) => i.folders))].sort().join(", "), counts.map(([r, n]) => `[${r}](rules/${r}.md) (${n})`).join(", ") || "**none**"];
+          const z = zeroResourceCause(options.work, spec);
+          return [
+            projectRef(spec),
+            [...new Set(l.flatMap((i) => i.folders))].sort().join(", "),
+            counts.map(([r, n]) => `[${r}](rules/${r}.md) (${n})`).join(", ") || "**none**",
+            `${z.detail}${z.cause === "library-namespace-drop" ? ` Library bug: ${issueLink(options.tracking?.["library-namespace-drop"] ?? defaultTracking["library-namespace-drop"])}.` : ""}`,
+          ];
         }),
       ),
       "",
@@ -936,12 +955,17 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
       "Findings in projects or on operations where the Bicep comparison found no difference (or the project has no Bicep folder). They may be real encoding problems Bicep doesn't surface, or rule false positives; each rule page lists them.",
       "",
       table(
-        ["Rule", "Findings", "Projects"],
+        ["Rule", "Findings", "Projects", "No Bicep folder", "Collection GET", "Other"],
         rc.rules.map((r) => {
           const l = byRule(r, unlinked);
-          return [`[${r}](rules/${r}.md#no-parity-issue)`, l.length, new Set(l.map((f) => f.project)).size];
+          const groups = unlinkedGroups(l);
+          return [`[${r}](rules/${r}.md#no-parity-issue)`, l.length, new Set(l.map((f) => f.project)).size, groups.noBicep.length, groups.collection.length, groups.other.length];
         }),
       ),
+      "",
+      "- **No Bicep folder:** the project correlates with no bicep-types-az folder.",
+      "- **Collection GET:** a GET on a collection path; Bicep has no list operations, so it can't surface a difference. These still matter for SDKs and resource metadata.",
+      "- **Other:** the operation is in Bicep scope but the comparison found no difference; review these first for rule false positives or differences Bicep doesn't see.",
       "",
     ];
     await writeFile(join(out, "rules.md"), page.join("\n"));
@@ -1022,6 +1046,50 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     `${JSON.stringify({ manifest, lintSummary: { ...ls, unregisteredMissed: ls.unregisteredMissed.map((i) => i.key) }, poroAccounting: acct, issues }, null, 1)}\n`,
   );
   await writeFile(join(out, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+
+  // ---------- changes (previous snapshot, released-library baseline) ----------
+  const changeSections: string[] = [];
+  let librarySummary = "";
+  const projectTree = (spec: string) => `https://github.com/Azure/azure-rest-api-specs/tree/${specsCommit}/${spec}`;
+  if (options.libraryBaseline) {
+    const baseManifest = JSON.parse(await readFile(join(options.libraryBaseline, "manifest.json"), "utf8"));
+    await writeFile(join(out, "library-baseline-worklist.json"), await readFile(join(options.libraryBaseline, "worklist.json"), "utf8"));
+    const baseIssues = (JSON.parse(await readFile(join(options.libraryBaseline, "worklist.json"), "utf8")) as { issues: Issue[] }).issues;
+    const baseKeys = new Set(baseIssues.map((i) => i.key));
+    const headKeys = new Set(issues.map((i) => i.key));
+    const baseTs = baseIssues.filter((i) => fixTypes[i.fixType]?.bucket === "typespec" && fixTypes[i.fixType]?.complexity !== "none");
+    const headTs = workIssues(tsIssues);
+    librarySummary = `- **ARM library effect** (${options.armLibrary ?? "this run"} vs ${baseManifest.armLibrary ?? "released"} on the same specs): ${baseIssues.filter((i) => !headKeys.has(i.key)).length} issues resolved, ${issues.filter((i) => !baseKeys.has(i.key)).length} introduced; TypeSpec issues ${baseTs.length} → ${headTs.length}, specs to fix ${new Set(baseIssues.filter((i) => fixTypes[i.fixType]?.bucket === "typespec").map((i) => i.spec)).size} → ${bySpec.size}, library bugs ${baseIssues.filter((i) => i.diagnosis?.verdict === "library-bug").length} → ${issues.filter((i) => verdictOf(i) === "library-bug").length} → [changes](changes.md).`;
+    changeSections.push(
+      diffSnapshots(
+        { label: `ARM ${baseManifest.armLibrary ?? "released"}`, worklist: join(out, "library-baseline-worklist.json") },
+        { label: `ARM ${options.armLibrary ?? "this run"}`, worklist: join(out, "worklist.json"), link: "README.md" },
+        {
+          title: "Effect of the ARM library change (same specs)",
+          intro: `Both columns use azure-rest-api-specs [\`${specsCommit.slice(0, 10)}\`](https://github.com/Azure/azure-rest-api-specs/tree/${specsCommit}), the same bicep-types-az and the same PORO report; only the ARM library differs, so every change below is the library's effect. The baseline worklist is [library-baseline-worklist.json](library-baseline-worklist.json).`,
+          specUrl: projectTree,
+        },
+      ),
+    );
+  }
+  if (options.previous) {
+    const prevManifest = JSON.parse(await readFile(join(options.previous, "manifest.json"), "utf8"));
+    const prevDir = `../${options.previous.replaceAll("\\", "/").split("/").pop()}`;
+    changeSections.push(
+      diffSnapshots(
+        { label: prevManifest.date, worklist: join(options.previous, "worklist.json"), link: `${prevDir}/README.md` },
+        { label: options.date, worklist: join(out, "worklist.json"), link: "README.md" },
+        {
+          title: `Since the ${prevManifest.date} snapshot`,
+          intro: `Specs [\`${String(prevManifest.specsCommit).slice(0, 10)}\`](https://github.com/Azure/azure-rest-api-specs/tree/${prevManifest.specsCommit}) → [\`${specsCommit.slice(0, 10)}\`](https://github.com/Azure/azure-rest-api-specs/tree/${specsCommit}); ARM library ${prevManifest.armLibrary ?? "as installed"} → ${options.armLibrary ?? "as installed"}; bicep-types-az \`${String(prevManifest.bicepTypesCommit).slice(0, 10)}\` → \`${bicepCommit.slice(0, 10)}\`. Spec, library and Bicep changes are combined${options.libraryBaseline ? "; the section above isolates the library" : ""}.`,
+          specUrl: projectTree,
+        },
+      ),
+    );
+  }
+  await rm(join(out, "changes.md"), { force: true });
+  if (changeSections.length)
+    await writeFile(join(out, "changes.md"), ["# Changes", "", "[← summary](README.md)", "", ...changeSections].join("\n"));
   await writeFile(join(out, "findings.json"), `${JSON.stringify({ manifest, folders }, null, 1)}\n`);
 
   const history = await appendHistory(options.history ?? join(out, "history.csv"), [
@@ -1194,7 +1262,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
   const readme = [
     `# ARM TypeSpec → Bicep types parity — ${options.date}`,
     "",
-    `Inputs: azure-rest-api-specs [\`${specsCommit.slice(0, 10)}\`](https://github.com/Azure/azure-rest-api-specs/tree/${specsCommit}) · bicep-types-az [\`${bicepCommit.slice(0, 10)}\`](https://github.com/Azure/bicep-types-az/tree/${bicepCommit})${options.lint ? " · provider-or-resource-operation ([typespec-azure#6221](https://github.com/Azure/typespec-azure/pull/6221))" : ""}`,
+    `Inputs: azure-rest-api-specs [\`${specsCommit.slice(0, 10)}\`](https://github.com/Azure/azure-rest-api-specs/tree/${specsCommit}) · bicep-types-az [\`${bicepCommit.slice(0, 10)}\`](https://github.com/Azure/bicep-types-az/tree/${bicepCommit})${options.lint ? " · provider-or-resource-operation ([typespec-azure#6221](https://github.com/Azure/typespec-azure/pull/6221))" : ""}${options.armLibrary ? ` · ARM library ${options.armLibraryCommit ? `[${options.armLibrary}](https://github.com/Azure/typespec-azure/tree/${options.armLibraryCommit})` : options.armLibrary}` : ""}`,
     "",
     "**Question:** what must change so that Bicep types generated from `resolveArmResources` metadata for existing TypeSpec specs are the *same* as today's `generated/` types?",
     "",
@@ -1212,6 +1280,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     `- **${poroCount(tsIssues, "covered")} of these issues are fixed by resolving \`provider-or-resource-operation\` violations**; ${poroCount(tsIssues, "rule-gap")} more are the same pattern but not flagged by the rule (rule gap); ${poroCount(tsIssues, "related")} have a related violation with unknown effect; ${poroCount(tsIssues, "bicep-specific")} are Bicep-specific → [PORO correlation](lint-correlation.md).`,
     ...(poroGapSummary ? [poroGapSummary] : []),
     ...(rulesSummary ? [rulesSummary] : []),
+    ...(librarySummary ? [librarySummary] : []),
     `- **${plural(libraryIssues.length + namespaceIssues.length, "library issue")} to file** (${namespaceIssues.length} also need${namespaceIssues.length === 1 ? "s" : ""} a spec fix: resource model in a versioned library namespace) → [below](#library-changes).`,
     `- **${needsConsultation.length} issues need consultation** outside a spec PR (${consults.map((c) => `${consultIssues(c).length} ${c}`).join(", ")}) → [below](#needs-consultation). Verdicts for every issue → [below](#verdicts).`,
     `- **${none.length} of ${folders.length} Bicep folders have no TypeSpec**; ${missingVersions.length} more have Bicep api-versions TypeSpec doesn't describe → [missing APIs](coverage.md).`,
@@ -1391,7 +1460,7 @@ export async function writeReport(findings: Findings, options: ReportOptions): P
     }),
     "## More",
     "",
-    "[Fix guide](fix-guide.md) · [Missing APIs & correlation](coverage.md) · [Emitter changes](emitter.md) · [PORO correlation](lint-correlation.md) · [PORO coverage gaps](poro-gaps.md) · [ARM rule correlation](rules.md) · [Prevention checks](prevention.md) · [Methodology](methodology.md) · [Burndown plan](burndown.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [issues-by-spec.csv](issues-by-spec.csv) · [worklist.json](worklist.json)",
+    `[Fix guide](fix-guide.md) · [Missing APIs & correlation](coverage.md) · [Emitter changes](emitter.md) · [PORO correlation](lint-correlation.md) · [PORO coverage gaps](poro-gaps.md) · [ARM rule correlation](rules.md) · ${changeSections.length ? "[Changes](changes.md) · " : ""}[Prevention checks](prevention.md) · [Methodology](methodology.md) · [Burndown plan](burndown.md) · [Dashboard](dashboard/index.html) · [burndown.csv](burndown.csv) · [issues-by-spec.csv](issues-by-spec.csv) · [worklist.json](worklist.json)`,
     "",
   ];
   await writeFile(join(out, "README.md"), readme.join("\n"));

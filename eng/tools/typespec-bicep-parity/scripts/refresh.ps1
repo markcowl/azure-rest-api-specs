@@ -29,6 +29,10 @@ param(
   # Label for the installed ARM library (e.g. a local build from scripts/install-arm-build.ps1) and its typespec-azure commit.
   [string] $ArmLibrary,
   [string] $ArmLibraryCommit,
+  # Previous snapshot's report directory, compared in changes.md (default: the latest other Report_* in -ReportBranch).
+  [string] $Previous,
+  # Report directory built from the same inputs with the released ARM library (isolates the library's effect in changes.md).
+  [string] $LibraryBaseline,
   [string] $Date = (Get-Date -Format 'yyyy-MM-dd'),
   [int] $Concurrency = 6,
   [int] $Timeout = 300,
@@ -75,6 +79,12 @@ if ($Lint) { $common += @('--lint', $Lint) }
 if ($Rules) { $common += @('--rules', $Rules) }
 $common += @('--arm-library', $(if ($ArmLibrary) { $ArmLibrary } else { $installedArm }))
 if ($ArmLibraryCommit) { $common += @('--arm-library-commit', $ArmLibraryCommit) }
+if (-not $Previous) {
+  $Previous = Get-ChildItem $ReportBranch -Directory -Filter 'Report_*_arm-bicep-parity' | Where-Object { $_.FullName -ne (Resolve-Path -LiteralPath $out -ErrorAction SilentlyContinue).Path -and $_.Name -lt (Split-Path $out -Leaf) } |
+    Sort-Object Name | Select-Object -Last 1 -ExpandProperty FullName
+}
+if ($Previous) { $common += @('--previous', $Previous) }
+if ($LibraryBaseline) { $common += @('--library-baseline', $LibraryBaseline) }
 if ($PlanStart) { $common += @('--plan-start', $PlanStart) }
 if ($Replan) { $common += '--replan' }
 
