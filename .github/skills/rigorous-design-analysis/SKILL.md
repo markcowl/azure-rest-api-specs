@@ -152,6 +152,9 @@ explicitly enabled rules versus the effective ruleset.
    Repeat until a review round finds no blocking issues. Fixes can
    introduce new errors, and each round must re-verify its line anchors.
 3. Publish only when every item is Met.
+   Re-run the independent review after any later edit that is complex or
+   substantial, such as one that changes several sections, removes a
+   mechanism, or renumbers ids. Do this before reporting the edit as done.
 4. Format with the repository's formatter, commit with provenance, push, and
    verify the remote diff.
 
