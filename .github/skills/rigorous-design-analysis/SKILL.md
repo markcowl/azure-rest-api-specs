@@ -30,6 +30,16 @@ Ask the requester (with `ask_user`) for any item the prompt leaves open:
 6. Where to publish: a repository and branch, created from a dedicated
    isolated clone.
 
+Before designing a mechanism for any gap you find, confirm with the policy
+owner that the behavior is unintended. Behavior that looks like a gap may be
+by design. For example, previously approved suppressions carry into new API
+versions on purpose, because avoiding breaking changes against published
+versions matters more than lint compliance. Record a confirmed narrower
+concern as a known issue with options, not as a main gap.
+
+Mention a tool or service only where it changes the design, and say why
+once, where it is first used.
+
 ## 1. Requirements checklist
 
 Number every request and every later critique (R1…, C1…) in a session file.
