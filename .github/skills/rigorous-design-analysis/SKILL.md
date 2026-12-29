@@ -73,6 +73,18 @@ source and record:
 
 Never call something "the right hook" until this is recorded.
 
+When a mechanism must answer a semantic question that some existing code
+already answers (for example "which declarations are in API version V"),
+reuse that code's path, such as the emitter's own per-version snapshots,
+instead of rebuilding the logic from API names. For every detector, specify:
+
+- how it binds its inputs (which APIs, matched by what key);
+- how it compares the base and head revisions;
+- its result for each failure mode, and whether that result blocks;
+- an independent signal that does not depend on the detector, which can
+  catch a miss;
+- fixtures for every assumption it makes.
+
 ## 5. Specificity test
 
 Every mechanism names:
@@ -127,6 +139,8 @@ explicitly enabled rules versus the effective ruleset.
    Grade each item Met, Partial or Missing, re-derive at least 10 claims from
    source, and recompute every statistic.
 2. Fix every Partial or Missing item, then re-review the changed sections.
+   Repeat until a review round finds no blocking issues. Fixes can
+   introduce new errors, and each round must re-verify its line anchors.
 3. Publish only when every item is Met.
 4. Format with the repository's formatter, commit with provenance, push, and
    verify the remote diff.
