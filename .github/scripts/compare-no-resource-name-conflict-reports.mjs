@@ -405,7 +405,7 @@ if (failedProjects.length === 0) {
     "- Finding counts for any snapshot with an incomplete project are lower bounds; failed projects may contain additional violations.",
   );
   for (const project of failedProjects) {
-    const errors = projectReportPath(project.projectRoot, project.report, "ERRORS.md");
+    const errors = projectReportPath(project.projectRoot, project.report, "errors.md");
     lines.push(
       `- ${project.label}: [${markdownCode(project.projectRoot)}](${relativeLink(outputPath, errors)}) — ${markdownCode(project.status)}: ${project.error ?? "See linked evidence."}`,
     );
