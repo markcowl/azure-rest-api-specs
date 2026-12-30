@@ -40,10 +40,10 @@ The report must distinguish the source snapshot, the installed compiler/library,
 and the custom report tool.
 
 - Custom tool reference implementation:
-  `markcowl/azure-rest-api-specs@59e16c42bb15e830d4c7cffc126a2ef2beae0b81`,
+  `markcowl/azure-rest-api-specs@991895ea98ad3281594fbdb3ac298571ef55f151`,
   under `eng/tools/typespec-arm-resource-data/`.
 - Reference tool package:
-  `@azure-tools/typespec-arm-resource-data-report@1.4.0`.
+  `@azure-tools/typespec-arm-resource-data-report@1.8.0`.
 - Reference report source:
   `Azure/azure-rest-api-specs@25e6580ed12cabbca57863ab3c2b13b6657dfa0e`.
 - The target rule's behavior was verified in
