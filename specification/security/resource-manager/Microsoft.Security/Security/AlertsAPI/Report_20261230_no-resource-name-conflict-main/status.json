@@ -1,0 +1,280 @@
+{
+  "service": "security",
+  "projectRoot": "specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI",
+  "entrypoint": "specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+  "sourceLockHash": "184f49adab2ea4cd1561b0b765eb99a8f6f15d0e2a2adfb1ec9fb8a9e5c1ca0c",
+  "reportLockHash": "d03bb001b4e565438b27c05268dbcc8ad0ead6e90b918c6544eace525738e5c6",
+  "projectInputHash": "d985d70af513c2aa51154522ff07c3383cf61fc8cf05c7d17a20ee44b53d00b2",
+  "toolVersion": "1.8.0",
+  "toolSourceCommit": "991895ea98ad3281594fbdb3ac298571ef55f151",
+  "toolSourceHash": "9c97a52484e7b8bd222d7bdeccf4cd57a56fc8931c781618d8fe7c94867153b1",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.1",
+  "rulesetVersion": "0.75.1",
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "ruleSourceCommit": "6a4865808cd7429cdb1ae1758ecc6b24212f89c9",
+    "sourceCommitEvidence": "rule-baseline",
+    "operationCorrelationMode": "logical-name-and-path",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261230_no-resource-name-conflict-main",
+  "status": "succeeded-findings",
+  "resourceCount": 4,
+  "operationCount": 12,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "LocationsAlerts"
+  ],
+  "correlatedResourceCount": 2,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "NRNC-181E1E42E510",
+      "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+      "severity": "warning",
+      "message": "Resources must have unique names. Resource name 'LocationsAlerts' is used by both '/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}'. Provide a unique resource name when instantiating the resource operations.",
+      "sourceFile": "specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp",
+      "line": 150,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L150",
+      "projectRoot": "specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI",
+      "entrypoint": "specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/main.tsp",
+      "service": "security",
+      "resourceName": "LocationsAlerts",
+      "conflictingInstancePaths": [
+        "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}"
+      ],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/providers/microsoft.security/locations/{}/alerts/{}",
+          "resourceType": "Microsoft.Security/locations/alerts",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+          "resourceName": "LocationsAlerts",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "operationName": "getSubscriptionLevel",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L56",
+              "operationQualifiedName": "AlertsAPI.Alerts.getSubscriptionLevel",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "resourceType": "Microsoft.Security/locations/alerts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "resourceName": "LocationsAlerts"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.security/locations/{}/alerts",
+              "operationName": "listSubscriptionLevelByRegion",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L63",
+              "operationQualifiedName": "AlertsAPI.Alerts.listSubscriptionLevelByRegion",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "resourceType": "Microsoft.Security/locations/alerts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "resourceName": "LocationsAlerts"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/providers/microsoft.security/locations/{}/alerts/{}/activate",
+              "operationName": "updateSubscriptionLevelStateToActivate",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}/activate",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L100",
+              "operationQualifiedName": "AlertsAPI.Alerts.updateSubscriptionLevelStateToActivate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "resourceType": "Microsoft.Security/locations/alerts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "resourceName": "LocationsAlerts"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/providers/microsoft.security/locations/{}/alerts/{}/dismiss",
+              "operationName": "updateSubscriptionLevelStateToDismiss",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}/dismiss",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L74",
+              "operationQualifiedName": "AlertsAPI.Alerts.updateSubscriptionLevelStateToDismiss",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "resourceType": "Microsoft.Security/locations/alerts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "resourceName": "LocationsAlerts"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/providers/microsoft.security/locations/{}/alerts/{}/inprogress",
+              "operationName": "updateSubscriptionLevelStateToInProgress",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}/inProgress",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L113",
+              "operationQualifiedName": "AlertsAPI.Alerts.updateSubscriptionLevelStateToInProgress",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "resourceType": "Microsoft.Security/locations/alerts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "resourceName": "LocationsAlerts"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/providers/microsoft.security/locations/{}/alerts/{}/resolve",
+              "operationName": "updateSubscriptionLevelStateToResolve",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}/resolve",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L87",
+              "operationQualifiedName": "AlertsAPI.Alerts.updateSubscriptionLevelStateToResolve",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "resourceType": "Microsoft.Security/locations/alerts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "resourceName": "LocationsAlerts"
+            }
+          ]
+        },
+        {
+          "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/alerts/{}",
+          "resourceType": "Microsoft.Security/locations/alerts",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+          "resourceName": "LocationsAlerts",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "operationName": "getResourceGroupLevel",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L150",
+              "operationQualifiedName": "AlertsAPI.AlertOperationGroup.getResourceGroupLevel",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "resourceType": "Microsoft.Security/locations/alerts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "resourceName": "LocationsAlerts"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/alerts",
+              "operationName": "listResourceGroupLevelByRegion",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L160",
+              "operationQualifiedName": "AlertsAPI.AlertOperationGroup.listResourceGroupLevelByRegion",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "resourceType": "Microsoft.Security/locations/alerts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "resourceName": "LocationsAlerts"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/alerts/{}/activate",
+              "operationName": "updateResourceGroupLevelStateToActivate",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}/activate",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L195",
+              "operationQualifiedName": "AlertsAPI.AlertOperationGroup.updateResourceGroupLevelStateToActivate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "resourceType": "Microsoft.Security/locations/alerts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "resourceName": "LocationsAlerts"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/alerts/{}/dismiss",
+              "operationName": "updateResourceGroupLevelStateToDismiss",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}/dismiss",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L182",
+              "operationQualifiedName": "AlertsAPI.AlertOperationGroup.updateResourceGroupLevelStateToDismiss",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "resourceType": "Microsoft.Security/locations/alerts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "resourceName": "LocationsAlerts"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/alerts/{}/inprogress",
+              "operationName": "updateResourceGroupLevelStateToInProgress",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}/inProgress",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L208",
+              "operationQualifiedName": "AlertsAPI.AlertOperationGroup.updateResourceGroupLevelStateToInProgress",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "resourceType": "Microsoft.Security/locations/alerts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "resourceName": "LocationsAlerts"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/alerts/{}/resolve",
+              "operationName": "updateResourceGroupLevelStateToResolve",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}/resolve",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L169",
+              "operationQualifiedName": "AlertsAPI.AlertOperationGroup.updateResourceGroupLevelStateToResolve",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.security/locations/alerts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/alerts/{}",
+              "resourceType": "Microsoft.Security/locations/alerts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+              "resourceName": "LocationsAlerts"
+            }
+          ]
+        }
+      ],
+      "triggerOperation": {
+        "name": "getResourceGroupLevel",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L150",
+        "templateName": "AlertOperationGroupOps.Read",
+        "interfaceName": "AlertOperationGroup",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L148"
+      },
+      "recommendation": {
+        "kind": "add-template-resource-name",
+        "text": "Give the operation set containing `getResourceGroupLevel` a distinct logical resource name such as `LocationsAlertsResourceGroup`. Pass that name through the `AlertOperationGroupOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `AlertOperationGroup` and forward it consistently to every lifecycle/list operation for this resource.",
+        "evidence": [
+          "`getResourceGroupLevel` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L150).",
+          "It is instantiated from `AlertOperationGroupOps.Read`.",
+          "It is declared in interface `AlertOperationGroup` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L148).",
+          "The conflicting operation resolves to `Microsoft.Security/locations/alerts`."
+        ]
+      },
+      "suggestedFix": "Give the operation set containing `getResourceGroupLevel` a distinct logical resource name such as `LocationsAlertsResourceGroup`. Pass that name through the `AlertOperationGroupOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `AlertOperationGroup` and forward it consistently to every lifecycle/list operation for this resource."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "0b09598f9d5b58245f738bfb1a006af28b7d9e1a031b7fba9789613c207af013",
+    "operationsCsv": "bf2677b6e25a40cec87ab8da4d61e56a5549527364879f3e3d429c6a82e88640",
+    "diagnosticsJson": "ce217507782ee568248174b11f955fce0cab11617db40217e448b2d9dd88bbb5",
+    "readmeMd": "da2e87f95029b01071b4a5905231b23f4ebb8387b94f7f04bb3f410f7fd1091d",
+    "statusJson": "48276d9f0debea5e451c8119cb272949df6ea33e7be50acdc051fb9756d63ebf"
+  }
+}

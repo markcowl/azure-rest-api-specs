@@ -1,0 +1,147 @@
+[
+  {
+    "findingId": "NRNC-99F8C886B464",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'LocationsTasks' is used by both '/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp",
+    "line": 179,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L179",
+    "projectRoot": "specification/security/resource-manager/Microsoft.Security/Security/TasksAPI",
+    "entrypoint": "specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/main.tsp",
+    "service": "security",
+    "resourceName": "LocationsTasks",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.security/locations/tasks|/subscriptions/{}/providers/microsoft.security/locations/{}/tasks/{}",
+        "resourceType": "Microsoft.Security/locations/tasks",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}",
+        "resourceName": "LocationsTasks",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L15",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L15",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.security/locations/{}/tasks/{}",
+            "operationName": "getSubscriptionLevelTask",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L81",
+            "operationQualifiedName": "TasksAPI.SecurityTasks.getSubscriptionLevelTask",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.security/locations/tasks|/subscriptions/{}/providers/microsoft.security/locations/{}/tasks/{}",
+            "resourceType": "Microsoft.Security/locations/tasks",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}",
+            "resourceName": "LocationsTasks"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.security/locations/{}/tasks",
+            "operationName": "listByHomeRegion",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/tasks",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L92",
+            "operationQualifiedName": "TasksAPI.SecurityTasks.listByHomeRegion",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.security/locations/tasks|/subscriptions/{}/providers/microsoft.security/locations/{}/tasks/{}",
+            "resourceType": "Microsoft.Security/locations/tasks",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}",
+            "resourceName": "LocationsTasks"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/providers/microsoft.security/locations/{}/tasks/{}/{}",
+            "operationName": "updateSubscriptionLevelTaskState",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}/{taskUpdateActionType}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L110",
+            "operationQualifiedName": "TasksAPI.SecurityTasks.updateSubscriptionLevelTaskState",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.security/locations/tasks|/subscriptions/{}/providers/microsoft.security/locations/{}/tasks/{}",
+            "resourceType": "Microsoft.Security/locations/tasks",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}",
+            "resourceName": "LocationsTasks"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.security/locations/tasks|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/tasks/{}",
+        "resourceType": "Microsoft.Security/locations/tasks",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}",
+        "resourceName": "LocationsTasks",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L15",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L15",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/tasks/{}",
+            "operationName": "getResourceGroupLevelTask",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L179",
+            "operationQualifiedName": "TasksAPI.Tasks.getResourceGroupLevelTask",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.security/locations/tasks|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/tasks/{}",
+            "resourceType": "Microsoft.Security/locations/tasks",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}",
+            "resourceName": "LocationsTasks"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/tasks",
+            "operationName": "listByResourceGroup",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/tasks",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L189",
+            "operationQualifiedName": "TasksAPI.Tasks.listByResourceGroup",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.security/locations/tasks|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/tasks/{}",
+            "resourceType": "Microsoft.Security/locations/tasks",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}",
+            "resourceName": "LocationsTasks"
+          },
+          {
+            "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/tasks/{}/{}",
+            "operationName": "updateResourceGroupLevelTaskState",
+            "operationVerb": "post",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}/{taskUpdateActionType}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L206",
+            "operationQualifiedName": "TasksAPI.Tasks.updateResourceGroupLevelTaskState",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.security/locations/tasks|/subscriptions/{}/resourcegroups/{}/providers/microsoft.security/locations/{}/tasks/{}",
+            "resourceType": "Microsoft.Security/locations/tasks",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}",
+            "resourceName": "LocationsTasks"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "getResourceGroupLevelTask",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L179",
+      "templateName": "TaskOps.Read",
+      "interfaceName": "Tasks",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L177"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `getResourceGroupLevelTask` a distinct logical resource name such as `LocationsTasksResourceGroup`. Pass that name through the `TaskOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `Tasks` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`getResourceGroupLevelTask` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L179).",
+        "It is instantiated from `TaskOps.Read`.",
+        "It is declared in interface `Tasks` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L177).",
+        "The conflicting operation resolves to `Microsoft.Security/locations/tasks`."
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `getResourceGroupLevelTask` a distinct logical resource name such as `LocationsTasksResourceGroup`. Pass that name through the `TaskOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `Tasks` and forward it consistently to every lifecycle/list operation for this resource."
+  }
+]

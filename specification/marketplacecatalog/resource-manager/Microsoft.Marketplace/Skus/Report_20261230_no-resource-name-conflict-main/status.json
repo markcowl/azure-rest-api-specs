@@ -1,0 +1,166 @@
+{
+  "service": "marketplacecatalog",
+  "projectRoot": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus",
+  "entrypoint": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+  "sourceLockHash": "184f49adab2ea4cd1561b0b765eb99a8f6f15d0e2a2adfb1ec9fb8a9e5c1ca0c",
+  "reportLockHash": "d03bb001b4e565438b27c05268dbcc8ad0ead6e90b918c6544eace525738e5c6",
+  "projectInputHash": "2355efaab5e50d4fa7380e4a96a1c4e871952102bce2cf2dc4ad73bc7a4ce75f",
+  "toolVersion": "1.8.0",
+  "toolSourceCommit": "991895ea98ad3281594fbdb3ac298571ef55f151",
+  "toolSourceHash": "9c97a52484e7b8bd222d7bdeccf4cd57a56fc8931c781618d8fe7c94867153b1",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.1",
+  "rulesetVersion": "0.75.1",
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "ruleSourceCommit": "6a4865808cd7429cdb1ae1758ecc6b24212f89c9",
+    "sourceCommitEvidence": "rule-baseline",
+    "operationCorrelationMode": "logical-name-and-path",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261230_no-resource-name-conflict-main",
+  "status": "succeeded-findings",
+  "resourceCount": 4,
+  "operationCount": 4,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "Sku"
+  ],
+  "correlatedResourceCount": 2,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "NRNC-F046603454E1",
+      "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+      "severity": "warning",
+      "message": "Resources must have unique names. Resource name 'Sku' is used by both '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/skus/{skuId}' and '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/skus/{skuId}'. Provide a unique resource name when instantiating the resource operations.",
+      "sourceFile": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp",
+      "line": 151,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L151",
+      "projectRoot": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus",
+      "entrypoint": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp",
+      "service": "marketplacecatalog",
+      "resourceName": "Sku",
+      "conflictingInstancePaths": [
+        "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/skus/{skuId}",
+        "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/skus/{skuId}"
+      ],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.marketplace/skus|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/skus/{}",
+          "resourceType": "Microsoft.Marketplace/skus",
+          "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/skus/{skuId}",
+          "resourceName": "Sku",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L27",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L27",
+          "operations": [
+            {
+              "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/skus/{}",
+              "operationName": "getByBillingProfile",
+              "operationVerb": "get",
+              "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/skus/{skuId}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L151",
+              "operationQualifiedName": "Microsoft.Marketplace.Skus.getByBillingProfile",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.marketplace/skus|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/skus/{}",
+              "resourceType": "Microsoft.Marketplace/skus",
+              "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/skus/{skuId}",
+              "resourceName": "Sku"
+            },
+            {
+              "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/skus",
+              "operationName": "listByBillingProfile",
+              "operationVerb": "get",
+              "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/skus",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L77",
+              "operationQualifiedName": "Microsoft.Marketplace.Skus.listByBillingProfile",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.marketplace/skus|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/skus/{}",
+              "resourceType": "Microsoft.Marketplace/skus",
+              "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/skus/{skuId}",
+              "resourceName": "Sku"
+            }
+          ]
+        },
+        {
+          "resourceKey": "microsoft.marketplace/skus|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/skus/{}",
+          "resourceType": "Microsoft.Marketplace/skus",
+          "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/skus/{skuId}",
+          "resourceName": "Sku",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L27",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L27",
+          "operations": [
+            {
+              "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/skus/{}",
+              "operationName": "getByBillingAccount",
+              "operationVerb": "get",
+              "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/skus/{skuId}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L118",
+              "operationQualifiedName": "Microsoft.Marketplace.Skus.getByBillingAccount",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.marketplace/skus|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/skus/{}",
+              "resourceType": "Microsoft.Marketplace/skus",
+              "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/skus/{skuId}",
+              "resourceName": "Sku"
+            },
+            {
+              "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/skus",
+              "operationName": "listByBillingAccount",
+              "operationVerb": "get",
+              "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/skus",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L36",
+              "operationQualifiedName": "Microsoft.Marketplace.Skus.listByBillingAccount",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.marketplace/skus|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/skus/{}",
+              "resourceType": "Microsoft.Marketplace/skus",
+              "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/skus/{skuId}",
+              "resourceName": "Sku"
+            }
+          ]
+        }
+      ],
+      "triggerOperation": {
+        "name": "getByBillingProfile",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L151",
+        "interfaceName": "Skus",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L34"
+      },
+      "recommendation": {
+        "kind": "override-operation-resource-name",
+        "text": "Set the optional resource-name argument on the ARM resource decorator for `getByBillingProfile` to a distinct value such as `SkuBillingProfile`, and use the same value for every operation that belongs to this resolved resource. If the operations are currently declared independently, refactor them into one resource operation interface so the name is defined once.",
+        "evidence": [
+          "`getByBillingProfile` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L151).",
+          "It is declared in interface `Skus` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L34).",
+          "The conflicting operation resolves to `Microsoft.Marketplace/skus`."
+        ]
+      },
+      "suggestedFix": "Set the optional resource-name argument on the ARM resource decorator for `getByBillingProfile` to a distinct value such as `SkuBillingProfile`, and use the same value for every operation that belongs to this resolved resource. If the operations are currently declared independently, refactor them into one resource operation interface so the name is defined once."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "54de24525e6a3a2d4c7976314c46047f539de83c60de4f65ea3448061bd10e2f",
+    "operationsCsv": "85a6023fb26843a4587125b053aaecf3c5cedf67869edaf4b17952c64227d6a3",
+    "diagnosticsJson": "a17441182008dfbe74f4849e326470db5876d956b4b0eaf7a0552a67904101e8",
+    "readmeMd": "37c4c3004a13d1e554f6724751eb4b0bd45bafa6348d250529ae076db1bf4bb9",
+    "statusJson": "ad5f4466f7bf24e0ad17bc043fb0546e3ed841aac6f6bad17a152c8d8577f4ed"
+  }
+}

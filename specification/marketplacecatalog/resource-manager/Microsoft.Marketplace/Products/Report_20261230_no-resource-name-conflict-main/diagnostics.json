@@ -1,0 +1,407 @@
+[
+  {
+    "findingId": "NRNC-E9B3152DBB0C",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ProductSingle' is used by both '/providers/Microsoft.Marketplace/products/{productId}' and '/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp",
+    "line": 260,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L260",
+    "projectRoot": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products",
+    "entrypoint": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp",
+    "service": "marketplacecatalog",
+    "resourceName": "ProductSingle",
+    "conflictingInstancePaths": [
+      "/providers/Microsoft.Marketplace/products/{productId}",
+      "/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.marketplace/products|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/products/{}",
+        "resourceType": "Microsoft.Marketplace/products",
+        "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}",
+        "resourceName": "ProductSingle",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "operations": [
+          {
+            "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/products/{}",
+            "operationName": "getByBillingProfile",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L349",
+            "operationQualifiedName": "Microsoft.Marketplace.ProductGet.getByBillingProfile",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.marketplace/products|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/products/{}",
+            "resourceType": "Microsoft.Marketplace/products",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}",
+            "resourceName": "ProductSingle"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.marketplace/products|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/products/{}",
+        "resourceType": "Microsoft.Marketplace/products",
+        "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}",
+        "resourceName": "ProductSingle",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "operations": [
+          {
+            "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/products/{}",
+            "operationName": "getByBillingAccount",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L307",
+            "operationQualifiedName": "Microsoft.Marketplace.ProductGet.getByBillingAccount",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.marketplace/products|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/products/{}",
+            "resourceType": "Microsoft.Marketplace/products",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}",
+            "resourceName": "ProductSingle"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.marketplace/products|/providers/microsoft.marketplace/products/{}",
+        "resourceType": "Microsoft.Marketplace/products",
+        "resourceInstancePath": "/providers/Microsoft.Marketplace/products/{productId}",
+        "resourceName": "ProductSingle",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "operations": [
+          {
+            "operationKey": "get|/providers/microsoft.marketplace/products/{}",
+            "operationName": "getByTenant",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Marketplace/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L208",
+            "operationQualifiedName": "Microsoft.Marketplace.ProductGet.getByTenant",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.marketplace/products|/providers/microsoft.marketplace/products/{}",
+            "resourceType": "Microsoft.Marketplace/products",
+            "resourceInstancePath": "/providers/Microsoft.Marketplace/products/{productId}",
+            "resourceName": "ProductSingle"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.marketplace/products|/subscriptions/{}/providers/microsoft.marketplace/products/{}",
+        "resourceType": "Microsoft.Marketplace/products",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}",
+        "resourceName": "ProductSingle",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.marketplace/products/{}",
+            "operationName": "getBySubscription",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L260",
+            "operationQualifiedName": "Microsoft.Marketplace.ProductGet.getBySubscription",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.marketplace/products|/subscriptions/{}/providers/microsoft.marketplace/products/{}",
+            "resourceType": "Microsoft.Marketplace/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}",
+            "resourceName": "ProductSingle"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "getBySubscription",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L260",
+      "interfaceName": "ProductGet",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L206"
+    },
+    "recommendation": {
+      "kind": "override-operation-resource-name",
+      "text": "Set the optional resource-name argument on the ARM resource decorator for `getBySubscription` to a distinct value such as `ProductSingleSubscription`, and use the same value for every operation that belongs to this resolved resource. If the operations are currently declared independently, refactor them into one resource operation interface so the name is defined once.",
+      "evidence": [
+        "`getBySubscription` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L260).",
+        "It is declared in interface `ProductGet` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L206).",
+        "The conflicting operation resolves to `Microsoft.Marketplace/products`."
+      ]
+    },
+    "suggestedFix": "Set the optional resource-name argument on the ARM resource decorator for `getBySubscription` to a distinct value such as `ProductSingleSubscription`, and use the same value for every operation that belongs to this resolved resource. If the operations are currently declared independently, refactor them into one resource operation interface so the name is defined once."
+  },
+  {
+    "findingId": "NRNC-28186CD31852",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ProductSingle' is used by both '/providers/Microsoft.Marketplace/products/{productId}' and '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp",
+    "line": 307,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L307",
+    "projectRoot": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products",
+    "entrypoint": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp",
+    "service": "marketplacecatalog",
+    "resourceName": "ProductSingle",
+    "conflictingInstancePaths": [
+      "/providers/Microsoft.Marketplace/products/{productId}",
+      "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.marketplace/products|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/products/{}",
+        "resourceType": "Microsoft.Marketplace/products",
+        "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}",
+        "resourceName": "ProductSingle",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "operations": [
+          {
+            "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/products/{}",
+            "operationName": "getByBillingProfile",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L349",
+            "operationQualifiedName": "Microsoft.Marketplace.ProductGet.getByBillingProfile",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.marketplace/products|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/products/{}",
+            "resourceType": "Microsoft.Marketplace/products",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}",
+            "resourceName": "ProductSingle"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.marketplace/products|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/products/{}",
+        "resourceType": "Microsoft.Marketplace/products",
+        "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}",
+        "resourceName": "ProductSingle",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "operations": [
+          {
+            "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/products/{}",
+            "operationName": "getByBillingAccount",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L307",
+            "operationQualifiedName": "Microsoft.Marketplace.ProductGet.getByBillingAccount",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.marketplace/products|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/products/{}",
+            "resourceType": "Microsoft.Marketplace/products",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}",
+            "resourceName": "ProductSingle"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.marketplace/products|/providers/microsoft.marketplace/products/{}",
+        "resourceType": "Microsoft.Marketplace/products",
+        "resourceInstancePath": "/providers/Microsoft.Marketplace/products/{productId}",
+        "resourceName": "ProductSingle",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "operations": [
+          {
+            "operationKey": "get|/providers/microsoft.marketplace/products/{}",
+            "operationName": "getByTenant",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Marketplace/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L208",
+            "operationQualifiedName": "Microsoft.Marketplace.ProductGet.getByTenant",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.marketplace/products|/providers/microsoft.marketplace/products/{}",
+            "resourceType": "Microsoft.Marketplace/products",
+            "resourceInstancePath": "/providers/Microsoft.Marketplace/products/{productId}",
+            "resourceName": "ProductSingle"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.marketplace/products|/subscriptions/{}/providers/microsoft.marketplace/products/{}",
+        "resourceType": "Microsoft.Marketplace/products",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}",
+        "resourceName": "ProductSingle",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.marketplace/products/{}",
+            "operationName": "getBySubscription",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L260",
+            "operationQualifiedName": "Microsoft.Marketplace.ProductGet.getBySubscription",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.marketplace/products|/subscriptions/{}/providers/microsoft.marketplace/products/{}",
+            "resourceType": "Microsoft.Marketplace/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}",
+            "resourceName": "ProductSingle"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "getByBillingAccount",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L307",
+      "interfaceName": "ProductGet",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L206"
+    },
+    "recommendation": {
+      "kind": "override-operation-resource-name",
+      "text": "Set the optional resource-name argument on the ARM resource decorator for `getByBillingAccount` to a distinct value such as `ProductSingleBillingAccount`, and use the same value for every operation that belongs to this resolved resource. If the operations are currently declared independently, refactor them into one resource operation interface so the name is defined once.",
+      "evidence": [
+        "`getByBillingAccount` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L307).",
+        "It is declared in interface `ProductGet` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L206).",
+        "The conflicting operation resolves to `Microsoft.Marketplace/products`."
+      ]
+    },
+    "suggestedFix": "Set the optional resource-name argument on the ARM resource decorator for `getByBillingAccount` to a distinct value such as `ProductSingleBillingAccount`, and use the same value for every operation that belongs to this resolved resource. If the operations are currently declared independently, refactor them into one resource operation interface so the name is defined once."
+  },
+  {
+    "findingId": "NRNC-6DCD2E0CCDC7",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ProductSingle' is used by both '/providers/Microsoft.Marketplace/products/{productId}' and '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp",
+    "line": 349,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L349",
+    "projectRoot": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products",
+    "entrypoint": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp",
+    "service": "marketplacecatalog",
+    "resourceName": "ProductSingle",
+    "conflictingInstancePaths": [
+      "/providers/Microsoft.Marketplace/products/{productId}",
+      "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.marketplace/products|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/products/{}",
+        "resourceType": "Microsoft.Marketplace/products",
+        "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}",
+        "resourceName": "ProductSingle",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "operations": [
+          {
+            "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/products/{}",
+            "operationName": "getByBillingProfile",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L349",
+            "operationQualifiedName": "Microsoft.Marketplace.ProductGet.getByBillingProfile",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.marketplace/products|/providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/products/{}",
+            "resourceType": "Microsoft.Marketplace/products",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}",
+            "resourceName": "ProductSingle"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.marketplace/products|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/products/{}",
+        "resourceType": "Microsoft.Marketplace/products",
+        "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}",
+        "resourceName": "ProductSingle",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "operations": [
+          {
+            "operationKey": "get|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/products/{}",
+            "operationName": "getByBillingAccount",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L307",
+            "operationQualifiedName": "Microsoft.Marketplace.ProductGet.getByBillingAccount",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.marketplace/products|/providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/products/{}",
+            "resourceType": "Microsoft.Marketplace/products",
+            "resourceInstancePath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}",
+            "resourceName": "ProductSingle"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.marketplace/products|/providers/microsoft.marketplace/products/{}",
+        "resourceType": "Microsoft.Marketplace/products",
+        "resourceInstancePath": "/providers/Microsoft.Marketplace/products/{productId}",
+        "resourceName": "ProductSingle",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "operations": [
+          {
+            "operationKey": "get|/providers/microsoft.marketplace/products/{}",
+            "operationName": "getByTenant",
+            "operationVerb": "get",
+            "operationPath": "/providers/Microsoft.Marketplace/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L208",
+            "operationQualifiedName": "Microsoft.Marketplace.ProductGet.getByTenant",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.marketplace/products|/providers/microsoft.marketplace/products/{}",
+            "resourceType": "Microsoft.Marketplace/products",
+            "resourceInstancePath": "/providers/Microsoft.Marketplace/products/{productId}",
+            "resourceName": "ProductSingle"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.marketplace/products|/subscriptions/{}/providers/microsoft.marketplace/products/{}",
+        "resourceType": "Microsoft.Marketplace/products",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}",
+        "resourceName": "ProductSingle",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L31",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.marketplace/products/{}",
+            "operationName": "getBySubscription",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L260",
+            "operationQualifiedName": "Microsoft.Marketplace.ProductGet.getBySubscription",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.marketplace/products|/subscriptions/{}/providers/microsoft.marketplace/products/{}",
+            "resourceType": "Microsoft.Marketplace/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}",
+            "resourceName": "ProductSingle"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "getByBillingProfile",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L349",
+      "interfaceName": "ProductGet",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L206"
+    },
+    "recommendation": {
+      "kind": "override-operation-resource-name",
+      "text": "Set the optional resource-name argument on the ARM resource decorator for `getByBillingProfile` to a distinct value such as `ProductSingleBillingProfile`, and use the same value for every operation that belongs to this resolved resource. If the operations are currently declared independently, refactor them into one resource operation interface so the name is defined once.",
+      "evidence": [
+        "`getByBillingProfile` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L349).",
+        "It is declared in interface `ProductGet` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L206).",
+        "The conflicting operation resolves to `Microsoft.Marketplace/products`."
+      ]
+    },
+    "suggestedFix": "Set the optional resource-name argument on the ARM resource decorator for `getByBillingProfile` to a distinct value such as `ProductSingleBillingProfile`, and use the same value for every operation that belongs to this resolved resource. If the operations are currently declared independently, refactor them into one resource operation interface so the name is defined once."
+  }
+]

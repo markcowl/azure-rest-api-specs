@@ -1,0 +1,119 @@
+[
+  {
+    "findingId": "NRNC-2F73957960E0",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'KeysVersions' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/keys/{keyName}/versions/{keyVersion}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}/keys/{keyName}/versions/{keyVersion}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp",
+    "line": 131,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L131",
+    "projectRoot": "specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault",
+    "entrypoint": "specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/main.tsp",
+    "service": "keyvault",
+    "resourceName": "KeysVersions",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/keys/{keyName}/versions/{keyVersion}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}/keys/{keyName}/versions/{keyVersion}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.keyvault/managedhsms/keys/versions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.keyvault/managedhsms/{}/keys/{}/versions/{}",
+        "resourceType": "Microsoft.KeyVault/managedHSMs/keys/versions",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}/keys/{keyName}/versions/{keyVersion}",
+        "resourceName": "KeysVersions",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.keyvault/managedhsms/{}/keys/{}/versions/{}",
+            "operationName": "getVersion",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}/keys/{keyName}/versions/{keyVersion}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L131",
+            "operationQualifiedName": "Microsoft.KeyVault.ManagedHsmKeyOperationGroup.getVersion",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.keyvault/managedhsms/keys/versions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.keyvault/managedhsms/{}/keys/{}/versions/{}",
+            "resourceType": "Microsoft.KeyVault/managedHSMs/keys/versions",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}/keys/{keyName}/versions/{keyVersion}",
+            "resourceName": "KeysVersions"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.keyvault/managedhsms/{}/keys/{}/versions",
+            "operationName": "listVersions",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}/keys/{keyName}/versions",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L140",
+            "operationQualifiedName": "Microsoft.KeyVault.ManagedHsmKeyOperationGroup.listVersions",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.keyvault/managedhsms/keys/versions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.keyvault/managedhsms/{}/keys/{}/versions/{}",
+            "resourceType": "Microsoft.KeyVault/managedHSMs/keys/versions",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}/keys/{keyName}/versions/{keyVersion}",
+            "resourceName": "KeysVersions"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.keyvault/vaults/keys/versions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.keyvault/vaults/{}/keys/{}/versions/{}",
+        "resourceType": "Microsoft.KeyVault/vaults/keys/versions",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/keys/{keyName}/versions/{keyVersion}",
+        "resourceName": "KeysVersions",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Key.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Key.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.keyvault/vaults/{}/keys/{}/versions/{}",
+            "operationName": "getVersion",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/keys/{keyName}/versions/{keyVersion}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Key.tsp#L133",
+            "operationQualifiedName": "Microsoft.KeyVault.KeyOperationGroup.getVersion",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.keyvault/vaults/keys/versions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.keyvault/vaults/{}/keys/{}/versions/{}",
+            "resourceType": "Microsoft.KeyVault/vaults/keys/versions",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/keys/{keyName}/versions/{keyVersion}",
+            "resourceName": "KeysVersions"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.keyvault/vaults/{}/keys/{}/versions",
+            "operationName": "listVersions",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/keys/{keyName}/versions",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Key.tsp#L139",
+            "operationQualifiedName": "Microsoft.KeyVault.KeyOperationGroup.listVersions",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.keyvault/vaults/keys/versions|/subscriptions/{}/resourcegroups/{}/providers/microsoft.keyvault/vaults/{}/keys/{}/versions/{}",
+            "resourceType": "Microsoft.KeyVault/vaults/keys/versions",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/keys/{keyName}/versions/{keyVersion}",
+            "resourceName": "KeysVersions"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "getVersion",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L131",
+      "templateName": "ManagedHsmKeyOperationGroupOps.Read",
+      "interfaceName": "ManagedHsmKeyOperationGroup",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L128"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `getVersion` a distinct logical resource name such as `KeysVersionsResourceGroup`. Pass that name through the `ManagedHsmKeyOperationGroupOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ManagedHsmKeyOperationGroup` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`getVersion` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L131).",
+        "It is instantiated from `ManagedHsmKeyOperationGroupOps.Read`.",
+        "It is declared in interface `ManagedHsmKeyOperationGroup` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L128).",
+        "The conflicting operation resolves to `Microsoft.KeyVault/managedHSMs/keys/versions`."
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `getVersion` a distinct logical resource name such as `KeysVersionsResourceGroup`. Pass that name through the `ManagedHsmKeyOperationGroupOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ManagedHsmKeyOperationGroup` and forward it consistently to every lifecycle/list operation for this resource."
+  }
+]

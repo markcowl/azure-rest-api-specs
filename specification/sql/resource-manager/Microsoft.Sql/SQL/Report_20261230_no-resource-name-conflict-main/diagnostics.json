@@ -1,0 +1,175 @@
+[
+  {
+    "findingId": "NRNC-7B416D50E18C",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ManagedBackupShortTermRetentionPolicy' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}' and '/subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.tsp",
+    "line": 41,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.tsp#L41",
+    "projectRoot": "specification/sql/resource-manager/Microsoft.Sql/SQL",
+    "entrypoint": "specification/sql/resource-manager/Microsoft.Sql/SQL/main.tsp",
+    "service": "sql",
+    "resourceName": "ManagedBackupShortTermRetentionPolicy",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}",
+      "/subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.sql/locations/restorabledroppedmanagedinstances/restorabledroppedmanageddatabases/backupshorttermretentionpolicies|/subscriptions/{}/providers/microsoft.sql/locations/{}/restorabledroppedmanagedinstances/{}/restorabledroppedmanageddatabases/{}/backupshorttermretentionpolicies/{}",
+        "resourceType": "Microsoft.Sql/locations/restorableDroppedManagedInstances/restorableDroppedManagedDatabases/backupShortTermRetentionPolicies",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}",
+        "resourceName": "ManagedBackupShortTermRetentionPolicy",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedBackupShortTermRetentionPolicy.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedBackupShortTermRetentionPolicy.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.sql/locations/{}/restorabledroppedmanagedinstances/{}/restorabledroppedmanageddatabases/{}/backupshorttermretentionpolicies/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.tsp#L41",
+            "operationQualifiedName": "Microsoft.Sql.ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.sql/locations/restorabledroppedmanagedinstances/restorabledroppedmanageddatabases/backupshorttermretentionpolicies|/subscriptions/{}/providers/microsoft.sql/locations/{}/restorabledroppedmanagedinstances/{}/restorabledroppedmanageddatabases/{}/backupshorttermretentionpolicies/{}",
+            "resourceType": "Microsoft.Sql/locations/restorableDroppedManagedInstances/restorableDroppedManagedDatabases/backupShortTermRetentionPolicies",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}",
+            "resourceName": "ManagedBackupShortTermRetentionPolicy"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.sql/managedinstances/{}/databases/{}/backupshorttermretentionpolicies",
+            "operationName": "listByDatabase",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedBackupShortTermRetentionPolicy.tsp#L90",
+            "operationQualifiedName": "Microsoft.Sql.ManagedBackupShortTermRetentionPolicies.listByDatabase",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.sql/locations/restorabledroppedmanagedinstances/restorabledroppedmanageddatabases/backupshorttermretentionpolicies|/subscriptions/{}/providers/microsoft.sql/locations/{}/restorabledroppedmanagedinstances/{}/restorabledroppedmanageddatabases/{}/backupshorttermretentionpolicies/{}",
+            "resourceType": "Microsoft.Sql/locations/restorableDroppedManagedInstances/restorableDroppedManagedDatabases/backupShortTermRetentionPolicies",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}",
+            "resourceName": "ManagedBackupShortTermRetentionPolicy"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.sql/locations/{}/restorabledroppedmanagedinstances/{}/restorabledroppedmanageddatabases/{}/backupshorttermretentionpolicies",
+            "operationName": "listByRestorableDroppedManagedDatabase",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.tsp#L44",
+            "operationQualifiedName": "Microsoft.Sql.ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.listByRestorableDroppedManagedDatabase",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.sql/locations/restorabledroppedmanagedinstances/restorabledroppedmanageddatabases/backupshorttermretentionpolicies|/subscriptions/{}/providers/microsoft.sql/locations/{}/restorabledroppedmanagedinstances/{}/restorabledroppedmanageddatabases/{}/backupshorttermretentionpolicies/{}",
+            "resourceType": "Microsoft.Sql/locations/restorableDroppedManagedInstances/restorableDroppedManagedDatabases/backupShortTermRetentionPolicies",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}",
+            "resourceName": "ManagedBackupShortTermRetentionPolicy"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.sql/managedinstances/databases/backupshorttermretentionpolicies|/subscriptions/{}/resourcegroups/{}/providers/microsoft.sql/managedinstances/{}/databases/{}/backupshorttermretentionpolicies/{}",
+        "resourceType": "Microsoft.Sql/managedInstances/databases/backupShortTermRetentionPolicies",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}",
+        "resourceName": "ManagedBackupShortTermRetentionPolicy",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedBackupShortTermRetentionPolicy.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedBackupShortTermRetentionPolicy.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.sql/managedinstances/{}/databases/{}/backupshorttermretentionpolicies/{}",
+            "operationName": "createOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedBackupShortTermRetentionPolicy.tsp#L69",
+            "operationQualifiedName": "Microsoft.Sql.ManagedBackupShortTermRetentionPolicies.createOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.sql/managedinstances/databases/backupshorttermretentionpolicies|/subscriptions/{}/resourcegroups/{}/providers/microsoft.sql/managedinstances/{}/databases/{}/backupshorttermretentionpolicies/{}",
+            "resourceType": "Microsoft.Sql/managedInstances/databases/backupShortTermRetentionPolicies",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}",
+            "resourceName": "ManagedBackupShortTermRetentionPolicy"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.sql/managedinstances/{}/databases/{}/backupshorttermretentionpolicies/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedBackupShortTermRetentionPolicy.tsp#L64",
+            "operationQualifiedName": "Microsoft.Sql.ManagedBackupShortTermRetentionPolicies.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.sql/managedinstances/databases/backupshorttermretentionpolicies|/subscriptions/{}/resourcegroups/{}/providers/microsoft.sql/managedinstances/{}/databases/{}/backupshorttermretentionpolicies/{}",
+            "resourceType": "Microsoft.Sql/managedInstances/databases/backupShortTermRetentionPolicies",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}",
+            "resourceName": "ManagedBackupShortTermRetentionPolicy"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.sql/managedinstances/{}/databases/{}/backupshorttermretentionpolicies",
+            "operationName": "listByDatabase",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedBackupShortTermRetentionPolicy.tsp#L90",
+            "operationQualifiedName": "Microsoft.Sql.ManagedBackupShortTermRetentionPolicies.listByDatabase",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.sql/managedinstances/databases/backupshorttermretentionpolicies|/subscriptions/{}/resourcegroups/{}/providers/microsoft.sql/managedinstances/{}/databases/{}/backupshorttermretentionpolicies/{}",
+            "resourceType": "Microsoft.Sql/managedInstances/databases/backupShortTermRetentionPolicies",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}",
+            "resourceName": "ManagedBackupShortTermRetentionPolicy"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/providers/microsoft.sql/locations/{}/restorabledroppedmanagedinstances/{}/restorabledroppedmanageddatabases/{}/backupshorttermretentionpolicies",
+            "operationName": "listByRestorableDroppedManagedDatabase",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.tsp#L44",
+            "operationQualifiedName": "Microsoft.Sql.ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.listByRestorableDroppedManagedDatabase",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.sql/managedinstances/databases/backupshorttermretentionpolicies|/subscriptions/{}/resourcegroups/{}/providers/microsoft.sql/managedinstances/{}/databases/{}/backupshorttermretentionpolicies/{}",
+            "resourceType": "Microsoft.Sql/managedInstances/databases/backupShortTermRetentionPolicies",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}",
+            "resourceName": "ManagedBackupShortTermRetentionPolicy"
+          },
+          {
+            "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.sql/managedinstances/{}/databases/{}/backupshorttermretentionpolicies/{}",
+            "operationName": "update",
+            "operationVerb": "patch",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}",
+            "operationKind": "update",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedBackupShortTermRetentionPolicy.tsp#L81",
+            "operationQualifiedName": "Microsoft.Sql.ManagedBackupShortTermRetentionPolicies.update",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.sql/managedinstances/databases/backupshorttermretentionpolicies|/subscriptions/{}/resourcegroups/{}/providers/microsoft.sql/managedinstances/{}/databases/{}/backupshorttermretentionpolicies/{}",
+            "resourceType": "Microsoft.Sql/managedInstances/databases/backupShortTermRetentionPolicies",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}",
+            "resourceName": "ManagedBackupShortTermRetentionPolicy"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.tsp#L41",
+      "templateName": "ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyOps.Read",
+      "interfaceName": "ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.tsp#L31"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `ManagedBackupShortTermRetentionPolicySubscription`. Pass that name through the `ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.tsp#L41).",
+        "It is instantiated from `ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyOps.Read`.",
+        "It is declared in interface `ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.tsp#L31).",
+        "The conflicting operation resolves to `Microsoft.Sql/locations/restorableDroppedManagedInstances/restorableDroppedManagedDatabases/backupShortTermRetentionPolicies`."
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `ManagedBackupShortTermRetentionPolicySubscription`. Pass that name through the `ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies` and forward it consistently to every lifecycle/list operation for this resource."
+  }
+]

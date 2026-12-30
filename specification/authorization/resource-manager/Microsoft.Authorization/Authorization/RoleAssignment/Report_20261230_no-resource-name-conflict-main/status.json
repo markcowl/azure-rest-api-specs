@@ -1,0 +1,210 @@
+{
+  "service": "authorization",
+  "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment",
+  "entrypoint": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+  "sourceLockHash": "184f49adab2ea4cd1561b0b765eb99a8f6f15d0e2a2adfb1ec9fb8a9e5c1ca0c",
+  "reportLockHash": "d03bb001b4e565438b27c05268dbcc8ad0ead6e90b918c6544eace525738e5c6",
+  "projectInputHash": "c1470639a69d10ae68351a9d65b97ccb27f3363bf10fe4708307e7a062b5a028",
+  "toolVersion": "1.8.0",
+  "toolSourceCommit": "991895ea98ad3281594fbdb3ac298571ef55f151",
+  "toolSourceHash": "9c97a52484e7b8bd222d7bdeccf4cd57a56fc8931c781618d8fe7c94867153b1",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.1",
+  "rulesetVersion": "0.75.1",
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "ruleSourceCommit": "6a4865808cd7429cdb1ae1758ecc6b24212f89c9",
+    "sourceCommitEvidence": "rule-baseline",
+    "operationCorrelationMode": "logical-name-and-path",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261230_no-resource-name-conflict-main",
+  "status": "succeeded-findings",
+  "resourceCount": 2,
+  "operationCount": 7,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "RoleAssignment"
+  ],
+  "correlatedResourceCount": 2,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "NRNC-40D733F7C03F",
+      "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+      "severity": "warning",
+      "message": "Resources must have unique names. Resource name 'RoleAssignment' is used by both '/{roleAssignmentId}' and '/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}'. Provide a unique resource name when instantiating the resource operations.",
+      "sourceFile": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp",
+      "line": 154,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L154",
+      "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment",
+      "entrypoint": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/main.tsp",
+      "service": "authorization",
+      "resourceName": "RoleAssignment",
+      "conflictingInstancePaths": [
+        "/{roleAssignmentId}",
+        "/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}"
+      ],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "|/{}",
+          "resourceType": "",
+          "resourceInstancePath": "/{roleAssignmentId}",
+          "resourceName": "RoleAssignment",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "put|/{}",
+              "operationName": "createById",
+              "operationVerb": "put",
+              "operationPath": "/{roleAssignmentId}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L309",
+              "operationQualifiedName": "Microsoft.RoleAssignment.RoleAssignmentsByIdOperations.createById",
+              "operationColumn": 3,
+              "resourceKey": "|/{}",
+              "resourceType": "",
+              "resourceInstancePath": "/{roleAssignmentId}",
+              "resourceName": "RoleAssignment"
+            },
+            {
+              "operationKey": "delete|/{}",
+              "operationName": "deleteById",
+              "operationVerb": "delete",
+              "operationPath": "/{roleAssignmentId}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L321",
+              "operationQualifiedName": "Microsoft.RoleAssignment.RoleAssignmentsByIdOperations.deleteById",
+              "operationColumn": 3,
+              "resourceKey": "|/{}",
+              "resourceType": "",
+              "resourceInstancePath": "/{roleAssignmentId}",
+              "resourceName": "RoleAssignment"
+            },
+            {
+              "operationKey": "get|/{}",
+              "operationName": "getById",
+              "operationVerb": "get",
+              "operationPath": "/{roleAssignmentId}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L293",
+              "operationQualifiedName": "Microsoft.RoleAssignment.RoleAssignmentsByIdOperations.getById",
+              "operationColumn": 3,
+              "resourceKey": "|/{}",
+              "resourceType": "",
+              "resourceInstancePath": "/{roleAssignmentId}",
+              "resourceName": "RoleAssignment"
+            }
+          ]
+        },
+        {
+          "resourceKey": "microsoft.authorization/roleassignments|/{}/providers/microsoft.authorization/roleassignments/{}",
+          "resourceType": "Microsoft.Authorization/roleAssignments",
+          "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}",
+          "resourceName": "RoleAssignment",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L13",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L13",
+          "operations": [
+            {
+              "operationKey": "put|/{}/providers/microsoft.authorization/roleassignments/{}",
+              "operationName": "create",
+              "operationVerb": "put",
+              "operationPath": "/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L159",
+              "operationQualifiedName": "Microsoft.RoleAssignment.RoleAssignments.create",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/roleassignments|/{}/providers/microsoft.authorization/roleassignments/{}",
+              "resourceType": "Microsoft.Authorization/roleAssignments",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}",
+              "resourceName": "RoleAssignment"
+            },
+            {
+              "operationKey": "delete|/{}/providers/microsoft.authorization/roleassignments/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L168",
+              "operationQualifiedName": "Microsoft.RoleAssignment.RoleAssignments.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/roleassignments|/{}/providers/microsoft.authorization/roleassignments/{}",
+              "resourceType": "Microsoft.Authorization/roleAssignments",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}",
+              "resourceName": "RoleAssignment"
+            },
+            {
+              "operationKey": "get|/{}/providers/microsoft.authorization/roleassignments/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L154",
+              "operationQualifiedName": "Microsoft.RoleAssignment.RoleAssignments.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/roleassignments|/{}/providers/microsoft.authorization/roleassignments/{}",
+              "resourceType": "Microsoft.Authorization/roleAssignments",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}",
+              "resourceName": "RoleAssignment"
+            },
+            {
+              "operationKey": "get|/{}/providers/microsoft.authorization/roleassignments",
+              "operationName": "listForScope",
+              "operationVerb": "get",
+              "operationPath": "/{scope}/providers/Microsoft.Authorization/roleAssignments",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L177",
+              "operationQualifiedName": "Microsoft.RoleAssignment.RoleAssignments.listForScope",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.authorization/roleassignments|/{}/providers/microsoft.authorization/roleassignments/{}",
+              "resourceType": "Microsoft.Authorization/roleAssignments",
+              "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}",
+              "resourceName": "RoleAssignment"
+            }
+          ]
+        }
+      ],
+      "triggerOperation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L154",
+        "templateName": "RoleAssignmentQuerysOps.Read",
+        "interfaceName": "RoleAssignments",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L152"
+      },
+      "recommendation": {
+        "kind": "add-template-resource-name",
+        "text": "Give the operation set containing `get` a distinct logical resource name such as `RoleAssignmentRoleAssignments`. Pass that name through the `RoleAssignmentQuerysOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `RoleAssignments` and forward it consistently to every lifecycle/list operation for this resource.",
+        "evidence": [
+          "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L154).",
+          "It is instantiated from `RoleAssignmentQuerysOps.Read`.",
+          "It is declared in interface `RoleAssignments` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L152).",
+          "The conflicting operation resolves to `Microsoft.Authorization/roleAssignments`."
+        ]
+      },
+      "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `RoleAssignmentRoleAssignments`. Pass that name through the `RoleAssignmentQuerysOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `RoleAssignments` and forward it consistently to every lifecycle/list operation for this resource."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "d84172996987e1f2075225abfa9da1872c0523c6ddc5d98fe53b30fe480c953c",
+    "operationsCsv": "89854547a6c8faefed0202cc1ee6a3a776d207ae481175fac0d695e25ce2d148",
+    "diagnosticsJson": "a8f7931aac6b6f0f1b95283bf8194ad7240fe58ef042c4b472e82b276d414188",
+    "readmeMd": "01186dae954286c28120304398940c49884a1f4098627766ae16d3ac151d75ec",
+    "statusJson": "873f607ac15de9033c90c0c6c9ab15d13ac63b008d5316256683fee8221b451a"
+  }
+}

@@ -1,0 +1,133 @@
+[
+  {
+    "findingId": "NRNC-D1395B591722",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'DenyAssignment' is used by both '/{denyAssignmentId}' and '/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp",
+    "line": 115,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L115",
+    "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment",
+    "entrypoint": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/main.tsp",
+    "service": "authorization",
+    "resourceName": "DenyAssignment",
+    "conflictingInstancePaths": [
+      "/{denyAssignmentId}",
+      "/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "|/{}",
+        "resourceType": "",
+        "resourceInstancePath": "/{denyAssignmentId}",
+        "resourceName": "DenyAssignment",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L13",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L13",
+        "operations": [
+          {
+            "operationKey": "get|/{}",
+            "operationName": "getById",
+            "operationVerb": "get",
+            "operationPath": "/{denyAssignmentId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L191",
+            "operationQualifiedName": "Microsoft.DenyAssignment.DenyAssignments.getById",
+            "operationColumn": 3,
+            "resourceKey": "|/{}",
+            "resourceType": "",
+            "resourceInstancePath": "/{denyAssignmentId}",
+            "resourceName": "DenyAssignment"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.authorization/denyassignments|/{}/providers/microsoft.authorization/denyassignments/{}",
+        "resourceType": "Microsoft.Authorization/denyAssignments",
+        "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}",
+        "resourceName": "DenyAssignment",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L13",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L13",
+        "operations": [
+          {
+            "operationKey": "put|/{}/providers/microsoft.authorization/denyassignments/{}",
+            "operationName": "createOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L120",
+            "operationQualifiedName": "Microsoft.DenyAssignment.DenyAssignments.createOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.authorization/denyassignments|/{}/providers/microsoft.authorization/denyassignments/{}",
+            "resourceType": "Microsoft.Authorization/denyAssignments",
+            "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}",
+            "resourceName": "DenyAssignment"
+          },
+          {
+            "operationKey": "delete|/{}/providers/microsoft.authorization/denyassignments/{}",
+            "operationName": "delete",
+            "operationVerb": "delete",
+            "operationPath": "/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}",
+            "operationKind": "delete",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L128",
+            "operationQualifiedName": "Microsoft.DenyAssignment.DenyAssignments.delete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.authorization/denyassignments|/{}/providers/microsoft.authorization/denyassignments/{}",
+            "resourceType": "Microsoft.Authorization/denyAssignments",
+            "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}",
+            "resourceName": "DenyAssignment"
+          },
+          {
+            "operationKey": "get|/{}/providers/microsoft.authorization/denyassignments/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L115",
+            "operationQualifiedName": "Microsoft.DenyAssignment.DenyAssignments.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.authorization/denyassignments|/{}/providers/microsoft.authorization/denyassignments/{}",
+            "resourceType": "Microsoft.Authorization/denyAssignments",
+            "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}",
+            "resourceName": "DenyAssignment"
+          },
+          {
+            "operationKey": "get|/{}/providers/microsoft.authorization/denyassignments",
+            "operationName": "listForScope",
+            "operationVerb": "get",
+            "operationPath": "/{scope}/providers/Microsoft.Authorization/denyAssignments",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L147",
+            "operationQualifiedName": "Microsoft.DenyAssignment.DenyAssignments.listForScope",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.authorization/denyassignments|/{}/providers/microsoft.authorization/denyassignments/{}",
+            "resourceType": "Microsoft.Authorization/denyAssignments",
+            "resourceInstancePath": "/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}",
+            "resourceName": "DenyAssignment"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "get",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L115",
+      "templateName": "Extension.Read",
+      "interfaceName": "DenyAssignments",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L113"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `get` a distinct logical resource name such as `DenyAssignmentDenyAssignments`. Pass that name through the `Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `DenyAssignments` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`get` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L115).",
+        "It is instantiated from `Extension.Read`.",
+        "It is declared in interface `DenyAssignments` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L113).",
+        "The conflicting operation resolves to `Microsoft.Authorization/denyAssignments`."
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `get` a distinct logical resource name such as `DenyAssignmentDenyAssignments`. Pass that name through the `Extension.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `DenyAssignments` and forward it consistently to every lifecycle/list operation for this resource."
+  }
+]

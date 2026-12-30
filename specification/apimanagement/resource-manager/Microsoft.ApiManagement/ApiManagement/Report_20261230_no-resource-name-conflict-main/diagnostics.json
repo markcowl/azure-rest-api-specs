@@ -1,0 +1,1392 @@
+[
+  {
+    "findingId": "NRNC-BCCE12187908",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ApiManagementGroup' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp",
+    "line": 333,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L333",
+    "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement",
+    "entrypoint": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/main.tsp",
+    "service": "apimanagement",
+    "resourceName": "ApiManagementGroup",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.apimanagement/service/groups/users|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}/users/{}",
+        "resourceType": "Microsoft.ApiManagement/service/groups/users",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}",
+        "resourceName": "ApiManagementGroup",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}/users/{}",
+            "operationName": "create",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L333",
+            "operationQualifiedName": "Microsoft.ApiManagement.GroupContracts.create",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/groups/users|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}/users/{}",
+            "resourceType": "Microsoft.ApiManagement/service/groups/users",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}",
+            "resourceName": "ApiManagementGroup"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L257",
+            "operationQualifiedName": "Microsoft.ApiManagement.GroupContracts.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/groups/users|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}/users/{}",
+            "resourceType": "Microsoft.ApiManagement/service/groups/users",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}",
+            "resourceName": "ApiManagementGroup"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.apimanagement/service/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}",
+        "resourceType": "Microsoft.ApiManagement/service/groups",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+        "resourceName": "ApiManagementGroup",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "head|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}/users/{}",
+            "operationName": "checkEntityExists",
+            "operationVerb": "head",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L321",
+            "operationQualifiedName": "Microsoft.ApiManagement.GroupContracts.checkEntityExists",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+            "resourceName": "ApiManagementGroup"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}",
+            "operationName": "createOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L186",
+            "operationQualifiedName": "Microsoft.ApiManagement.GroupContracts.createOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+            "resourceName": "ApiManagementGroup"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}",
+            "operationName": "delete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+            "operationKind": "delete",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L242",
+            "operationQualifiedName": "Microsoft.ApiManagement.GroupContracts.delete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+            "resourceName": "ApiManagementGroup"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L158",
+            "operationQualifiedName": "Microsoft.ApiManagement.GroupContracts.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+            "resourceName": "ApiManagementGroup"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}/users/{}",
+            "operationName": "groupUserDelete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L356",
+            "operationQualifiedName": "Microsoft.ApiManagement.GroupContracts.groupUserDelete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+            "resourceName": "ApiManagementGroup"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}/users",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L288",
+            "operationQualifiedName": "Microsoft.ApiManagement.GroupContracts.list",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+            "resourceName": "ApiManagementGroup"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L257",
+            "operationQualifiedName": "Microsoft.ApiManagement.GroupContracts.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+            "resourceName": "ApiManagementGroup"
+          },
+          {
+            "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}",
+            "operationName": "update",
+            "operationVerb": "patch",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+            "operationKind": "update",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L218",
+            "operationQualifiedName": "Microsoft.ApiManagement.GroupContracts.update",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+            "resourceName": "ApiManagementGroup"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "create",
+      "verb": "put",
+      "kind": "createOrUpdate",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L333",
+      "templateName": "GroupContractOps.CreateOrUpdateSync",
+      "interfaceName": "GroupContracts",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L156"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `create` a distinct logical resource name such as `ApiManagementGroupResourceGroup`. Pass that name through the `GroupContractOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `GroupContracts` and forward it consistently to every lifecycle/list operation for this resource. Separately remodel `checkEntityExists`, `groupUserDelete` as lifecycle operations because their verbs are not valid action verbs.",
+      "evidence": [
+        "`create` is a `PUT` createOrUpdate operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L333).",
+        "It is instantiated from `GroupContractOps.CreateOrUpdateSync`.",
+        "It is declared in interface `GroupContracts` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L156).",
+        "The conflicting operation resolves to `Microsoft.ApiManagement/service/groups/users`.",
+        "Lifecycle-looking operations classified as actions use unsupported action verbs: `checkEntityExists` (`HEAD`, [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L321)); `groupUserDelete` (`DELETE`, [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L356))."
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `create` a distinct logical resource name such as `ApiManagementGroupResourceGroup`. Pass that name through the `GroupContractOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `GroupContracts` and forward it consistently to every lifecycle/list operation for this resource. Separately remodel `checkEntityExists`, `groupUserDelete` as lifecycle operations because their verbs are not valid action verbs."
+  },
+  {
+    "findingId": "NRNC-AF9B188EF525",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ServiceWorkspaceGroup' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp",
+    "line": 586,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L586",
+    "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement",
+    "entrypoint": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/main.tsp",
+    "service": "apimanagement",
+    "resourceName": "ServiceWorkspaceGroup",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.apimanagement/service/workspaces/groups/users|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}/users/{}",
+        "resourceType": "Microsoft.ApiManagement/service/workspaces/groups/users",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}",
+        "resourceName": "ServiceWorkspaceGroup",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}/users/{}",
+            "operationName": "create",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L586",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceGroup.create",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/groups/users|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}/users/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/groups/users",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}",
+            "resourceName": "ServiceWorkspaceGroup"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L510",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceGroup.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/groups/users|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}/users/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/groups/users",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}",
+            "resourceName": "ServiceWorkspaceGroup"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.apimanagement/service/workspaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}",
+        "resourceType": "Microsoft.ApiManagement/service/workspaces/groups",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+        "resourceName": "ServiceWorkspaceGroup",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "head|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}/users/{}",
+            "operationName": "checkEntityExists",
+            "operationVerb": "head",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L574",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceGroup.checkEntityExists",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+            "resourceName": "ServiceWorkspaceGroup"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}",
+            "operationName": "createOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L439",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceGroup.createOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+            "resourceName": "ServiceWorkspaceGroup"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}",
+            "operationName": "delete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+            "operationKind": "delete",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L495",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceGroup.delete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+            "resourceName": "ServiceWorkspaceGroup"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L411",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceGroup.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+            "resourceName": "ServiceWorkspaceGroup"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}/users",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L541",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceGroup.list",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+            "resourceName": "ServiceWorkspaceGroup"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L510",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceGroup.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+            "resourceName": "ServiceWorkspaceGroup"
+          },
+          {
+            "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}",
+            "operationName": "update",
+            "operationVerb": "patch",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+            "operationKind": "update",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L471",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceGroup.update",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+            "resourceName": "ServiceWorkspaceGroup"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}/users/{}",
+            "operationName": "workspaceGroupUserDelete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L609",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceGroup.workspaceGroupUserDelete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+            "resourceName": "ServiceWorkspaceGroup"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "create",
+      "verb": "put",
+      "kind": "createOrUpdate",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L586",
+      "templateName": "WorkspaceGroupOps.CreateOrUpdateSync",
+      "interfaceName": "WorkspaceGroup",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L409"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `create` a distinct logical resource name such as `ServiceWorkspaceGroupResourceGroup`. Pass that name through the `WorkspaceGroupOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `WorkspaceGroup` and forward it consistently to every lifecycle/list operation for this resource. Separately remodel `checkEntityExists`, `workspaceGroupUserDelete` as lifecycle operations because their verbs are not valid action verbs.",
+      "evidence": [
+        "`create` is a `PUT` createOrUpdate operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L586).",
+        "It is instantiated from `WorkspaceGroupOps.CreateOrUpdateSync`.",
+        "It is declared in interface `WorkspaceGroup` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L409).",
+        "The conflicting operation resolves to `Microsoft.ApiManagement/service/workspaces/groups/users`.",
+        "Lifecycle-looking operations classified as actions use unsupported action verbs: `checkEntityExists` (`HEAD`, [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L574)); `workspaceGroupUserDelete` (`DELETE`, [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L609))."
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `create` a distinct logical resource name such as `ServiceWorkspaceGroupResourceGroup`. Pass that name through the `WorkspaceGroupOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `WorkspaceGroup` and forward it consistently to every lifecycle/list operation for this resource. Separately remodel `checkEntityExists`, `workspaceGroupUserDelete` as lifecycle operations because their verbs are not valid action verbs."
+  },
+  {
+    "findingId": "NRNC-EF9B51299389",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ServiceWorkspaceNotification' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers/{userId}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp",
+    "line": 491,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L491",
+    "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement",
+    "entrypoint": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/main.tsp",
+    "service": "apimanagement",
+    "resourceName": "ServiceWorkspaceNotification",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers/{userId}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.apimanagement/service/workspaces/notifications/recipientemails|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientemails/{}",
+        "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications/recipientEmails",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails/{email}",
+        "resourceName": "ServiceWorkspaceNotification",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L445",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications/recipientemails|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientemails/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications/recipientEmails",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails/{email}",
+            "resourceName": "ServiceWorkspaceNotification"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientemails/{}",
+            "operationName": "workspaceNotificationRecipientEmailCreateOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails/{email}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L548",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.workspaceNotificationRecipientEmailCreateOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications/recipientemails|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientemails/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications/recipientEmails",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails/{email}",
+            "resourceName": "ServiceWorkspaceNotification"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.apimanagement/service/workspaces/notifications/recipientusers|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientusers/{}",
+        "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications/recipientUsers",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers/{userId}",
+        "resourceName": "ServiceWorkspaceNotification",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L445",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications/recipientusers|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientusers/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications/recipientUsers",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers/{userId}",
+            "resourceName": "ServiceWorkspaceNotification"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientusers/{}",
+            "operationName": "workspaceNotificationRecipientUserCreateOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers/{userId}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L491",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.workspaceNotificationRecipientUserCreateOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications/recipientusers|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientusers/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications/recipientUsers",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers/{userId}",
+            "resourceName": "ServiceWorkspaceNotification"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.apimanagement/service/workspaces/notifications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+        "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+        "resourceName": "ServiceWorkspaceNotification",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "operationName": "createOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L426",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.createOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "resourceName": "ServiceWorkspaceNotification"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L420",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "resourceName": "ServiceWorkspaceNotification"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientusers",
+            "operationName": "listByNotification",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L468",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.listByNotification",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "resourceName": "ServiceWorkspaceNotification"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L445",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "resourceName": "ServiceWorkspaceNotification"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientemails",
+            "operationName": "workspaceNotificationRecipientEmailListByNotification",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L526",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.workspaceNotificationRecipientEmailListByNotification",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "resourceName": "ServiceWorkspaceNotification"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "workspaceNotificationRecipientUserCreateOrUpdate",
+      "verb": "put",
+      "kind": "createOrUpdate",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L491",
+      "templateName": "WorkspaceNotificationOps.CreateOrUpdateSync",
+      "interfaceName": "WorkspaceNotification",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L417"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `workspaceNotificationRecipientUserCreateOrUpdate` a distinct logical resource name such as `ServiceWorkspaceNotificationResourceGroup`. Pass that name through the `WorkspaceNotificationOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `WorkspaceNotification` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`workspaceNotificationRecipientUserCreateOrUpdate` is a `PUT` createOrUpdate operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L491).",
+        "It is instantiated from `WorkspaceNotificationOps.CreateOrUpdateSync`.",
+        "It is declared in interface `WorkspaceNotification` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L417).",
+        "The conflicting operation resolves to `Microsoft.ApiManagement/service/workspaces/notifications/recipientUsers`."
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `workspaceNotificationRecipientUserCreateOrUpdate` a distinct logical resource name such as `ServiceWorkspaceNotificationResourceGroup`. Pass that name through the `WorkspaceNotificationOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `WorkspaceNotification` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-B3DA9F7769E9",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ServiceWorkspaceNotification' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails/{email}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp",
+    "line": 548,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L548",
+    "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement",
+    "entrypoint": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/main.tsp",
+    "service": "apimanagement",
+    "resourceName": "ServiceWorkspaceNotification",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails/{email}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.apimanagement/service/workspaces/notifications/recipientemails|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientemails/{}",
+        "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications/recipientEmails",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails/{email}",
+        "resourceName": "ServiceWorkspaceNotification",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L445",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications/recipientemails|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientemails/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications/recipientEmails",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails/{email}",
+            "resourceName": "ServiceWorkspaceNotification"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientemails/{}",
+            "operationName": "workspaceNotificationRecipientEmailCreateOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails/{email}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L548",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.workspaceNotificationRecipientEmailCreateOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications/recipientemails|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientemails/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications/recipientEmails",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails/{email}",
+            "resourceName": "ServiceWorkspaceNotification"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.apimanagement/service/workspaces/notifications/recipientusers|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientusers/{}",
+        "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications/recipientUsers",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers/{userId}",
+        "resourceName": "ServiceWorkspaceNotification",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L445",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications/recipientusers|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientusers/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications/recipientUsers",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers/{userId}",
+            "resourceName": "ServiceWorkspaceNotification"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientusers/{}",
+            "operationName": "workspaceNotificationRecipientUserCreateOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers/{userId}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L491",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.workspaceNotificationRecipientUserCreateOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications/recipientusers|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientusers/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications/recipientUsers",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers/{userId}",
+            "resourceName": "ServiceWorkspaceNotification"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.apimanagement/service/workspaces/notifications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+        "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+        "resourceName": "ServiceWorkspaceNotification",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "operationName": "createOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L426",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.createOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "resourceName": "ServiceWorkspaceNotification"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L420",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "resourceName": "ServiceWorkspaceNotification"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientusers",
+            "operationName": "listByNotification",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L468",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.listByNotification",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "resourceName": "ServiceWorkspaceNotification"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L445",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "resourceName": "ServiceWorkspaceNotification"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}/recipientemails",
+            "operationName": "workspaceNotificationRecipientEmailListByNotification",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L526",
+            "operationQualifiedName": "Microsoft.ApiManagement.WorkspaceNotification.workspaceNotificationRecipientEmailListByNotification",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/workspaces/notifications|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/workspaces/{}/notifications/{}",
+            "resourceType": "Microsoft.ApiManagement/service/workspaces/notifications",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+            "resourceName": "ServiceWorkspaceNotification"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "workspaceNotificationRecipientEmailCreateOrUpdate",
+      "verb": "put",
+      "kind": "createOrUpdate",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L548",
+      "templateName": "WorkspaceNotificationOps.CreateOrUpdateSync",
+      "interfaceName": "WorkspaceNotification",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L417"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `workspaceNotificationRecipientEmailCreateOrUpdate` a distinct logical resource name such as `ServiceWorkspaceNotificationResourceGroup`. Pass that name through the `WorkspaceNotificationOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `WorkspaceNotification` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`workspaceNotificationRecipientEmailCreateOrUpdate` is a `PUT` createOrUpdate operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L548).",
+        "It is instantiated from `WorkspaceNotificationOps.CreateOrUpdateSync`.",
+        "It is declared in interface `WorkspaceNotification` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L417).",
+        "The conflicting operation resolves to `Microsoft.ApiManagement/service/workspaces/notifications/recipientEmails`."
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `workspaceNotificationRecipientEmailCreateOrUpdate` a distinct logical resource name such as `ServiceWorkspaceNotificationResourceGroup`. Pass that name through the `WorkspaceNotificationOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `WorkspaceNotification` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-71BC249C5F73",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ApiManagementProduct' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp",
+    "line": 341,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L341",
+    "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement",
+    "entrypoint": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/main.tsp",
+    "service": "apimanagement",
+    "resourceName": "ApiManagementProduct",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.apimanagement/service/products/apis|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis/{}",
+        "resourceType": "Microsoft.ApiManagement/service/products/apis",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}",
+        "resourceName": "ApiManagementProduct",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L256",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products/apis|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products/apis",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis/{}",
+            "operationName": "productApiCreateOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L341",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.productApiCreateOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products/apis|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products/apis",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}",
+            "resourceName": "ApiManagementProduct"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.apimanagement/service/products/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups/{}",
+        "resourceType": "Microsoft.ApiManagement/service/products/groups",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}",
+        "resourceName": "ApiManagementProduct",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L256",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups/{}",
+            "operationName": "productGroupCreateOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L423",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.productGroupCreateOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}",
+            "resourceName": "ApiManagementProduct"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+        "resourceType": "Microsoft.ApiManagement/service/products",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+        "resourceName": "ApiManagementProduct",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "head|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis/{}",
+            "operationName": "checkEntityExists",
+            "operationVerb": "head",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L330",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.checkEntityExists",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "operationName": "createOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L180",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.createOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "operationName": "delete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "operationKind": "delete",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L234",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.delete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L152",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/subscriptions",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/subscriptions",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L460",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.list",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis",
+            "operationName": "listByProduct",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L297",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.listByProduct",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L256",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis/{}",
+            "operationName": "productApiDelete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L365",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.productApiDelete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "head|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups/{}",
+            "operationName": "productGroupCheckEntityExists",
+            "operationVerb": "head",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L412",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.productGroupCheckEntityExists",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups/{}",
+            "operationName": "productGroupDelete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L446",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.productGroupDelete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups",
+            "operationName": "productGroupListByProduct",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L379",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.productGroupListByProduct",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "operationName": "update",
+            "operationVerb": "patch",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "operationKind": "update",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L210",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.update",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "productApiCreateOrUpdate",
+      "verb": "put",
+      "kind": "createOrUpdate",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L341",
+      "templateName": "ProductContractOps.CreateOrUpdateSync",
+      "interfaceName": "ProductContracts",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L150"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `productApiCreateOrUpdate` a distinct logical resource name such as `ApiManagementProductResourceGroup`. Pass that name through the `ProductContractOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ProductContracts` and forward it consistently to every lifecycle/list operation for this resource. Separately remodel `checkEntityExists`, `productApiDelete`, `productGroupCheckEntityExists`, `productGroupDelete` as lifecycle operations because their verbs are not valid action verbs.",
+      "evidence": [
+        "`productApiCreateOrUpdate` is a `PUT` createOrUpdate operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L341).",
+        "It is instantiated from `ProductContractOps.CreateOrUpdateSync`.",
+        "It is declared in interface `ProductContracts` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L150).",
+        "The conflicting operation resolves to `Microsoft.ApiManagement/service/products/apis`.",
+        "Lifecycle-looking operations classified as actions use unsupported action verbs: `checkEntityExists` (`HEAD`, [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L330)); `productApiDelete` (`DELETE`, [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L365)); `productGroupCheckEntityExists` (`HEAD`, [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L412)); `productGroupDelete` (`DELETE`, [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L446))."
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `productApiCreateOrUpdate` a distinct logical resource name such as `ApiManagementProductResourceGroup`. Pass that name through the `ProductContractOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ProductContracts` and forward it consistently to every lifecycle/list operation for this resource. Separately remodel `checkEntityExists`, `productApiDelete`, `productGroupCheckEntityExists`, `productGroupDelete` as lifecycle operations because their verbs are not valid action verbs."
+  },
+  {
+    "findingId": "NRNC-FD5EFDAD9020",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ApiManagementProduct' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp",
+    "line": 423,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L423",
+    "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement",
+    "entrypoint": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/main.tsp",
+    "service": "apimanagement",
+    "resourceName": "ApiManagementProduct",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.apimanagement/service/products/apis|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis/{}",
+        "resourceType": "Microsoft.ApiManagement/service/products/apis",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}",
+        "resourceName": "ApiManagementProduct",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L256",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products/apis|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products/apis",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis/{}",
+            "operationName": "productApiCreateOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L341",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.productApiCreateOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products/apis|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products/apis",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}",
+            "resourceName": "ApiManagementProduct"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.apimanagement/service/products/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups/{}",
+        "resourceType": "Microsoft.ApiManagement/service/products/groups",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}",
+        "resourceName": "ApiManagementProduct",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L256",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups/{}",
+            "operationName": "productGroupCreateOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L423",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.productGroupCreateOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products/groups|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products/groups",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}",
+            "resourceName": "ApiManagementProduct"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+        "resourceType": "Microsoft.ApiManagement/service/products",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+        "resourceName": "ApiManagementProduct",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L14",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L14",
+        "operations": [
+          {
+            "operationKey": "head|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis/{}",
+            "operationName": "checkEntityExists",
+            "operationVerb": "head",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L330",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.checkEntityExists",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "operationName": "createOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L180",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.createOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "operationName": "delete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "operationKind": "delete",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L234",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.delete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L152",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/subscriptions",
+            "operationName": "list",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/subscriptions",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L460",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.list",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis",
+            "operationName": "listByProduct",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L297",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.listByProduct",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products",
+            "operationName": "listByService",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L256",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.listByService",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/apis/{}",
+            "operationName": "productApiDelete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L365",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.productApiDelete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "head|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups/{}",
+            "operationName": "productGroupCheckEntityExists",
+            "operationVerb": "head",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L412",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.productGroupCheckEntityExists",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups/{}",
+            "operationName": "productGroupDelete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L446",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.productGroupDelete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}/groups",
+            "operationName": "productGroupListByProduct",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups",
+            "operationKind": "action",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L379",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.productGroupListByProduct",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          },
+          {
+            "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "operationName": "update",
+            "operationVerb": "patch",
+            "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "operationKind": "update",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L210",
+            "operationQualifiedName": "Microsoft.ApiManagement.ProductContracts.update",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.apimanagement/service/products|/subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/products/{}",
+            "resourceType": "Microsoft.ApiManagement/service/products",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+            "resourceName": "ApiManagementProduct"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "productGroupCreateOrUpdate",
+      "verb": "put",
+      "kind": "createOrUpdate",
+      "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L423",
+      "templateName": "ProductContractOps.CreateOrUpdateSync",
+      "interfaceName": "ProductContracts",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L150"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `productGroupCreateOrUpdate` a distinct logical resource name such as `ApiManagementProductResourceGroup`. Pass that name through the `ProductContractOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ProductContracts` and forward it consistently to every lifecycle/list operation for this resource. Separately remodel `checkEntityExists`, `productApiDelete`, `productGroupCheckEntityExists`, `productGroupDelete` as lifecycle operations because their verbs are not valid action verbs.",
+      "evidence": [
+        "`productGroupCreateOrUpdate` is a `PUT` createOrUpdate operation at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L423).",
+        "It is instantiated from `ProductContractOps.CreateOrUpdateSync`.",
+        "It is declared in interface `ProductContracts` at [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L150).",
+        "The conflicting operation resolves to `Microsoft.ApiManagement/service/products/groups`.",
+        "Lifecycle-looking operations classified as actions use unsupported action verbs: `checkEntityExists` (`HEAD`, [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L330)); `productApiDelete` (`DELETE`, [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L365)); `productGroupCheckEntityExists` (`HEAD`, [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L412)); `productGroupDelete` (`DELETE`, [source](https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L446))."
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `productGroupCreateOrUpdate` a distinct logical resource name such as `ApiManagementProductResourceGroup`. Pass that name through the `ProductContractOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ProductContracts` and forward it consistently to every lifecycle/list operation for this resource. Separately remodel `checkEntityExists`, `productApiDelete`, `productGroupCheckEntityExists`, `productGroupDelete` as lifecycle operations because their verbs are not valid action verbs."
+  }
+]

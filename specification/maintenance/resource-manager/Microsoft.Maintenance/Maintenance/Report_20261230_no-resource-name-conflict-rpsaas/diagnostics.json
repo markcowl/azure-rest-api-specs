@@ -1,0 +1,415 @@
+[
+  {
+    "findingId": "NRNC-2E99435B7C92",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ApplyUpdate' is used by both '/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}' and '/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp",
+    "line": 151,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L151",
+    "projectRoot": "specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance",
+    "entrypoint": "specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/main.tsp",
+    "service": "maintenance",
+    "resourceName": "ApplyUpdate",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+      "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+        "resourceType": "Microsoft.Maintenance/applyUpdates",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceGrandParentType}/{resourceGrandParentName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+        "resourceName": "ApplyUpdate",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L17",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L17",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "operationName": "getGrandParent",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceGrandParentType}/{resourceGrandParentName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L161",
+            "operationQualifiedName": "Microsoft.Maintenance.ApplyUpdates.getGrandParent",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "resourceType": "Microsoft.Maintenance/applyUpdates",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceGrandParentType}/{resourceGrandParentName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "resourceName": "ApplyUpdate"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+        "resourceType": "Microsoft.Maintenance/applyUpdates",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+        "resourceName": "ApplyUpdate",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L17",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L17",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "operationName": "getParent",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L151",
+            "operationQualifiedName": "Microsoft.Maintenance.ApplyUpdates.getParent",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "resourceType": "Microsoft.Maintenance/applyUpdates",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "resourceName": "ApplyUpdate"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+        "resourceType": "Microsoft.Maintenance/applyUpdates",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+        "resourceName": "ApplyUpdate",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L17",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L17",
+        "operations": [
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "operationName": "createOrUpdateOrCancel",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L225",
+            "operationQualifiedName": "Microsoft.Maintenance.ApplyUpdateOperationGroup.createOrUpdateOrCancel",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "resourceType": "Microsoft.Maintenance/applyUpdates",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "resourceName": "ApplyUpdate"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L215",
+            "operationQualifiedName": "Microsoft.Maintenance.ApplyUpdateOperationGroup.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "resourceType": "Microsoft.Maintenance/applyUpdates",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "resourceName": "ApplyUpdate"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "getParent",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L151",
+      "templateName": "ApplyParentUpdateOps.Read",
+      "interfaceName": "ApplyUpdates",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L149"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `getParent` a distinct logical resource name such as `ApplyUpdateResourceGroup`. Pass that name through the `ApplyParentUpdateOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ApplyUpdates` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`getParent` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L151).",
+        "It is instantiated from `ApplyParentUpdateOps.Read`.",
+        "It is declared in interface `ApplyUpdates` at [source](https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L149).",
+        "The conflicting operation resolves to `Microsoft.Maintenance/applyUpdates`."
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `getParent` a distinct logical resource name such as `ApplyUpdateResourceGroup`. Pass that name through the `ApplyParentUpdateOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ApplyUpdates` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-074B9D98E2E0",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ApplyUpdate' is used by both '/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}' and '/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceGrandParentType}/{resourceGrandParentName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp",
+    "line": 161,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L161",
+    "projectRoot": "specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance",
+    "entrypoint": "specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/main.tsp",
+    "service": "maintenance",
+    "resourceName": "ApplyUpdate",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+      "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceGrandParentType}/{resourceGrandParentName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+        "resourceType": "Microsoft.Maintenance/applyUpdates",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceGrandParentType}/{resourceGrandParentName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+        "resourceName": "ApplyUpdate",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L17",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L17",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "operationName": "getGrandParent",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceGrandParentType}/{resourceGrandParentName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L161",
+            "operationQualifiedName": "Microsoft.Maintenance.ApplyUpdates.getGrandParent",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "resourceType": "Microsoft.Maintenance/applyUpdates",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceGrandParentType}/{resourceGrandParentName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "resourceName": "ApplyUpdate"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+        "resourceType": "Microsoft.Maintenance/applyUpdates",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+        "resourceName": "ApplyUpdate",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L17",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L17",
+        "operations": [
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "operationName": "getParent",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L151",
+            "operationQualifiedName": "Microsoft.Maintenance.ApplyUpdates.getParent",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "resourceType": "Microsoft.Maintenance/applyUpdates",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "resourceName": "ApplyUpdate"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+        "resourceType": "Microsoft.Maintenance/applyUpdates",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+        "resourceName": "ApplyUpdate",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L17",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L17",
+        "operations": [
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "operationName": "createOrUpdateOrCancel",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L225",
+            "operationQualifiedName": "Microsoft.Maintenance.ApplyUpdateOperationGroup.createOrUpdateOrCancel",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "resourceType": "Microsoft.Maintenance/applyUpdates",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "resourceName": "ApplyUpdate"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L215",
+            "operationQualifiedName": "Microsoft.Maintenance.ApplyUpdateOperationGroup.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/applyupdates|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/applyupdates/{}",
+            "resourceType": "Microsoft.Maintenance/applyUpdates",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+            "resourceName": "ApplyUpdate"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "getGrandParent",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L161",
+      "templateName": "ApplyUpdateGrandParentOps.Read",
+      "interfaceName": "ApplyUpdates",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L149"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `getGrandParent` a distinct logical resource name such as `ApplyUpdateResourceGroup`. Pass that name through the `ApplyUpdateGrandParentOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ApplyUpdates` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`getGrandParent` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L161).",
+        "It is instantiated from `ApplyUpdateGrandParentOps.Read`.",
+        "It is declared in interface `ApplyUpdates` at [source](https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L149).",
+        "The conflicting operation resolves to `Microsoft.Maintenance/applyUpdates`."
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `getGrandParent` a distinct logical resource name such as `ApplyUpdateResourceGroup`. Pass that name through the `ApplyUpdateGrandParentOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ApplyUpdates` and forward it consistently to every lifecycle/list operation for this resource."
+  },
+  {
+    "findingId": "NRNC-7D40CFCC667A",
+    "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "severity": "warning",
+    "message": "Resources must have unique names. Resource name 'ConfigurationAssignment' is used by both '/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}' and '/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}'. Provide a unique resource name when instantiating the resource operations.",
+    "sourceFile": "specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp",
+    "line": 91,
+    "column": 3,
+    "sourceUrl": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L91",
+    "projectRoot": "specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance",
+    "entrypoint": "specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/main.tsp",
+    "service": "maintenance",
+    "resourceName": "ConfigurationAssignment",
+    "conflictingInstancePaths": [
+      "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+      "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}"
+    ],
+    "correlationState": "matched",
+    "correlatedResources": [
+      {
+        "resourceKey": "microsoft.maintenance/configurationassignments|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+        "resourceType": "Microsoft.Maintenance/configurationAssignments",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+        "resourceName": "ConfigurationAssignment",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L16",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L16",
+        "operations": [
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+            "operationName": "createOrUpdateParent",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L101",
+            "operationQualifiedName": "Microsoft.Maintenance.ConfigurationAssignments.createOrUpdateParent",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/configurationassignments|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+            "resourceType": "Microsoft.Maintenance/configurationAssignments",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+            "resourceName": "ConfigurationAssignment"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+            "operationName": "deleteParent",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+            "operationKind": "delete",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L111",
+            "operationQualifiedName": "Microsoft.Maintenance.ConfigurationAssignments.deleteParent",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/configurationassignments|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+            "resourceType": "Microsoft.Maintenance/configurationAssignments",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+            "resourceName": "ConfigurationAssignment"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+            "operationName": "getParent",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L91",
+            "operationQualifiedName": "Microsoft.Maintenance.ConfigurationAssignments.getParent",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/configurationassignments|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+            "resourceType": "Microsoft.Maintenance/configurationAssignments",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+            "resourceName": "ConfigurationAssignment"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/configurationassignments",
+            "operationName": "listParent",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments",
+            "operationKind": "list",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L125",
+            "operationQualifiedName": "Microsoft.Maintenance.ConfigurationAssignments.listParent",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/configurationassignments|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+            "resourceType": "Microsoft.Maintenance/configurationAssignments",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+            "resourceName": "ConfigurationAssignment"
+          }
+        ]
+      },
+      {
+        "resourceKey": "microsoft.maintenance/configurationassignments|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+        "resourceType": "Microsoft.Maintenance/configurationAssignments",
+        "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+        "resourceName": "ConfigurationAssignment",
+        "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L16",
+        "authoredSource": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L16",
+        "operations": [
+          {
+            "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+            "operationName": "createOrUpdate",
+            "operationVerb": "put",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+            "operationKind": "createOrUpdate",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L191",
+            "operationQualifiedName": "Microsoft.Maintenance.ConfigurationAssignmentOperationGroup.createOrUpdate",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/configurationassignments|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+            "resourceType": "Microsoft.Maintenance/configurationAssignments",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+            "resourceName": "ConfigurationAssignment"
+          },
+          {
+            "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+            "operationName": "delete",
+            "operationVerb": "delete",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+            "operationKind": "delete",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L201",
+            "operationQualifiedName": "Microsoft.Maintenance.ConfigurationAssignmentOperationGroup.delete",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/configurationassignments|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+            "resourceType": "Microsoft.Maintenance/configurationAssignments",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+            "resourceName": "ConfigurationAssignment"
+          },
+          {
+            "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+            "operationName": "get",
+            "operationVerb": "get",
+            "operationPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+            "operationKind": "read",
+            "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L181",
+            "operationQualifiedName": "Microsoft.Maintenance.ConfigurationAssignmentOperationGroup.get",
+            "operationColumn": 3,
+            "resourceKey": "microsoft.maintenance/configurationassignments|/subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/providers/microsoft.maintenance/configurationassignments/{}",
+            "resourceType": "Microsoft.Maintenance/configurationAssignments",
+            "resourceInstancePath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+            "resourceName": "ConfigurationAssignment"
+          }
+        ]
+      }
+    ],
+    "triggerOperation": {
+      "name": "getParent",
+      "verb": "get",
+      "kind": "read",
+      "definition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L91",
+      "templateName": "ConfigurationAssignmentOps.Read",
+      "interfaceName": "ConfigurationAssignments",
+      "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L88"
+    },
+    "recommendation": {
+      "kind": "add-template-resource-name",
+      "text": "Give the operation set containing `getParent` a distinct logical resource name such as `ConfigurationAssignmentResourceGroup`. Pass that name through the `ConfigurationAssignmentOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ConfigurationAssignments` and forward it consistently to every lifecycle/list operation for this resource.",
+      "evidence": [
+        "`getParent` is a `GET` read operation at [source](https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L91).",
+        "It is instantiated from `ConfigurationAssignmentOps.Read`.",
+        "It is declared in interface `ConfigurationAssignments` at [source](https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L88).",
+        "The conflicting operation resolves to `Microsoft.Maintenance/configurationAssignments`."
+      ]
+    },
+    "suggestedFix": "Give the operation set containing `getParent` a distinct logical resource name such as `ConfigurationAssignmentResourceGroup`. Pass that name through the `ConfigurationAssignmentOps.Read` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `ConfigurationAssignments` and forward it consistently to every lifecycle/list operation for this resource."
+  }
+]

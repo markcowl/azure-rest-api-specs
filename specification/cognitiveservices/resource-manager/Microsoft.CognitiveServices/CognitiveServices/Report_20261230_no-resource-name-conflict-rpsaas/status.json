@@ -1,0 +1,322 @@
+{
+  "service": "cognitiveservices",
+  "projectRoot": "specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices",
+  "entrypoint": "specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/main.tsp",
+  "classification": "main-bearing",
+  "sourceSha": "64f63169796b004ff32d546e12649097967dc565",
+  "sourceLockHash": "3d022e618f2c345beae770e9dfbc45bdf84be22faed6e1ca3526499aff6d1873",
+  "reportLockHash": "b514085ce65ffdd418fcaf2f1f55acbe8de0cce3c8821b7dbbb38d15afe3920f",
+  "projectInputHash": "ffb9db55182ab7935e830e187a0d13dceda98460c2fbd67e5be369a5ead22728",
+  "toolVersion": "1.8.0",
+  "toolSourceCommit": "991895ea98ad3281594fbdb3ac298571ef55f151",
+  "toolSourceHash": "9c97a52484e7b8bd222d7bdeccf4cd57a56fc8931c781618d8fe7c94867153b1",
+  "compilerVersion": "1.19.0",
+  "armLibraryVersion": "0.75.1",
+  "rulesetVersion": "0.75.1",
+  "analysis": {
+    "ruleCode": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+    "ruleSourceCommit": "6a4865808cd7429cdb1ae1758ecc6b24212f89c9",
+    "sourceCommitEvidence": "rule-baseline",
+    "operationCorrelationMode": "logical-name-and-path",
+    "linterConfiguration": "selected-rule-only",
+    "configuredRulesetValidation": "without-running-rules"
+  },
+  "reportDirectory": "Report_20261230_no-resource-name-conflict-rpsaas",
+  "status": "succeeded-findings",
+  "resourceCount": 42,
+  "operationCount": 196,
+  "diagnosticCount": 1,
+  "findingCount": 1,
+  "affectedLogicalNames": [
+    "CognitiveServicesAccount"
+  ],
+  "correlatedResourceCount": 2,
+  "matchedDiagnosticCount": 1,
+  "partialDiagnosticCount": 0,
+  "unmatchedDiagnosticCount": 0,
+  "targetDiagnostics": [
+    {
+      "findingId": "NRNC-CA49989EB7A4",
+      "code": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+      "severity": "warning",
+      "message": "Resources must have unique names. Resource name 'CognitiveServicesAccount' is used by both '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}' and '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/testRaiExternalSafetyProvider/{safetyProviderName}'. Provide a unique resource name when instantiating the resource operations.",
+      "sourceFile": "specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp",
+      "line": 288,
+      "column": 3,
+      "sourceUrl": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L288",
+      "projectRoot": "specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices",
+      "entrypoint": "specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/main.tsp",
+      "service": "cognitiveservices",
+      "resourceName": "CognitiveServicesAccount",
+      "conflictingInstancePaths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/testRaiExternalSafetyProvider/{safetyProviderName}"
+      ],
+      "correlationState": "matched",
+      "correlatedResources": [
+        {
+          "resourceKey": "microsoft.cognitiveservices/accounts/testraiexternalsafetyprovider|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/testraiexternalsafetyprovider/{}",
+          "resourceType": "Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/testRaiExternalSafetyProvider/{safetyProviderName}",
+          "resourceName": "CognitiveServicesAccount",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/testraiexternalsafetyprovider/{}",
+              "operationName": "createOrUpdate",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/testRaiExternalSafetyProvider/{safetyProviderName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L288",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.createOrUpdate",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts/testraiexternalsafetyprovider|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/testraiexternalsafetyprovider/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/testRaiExternalSafetyProvider/{safetyProviderName}",
+              "resourceName": "CognitiveServicesAccount"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L201",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts/testraiexternalsafetyprovider|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/testraiexternalsafetyprovider/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/testRaiExternalSafetyProvider/{safetyProviderName}",
+              "resourceName": "CognitiveServicesAccount"
+            }
+          ]
+        },
+        {
+          "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+          "resourceType": "Microsoft.CognitiveServices/accounts",
+          "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+          "resourceName": "CognitiveServicesAccount",
+          "resourceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L15",
+          "authoredSource": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L15",
+          "operations": [
+            {
+              "operationKey": "put|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "operationName": "create",
+              "operationVerb": "put",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "operationKind": "createOrUpdate",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L146",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.create",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "resourceName": "CognitiveServicesAccount"
+            },
+            {
+              "operationKey": "delete|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "operationName": "delete",
+              "operationVerb": "delete",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "operationKind": "delete",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L188",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.delete",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "resourceName": "CognitiveServicesAccount"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/evaluatedeploymentpolicies",
+              "operationName": "evaluateDeploymentPolicies",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/evaluateDeploymentPolicies",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L311",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.evaluateDeploymentPolicies",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "resourceName": "CognitiveServicesAccount"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "operationName": "get",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "operationKind": "read",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L140",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.get",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "resourceName": "CognitiveServicesAccount"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/providers/microsoft.cognitiveservices/accounts",
+              "operationName": "list",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/providers/Microsoft.CognitiveServices/accounts",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L207",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.list",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "resourceName": "CognitiveServicesAccount"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts",
+              "operationName": "listByResourceGroup",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts",
+              "operationKind": "list",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L201",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.listByResourceGroup",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "resourceName": "CognitiveServicesAccount"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/listkeys",
+              "operationName": "listKeys",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/listKeys",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L213",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.listKeys",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "resourceName": "CognitiveServicesAccount"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/models",
+              "operationName": "listModels",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/models",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L262",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.listModels",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "resourceName": "CognitiveServicesAccount"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/skus",
+              "operationName": "listSkus",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/skus",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L229",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.listSkus",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "resourceName": "CognitiveServicesAccount"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/usages",
+              "operationName": "listUsages",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/usages",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L242",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.listUsages",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "resourceName": "CognitiveServicesAccount"
+            },
+            {
+              "operationKey": "get|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/privatelinkresources",
+              "operationName": "privateLinkResourcesList",
+              "operationVerb": "get",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/privateLinkResources",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L275",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.privateLinkResourcesList",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "resourceName": "CognitiveServicesAccount"
+            },
+            {
+              "operationKey": "post|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/regeneratekey",
+              "operationName": "regenerateKey",
+              "operationVerb": "post",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/regenerateKey",
+              "operationKind": "action",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L219",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.regenerateKey",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "resourceName": "CognitiveServicesAccount"
+            },
+            {
+              "operationKey": "patch|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "operationName": "update",
+              "operationVerb": "patch",
+              "operationPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "operationKind": "update",
+              "operationDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L167",
+              "operationQualifiedName": "Microsoft.CognitiveServices.Accounts.update",
+              "operationColumn": 3,
+              "resourceKey": "microsoft.cognitiveservices/accounts|/subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}",
+              "resourceType": "Microsoft.CognitiveServices/accounts",
+              "resourceInstancePath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+              "resourceName": "CognitiveServicesAccount"
+            }
+          ]
+        }
+      ],
+      "triggerOperation": {
+        "name": "createOrUpdate",
+        "verb": "put",
+        "kind": "createOrUpdate",
+        "definition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L288",
+        "templateName": "AccountOps.CreateOrUpdateSync",
+        "interfaceName": "Accounts",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L138"
+      },
+      "recommendation": {
+        "kind": "add-template-resource-name",
+        "text": "Give the operation set containing `createOrUpdate` a distinct logical resource name such as `CognitiveServicesAccountResourceGroup`. Pass that name through the `AccountOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `Accounts` and forward it consistently to every lifecycle/list operation for this resource.",
+        "evidence": [
+          "`createOrUpdate` is a `PUT` createOrUpdate operation at [source](https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L288).",
+          "It is instantiated from `AccountOps.CreateOrUpdateSync`.",
+          "It is declared in interface `Accounts` at [source](https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L138).",
+          "The conflicting operation resolves to `Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider`."
+        ]
+      },
+      "suggestedFix": "Give the operation set containing `createOrUpdate` a distinct logical resource name such as `CognitiveServicesAccountResourceGroup`. Pass that name through the `AccountOps.CreateOrUpdateSync` invocation using its `OverrideResourceName` argument, or add a `ResourceName` parameter to the containing interface template `Accounts` and forward it consistently to every lifecycle/list operation for this resource."
+    }
+  ],
+  "diagnostics": {
+    "errors": 0,
+    "warnings": 1,
+    "total": 1
+  },
+  "outputHashes": {
+    "resourcesCsv": "9f4b0abd12e551925eb006a95071e6c211059f64c68647eff5b9f4e32f313455",
+    "operationsCsv": "681bc12f6488eb860bd45c9b85409116dfb2078fe176dc73eaec5e11ee69017b",
+    "diagnosticsJson": "047deffd19784e1cb68ee64010eae19c8613dfd95948f1a5eb3b0e2d823bb2a1",
+    "readmeMd": "b6800f654b9ab94c492fa5c1e9590de0cc4be2453e2780cff167f860253cc902",
+    "statusJson": "239c8f87639d5cd0533cfb8f1372c06a1333e6cf189ba198e6b69b363294a34f"
+  }
+}

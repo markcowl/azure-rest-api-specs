@@ -1,0 +1,1832 @@
+{
+  "schemaVersion": 1,
+  "reports": [
+    {
+      "label": "main",
+      "report": "Report_20261230_no-resource-name-conflict-main",
+      "repository": "Azure/azure-rest-api-specs",
+      "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+      "sourceTimestamp": "2026-12-30T10:31:29+08:00",
+      "generationTimestamp": "2026-12-30T03:15:23.977Z",
+      "manifestSha256": "2d3969aeacc3702a113df474248a2be13d58cccf529bf3254a7345903e7697a5",
+      "projectCount": 381,
+      "findingCount": 57,
+      "affectedProjectCount": 21,
+      "statusCounts": {
+        "skipped-client-only": 9,
+        "succeeded-clean": 306,
+        "succeeded-findings": 21,
+        "zero-resource": 45
+      },
+      "sourceLockHash": "184f49adab2ea4cd1561b0b765eb99a8f6f15d0e2a2adfb1ec9fb8a9e5c1ca0c",
+      "reportLockHash": "d03bb001b4e565438b27c05268dbcc8ad0ead6e90b918c6544eace525738e5c6",
+      "tool": {
+        "packageName": "@azure-tools/typespec-arm-resource-data-report",
+        "packageVersion": "1.8.0",
+        "referenceCommit": "3ba9641a2e33328c2a7154b62d73080405c0ea3c",
+        "sourceCommit": "991895ea98ad3281594fbdb3ac298571ef55f151",
+        "sourceHash": "9c97a52484e7b8bd222d7bdeccf4cd57a56fc8931c781618d8fe7c94867153b1"
+      }
+    },
+    {
+      "label": "RPSaaSMaster",
+      "report": "Report_20261230_no-resource-name-conflict-rpsaas",
+      "repository": "Azure/azure-rest-api-specs-pr",
+      "sourceSha": "64f63169796b004ff32d546e12649097967dc565",
+      "sourceTimestamp": "2026-12-29T10:42:52-08:00",
+      "generationTimestamp": "2026-12-30T03:15:15.361Z",
+      "manifestSha256": "49caa1823b9c2b187c1ddd531f90ce826471e072568488abe009c122df65b74c",
+      "projectCount": 202,
+      "findingCount": 9,
+      "affectedProjectCount": 3,
+      "statusCounts": {
+        "failed-compilation": 1,
+        "skipped-client-only": 1,
+        "succeeded-clean": 182,
+        "succeeded-findings": 3,
+        "zero-resource": 15
+      },
+      "sourceLockHash": "3d022e618f2c345beae770e9dfbc45bdf84be22faed6e1ca3526499aff6d1873",
+      "reportLockHash": "b514085ce65ffdd418fcaf2f1f55acbe8de0cce3c8821b7dbbb38d15afe3920f",
+      "tool": {
+        "packageName": "@azure-tools/typespec-arm-resource-data-report",
+        "packageVersion": "1.8.0",
+        "referenceCommit": "3ba9641a2e33328c2a7154b62d73080405c0ea3c",
+        "sourceCommit": "991895ea98ad3281594fbdb3ac298571ef55f151",
+        "sourceHash": "9c97a52484e7b8bd222d7bdeccf4cd57a56fc8931c781618d8fe7c94867153b1"
+      }
+    }
+  ],
+  "summary": {
+    "uniqueFindings": 60,
+    "sharedFindings": 6,
+    "mainOnlyFindings": 51,
+    "comparisonOnlyFindings": 3,
+    "affectedProjects": 22,
+    "mainOnlyAffectedProjectsAbsentFromComparison": 19
+  },
+  "findings": [
+    {
+      "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement",
+      "findingId": "NRNC-71BC249C5F73",
+      "resourceName": "ApiManagementProduct",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/apis/{apiId}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "productApiCreateOrUpdate",
+        "verb": "put",
+        "kind": "createOrUpdate",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L341",
+        "templateName": "ProductContractOps.CreateOrUpdateSync",
+        "interfaceName": "ProductContracts",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L150"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L341",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement",
+      "findingId": "NRNC-AF9B188EF525",
+      "resourceName": "ServiceWorkspaceGroup",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "create",
+        "verb": "put",
+        "kind": "createOrUpdate",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L586",
+        "templateName": "WorkspaceGroupOps.CreateOrUpdateSync",
+        "interfaceName": "WorkspaceGroup",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L409"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L586",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement",
+      "findingId": "NRNC-B3DA9F7769E9",
+      "resourceName": "ServiceWorkspaceNotification",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails/{email}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientEmails/{email}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "workspaceNotificationRecipientEmailCreateOrUpdate",
+        "verb": "put",
+        "kind": "createOrUpdate",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L548",
+        "templateName": "WorkspaceNotificationOps.CreateOrUpdateSync",
+        "interfaceName": "WorkspaceNotification",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L417"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L548",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement",
+      "findingId": "NRNC-BCCE12187908",
+      "resourceName": "ApiManagementGroup",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "create",
+        "verb": "put",
+        "kind": "createOrUpdate",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L333",
+        "templateName": "GroupContractOps.CreateOrUpdateSync",
+        "interfaceName": "GroupContracts",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L156"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/GroupContract.tsp#L333",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement",
+      "findingId": "NRNC-EF9B51299389",
+      "resourceName": "ServiceWorkspaceNotification",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers/{userId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/notifications/{notificationName}/recipientUsers/{userId}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "workspaceNotificationRecipientUserCreateOrUpdate",
+        "verb": "put",
+        "kind": "createOrUpdate",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L491",
+        "templateName": "WorkspaceNotificationOps.CreateOrUpdateSync",
+        "interfaceName": "WorkspaceNotification",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L417"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/NotificationContract.tsp#L491",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement",
+      "findingId": "NRNC-FD5EFDAD9020",
+      "resourceName": "ApiManagementProduct",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/products/{productId}/groups/{groupId}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "productGroupCreateOrUpdate",
+        "verb": "put",
+        "kind": "createOrUpdate",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L423",
+        "templateName": "ProductContractOps.CreateOrUpdateSync",
+        "interfaceName": "ProductContracts",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L150"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/ProductContract.tsp#L423",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/app/resource-manager/Microsoft.App/ContainerApps",
+      "findingId": "NRNC-B9BA76D3D136",
+      "resourceName": "ContainerAppLabelHistory",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistory/{labelName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistories/{labelName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}/labelHistories/{labelName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getLabelHistory",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L141",
+        "templateName": "LabelHistoryOps.Read",
+        "interfaceName": "ContainerAppsLabelHistory",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L138"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/app/resource-manager/Microsoft.App/ContainerApps/LabelHistory.tsp#L141",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment",
+      "findingId": "NRNC-D1395B591722",
+      "resourceName": "DenyAssignment",
+      "paths": [
+        "/{denyAssignmentId}",
+        "/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}"
+      ],
+      "targetPath": "/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L115",
+        "templateName": "Extension.Read",
+        "interfaceName": "DenyAssignments",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L113"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/DenyAssignment/DenyAssignment.tsp#L115",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment",
+      "findingId": "NRNC-40D733F7C03F",
+      "resourceName": "RoleAssignment",
+      "paths": [
+        "/{roleAssignmentId}",
+        "/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}"
+      ],
+      "targetPath": "/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L154",
+        "templateName": "RoleAssignmentQuerysOps.Read",
+        "interfaceName": "RoleAssignments",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L152"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleAssignment/RoleAssignment.tsp#L154",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/automation/resource-manager/Microsoft.Automation/Automation",
+      "findingId": "NRNC-2667E0F96139",
+      "resourceName": "AutomationAccount",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/softwareUpdateConfigurationRuns/{softwareUpdateConfigurationRunId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/softwareUpdateConfigurationRuns/{softwareUpdateConfigurationRunId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "softwareUpdateConfigurationRunsGetById",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/AutomationAccount.tsp#L409",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "AutomationAccounts",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/AutomationAccount.tsp#L61"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/AutomationAccount.tsp#L409",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/automation/resource-manager/Microsoft.Automation/Automation",
+      "findingId": "NRNC-26BE2077A29D",
+      "resourceName": "Job",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/jobs/{jobName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/jobs/{jobName}/streams/{jobStreamId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/jobs/{jobName}/streams/{jobStreamId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "jobStreamGet",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/Job.tsp#L187",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "Jobs",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/Job.tsp#L28"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/Job.tsp#L187",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/automation/resource-manager/Microsoft.Automation/Automation",
+      "findingId": "NRNC-410C2BDC8ADA",
+      "resourceName": "DscNode",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/nodes/{nodeId}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/nodes/{nodeId}/reports/{reportId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/nodes/{nodeId}/reports/{reportId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "nodeReportsGet",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/DscNode.tsp#L115",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "DscNodes",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/DscNode.tsp#L29"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/DscNode.tsp#L115",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/automation/resource-manager/Microsoft.Automation/Automation",
+      "findingId": "NRNC-68307085AF1B",
+      "resourceName": "AutomationAccount",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/softwareUpdateConfigurationMachineRuns/{softwareUpdateConfigurationMachineRunId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/softwareUpdateConfigurationMachineRuns/{softwareUpdateConfigurationMachineRunId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "getById",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/AutomationAccount.tsp#L348",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "AutomationAccounts",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/AutomationAccount.tsp#L61"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/AutomationAccount.tsp#L348",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/automation/resource-manager/Microsoft.Automation/Automation",
+      "findingId": "NRNC-71F6DD2B8FB9",
+      "resourceName": "SourceControl",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/sourceControls/{sourceControlName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/sourceControls/{sourceControlName}/sourceControlSyncJobs/{sourceControlSyncJobId}/streams/{streamId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/sourceControls/{sourceControlName}/sourceControlSyncJobs/{sourceControlSyncJobId}/streams/{streamId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "sourceControlSyncJobStreamsGet",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/SourceControl.tsp#L180",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "SourceControls",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/SourceControl.tsp#L40"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/SourceControl.tsp#L180",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/automation/resource-manager/Microsoft.Automation/Automation",
+      "findingId": "NRNC-B3E04F037A8E",
+      "resourceName": "SourceControl",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/sourceControls/{sourceControlName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/sourceControls/{sourceControlName}/sourceControlSyncJobs/{sourceControlSyncJobId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/sourceControls/{sourceControlName}/sourceControlSyncJobs/{sourceControlSyncJobId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "create",
+        "verb": "put",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/SourceControl.tsp#L100",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "SourceControls",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/SourceControl.tsp#L40"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/SourceControl.tsp#L100",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/automation/resource-manager/Microsoft.Automation/Automation",
+      "findingId": "NRNC-DE64D948EB28",
+      "resourceName": "AutomationAccount",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/nodecounts/{countType}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/nodecounts/{countType}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "nodeCountInformationGet",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/AutomationAccount.tsp#L119",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "AutomationAccounts",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/AutomationAccount.tsp#L61"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/automation/resource-manager/Microsoft.Automation/Automation/AutomationAccount.tsp#L119",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices",
+      "findingId": "NRNC-CA49989EB7A4",
+      "resourceName": "CognitiveServicesAccount",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/testRaiExternalSafetyProvider/{safetyProviderName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{accountName}/testRaiExternalSafetyProvider/{safetyProviderName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "createOrUpdate",
+        "verb": "put",
+        "kind": "createOrUpdate",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L288",
+        "templateName": "AccountOps.CreateOrUpdateSync",
+        "interfaceName": "Accounts",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L138"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L288",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        },
+        "RPSaaSMaster": {
+          "repository": "Azure/azure-rest-api-specs-pr",
+          "sourceSha": "64f63169796b004ff32d546e12649097967dc565",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/Account.tsp#L288",
+          "report": "Report_20261230_no-resource-name-conflict-rpsaas"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute",
+      "findingId": "NRNC-304BED8444ED",
+      "resourceName": "VirtualMachinesDiagnosticRunCommands",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/diagnosticRunCommands/{runCommandName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/virtualMachines/{instanceId}/diagnosticRunCommands/{runCommandName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/virtualMachines/{instanceId}/diagnosticRunCommands/{runCommandName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/VirtualMachineDiagnosticRunCommand.tsp#L138",
+        "templateName": "VirtualMachineScaleSetVMDiagnosticRunCommandOps.Read",
+        "interfaceName": "VirtualMachineScaleSetVMDiagnosticRunCommands",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/VirtualMachineDiagnosticRunCommand.tsp#L136"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/VirtualMachineDiagnosticRunCommand.tsp#L138",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute",
+      "findingId": "NRNC-DFE0C5F7B988",
+      "resourceName": "VirtualMachinesRunCommands",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/runCommands/{runCommandName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/virtualMachines/{instanceId}/runCommands/{runCommandName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/virtualMachines/{instanceId}/runCommands/{runCommandName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/VirtualMachineRunCommand.tsp#L165",
+        "templateName": "VirtualMachineScaleSetVMRunCommandOps.Read",
+        "interfaceName": "VirtualMachineScaleSetVMRunCommands",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/VirtualMachineRunCommand.tsp#L163"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/VirtualMachineRunCommand.tsp#L165",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB",
+      "findingId": "NRNC-6F37822FDE8A",
+      "resourceName": "ClusterResource",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands/{commandId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands/{commandId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "getCommandAsync",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L174",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "ClusterResources",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L54"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L174",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB",
+      "findingId": "NRNC-A1889D853735",
+      "resourceName": "ClusterResource",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups/{backupId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups/{backupId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "getBackup",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L218",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "ClusterResources",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L54"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/ClusterResource.tsp#L218",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter",
+      "findingId": "NRNC-CD7DC82E78F9",
+      "resourceName": "CatalogsImageDefinitions",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}/catalogs/{catalogName}/imageDefinitions/{imageDefinitionName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/projects/{projectName}/catalogs/{catalogName}/imageDefinitions/{imageDefinitionName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/projects/{projectName}/catalogs/{catalogName}/imageDefinitions/{imageDefinitionName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getByProjectCatalog",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/ImageDefinition.tsp#L139",
+        "templateName": "ProjectCatalogImageDefinitionOps.Read",
+        "interfaceName": "ProjectCatalogImageDefinitions",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/ImageDefinition.tsp#L137"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/ImageDefinition.tsp#L139",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter",
+      "findingId": "NRNC-FCBEE75CB4F1",
+      "resourceName": "ImageDefinitionsBuilds",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}/catalogs/{catalogName}/imageDefinitions/{imageDefinitionName}/builds/{buildName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/projects/{projectName}/catalogs/{catalogName}/imageDefinitions/{imageDefinitionName}/builds/{buildName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/projects/{projectName}/catalogs/{catalogName}/imageDefinitions/{imageDefinitionName}/builds/{buildName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/ImageDefinitionBuild.tsp#L152",
+        "templateName": "ProjectCatalogImageDefinitionBuildOps.Read",
+        "interfaceName": "ProjectCatalogImageDefinitionBuild",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/ImageDefinitionBuild.tsp#L150"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/devcenter/resource-manager/Microsoft.DevCenter/DevCenter/ImageDefinitionBuild.tsp#L152",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+      "findingId": "NRNC-16349D3BEC17",
+      "resourceName": "ExternalResourceApplication",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/applications/{applicationName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L226",
+        "templateName": "Azure.ResourceManager.Extension.Read",
+        "interfaceName": "ArcApplications",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L224"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L226",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+      "findingId": "NRNC-18E59C389215",
+      "resourceName": "ExternalResourceGroup",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/groups/{groupName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/groups/{groupName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/groups/{groupName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L331",
+        "templateName": "Azure.ResourceManager.Extension.Read",
+        "interfaceName": "ArcGroups",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L329"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L331",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+      "findingId": "NRNC-47B4FA8E1671",
+      "resourceName": "ExternalResourceCertificate",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/certificates/{certificateName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L247",
+        "templateName": "Azure.ResourceManager.Extension.Read",
+        "interfaceName": "ArcCertificates",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L245"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L247",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+      "findingId": "NRNC-5360F1BC2BD5",
+      "resourceName": "ExternalResourceFirmwareResource",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/firmwareResources/{firmwareResourceName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L373",
+        "templateName": "Azure.ResourceManager.Extension.Read",
+        "interfaceName": "ArcFirmwareResources",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L371"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L373",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+      "findingId": "NRNC-5C6A1D07EAF4",
+      "resourceName": "ExternalResourceService",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/services/{serviceName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/services/{serviceName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/services/{serviceName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L310",
+        "templateName": "Azure.ResourceManager.Extension.Read",
+        "interfaceName": "ArcServices",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L308"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L310",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+      "findingId": "NRNC-702954012656",
+      "resourceName": "ExternalResourceUser",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/users/{userName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/users/{userName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/users/{userName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L289",
+        "templateName": "Azure.ResourceManager.Extension.Read",
+        "interfaceName": "ArcUsers",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L287"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L289",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+      "findingId": "NRNC-C5BAEC959571",
+      "resourceName": "ExternalResourceDeviceInfo",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/deviceInfos/{deviceInfoName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L352",
+        "templateName": "Azure.ResourceManager.Extension.Read",
+        "interfaceName": "ArcDeviceInfos",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L350"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L352",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory",
+      "findingId": "NRNC-F86B63FDB89D",
+      "resourceName": "ExternalResourceWindowsRole",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.GuestConfiguration/windowsRoles/{windowsRoleName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L268",
+        "templateName": "Azure.ResourceManager.Extension.Read",
+        "interfaceName": "ArcWindowsRoles",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L266"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory/resources.tsp#L268",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight",
+      "findingId": "NRNC-0BB96E485E8D",
+      "resourceName": "Cluster",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/configurations/{configurationName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/configurations/{configurationName}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L145",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "Configurations",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L106"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L145",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight",
+      "findingId": "NRNC-6B7E3A3EE1D4",
+      "resourceName": "Cluster",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/scriptExecutionHistory/{scriptExecutionId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/scriptExecutionHistory/{scriptExecutionId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "getExecutionDetail",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L454",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "ScriptActions",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L397"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L454",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight",
+      "findingId": "NRNC-90D480201314",
+      "resourceName": "Cluster",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L325",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "Extensions",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L167"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L325",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight",
+      "findingId": "NRNC-AC5F337D4404",
+      "resourceName": "Cluster",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/azureasyncoperations/{operationId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/azureasyncoperations/{operationId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "getAzureAsyncOperationStatus",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/Cluster.tsp#L186",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "Clusters",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/Cluster.tsp#L40"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/Cluster.tsp#L186",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight",
+      "findingId": "NRNC-B6889DC3902D",
+      "resourceName": "Application",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/applications/{applicationName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/applications/{applicationName}/azureasyncoperations/{operationId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/applications/{applicationName}/azureasyncoperations/{operationId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "getAzureAsyncOperationStatus",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/Application.tsp#L86",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "Applications",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/Application.tsp#L42"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/Application.tsp#L86",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight",
+      "findingId": "NRNC-CFB0D67FDBF0",
+      "resourceName": "Cluster",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}/azureAsyncOperations/{operationId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HDInsight/clusters/{clusterName}/extensions/{extensionName}/azureAsyncOperations/{operationId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "getAzureAsyncOperationStatus",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L368",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "Extensions",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L167"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/hdinsight/resource-manager/Microsoft.HDInsight/HDInsight/routes.tsp#L368",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/iothub/resource-manager/Microsoft.Devices/IoTHub",
+      "findingId": "NRNC-AFFCD9805E83",
+      "resourceName": "IotHubDescription",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/jobs/{jobId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/jobs/{jobId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "getJob",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L191",
+        "templateName": "ArmResourceRead",
+        "interfaceName": "IotHubDescriptions",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L61"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/IotHubDescription.tsp#L191",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault",
+      "findingId": "NRNC-2F73957960E0",
+      "resourceName": "KeysVersions",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/keys/{keyName}/versions/{keyVersion}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}/keys/{keyName}/versions/{keyVersion}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/managedHSMs/{name}/keys/{keyName}/versions/{keyVersion}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getVersion",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L131",
+        "templateName": "ManagedHsmKeyOperationGroupOps.Read",
+        "interfaceName": "ManagedHsmKeyOperationGroup",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L128"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/ManagedHsmKey.tsp#L131",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance",
+      "findingId": "NRNC-074B9D98E2E0",
+      "resourceName": "ApplyUpdate",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+        "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceGrandParentType}/{resourceGrandParentName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceGrandParentType}/{resourceGrandParentName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getGrandParent",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L161",
+        "templateName": "ApplyUpdateGrandParentOps.Read",
+        "interfaceName": "ApplyUpdates",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L149"
+      },
+      "branches": {
+        "RPSaaSMaster": {
+          "repository": "Azure/azure-rest-api-specs-pr",
+          "sourceSha": "64f63169796b004ff32d546e12649097967dc565",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L161",
+          "report": "Report_20261230_no-resource-name-conflict-rpsaas"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance",
+      "findingId": "NRNC-2E99435B7C92",
+      "resourceName": "ApplyUpdate",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+        "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getParent",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L151",
+        "templateName": "ApplyParentUpdateOps.Read",
+        "interfaceName": "ApplyUpdates",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L149"
+      },
+      "branches": {
+        "RPSaaSMaster": {
+          "repository": "Azure/azure-rest-api-specs-pr",
+          "sourceSha": "64f63169796b004ff32d546e12649097967dc565",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ApplyUpdate.tsp#L151",
+          "report": "Report_20261230_no-resource-name-conflict-rpsaas"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance",
+      "findingId": "NRNC-7D40CFCC667A",
+      "resourceName": "ConfigurationAssignment",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+        "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getParent",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L91",
+        "templateName": "ConfigurationAssignmentOps.Read",
+        "interfaceName": "ConfigurationAssignments",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L88"
+      },
+      "branches": {
+        "RPSaaSMaster": {
+          "repository": "Azure/azure-rest-api-specs-pr",
+          "sourceSha": "64f63169796b004ff32d546e12649097967dc565",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance/ConfigurationAssignment.tsp#L91",
+          "report": "Report_20261230_no-resource-name-conflict-rpsaas"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products",
+      "findingId": "NRNC-28186CD31852",
+      "resourceName": "ProductSingle",
+      "paths": [
+        "/providers/Microsoft.Marketplace/products/{productId}",
+        "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}"
+      ],
+      "targetPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "getByBillingAccount",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L307",
+        "interfaceName": "ProductGet",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L206"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L307",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products",
+      "findingId": "NRNC-6DCD2E0CCDC7",
+      "resourceName": "ProductSingle",
+      "paths": [
+        "/providers/Microsoft.Marketplace/products/{productId}",
+        "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}"
+      ],
+      "targetPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "getByBillingProfile",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L349",
+        "interfaceName": "ProductGet",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L206"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L349",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products",
+      "findingId": "NRNC-E9B3152DBB0C",
+      "resourceName": "ProductSingle",
+      "paths": [
+        "/providers/Microsoft.Marketplace/products/{productId}",
+        "/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "getBySubscription",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L260",
+        "interfaceName": "ProductGet",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L206"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Products/main.tsp#L260",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus",
+      "findingId": "NRNC-F046603454E1",
+      "resourceName": "Sku",
+      "paths": [
+        "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/skus/{skuId}",
+        "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/skus/{skuId}"
+      ],
+      "targetPath": "/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/skus/{skuId}",
+      "recommendationKind": "override-operation-resource-name",
+      "operation": {
+        "name": "getByBillingProfile",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L151",
+        "interfaceName": "Skus",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L34"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/marketplacecatalog/resource-manager/Microsoft.Marketplace/Skus/main.tsp#L151",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi",
+      "findingId": "NRNC-480F026D2F06",
+      "resourceName": "PolicyRemediation",
+      "paths": [
+        "/{resourceId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/remediations/{remediationName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/remediations/{remediationName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getAtResourceGroup",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Remediation.tsp#L267",
+        "templateName": "RemediationResourceGroupOps.Read",
+        "interfaceName": "Remediations",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Remediation.tsp#L117"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Remediation.tsp#L267",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        },
+        "RPSaaSMaster": {
+          "repository": "Azure/azure-rest-api-specs-pr",
+          "sourceSha": "64f63169796b004ff32d546e12649097967dc565",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Remediation.tsp#L267",
+          "report": "Report_20261230_no-resource-name-conflict-rpsaas"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi",
+      "findingId": "NRNC-62D402899987",
+      "resourceName": "PolicyAttestation",
+      "paths": [
+        "/{resourceId}/providers/Microsoft.PolicyInsights/attestations/{attestationName}",
+        "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/attestations/{attestationName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/attestations/{attestationName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getAtSubscription",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Attestation.tsp#L89",
+        "templateName": "AttestationSubscriptionOps.Read",
+        "interfaceName": "Attestations",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Attestation.tsp#L87"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Attestation.tsp#L89",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        },
+        "RPSaaSMaster": {
+          "repository": "Azure/azure-rest-api-specs-pr",
+          "sourceSha": "64f63169796b004ff32d546e12649097967dc565",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Attestation.tsp#L89",
+          "report": "Report_20261230_no-resource-name-conflict-rpsaas"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi",
+      "findingId": "NRNC-836C68F3BC81",
+      "resourceName": "PolicyRemediation",
+      "paths": [
+        "/{resourceId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}",
+        "/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}"
+      ],
+      "targetPath": "/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getAtManagementGroup",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Remediation.tsp#L119",
+        "templateName": "RemediationManagementGroupOps.Read",
+        "interfaceName": "Remediations",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Remediation.tsp#L117"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Remediation.tsp#L119",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        },
+        "RPSaaSMaster": {
+          "repository": "Azure/azure-rest-api-specs-pr",
+          "sourceSha": "64f63169796b004ff32d546e12649097967dc565",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Remediation.tsp#L119",
+          "report": "Report_20261230_no-resource-name-conflict-rpsaas"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi",
+      "findingId": "NRNC-923151AD0B18",
+      "resourceName": "PolicyAttestation",
+      "paths": [
+        "/{resourceId}/providers/Microsoft.PolicyInsights/attestations/{attestationName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/attestations/{attestationName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/attestations/{attestationName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getAtResourceGroup",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Attestation.tsp#L144",
+        "templateName": "AttestationResourceGroupOps.Read",
+        "interfaceName": "Attestations",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Attestation.tsp#L87"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Attestation.tsp#L144",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        },
+        "RPSaaSMaster": {
+          "repository": "Azure/azure-rest-api-specs-pr",
+          "sourceSha": "64f63169796b004ff32d546e12649097967dc565",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Attestation.tsp#L144",
+          "report": "Report_20261230_no-resource-name-conflict-rpsaas"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi",
+      "findingId": "NRNC-F68EC7E0B51F",
+      "resourceName": "PolicyRemediation",
+      "paths": [
+        "/{resourceId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}",
+        "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getAtSubscription",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Remediation.tsp#L177",
+        "templateName": "RemediationSubscriptionOps.Read",
+        "interfaceName": "Remediations",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Remediation.tsp#L117"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Remediation.tsp#L177",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        },
+        "RPSaaSMaster": {
+          "repository": "Azure/azure-rest-api-specs-pr",
+          "sourceSha": "64f63169796b004ff32d546e12649097967dc565",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs-pr/blob/64f63169796b004ff32d546e12649097967dc565/specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi/Remediation.tsp#L177",
+          "report": "Report_20261230_no-resource-name-conflict-rpsaas"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/recoveryservicessiterecovery/resource-manager/Microsoft.RecoveryServices/SiteRecovery",
+      "findingId": "NRNC-F310EE6A6C27",
+      "resourceName": "SiteRecoveryReplicationProtectionClusterResource",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{resourceName}/replicationFabrics/{fabricName}/replicationProtectionContainers/{protectionContainerName}/replicationProtectionClusters/{replicationProtectionClusterName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{resourceName}/replicationFabrics/{fabricName}/replicationProtectionContainers/{protectionContainerName}/replicationProtectionClusters/{replicationProtectionClusterName}/operationResults/{jobId}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{resourceName}/replicationFabrics/{fabricName}/replicationProtectionContainers/{protectionContainerName}/replicationProtectionClusters/{replicationProtectionClusterName}/operationResults/{jobId}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getOperationResults",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/recoveryservicessiterecovery/resource-manager/Microsoft.RecoveryServices/SiteRecovery/ReplicationProtectionCluster.tsp#L230",
+        "templateName": "ReplicationProtectionClusterOperationGroupOps.Read",
+        "interfaceName": "ReplicationProtectionClusterOperationGroup",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/recoveryservicessiterecovery/resource-manager/Microsoft.RecoveryServices/SiteRecovery/ReplicationProtectionCluster.tsp#L227"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/recoveryservicessiterecovery/resource-manager/Microsoft.RecoveryServices/SiteRecovery/ReplicationProtectionCluster.tsp#L230",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI",
+      "findingId": "NRNC-181E1E42E510",
+      "resourceName": "LocationsAlerts",
+      "paths": [
+        "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/alerts/{alertName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getResourceGroupLevel",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L150",
+        "templateName": "AlertOperationGroupOps.Read",
+        "interfaceName": "AlertOperationGroup",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L148"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/AlertsAPI/Alert.tsp#L150",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/security/resource-manager/Microsoft.Security/Security/TasksAPI",
+      "findingId": "NRNC-99F8C886B464",
+      "resourceName": "LocationsTasks",
+      "paths": [
+        "/subscriptions/{subscriptionId}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/tasks/{taskName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "getResourceGroupLevelTask",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L179",
+        "templateName": "TaskOps.Read",
+        "interfaceName": "Tasks",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L177"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/security/resource-manager/Microsoft.Security/Security/TasksAPI/SecurityTask.tsp#L179",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/sql/resource-manager/Microsoft.Sql/SQL",
+      "findingId": "NRNC-7B416D50E18C",
+      "resourceName": "ManagedBackupShortTermRetentionPolicy",
+      "paths": [
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}",
+        "/subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.tsp#L41",
+        "templateName": "ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyOps.Read",
+        "interfaceName": "ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.tsp#L31"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/sql/resource-manager/Microsoft.Sql/SQL/ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.tsp#L41",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/support/resource-manager/Microsoft.Support/Support",
+      "findingId": "NRNC-4BB1800F4C2B",
+      "resourceName": "FileWorkspacesFiles",
+      "paths": [
+        "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+        "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L67",
+        "templateName": "FileOps.Read",
+        "interfaceName": "Files",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L65"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/FileDetails.tsp#L67",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/support/resource-manager/Microsoft.Support/Support",
+      "findingId": "NRNC-5635EB591719",
+      "resourceName": "FileWorkspaces",
+      "paths": [
+        "/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}",
+        "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L45",
+        "templateName": "FileWorkspaceOps.Read",
+        "interfaceName": "FileWorkspaces",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L43"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/FileWorkspaceDetails.tsp#L45",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/support/resource-manager/Microsoft.Support/Support",
+      "findingId": "NRNC-9C9A815AD9F6",
+      "resourceName": "SupportTicketsChatTranscripts",
+      "paths": [
+        "/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}",
+        "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L70",
+        "templateName": "ChatTranscriptOps.Read",
+        "interfaceName": "ChatTranscripts",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L68"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/ChatTranscriptDetails.tsp#L70",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/support/resource-manager/Microsoft.Support/Support",
+      "findingId": "NRNC-B7E92876F475",
+      "resourceName": "SupportTicketsCommunications",
+      "paths": [
+        "/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+        "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L72",
+        "templateName": "CommunicationOps.Read",
+        "interfaceName": "Communications",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L70"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/CommunicationDetails.tsp#L72",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    },
+    {
+      "projectRoot": "specification/support/resource-manager/Microsoft.Support/Support",
+      "findingId": "NRNC-F07F90E864A3",
+      "resourceName": "SupportTickets",
+      "paths": [
+        "/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+        "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}"
+      ],
+      "targetPath": "/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}",
+      "recommendationKind": "add-template-resource-name",
+      "operation": {
+        "name": "get",
+        "verb": "get",
+        "kind": "read",
+        "definition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L65",
+        "templateName": "SupportTicketOps.Read",
+        "interfaceName": "SupportTickets",
+        "interfaceDefinition": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L63"
+      },
+      "branches": {
+        "main": {
+          "repository": "Azure/azure-rest-api-specs",
+          "sourceSha": "8d01d9039a4cdac41a988fadce162e867e461248",
+          "sourceUrl": "https://github.com/Azure/azure-rest-api-specs/blob/8d01d9039a4cdac41a988fadce162e867e461248/specification/support/resource-manager/Microsoft.Support/Support/SupportTicketDetails.tsp#L65",
+          "report": "Report_20261230_no-resource-name-conflict-main"
+        }
+      }
+    }
+  ],
+  "failedProjects": [
+    {
+      "service": "managedsc",
+      "projectRoot": "specification/managedsc/resource-manager/Microsoft.ManagedStorageClass/cadl",
+      "entrypoint": "specification/managedsc/resource-manager/Microsoft.ManagedStorageClass/cadl/main.tsp",
+      "classification": "main-bearing",
+      "sourceSha": "64f63169796b004ff32d546e12649097967dc565",
+      "sourceLockHash": "3d022e618f2c345beae770e9dfbc45bdf84be22faed6e1ca3526499aff6d1873",
+      "reportLockHash": "b514085ce65ffdd418fcaf2f1f55acbe8de0cce3c8821b7dbbb38d15afe3920f",
+      "projectInputHash": "8e1b6ea583ca238568e17fcabbee9cee0eb2ae3a7423b98d2a16e8694fd9239c",
+      "toolVersion": "1.8.0",
+      "toolSourceCommit": "991895ea98ad3281594fbdb3ac298571ef55f151",
+      "toolSourceHash": "9c97a52484e7b8bd222d7bdeccf4cd57a56fc8931c781618d8fe7c94867153b1",
+      "compilerVersion": "1.19.0",
+      "armLibraryVersion": "0.75.1",
+      "rulesetVersion": "0.75.1",
+      "analysis": {
+        "ruleCode": "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict",
+        "ruleSourceCommit": "6a4865808cd7429cdb1ae1758ecc6b24212f89c9",
+        "sourceCommitEvidence": "rule-baseline",
+        "operationCorrelationMode": "logical-name-and-path",
+        "linterConfiguration": "selected-rule-only",
+        "configuredRulesetValidation": "without-running-rules"
+      },
+      "reportDirectory": "Report_20261230_no-resource-name-conflict-rpsaas",
+      "status": "failed-compilation",
+      "resourceCount": 0,
+      "operationCount": 0,
+      "diagnosticCount": 0,
+      "findingCount": 0,
+      "affectedLogicalNames": [],
+      "correlatedResourceCount": 0,
+      "matchedDiagnosticCount": 0,
+      "partialDiagnosticCount": 0,
+      "unmatchedDiagnosticCount": 0,
+      "targetDiagnostics": [],
+      "diagnostics": {
+        "errors": 1,
+        "warnings": 0,
+        "total": 1
+      },
+      "outputHashes": {
+        "statusJson": "33c6972283fbf7521a903140a9f344a4ee1ef5725485d38820dc724db3a5dcfe",
+        "errorsMd": "4a0ad41440a7180c2fdddc2b4213d1765d75a1922c245029a6eb4fcd6a0a7e2f"
+      },
+      "error": "TypeSpec compilation reported errors.",
+      "report": "Report_20261230_no-resource-name-conflict-rpsaas",
+      "label": "RPSaaSMaster"
+    }
+  ]
+}
