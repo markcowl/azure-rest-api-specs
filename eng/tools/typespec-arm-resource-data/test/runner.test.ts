@@ -12,6 +12,7 @@ import {
   runReports,
   validateArmLibraryProvenance,
   validateReportDirectoryName,
+  validateSourceRepository,
 } from "../src/runner.ts";
 import { sha256 } from "../src/report.ts";
 import {
@@ -145,6 +146,17 @@ describe("report runner", () => {
     }
   });
 
+  it("validates source repository names", () => {
+    expect(validateSourceRepository("Azure/azure-rest-api-specs-pr")).toBe(
+      "Azure/azure-rest-api-specs-pr",
+    );
+    for (const invalid of ["", "Azure", "/azure-rest-api-specs", "https://github.com/Azure/repo"]) {
+      expect(() => validateSourceRepository(invalid)).toThrow(
+        "--source-repository must be a GitHub owner/repo name",
+      );
+    }
+  });
+
   it("validates overridden ARM library provenance", () => {
     expect(
       validateArmLibraryProvenance({
@@ -219,6 +231,7 @@ describe("report runner", () => {
 
     const manifest = await runReports({
       repositoryRoot: root,
+      sourceRepository: "Azure/azure-rest-api-specs-pr",
       services: ["BETA"],
       projects: ["groups/Nested"],
       concurrency: 1,
@@ -229,6 +242,7 @@ describe("report runner", () => {
     expect(manifest.projects.map((project) => project.projectRoot)).toEqual([
       "specification/beta/resource-manager/B/groups/Nested",
     ]);
+    expect(manifest.repository).toBe("Azure/azure-rest-api-specs-pr");
     expect(manifest.projects[0]).toMatchObject({
       status: "skipped-client-only",
       classification: "client-only",
@@ -898,6 +912,7 @@ namespace Third {
     const projectRoot = relative(repositoryRoot, fixture).replaceAll("\\", "/");
     const workerRequest = {
       ...request(repositoryRoot, projectRoot),
+      sourceRepository: "Azure/azure-rest-api-specs-pr",
       sourceSha: "a".repeat(40),
       reportDirectory: "rule-conflict-report",
     };
@@ -916,9 +931,19 @@ namespace Third {
     });
     expect(first.targetDiagnostics[0].correlatedResources).toHaveLength(3);
     expect(first.targetDiagnostics[0].line).toBeLessThan(first.targetDiagnostics[1].line);
-    expect(first.targetDiagnostics[0].sourceUrl).toContain(
-      `https://github.com/Azure/azure-rest-api-specs/blob/${"a".repeat(40)}/`,
-    );
+    const sourcePrefix = `https://github.com/Azure/azure-rest-api-specs-pr/blob/${"a".repeat(40)}/`;
+    expect(first.targetDiagnostics[0].sourceUrl).toContain(sourcePrefix);
+    expect(
+      first.targetDiagnostics
+        .flatMap((diagnostic) => diagnostic.correlatedResources)
+        .every((resource) => resource.resourceDefinition.startsWith(sourcePrefix)),
+    ).toBe(true);
+    expect(
+      first.targetDiagnostics
+        .flatMap((diagnostic) => diagnostic.correlatedResources)
+        .flatMap((resource) => resource.operations)
+        .every((operation) => operation.operationDefinition.startsWith(sourcePrefix)),
+    ).toBe(true);
     expect(
       JSON.parse(await readFile(join(fixture, "rule-conflict-report", "diagnostics.json"), "utf8")),
     ).toEqual(first.targetDiagnostics);

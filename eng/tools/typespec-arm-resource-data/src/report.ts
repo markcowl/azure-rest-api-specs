@@ -27,6 +27,7 @@ import type {
 } from "./types.ts";
 import {
   actionAttachmentRuleCode,
+  defaultSourceRepository,
   providerOrResourceRuleCode,
   targetRuleCode,
   useOperationDecoratorRuleCode,
@@ -104,6 +105,7 @@ function sourceDetails(
   target: Type | Operation | DiagnosticTarget | undefined,
   repositoryRoot: string,
   sourceSha: string,
+  sourceRepository: string,
   locateId = false,
 ): { file: string; line: number; column: number; url: string } | undefined {
   if (!target) return undefined;
@@ -123,7 +125,7 @@ function sourceDetails(
     file: path,
     line: line + 1,
     column: character + 1,
-    url: `https://github.com/Azure/azure-rest-api-specs/blob/${sourceSha}/${path}#L${line + 1}`,
+    url: `https://github.com/${sourceRepository}/blob/${sourceSha}/${path}#L${line + 1}`,
   };
 }
 
@@ -131,8 +133,9 @@ function sourceLink(
   target: Type | Operation | undefined,
   repositoryRoot: string,
   sourceSha: string,
+  sourceRepository: string,
 ): string {
-  return sourceDetails(target, repositoryRoot, sourceSha)?.url ?? "";
+  return sourceDetails(target, repositoryRoot, sourceSha, sourceRepository)?.url ?? "";
 }
 
 function sourceText(target: Type | Operation | DiagnosticTarget | undefined): string {
@@ -153,6 +156,7 @@ function operationRows(
   resource: ResolvedResource,
   repositoryRoot: string,
   sourceSha: string,
+  sourceRepository: string,
 ): { target: Operation | undefined; row: OperationRow }[] {
   const resourceType = getResourceType(resource);
   const resourceKey = getResourceKey(resourceType, resource.resourceInstancePath);
@@ -167,12 +171,22 @@ function operationRows(
         operationVerb: operation.httpOperation.verb,
         operationPath: operation.path,
         operationKind,
-        operationDefinition: sourceLink(operation.operation, repositoryRoot, sourceSha),
+        operationDefinition: sourceLink(
+          operation.operation,
+          repositoryRoot,
+          sourceSha,
+          sourceRepository,
+        ),
         ...(operation.operation
           ? {
               operationQualifiedName: getTypeName(operation.operation),
-              operationColumn: sourceDetails(operation.operation, repositoryRoot, sourceSha, true)
-                ?.column,
+              operationColumn: sourceDetails(
+                operation.operation,
+                repositoryRoot,
+                sourceSha,
+                sourceRepository,
+                true,
+              )?.column,
             }
           : {}),
         resourceKey,
@@ -209,6 +223,7 @@ export function collectRows(
   resources: ResolvedResource[],
   repositoryRoot: string,
   sourceSha: string,
+  sourceRepository = defaultSourceRepository,
 ): ReportRows {
   const entries = resources.map((resource) => {
     const resourceType = getResourceType(resource);
@@ -219,15 +234,19 @@ export function collectRows(
       resourceType,
       resourceInstancePath: resource.resourceInstancePath,
       resourceName: resource.resourceName,
-      resourceDefinition: sourceLink(resource.type, repositoryRoot, sourceSha),
+      resourceDefinition: sourceLink(resource.type, repositoryRoot, sourceSha, sourceRepository),
       bicepResource: read.length > 0 && createOrUpdate.length > 0,
       readOperation: read
-        .map((operation) => sourceLink(operation.operation, repositoryRoot, sourceSha))
+        .map((operation) =>
+          sourceLink(operation.operation, repositoryRoot, sourceSha, sourceRepository),
+        )
         .filter(Boolean)
         .sort()
         .join(";"),
       createOrUpdateOperation: createOrUpdate
-        .map((operation) => sourceLink(operation.operation, repositoryRoot, sourceSha))
+        .map((operation) =>
+          sourceLink(operation.operation, repositoryRoot, sourceSha, sourceRepository),
+        )
         .filter(Boolean)
         .sort()
         .join(";"),
@@ -239,7 +258,7 @@ export function collectRows(
     return {
       row,
       model: resource.type,
-      operations: operationRows(resource, repositoryRoot, sourceSha),
+      operations: operationRows(resource, repositoryRoot, sourceSha, sourceRepository),
     };
   });
 
@@ -755,6 +774,7 @@ function collectOperationDiagnostics(
   project: ProjectInventory,
   repositoryRoot: string,
   sourceSha: string,
+  sourceRepository: string,
   program: Program | undefined,
   ruleCode: RuleCode,
 ): TargetRuleDiagnostic[] {
@@ -777,6 +797,7 @@ function collectOperationDiagnostics(
         diagnostic.target === NoTarget ? undefined : diagnostic.target,
         repositoryRoot,
         sourceSha,
+        sourceRepository,
         true,
       );
       const operation = getDiagnosticOperation(target, program);
@@ -894,6 +915,7 @@ export function collectTargetDiagnostics(
   sourceSha: string,
   ruleCode: RuleCode = targetRuleCode,
   program?: Program,
+  sourceRepository = defaultSourceRepository,
 ): TargetRuleDiagnostic[] {
   if (
     ruleCode === providerOrResourceRuleCode ||
@@ -907,6 +929,7 @@ export function collectTargetDiagnostics(
       project,
       repositoryRoot,
       sourceSha,
+      sourceRepository,
       program,
       ruleCode,
     );
@@ -919,6 +942,7 @@ export function collectTargetDiagnostics(
         diagnostic.target === NoTarget ? undefined : diagnostic.target,
         repositoryRoot,
         sourceSha,
+        sourceRepository,
       );
       const target = operationTarget(
         diagnostic.target === NoTarget ? undefined : diagnostic.target,
@@ -961,7 +985,7 @@ export function collectTargetDiagnostics(
         ? rows.operations.find((operation) => operation.operationDefinition === location.url)
         : undefined;
       const interfaceDetails = target?.interface
-        ? sourceDetails(target.interface, repositoryRoot, sourceSha)
+        ? sourceDetails(target.interface, repositoryRoot, sourceSha, sourceRepository)
         : undefined;
       const triggerOperation = matchingOperation
         ? {

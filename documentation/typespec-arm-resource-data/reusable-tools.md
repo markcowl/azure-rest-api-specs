@@ -52,6 +52,16 @@ node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js \
   --resume
 ```
 
+For a compatible checkout hosted in another GitHub repository, pass its canonical source name so
+the manifest and immutable links identify the correct repository:
+
+```console
+node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js \
+  --report-directory Report_YYYYMMDD_no-resource-name-conflict-rpsaas \
+  --source-ref RPSaaSMaster \
+  --source-repository Azure/azure-rest-api-specs-pr
+```
+
 For a provider-operation report, select `--rule provider-or-resource-operation`. To regenerate its
 compact summary without compiling projects, use `--operation-summary` with the same
 `--report-directory`. To create a category key and grouped per-spec findings with recommended

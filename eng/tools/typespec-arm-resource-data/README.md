@@ -32,6 +32,7 @@ node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --re
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --operation-summary --report-directory Report_provider_operation
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --operation-categories --report-directory Report_provider_operation --tool-source-commit reusable-arm-tools --resume
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --report-directory Report_20261105 --source-ref upstream/main --tool-source-commit HEAD
+node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --report-directory Report_RPSaaS --source-ref RPSaaSMaster --source-repository Azure/azure-rest-api-specs-pr
 node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --report-directory Report_20261106 --source-ref upstream/main --arm-library-package-url https://pkg.pr.new/example.tgz --arm-library-package-version 0.74.0-pr.123.456 --arm-library-package-integrity sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA== --arm-library-package-sha256 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef --arm-library-pr 123 --arm-library-pr-head-sha 0123456789abcdef0123456789abcdef01234567
 ```
 
@@ -84,6 +85,8 @@ On Windows, publishing output retries transient file-access errors before report
 Targeted reruns merge compatible, unselected records from the existing manifest.
 Use `--source-ref` when the report branch is ahead of the source revision so links and metadata are
 pinned to that source Git ref instead of `HEAD`.
+Use `--source-repository` when the source checkout is not `Azure/azure-rest-api-specs`; the value
+must be a GitHub `owner/repo` name and is recorded in the manifest and every source link.
 Use `--tool-source-commit` to record a tool source Git ref. The tool also hashes its actual source
 files, including uncommitted changes, so the recorded ref is not presented as proof that those
 changes are committed.

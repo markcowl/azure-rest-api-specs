@@ -31,6 +31,9 @@ Options:
                          use-operation-decorator, model-as-resource, and
                          arm-resource-action-attachment.
   --source-ref <ref>     Git ref used for source links and metadata (default: HEAD).
+  --source-repository <owner/repo>
+                         GitHub repository used for source links and metadata
+                         (default: Azure/azure-rest-api-specs).
   --tool-source-commit <ref>
                          Git ref containing the report tool used for generation (default: HEAD).
   --arm-library-package-url <url>
@@ -53,6 +56,20 @@ Options:
   --help                 Show this help.
 `;
 
+async function handleWorkerMessage(message: {
+  id: number;
+  input: string;
+  output: string;
+}): Promise<void> {
+  try {
+    const result = await runWorker(await readWorkerRequest(message.input));
+    await writeFile(message.output, JSON.stringify(result));
+    process.send!({ id: message.id, ok: true });
+  } catch (error) {
+    process.send!({ id: message.id, ok: false, error: String(error) });
+  }
+}
+
 export async function main(): Promise<void> {
   const args = process.argv.slice(2);
   if (args[0] === "--internal-worker") {
@@ -63,27 +80,14 @@ export async function main(): Promise<void> {
   }
   if (args[0] === "--internal-worker-server") {
     // Long-lived worker: load the compiler once and compile one project per IPC message.
-    process.on(
-      "message",
-      async (message: { id: number; input: string; output: string }) => {
-        try {
-          const result = await runWorker(
-            await readWorkerRequest(message.input),
-          );
-          await writeFile(message.output, JSON.stringify(result));
-          process.send!({ id: message.id, ok: true });
-        } catch (error) {
-          process.send!({ id: message.id, ok: false, error: String(error) });
-        }
-      },
-    );
+    process.on("message", (message: { id: number; input: string; output: string }) => {
+      void handleWorkerMessage(message);
+    });
     return;
   }
   if (args[0] === "--internal-category-worker") {
     const { runCategoryWorker } = await import("./category-worker.ts");
-    const request = JSON.parse(
-      await readFile(args[1], "utf8"),
-    ) as CategoryWorkerRequest;
+    const request = JSON.parse(await readFile(args[1], "utf8")) as CategoryWorkerRequest;
     const result = await runCategoryWorker(request);
     await writeFile(args[2], JSON.stringify(result));
     return;
@@ -102,6 +106,7 @@ export async function main(): Promise<void> {
       "bicep-parity-url": { type: "string" },
       rule: { type: "string" },
       "source-ref": { type: "string", default: "HEAD" },
+      "source-repository": { type: "string", default: "Azure/azure-rest-api-specs" },
       "tool-source-commit": { type: "string", default: "HEAD" },
       "arm-library-package-url": { type: "string" },
       "arm-library-package-version": { type: "string" },
@@ -120,18 +125,10 @@ export async function main(): Promise<void> {
     console.log(usage);
     return;
   }
-  if (
-    parsed.values["operation-summary"] &&
-    parsed.values["operation-categories"]
-  ) {
-    throw new Error(
-      "--operation-summary and --operation-categories cannot be combined.",
-    );
+  if (parsed.values["operation-summary"] && parsed.values["operation-categories"]) {
+    throw new Error("--operation-summary and --operation-categories cannot be combined.");
   }
-  if (
-    parsed.values["bicep-parity"] !== undefined ||
-    parsed.values["bicep-parity-url"]
-  ) {
+  if (parsed.values["bicep-parity"] !== undefined || parsed.values["bicep-parity-url"]) {
     if (
       !parsed.values["bicep-parity"] ||
       !parsed.values["bicep-parity-url"] ||
@@ -151,10 +148,7 @@ export async function main(): Promise<void> {
     return;
   }
   if (parsed.values["operation-summary"]) {
-    await writeOperationSummary(
-      resolve(parsed.values.root),
-      parsed.values["report-directory"],
-    );
+    await writeOperationSummary(resolve(parsed.values.root), parsed.values["report-directory"]);
     return;
   }
   const concurrency = Number(parsed.values.concurrency);
@@ -220,6 +214,7 @@ export async function main(): Promise<void> {
   const manifest = await runReports({
     repositoryRoot: resolve(parsed.values.root),
     sourceRef: parsed.values["source-ref"],
+    sourceRepository: parsed.values["source-repository"],
     toolSourceCommit: parsed.values["tool-source-commit"],
     services: parsed.values.service,
     projects: parsed.values.project,

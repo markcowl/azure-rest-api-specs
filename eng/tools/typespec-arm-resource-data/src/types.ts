@@ -1,5 +1,6 @@
 import type { BicepParity } from "./bicep-parity.ts";
 
+export const defaultSourceRepository = "Azure/azure-rest-api-specs";
 export const targetRuleCode =
   "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict";
 export const targetRuleShortName = "no-resource-name-conflict";
@@ -15,7 +16,7 @@ export const modelAsResourceRuleBehaviorCommit = "8f13ba0f2f041734e0ed527b6f29f5
 export const actionAttachmentRuleCode =
   "@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment";
 export const useOperationDecoratorRuleBehaviorCommit = "a679959957692c8dcd7244e9ee177b2fcd9c8603";
-export const referenceToolCommit = "e031a833499cbff6878ebd81c10f44fd1bfb6afc";
+export const referenceToolCommit = "88f7b3920357520091c29cccd708fb4f3b4744ae";
 export const verifiedRuleBehaviorCommit = "6a4865808cd7429cdb1ae1758ecc6b24212f89c9";
 export const providerOrResourceRuleBehaviorCommit = "7258d2c4b20b3213437edb14b42803dd32398a11";
 

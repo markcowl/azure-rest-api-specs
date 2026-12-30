@@ -25,10 +25,16 @@ import {
   resourcesCsv,
   sha256,
 } from "./report.ts";
-import { providerOrResourceRuleCode, type ProjectInventory, type ProjectResult } from "./types.ts";
+import {
+  defaultSourceRepository,
+  providerOrResourceRuleCode,
+  type ProjectInventory,
+  type ProjectResult,
+} from "./types.ts";
 
 export interface CategoryWorkerRequest {
   repositoryRoot: string;
+  sourceRepository?: string;
   project: ProjectResult;
 }
 
@@ -58,7 +64,8 @@ export async function runCategoryWorker(request: CategoryWorkerRequest): Promise
     );
   }
   const resolved = resolveArmResources(program).resources ?? [];
-  const rows = collectRows(program, resolved, repositoryRoot, project.sourceSha);
+  const sourceRepository = request.sourceRepository ?? defaultSourceRepository;
+  const rows = collectRows(program, resolved, repositoryRoot, project.sourceSha, sourceRepository);
   if (
     sha256(resourcesCsv(rows.resources)) !== project.outputHashes.resourcesCsv ||
     sha256(operationsCsv(rows.operations)) !== project.outputHashes.operationsCsv
@@ -83,6 +90,7 @@ export async function runCategoryWorker(request: CategoryWorkerRequest): Promise
     project.sourceSha,
     providerOrResourceRuleCode,
     program,
+    sourceRepository,
   );
   const originalIds = project.targetDiagnostics.map((finding) => finding.findingId).sort();
   const liveIds = liveDiagnostics.map((finding) => finding.findingId).sort();

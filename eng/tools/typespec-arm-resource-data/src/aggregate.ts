@@ -600,7 +600,7 @@ export function createReadme(
     "## Reproduction",
     "",
     "```powershell",
-    `node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --root . --source-ref ${manifest.sourceSha} --tool-source-commit ${manifest.customTool.sourceCommit} --report-directory ${manifest.reportDirectory} --rule ${manifest.analysis.ruleCode}${sourceCommitOption}${provenanceOptions} --timeout 300 --concurrency 4 --resume`,
+    `node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js --root . --source-ref ${manifest.sourceSha} --source-repository ${manifest.repository} --tool-source-commit ${manifest.customTool.sourceCommit} --report-directory ${manifest.reportDirectory} --rule ${manifest.analysis.ruleCode}${sourceCommitOption}${provenanceOptions} --timeout 300 --concurrency 4 --resume`,
     "```",
     "",
     "## Limitations",

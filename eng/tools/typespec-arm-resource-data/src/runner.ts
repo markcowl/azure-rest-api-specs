@@ -1,14 +1,7 @@
 import { findTypeSpecProjects } from "@azure-tools/specs-shared/typespec-projects";
 import { execFile, spawn, type ChildProcess } from "node:child_process";
 import { createHash } from "node:crypto";
-import {
-  mkdir,
-  readFile,
-  readdir,
-  rm,
-  stat,
-  writeFile,
-} from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -41,6 +34,7 @@ import { atomicWriteFile, hashFiles, replaceDirectory } from "./io.ts";
 import { sha256 } from "./report.ts";
 import {
   actionAttachmentRuleCode,
+  defaultSourceRepository,
   getRuleDefinition,
   providerOrResourceRuleCode,
   referenceToolCommit,
@@ -65,6 +59,7 @@ function escapeRegExp(value: string): string {
 export interface RunOptions {
   repositoryRoot: string;
   sourceRef?: string;
+  sourceRepository?: string;
   toolSourceCommit?: string;
   services: string[];
   projects: string[];
@@ -93,19 +88,21 @@ export function validateReportDirectoryName(value: string): string {
   return value;
 }
 
-export function validateArmLibraryProvenance(
-  value: ArmLibraryProvenance,
-): ArmLibraryProvenance {
+export function validateSourceRepository(value: string): string {
+  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(value)) {
+    throw new Error("--source-repository must be a GitHub owner/repo name.");
+  }
+  return value;
+}
+
+export function validateArmLibraryProvenance(value: ArmLibraryProvenance): ArmLibraryProvenance {
   if ("kind" in value) {
-    if (value.kind !== "local-package")
-      throw new Error("Unknown ARM library provenance kind.");
+    if (value.kind !== "local-package") throw new Error("Unknown ARM library provenance kind.");
     if (value.packageVersion.trim().length === 0) {
       throw new Error("--arm-library-package-version must not be empty.");
     }
     if (!/^[0-9a-f]{64}$/i.test(value.packageSha256)) {
-      throw new Error(
-        "--arm-library-package-sha256 must be a 64-character SHA-256 hash.",
-      );
+      throw new Error("--arm-library-package-sha256 must be a 64-character SHA-256 hash.");
     }
     return {
       kind: "local-package",
@@ -127,22 +124,16 @@ export function validateArmLibraryProvenance(
     throw new Error("--arm-library-package-version must not be empty.");
   }
   if (!/^sha512-[A-Za-z0-9+/]+={0,2}$/.test(value.packageIntegrity)) {
-    throw new Error(
-      "--arm-library-package-integrity must be a SHA-512 SRI value.",
-    );
+    throw new Error("--arm-library-package-integrity must be a SHA-512 SRI value.");
   }
   if (!/^[0-9a-f]{64}$/i.test(value.packageSha256)) {
-    throw new Error(
-      "--arm-library-package-sha256 must be a 64-character SHA-256 hash.",
-    );
+    throw new Error("--arm-library-package-sha256 must be a 64-character SHA-256 hash.");
   }
   if (!Number.isSafeInteger(value.pullRequest) || value.pullRequest < 1) {
     throw new Error("--arm-library-pr must be a positive integer.");
   }
   if (!/^[0-9a-f]{40}$/i.test(value.prHeadSha)) {
-    throw new Error(
-      "--arm-library-pr-head-sha must be a 40-character Git commit SHA.",
-    );
+    throw new Error("--arm-library-pr-head-sha must be a 40-character Git commit SHA.");
   }
   return {
     packageUrl: packageUrl.href,
@@ -156,9 +147,7 @@ export function validateArmLibraryProvenance(
 
 function validateSourceCommit(value: string): string {
   if (!/^[0-9a-f]{40}$/i.test(value)) {
-    throw new Error(
-      "--arm-library-source-commit must be a 40-character Git commit SHA.",
-    );
+    throw new Error("--arm-library-source-commit must be a 40-character Git commit SHA.");
   }
   return value.toLowerCase();
 }
@@ -168,22 +157,14 @@ function analysisConfiguration(
   provenance: ArmLibraryProvenance | undefined,
   sourceCommit: string | undefined,
 ): AnalysisConfiguration {
-  const declaredCommit = sourceCommit
-    ? validateSourceCommit(sourceCommit)
-    : undefined;
+  const declaredCommit = sourceCommit ? validateSourceCommit(sourceCommit) : undefined;
   const provenanceCommit = provenance
     ? "kind" in provenance
       ? provenance.sourceCommit
       : provenance.prHeadSha
     : undefined;
-  if (
-    declaredCommit &&
-    provenanceCommit &&
-    declaredCommit !== provenanceCommit
-  ) {
-    throw new Error(
-      "The declared ARM source commit does not match package provenance.",
-    );
+  if (declaredCommit && provenanceCommit && declaredCommit !== provenanceCommit) {
+    throw new Error("The declared ARM source commit does not match package provenance.");
   }
   if (!rule.verifiedBehaviorCommit && !provenance && !declaredCommit) {
     throw new Error(
@@ -192,8 +173,7 @@ function analysisConfiguration(
   }
   return {
     ruleCode: rule.code,
-    ruleSourceCommit:
-      provenanceCommit ?? declaredCommit ?? rule.verifiedBehaviorCommit,
+    ruleSourceCommit: provenanceCommit ?? declaredCommit ?? rule.verifiedBehaviorCommit,
     sourceCommitEvidence: provenance
       ? "kind" in provenance
         ? "local-package-declared"
@@ -237,24 +217,12 @@ function projectOutputDirectory(
   return resolve(repositoryRoot, projectRoot, reportDirectory);
 }
 
-function aggregateOutputDirectory(
-  repositoryRoot: string,
-  reportDirectory: string,
-) {
-  const base = join(
-    repositoryRoot,
-    "documentation",
-    "typespec-arm-resource-data",
-  );
-  return reportDirectory === "resource-data"
-    ? base
-    : join(base, reportDirectory);
+function aggregateOutputDirectory(repositoryRoot: string, reportDirectory: string) {
+  const base = join(repositoryRoot, "documentation", "typespec-arm-resource-data");
+  return reportDirectory === "resource-data" ? base : join(base, reportDirectory);
 }
 
-async function packageVersion(
-  repositoryRoot: string,
-  packageName: string,
-): Promise<string> {
+async function packageVersion(repositoryRoot: string, packageName: string): Promise<string> {
   const installedPath = join(
     repositoryRoot,
     "node_modules",
@@ -262,9 +230,7 @@ async function packageVersion(
     "package.json",
   );
   try {
-    return (
-      JSON.parse(await readFile(installedPath, "utf8")) as { version: string }
-    ).version;
+    return (JSON.parse(await readFile(installedPath, "utf8")) as { version: string }).version;
   } catch (error) {
     if (
       packageName !== reportToolPackage ||
@@ -279,22 +245,15 @@ async function packageVersion(
       "typespec-arm-resource-data",
       "package.json",
     );
-    return (
-      JSON.parse(await readFile(workspacePath, "utf8")) as { version: string }
-    ).version;
+    return (JSON.parse(await readFile(workspacePath, "utf8")) as { version: string }).version;
   }
 }
 
 async function gitSha(repositoryRoot: string, ref: string): Promise<string> {
-  return (
-    await execFileAsync("git", ["rev-parse", ref], { cwd: repositoryRoot })
-  ).stdout.trim();
+  return (await execFileAsync("git", ["rev-parse", ref], { cwd: repositoryRoot })).stdout.trim();
 }
 
-async function gitTimestamp(
-  repositoryRoot: string,
-  ref: string,
-): Promise<string> {
+async function gitTimestamp(repositoryRoot: string, ref: string): Promise<string> {
   return (
     await execFileAsync("git", ["show", "-s", "--format=%cI", ref], {
       cwd: repositoryRoot,
@@ -302,19 +261,14 @@ async function gitTimestamp(
   ).stdout.trim();
 }
 
-async function gitFile(
-  repositoryRoot: string,
-  ref: string,
-  path: string,
-): Promise<Buffer> {
+async function gitFile(repositoryRoot: string, ref: string, path: string): Promise<Buffer> {
   return new Promise<Buffer>((resolvePromise, reject) => {
     execFile(
       "git",
       ["show", `${ref}:${path}`],
       { cwd: repositoryRoot, encoding: "buffer", maxBuffer: 100 * 1024 * 1024 },
       (error, stdout) => {
-        if (error)
-          reject(new Error(`git show ${ref}:${path} failed`, { cause: error }));
+        if (error) reject(new Error(`git show ${ref}:${path} failed`, { cause: error }));
         else resolvePromise(stdout);
       },
     );
@@ -322,39 +276,29 @@ async function gitFile(
 }
 
 async function pnpmVersion(repositoryRoot: string): Promise<string> {
-  const command =
-    process.platform === "win32" ? (process.env.ComSpec ?? "cmd.exe") : "pnpm";
-  const args =
-    process.platform === "win32"
-      ? ["/d", "/s", "/c", "pnpm --version"]
-      : ["--version"];
-  return (
-    await execFileAsync(command, args, { cwd: repositoryRoot })
-  ).stdout.trim();
+  const command = process.platform === "win32" ? (process.env.ComSpec ?? "cmd.exe") : "pnpm";
+  const args = process.platform === "win32" ? ["/d", "/s", "/c", "pnpm --version"] : ["--version"];
+  return (await execFileAsync(command, args, { cwd: repositoryRoot })).stdout.trim();
 }
 
 async function inspectTargetRule(
   armLibraryVersion: string,
   definition: RuleDefinition,
 ): Promise<TargetRuleMetadata | undefined> {
-  const module =
-    (await import("@azure-tools/typespec-azure-resource-manager")) as {
-      $linter?: {
-        rules?: { name: string; severity: string; url?: string }[];
-        ruleSets?: Record<string, { enable?: Record<string, boolean> }>;
-      };
+  const module = (await import("@azure-tools/typespec-azure-resource-manager")) as {
+    $linter?: {
+      rules?: { name: string; severity: string; url?: string }[];
+      ruleSets?: Record<string, { enable?: Record<string, boolean> }>;
     };
-  const rule = module.$linter?.rules?.find(
-    (candidate) => candidate.name === definition.shortName,
-  );
+  };
+  const rule = module.$linter?.rules?.find((candidate) => candidate.name === definition.shortName);
   if (!rule) return undefined;
   return {
     code: definition.code,
     shortName: definition.shortName,
     documentationUrl: rule.url ?? definition.documentationUrl,
     severity: rule.severity,
-    enabledByDefault:
-      module.$linter?.ruleSets?.all?.enable?.[definition.code] === true,
+    enabledByDefault: module.$linter?.ruleSets?.all?.enable?.[definition.code] === true,
     installedPackage: `@azure-tools/typespec-azure-resource-manager@${armLibraryVersion}`,
     verifiedBehaviorCommit: definition.verifiedBehaviorCommit,
   };
@@ -366,14 +310,10 @@ async function projectInputHash(
   project: ProjectInventory,
   reportDirectory: string,
 ): Promise<string> {
-  const { stdout } = await execFileAsync(
-    "git",
-    ["ls-tree", "-r", sourceSha, "--", project.root],
-    {
-      cwd: repositoryRoot,
-      maxBuffer: 10 * 1024 * 1024,
-    },
-  );
+  const { stdout } = await execFileAsync("git", ["ls-tree", "-r", sourceSha, "--", project.root], {
+    cwd: repositoryRoot,
+    maxBuffer: 10 * 1024 * 1024,
+  });
   const entries = stdout
     .split(/\r?\n/)
     .filter(Boolean)
@@ -383,19 +323,12 @@ async function projectInputHash(
       const blob = metadata.split(" ")[2];
       return { path, blob };
     })
-    .filter(
-      ({ path }) =>
-        path.endsWith(".tsp") ||
-        path.endsWith(".yaml") ||
-        path.endsWith(".json"),
-    )
+    .filter(({ path }) => path.endsWith(".tsp") || path.endsWith(".yaml") || path.endsWith(".json"))
     .filter(
       ({ path }) =>
         !path.startsWith(`${project.root}/resource-data/`) &&
         !path.startsWith(`${project.root}/${reportDirectory}/`) &&
-        !new RegExp(`^${escapeRegExp(project.root)}/[^/]+/status\\.json$`).test(
-          path,
-        ),
+        !new RegExp(`^${escapeRegExp(project.root)}/[^/]+/status\\.json$`).test(path),
     )
     .sort((left, right) => left.path.localeCompare(right.path));
   const hash = createHash("sha256");
@@ -413,11 +346,7 @@ async function validateStoredResult(
   result: ProjectResult,
   reportDirectory: string,
 ): Promise<boolean> {
-  const output = projectOutputDirectory(
-    repositoryRoot,
-    result.projectRoot,
-    reportDirectory,
-  );
+  const output = projectOutputDirectory(repositoryRoot, result.projectRoot, reportDirectory);
   try {
     const persisted = JSON.parse(
       await readFile(join(output, "status.json"), "utf8"),
@@ -437,16 +366,9 @@ async function validateStoredResult(
       : result.status === "failed-compilation" ||
           result.status === "failed-analysis" ||
           result.status === "timed-out"
-        ? [
-            "errorsMd",
-            ...(result.findingCount > 0 ? ["readmeMd", "diagnosticsJson"] : []),
-          ]
+        ? ["errorsMd", ...(result.findingCount > 0 ? ["readmeMd", "diagnosticsJson"] : [])]
         : [];
-    if (
-      required.some(
-        (key) => !result.outputHashes[key as keyof typeof result.outputHashes],
-      )
-    ) {
+    if (required.some((key) => !result.outputHashes[key as keyof typeof result.outputHashes])) {
       return false;
     }
     const checks: [string, string | undefined][] = [
@@ -457,15 +379,11 @@ async function validateStoredResult(
       ["errors.md", result.outputHashes.errorsMd],
     ];
     for (const [name, hash] of checks) {
-      if (hash && sha256(await readFile(join(output, name))) !== hash)
-        return false;
+      if (hash && sha256(await readFile(join(output, name))) !== hash) return false;
     }
     const statusForHash = structuredClone(result);
     statusForHash.outputHashes.statusJson = "";
-    return (
-      sha256(`${JSON.stringify(statusForHash, null, 2)}\n`) ===
-      result.outputHashes.statusJson
-    );
+    return sha256(`${JSON.stringify(statusForHash, null, 2)}\n`) === result.outputHashes.statusJson;
   } catch {
     return false;
   }
@@ -481,13 +399,9 @@ export async function canResume(
     request.reportDirectory,
   );
   try {
-    const result = JSON.parse(
-      await readFile(join(output, "status.json"), "utf8"),
-    ) as ProjectResult;
+    const result = JSON.parse(await readFile(join(output, "status.json"), "utf8")) as ProjectResult;
     if (
-      !["succeeded-findings", "succeeded-clean", "zero-resource"].includes(
-        result.status,
-      ) ||
+      !["succeeded-findings", "succeeded-clean", "zero-resource"].includes(result.status) ||
       result.sourceSha !== request.sourceSha ||
       result.toolVersion !== request.toolVersion ||
       result.toolSourceCommit !== request.toolSourceCommit ||
@@ -511,11 +425,7 @@ export async function canResume(
     ) {
       return undefined;
     }
-    return (await validateStoredResult(
-      repositoryRoot,
-      result,
-      request.reportDirectory,
-    ))
+    return (await validateStoredResult(repositoryRoot, result, request.reportDirectory))
       ? result
       : undefined;
   } catch {
@@ -526,9 +436,7 @@ export async function canResume(
 export async function runChild(
   request: WorkerRequest,
   timeoutMs: number,
-  command = fileURLToPath(
-    new URL("../cmd/typespec-arm-resource-data.js", import.meta.url),
-  ),
+  command = fileURLToPath(new URL("../cmd/typespec-arm-resource-data.js", import.meta.url)),
 ): Promise<ProjectResult> {
   if (persistentWorkers.enabled) {
     return runPersistentWorker(request, timeoutMs, command);
@@ -573,31 +481,23 @@ export function shutdownPersistentWorkers(): void {
   persistentWorkers.idle = [];
 }
 
-function startPersistentWorker(
-  repositoryRoot: string,
-  command: string,
-): PersistentWorker {
+function startPersistentWorker(repositoryRoot: string, command: string): PersistentWorker {
   const child = spawn(process.execPath, [command, "--internal-worker-server"], {
     cwd: repositoryRoot,
     stdio: ["ignore", "inherit", "inherit", "ipc"],
   });
   const worker: PersistentWorker = { child, uses: 0 };
   persistentWorkers.all.add(worker);
-  child.on(
-    "message",
-    (message: { id: number; ok: boolean; error?: string }) => {
-      const pending = worker.pending;
-      if (!pending || pending.id !== message.id) return;
-      worker.pending = undefined;
-      if (message.ok) pending.resolve();
-      else pending.reject(new Error(message.error ?? "Worker failed"));
-    },
-  );
+  child.on("message", (message: { id: number; ok: boolean; error?: string }) => {
+    const pending = worker.pending;
+    if (!pending || pending.id !== message.id) return;
+    worker.pending = undefined;
+    if (message.ok) pending.resolve();
+    else pending.reject(new Error(message.error ?? "Worker failed"));
+  });
   child.once("exit", (code) => {
     persistentWorkers.all.delete(worker);
-    persistentWorkers.idle = persistentWorkers.idle.filter(
-      (item) => item !== worker,
-    );
+    persistentWorkers.idle = persistentWorkers.idle.filter((item) => item !== worker);
     worker.pending?.reject(new Error(`Worker exited with code ${code}`));
     worker.pending = undefined;
   });
@@ -610,12 +510,7 @@ async function runPersistentWorker(
   command: string,
 ): Promise<ProjectResult> {
   const repositoryRoot = request.repositoryRoot;
-  const scratch = join(
-    repositoryRoot,
-    "node_modules",
-    ".cache",
-    "typespec-arm-resource-data",
-  );
+  const scratch = join(repositoryRoot, "node_modules", ".cache", "typespec-arm-resource-data");
   await mkdir(scratch, { recursive: true });
   const id = createHash("sha256")
     .update(`${request.project.root}\0${request.reportDirectory}`)
@@ -624,9 +519,7 @@ async function runPersistentWorker(
   const input = join(scratch, `${id}.request.json`);
   const output = join(scratch, `${id}.result.json`);
   await writeFile(input, JSON.stringify(request));
-  const worker =
-    persistentWorkers.idle.pop() ??
-    startPersistentWorker(repositoryRoot, command);
+  const worker = persistentWorkers.idle.pop() ?? startPersistentWorker(repositoryRoot, command);
   worker.uses++;
   try {
     await new Promise<void>((resolvePromise, reject) => {
@@ -668,16 +561,9 @@ async function runWorkerProcess<T>(
   request: unknown,
   timeoutMs: number,
   mode: string,
-  command = fileURLToPath(
-    new URL("../cmd/typespec-arm-resource-data.js", import.meta.url),
-  ),
+  command = fileURLToPath(new URL("../cmd/typespec-arm-resource-data.js", import.meta.url)),
 ): Promise<T> {
-  const scratch = join(
-    repositoryRoot,
-    "node_modules",
-    ".cache",
-    "typespec-arm-resource-data",
-  );
+  const scratch = join(repositoryRoot, "node_modules", ".cache", "typespec-arm-resource-data");
   await mkdir(scratch, { recursive: true });
   const id = createHash("sha256").update(cacheKey).digest("hex").slice(0, 16);
   const input = join(scratch, `${id}.request.json`);
@@ -729,9 +615,7 @@ async function runPool<T, R>(
       results[index] = await execute(items[index]);
     }
   }
-  await Promise.all(
-    Array.from({ length: Math.min(concurrency, items.length) }, worker),
-  );
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
   return results;
 }
 
@@ -788,9 +672,7 @@ async function writeStatusOnly(
 ): Promise<void> {
   const contentForHash = structuredClone(result);
   contentForHash.outputHashes.statusJson = "";
-  result.outputHashes.statusJson = sha256(
-    `${JSON.stringify(contentForHash, null, 2)}\n`,
-  );
+  result.outputHashes.statusJson = sha256(`${JSON.stringify(contentForHash, null, 2)}\n`);
   await replaceDirectory(
     projectOutputDirectory(repositoryRoot, result.projectRoot, reportDirectory),
     { "status.json": `${JSON.stringify(result, null, 2)}\n` },
@@ -801,21 +683,15 @@ async function reconcileInventory(
   repositoryRoot: string,
   inventory: ProjectInventory[],
 ): Promise<InventoryReconciliation> {
-  const configured = await findTypeSpecProjects(
-    join(repositoryRoot, "specification"),
-  );
+  const configured = await findTypeSpecProjects(join(repositoryRoot, "specification"));
   const configuredRelative = configured.map((path) =>
     relative(repositoryRoot, path).split(sep).join("/"),
   );
-  const configuredArm = configuredRelative.filter((path) =>
-    path.includes("/resource-manager/"),
-  );
+  const configuredArm = configuredRelative.filter((path) => path.includes("/resource-manager/"));
   const discovered = new Set(inventory.map((project) => project.root));
   const configuredSet = new Set(configuredArm);
   const missing = configuredArm.filter((path) => !discovered.has(path));
-  const reportOnly = [...discovered]
-    .filter((path) => !configuredSet.has(path))
-    .sort();
+  const reportOnly = [...discovered].filter((path) => !configuredSet.has(path)).sort();
   return {
     configuredTypeSpecProjects: configuredRelative.length,
     configuredArmProjects: configuredArm.length,
@@ -835,9 +711,7 @@ async function reconcileInventory(
 function assertManifestArithmetic(manifest: Manifest): void {
   const expected = createSummary(manifest.projects);
   if (JSON.stringify(expected) !== JSON.stringify(manifest.summary)) {
-    throw new Error(
-      "Manifest summary arithmetic does not match project records.",
-    );
+    throw new Error("Manifest summary arithmetic does not match project records.");
   }
   if (
     new Set(manifest.projects.map((project) => project.projectRoot)).size !==
@@ -856,18 +730,14 @@ function assertPinnedSourceLinks(manifest: Manifest): void {
       ...diagnostic.correlatedResources.flatMap((resource) => [
         resource.resourceDefinition,
         resource.authoredSource,
-        ...resource.operations.map(
-          (operation) => operation.operationDefinition,
-        ),
+        ...resource.operations.map((operation) => operation.operationDefinition),
       ]),
     ]),
   );
-  const prefix = `https://github.com/Azure/azure-rest-api-specs/blob/${manifest.sourceSha}/`;
+  const prefix = `https://github.com/${manifest.repository}/blob/${manifest.sourceSha}/`;
   for (const url of urls.filter(Boolean)) {
     if (!url.startsWith(prefix)) {
-      throw new Error(
-        `Source link is not pinned to ${manifest.sourceSha}: ${url}`,
-      );
+      throw new Error(`Source link is not pinned to ${manifest.sourceSha}: ${url}`);
     }
   }
 }
@@ -879,16 +749,8 @@ export async function validateGeneratedReport(
   assertManifestArithmetic(manifest);
   assertPinnedSourceLinks(manifest);
   for (const project of manifest.projects) {
-    if (
-      !(await validateStoredResult(
-        repositoryRoot,
-        project,
-        manifest.reportDirectory,
-      ))
-    ) {
-      throw new Error(
-        `Generated output validation failed for ${project.projectRoot}.`,
-      );
+    if (!(await validateStoredResult(repositoryRoot, project, manifest.reportDirectory))) {
+      throw new Error(`Generated output validation failed for ${project.projectRoot}.`);
     }
     if (!project.outputHashes.readmeMd) continue;
     const projectDirectory = projectOutputDirectory(
@@ -896,10 +758,7 @@ export async function validateGeneratedReport(
       project.projectRoot,
       manifest.reportDirectory,
     );
-    const projectReadme = await readFile(
-      join(projectDirectory, "README.md"),
-      "utf8",
-    );
+    const projectReadme = await readFile(join(projectDirectory, "README.md"), "utf8");
     for (const match of projectReadme.matchAll(/\]\(([^)]+)\)/g)) {
       const target = match[1];
       if (/^[a-z]+:/i.test(target) || target.startsWith("#")) continue;
@@ -909,10 +768,7 @@ export async function validateGeneratedReport(
       }
     }
   }
-  const aggregateDirectory = aggregateOutputDirectory(
-    repositoryRoot,
-    manifest.reportDirectory,
-  );
+  const aggregateDirectory = aggregateOutputDirectory(repositoryRoot, manifest.reportDirectory);
   const readme = await readFile(join(aggregateDirectory, "README.md"), "utf8");
   if (sha256(readme) !== manifest.aggregateOutputHashes.readmeMd) {
     throw new Error("Aggregate README hash does not match the manifest.");
@@ -934,13 +790,9 @@ export async function writeOperationSummary(
   const root = resolve(repositoryRoot);
   const report = validateReportDirectoryName(reportDirectory);
   const directory = aggregateOutputDirectory(root, report);
-  const manifest = JSON.parse(
-    await readFile(join(directory, "manifest.json"), "utf8"),
-  ) as Manifest;
+  const manifest = JSON.parse(await readFile(join(directory, "manifest.json"), "utf8")) as Manifest;
   if (manifest.reportDirectory !== report || manifest.reportId !== report) {
-    throw new Error(
-      "Report manifest does not match the requested report directory.",
-    );
+    throw new Error("Report manifest does not match the requested report directory.");
   }
   const summary = createOperationExecutiveSummary(manifest);
   await validateGeneratedReport(root, manifest);
@@ -951,21 +803,15 @@ export async function readBicepParityInputs(
   directory: string,
   reportUrl: string,
 ): Promise<BicepParityInputs> {
-  if (
-    !/^https:\/\/github\.com\/[^/]+\/[^/]+\/(blob|tree)\/[^/]+\/.+[^/]$/.test(
-      reportUrl,
-    )
-  ) {
+  if (!/^https:\/\/github\.com\/[^/]+\/[^/]+\/(blob|tree)\/[^/]+\/.+[^/]$/.test(reportUrl)) {
     throw new Error(
       "--bicep-parity-url must be an https GitHub URL of the Bicep report directory.",
     );
   }
   const files = ["manifest.json", "poro-gaps.json", "findings.json"] as const;
-  const contents = await Promise.all(
-    files.map((file) => readFile(join(directory, file), "utf8")),
-  );
-  const [bicepManifest, poroGaps, bicepFindings] = contents.map(
-    (content): unknown => JSON.parse(content),
+  const contents = await Promise.all(files.map((file) => readFile(join(directory, file), "utf8")));
+  const [bicepManifest, poroGaps, bicepFindings] = contents.map((content): unknown =>
+    JSON.parse(content),
   ) as [
     { date?: string; specsCommit?: string; bicepTypesCommit?: string },
     { gaps?: BicepGap[] },
@@ -978,18 +824,14 @@ export async function readBicepParityInputs(
     !Array.isArray(poroGaps.gaps) ||
     !Array.isArray(bicepFindings.folders)
   ) {
-    throw new Error(
-      `${directory} does not contain a supported Bicep parity report.`,
-    );
+    throw new Error(`${directory} does not contain a supported Bicep parity report.`);
   }
   return {
     reportUrl,
     reportDate: bicepManifest.date,
     specsCommit: bicepManifest.specsCommit!,
     bicepTypesCommit: bicepManifest.bicepTypesCommit!,
-    inputHashes: Object.fromEntries(
-      files.map((file, index) => [file, sha256(contents[index])]),
-    ),
+    inputHashes: Object.fromEntries(files.map((file, index) => [file, sha256(contents[index])])),
     gaps: poroGaps.gaps,
     folders: bicepFindings.folders,
   };
@@ -1004,35 +846,23 @@ export async function writeBicepParity(
   const root = resolve(repositoryRoot);
   const report = validateReportDirectoryName(reportDirectory);
   const directory = aggregateOutputDirectory(root, report);
-  const manifest = JSON.parse(
-    await readFile(join(directory, "manifest.json"), "utf8"),
-  ) as Manifest;
+  const manifest = JSON.parse(await readFile(join(directory, "manifest.json"), "utf8")) as Manifest;
   if (
     manifest.reportDirectory !== report ||
     manifest.reportId !== report ||
     manifest.analysis.ruleCode !== actionAttachmentRuleCode
   ) {
-    throw new Error(
-      "Bicep parity enrichment requires an arm-resource-action-attachment report.",
-    );
+    throw new Error("Bicep parity enrichment requires an arm-resource-action-attachment report.");
   }
   delete manifest.bicepParity;
-  const inputs = await readBicepParityInputs(
-    resolve(bicepDirectory),
-    bicepReportUrl,
-  );
-  const operationsByProject = new Map<
-    string,
-    ReturnType<typeof operationRowsFromCsv>
-  >();
+  const inputs = await readBicepParityInputs(resolve(bicepDirectory), bicepReportUrl);
+  const operationsByProject = new Map<string, ReturnType<typeof operationRowsFromCsv>>();
   for (const project of manifest.projects) {
     if (!project.outputHashes.operationsCsv) continue;
     const output = projectOutputDirectory(root, project.projectRoot, report);
     const csv = await readFile(join(output, "operations.csv"), "utf8");
     if (sha256(csv) !== project.outputHashes.operationsCsv) {
-      throw new Error(
-        `operations.csv hash does not match for ${project.projectRoot}.`,
-      );
+      throw new Error(`operations.csv hash does not match for ${project.projectRoot}.`);
     }
     operationsByProject.set(project.projectRoot, operationRowsFromCsv(csv));
   }
@@ -1043,23 +873,15 @@ export async function writeBicepParity(
     const readme = createProjectReadme(project, parity);
     project.outputHashes.readmeMd = sha256(readme);
     project.outputHashes.statusJson = "";
-    project.outputHashes.statusJson = sha256(
-      `${JSON.stringify(project, null, 2)}\n`,
-    );
+    project.outputHashes.statusJson = sha256(`${JSON.stringify(project, null, 2)}\n`);
     await atomicWriteFile(join(output, "README.md"), readme);
-    await atomicWriteFile(
-      join(output, "status.json"),
-      `${JSON.stringify(project, null, 2)}\n`,
-    );
+    await atomicWriteFile(join(output, "status.json"), `${JSON.stringify(project, null, 2)}\n`);
   }
   manifest.bicepParity = parity;
   const readme = createReadme(manifest, report);
   manifest.aggregateOutputHashes.readmeMd = sha256(readme);
   await atomicWriteFile(join(directory, "README.md"), readme);
-  await atomicWriteFile(
-    join(directory, "manifest.json"),
-    `${JSON.stringify(manifest, null, 2)}\n`,
-  );
+  await atomicWriteFile(join(directory, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
   await validateGeneratedReport(root, manifest);
   return manifest;
 }
@@ -1077,29 +899,23 @@ export async function writeOperationCategories(
   const root = resolve(repositoryRoot);
   const report = validateReportDirectoryName(reportDirectory);
   const directory = aggregateOutputDirectory(root, report);
-  const manifestContent = await readFile(
-    join(directory, "manifest.json"),
-    "utf8",
-  );
+  const manifestContent = await readFile(join(directory, "manifest.json"), "utf8");
   const manifest = JSON.parse(manifestContent) as Manifest;
   if (
     manifest.reportDirectory !== report ||
     manifest.reportId !== report ||
     manifest.analysis.ruleCode !== providerOrResourceRuleCode
   ) {
-    throw new Error(
-      "The requested directory does not contain an operation-rule report.",
-    );
+    throw new Error("The requested directory does not contain an operation-rule report.");
   }
   await validateGeneratedReport(root, manifest);
-  const [compilerVersion, armVersion, lock, toolSourceHash, toolSourceCommit] =
-    await Promise.all([
-      packageVersion(root, "@typespec/compiler"),
-      packageVersion(root, "@azure-tools/typespec-azure-resource-manager"),
-      readFile(join(root, "pnpm-lock.yaml")),
-      reportToolSourceHash(),
-      gitSha(root, options.toolSourceCommit),
-    ]);
+  const [compilerVersion, armVersion, lock, toolSourceHash, toolSourceCommit] = await Promise.all([
+    packageVersion(root, "@typespec/compiler"),
+    packageVersion(root, "@azure-tools/typespec-azure-resource-manager"),
+    readFile(join(root, "pnpm-lock.yaml")),
+    reportToolSourceHash(),
+    gitSha(root, options.toolSourceCommit),
+  ]);
   if (
     compilerVersion !== manifest.compilerVersion ||
     armVersion !== manifest.armLibraryVersion ||
@@ -1109,15 +925,8 @@ export async function writeOperationCategories(
       "Installed compiler, ARM library, or lockfile does not match the original report.",
     );
   }
-  if (
-    !(await inspectTargetRule(
-      armVersion,
-      getRuleDefinition(providerOrResourceRuleCode),
-    ))
-  ) {
-    throw new Error(
-      "The installed ARM library does not contain the original operation rule.",
-    );
+  if (!(await inspectTargetRule(armVersion, getRuleDefinition(providerOrResourceRuleCode)))) {
+    throw new Error("The installed ARM library does not contain the original operation rule.");
   }
   const { stdout: changed } = await execFileAsync(
     "git",
@@ -1129,12 +938,8 @@ export async function writeOperationCategories(
     ["ls-files", "--others", "--exclude-standard", "-z", "--", "specification"],
     { cwd: root, maxBuffer: 100 * 1024 * 1024 },
   );
-  const changedInputs = [
-    ...changed.split("\0"),
-    ...untracked.split("\0"),
-  ].filter(
-    (path) =>
-      /\.(tsp|ya?ml|json)$/i.test(path) && !path.split("/").includes(report),
+  const changedInputs = [...changed.split("\0"), ...untracked.split("\0")].filter(
+    (path) => /\.(tsp|ya?ml|json)$/i.test(path) && !path.split("/").includes(report),
   );
   if (changedInputs.length > 0) {
     throw new Error(
@@ -1145,20 +950,13 @@ export async function writeOperationCategories(
     manifest.projects,
     Math.min(options.concurrency, 8),
     async (project) => {
-      if (
-        !project.outputHashes.resourcesCsv ||
-        !project.outputHashes.operationsCsv
-      ) {
+      if (!project.outputHashes.resourcesCsv || !project.outputHashes.operationsCsv) {
         return { project, resources: [], operations: [], targeted: false };
       }
       const output = projectOutputDirectory(root, project.projectRoot, report);
       const [resources, operations] = await Promise.all([
-        readFile(join(output, "resources.csv"), "utf8").then(
-          resourceRowsFromCsv,
-        ),
-        readFile(join(output, "operations.csv"), "utf8").then(
-          operationRowsFromCsv,
-        ),
+        readFile(join(output, "resources.csv"), "utf8").then(resourceRowsFromCsv),
+        readFile(join(output, "operations.csv"), "utf8").then(operationRowsFromCsv),
       ]);
       return {
         project,
@@ -1168,80 +966,59 @@ export async function writeOperationCategories(
       };
     },
   );
-  const scratch = join(
-    root,
-    "node_modules",
-    ".cache",
-    "typespec-arm-resource-data",
-    "categories",
-  );
+  const scratch = join(root, "node_modules", ".cache", "typespec-arm-resource-data", "categories");
   await mkdir(scratch, { recursive: true });
-  const categorized = await runPool(
-    inputs,
-    options.concurrency,
-    async (input) => {
-      const { project } = input;
-      if (!input.targeted) {
-        return classifyProject(project, [], [], new Map(), "not-targeted");
-      }
-      const cacheId = sha256(
-        JSON.stringify([
-          project.projectRoot,
-          project.sourceSha,
-          project.projectInputHash,
-          project.outputHashes,
-          manifest.reportLockHash,
-          compilerVersion,
-          armVersion,
-          toolSourceHash,
-        ]),
-      );
-      const cacheFile = join(scratch, `${cacheId}.json`);
-      if (options.resume) {
-        try {
-          const cached = JSON.parse(
-            await readFile(cacheFile, "utf8"),
-          ) as CategoryProject;
-          if (
-            cached.projectRoot === project.projectRoot &&
-            cached.semanticCheck === "succeeded"
-          ) {
-            console.log(`category-cached           ${project.projectRoot}`);
-            return cached;
-          }
-        } catch (error) {
-          if (!(
-            error instanceof Error &&
-            "code" in error &&
-            error.code === "ENOENT"
-          ))
-            throw error;
-        }
-      }
+  const categorized = await runPool(inputs, options.concurrency, async (input) => {
+    const { project } = input;
+    if (!input.targeted) {
+      return classifyProject(project, [], [], new Map(), "not-targeted");
+    }
+    const cacheId = sha256(
+      JSON.stringify([
+        project.projectRoot,
+        project.sourceSha,
+        project.projectInputHash,
+        project.outputHashes,
+        manifest.reportLockHash,
+        compilerVersion,
+        armVersion,
+        toolSourceHash,
+      ]),
+    );
+    const cacheFile = join(scratch, `${cacheId}.json`);
+    if (options.resume) {
       try {
-        const request: CategoryWorkerRequest = {
-          repositoryRoot: root,
-          project,
-        };
-        const result = await runWorkerProcess<CategoryProject>(
-          root,
-          `${project.projectRoot}\0${report}\0category`,
-          request,
-          options.timeoutMs,
-          "--internal-category-worker",
-        );
-        await atomicWriteFile(cacheFile, JSON.stringify(result));
-        console.log(`category-assessed         ${project.projectRoot}`);
-        return result;
+        const cached = JSON.parse(await readFile(cacheFile, "utf8")) as CategoryProject;
+        if (cached.projectRoot === project.projectRoot && cached.semanticCheck === "succeeded") {
+          console.log(`category-cached           ${project.projectRoot}`);
+          return cached;
+        }
       } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        console.error(
-          `category-failed           ${project.projectRoot}: ${message}`,
-        );
-        return classifyProject(project, [], [], new Map(), "failed", message);
+        if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
       }
-    },
-  );
+    }
+    try {
+      const request: CategoryWorkerRequest = {
+        repositoryRoot: root,
+        sourceRepository: manifest.repository,
+        project,
+      };
+      const result = await runWorkerProcess<CategoryProject>(
+        root,
+        `${project.projectRoot}\0${report}\0category`,
+        request,
+        options.timeoutMs,
+        "--internal-category-worker",
+      );
+      await atomicWriteFile(cacheFile, JSON.stringify(result));
+      console.log(`category-assessed         ${project.projectRoot}`);
+      return result;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`category-failed           ${project.projectRoot}: ${message}`);
+      return classifyProject(project, [], [], new Map(), "failed", message);
+    }
+  });
   const categoryReport: CategoryReport = {
     schemaVersion: 1,
     sourceSha: manifest.sourceSha,
@@ -1251,21 +1028,15 @@ export async function writeOperationCategories(
     generationTimestamp: new Date().toISOString(),
     projects: categorized,
   };
-  const projects = new Map(
-    manifest.projects.map((project) => [project.projectRoot, project]),
-  );
+  const projects = new Map(manifest.projects.map((project) => [project.projectRoot, project]));
   for (const result of categorized) {
     if (result.findings.length === 0) continue;
     const project = projects.get(result.projectRoot);
-    if (!project)
-      throw new Error(`Unknown categorized project ${result.projectRoot}.`);
+    if (!project) throw new Error(`Unknown categorized project ${result.projectRoot}.`);
     const markdown = createCategoryProjectReadme(project, result);
     result.outputHash = sha256(markdown);
     await atomicWriteFile(
-      join(
-        projectOutputDirectory(root, project.projectRoot, report),
-        "CATEGORIES.md",
-      ),
+      join(projectOutputDirectory(root, project.projectRoot, report), "CATEGORIES.md"),
       markdown,
     );
   }
@@ -1281,9 +1052,10 @@ export async function writeOperationCategories(
 
 export async function runReports(options: RunOptions): Promise<Manifest> {
   const repositoryRoot = resolve(options.repositoryRoot);
-  const reportDirectory = validateReportDirectoryName(
-    options.reportDirectory ?? "resource-data",
+  const sourceRepository = validateSourceRepository(
+    options.sourceRepository ?? defaultSourceRepository,
   );
+  const reportDirectory = validateReportDirectoryName(options.reportDirectory ?? "resource-data");
   const ruleDefinition = getRuleDefinition(options.rule);
   const armLibraryProvenance = options.armLibraryProvenance
     ? validateArmLibraryProvenance(options.armLibraryProvenance)
@@ -1312,24 +1084,15 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
     gitTimestamp(repositoryRoot, sourceRef),
     gitSha(repositoryRoot, toolSourceRef),
     packageVersion(repositoryRoot, "@typespec/compiler"),
-    packageVersion(
-      repositoryRoot,
-      "@azure-tools/typespec-azure-resource-manager",
-    ),
-    packageVersion(
-      repositoryRoot,
-      "@azure-tools/typespec-azure-rulesets-original",
-    ),
+    packageVersion(repositoryRoot, "@azure-tools/typespec-azure-resource-manager"),
+    packageVersion(repositoryRoot, "@azure-tools/typespec-azure-rulesets-original"),
     packageVersion(repositoryRoot, reportToolPackage),
     reportToolSourceHash(),
     readFile(join(repositoryRoot, "pnpm-lock.yaml")),
     gitFile(repositoryRoot, sourceRef, "pnpm-lock.yaml"),
     pnpmVersion(repositoryRoot),
   ]);
-  if (
-    armLibraryProvenance &&
-    armLibraryVersion !== armLibraryProvenance.packageVersion
-  ) {
+  if (armLibraryProvenance && armLibraryVersion !== armLibraryProvenance.packageVersion) {
     throw new Error(
       `Installed ARM library version ${armLibraryVersion} does not match provenance version ${armLibraryProvenance.packageVersion}.`,
     );
@@ -1338,34 +1101,20 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
   const reportLockHash = sha256(reportLock);
   const targetRule = await inspectTargetRule(armLibraryVersion, ruleDefinition);
   const discoveredInventory = await discoverProjects(repositoryRoot);
-  const inventory = filterProjects(
-    discoveredInventory,
-    options.services,
-    options.projects,
-  );
-  const inventoryReconciliation = await reconcileInventory(
-    repositoryRoot,
-    discoveredInventory,
-  );
+  const inventory = filterProjects(discoveredInventory, options.services, options.projects);
+  const inventoryReconciliation = await reconcileInventory(repositoryRoot, discoveredInventory);
   const discoveredByRoot = new Map(
-    discoveredInventory.map((project) => [
-      project.root,
-      project.classification,
-    ]),
+    discoveredInventory.map((project) => [project.root, project.classification]),
   );
-  const aggregateDirectory = aggregateOutputDirectory(
-    repositoryRoot,
-    reportDirectory,
-  );
+  const aggregateDirectory = aggregateOutputDirectory(repositoryRoot, reportDirectory);
   const manifestPath = join(aggregateDirectory, "manifest.json");
   const generationTimestamp = new Date().toISOString();
   let previousProjects: ProjectResult[] = [];
   try {
-    const previous = JSON.parse(
-      await readFile(manifestPath, "utf8"),
-    ) as Manifest;
+    const previous = JSON.parse(await readFile(manifestPath, "utf8")) as Manifest;
     if (
       previous.schemaVersion === 9 &&
+      previous.repository === sourceRepository &&
       previous.sourceSha === sourceSha &&
       previous.sourceLockHash === sourceLockHash &&
       previous.reportLockHash === reportLockHash &&
@@ -1376,8 +1125,7 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
       previous.armLibraryVersion === armLibraryVersion &&
       previous.rulesetVersion === rulesetVersion &&
       JSON.stringify(previous.analysis) === JSON.stringify(analysis) &&
-      JSON.stringify(previous.armLibraryProvenance) ===
-        JSON.stringify(armLibraryProvenance)
+      JSON.stringify(previous.armLibraryProvenance) === JSON.stringify(armLibraryProvenance)
     ) {
       previousProjects = previous.projects;
     }
@@ -1399,24 +1147,17 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
     ...(armLibraryProvenance ? { armLibraryProvenance } : {}),
     analysis,
   };
-  const serviceFilters = new Set(
-    options.services.map((value) => value.toLowerCase()),
-  );
-  const projectFilters = options.projects.map((value) =>
-    value.replaceAll("\\", "/"),
-  );
+  const serviceFilters = new Set(options.services.map((value) => value.toLowerCase()));
+  const projectFilters = options.projects.map((value) => value.replaceAll("\\", "/"));
   const isInRequestedScope = (result: ProjectResult) =>
-    (serviceFilters.size === 0 ||
-      serviceFilters.has(result.service.toLowerCase())) &&
+    (serviceFilters.size === 0 || serviceFilters.has(result.service.toLowerCase())) &&
     (projectFilters.length === 0 ||
       projectFilters.some((filter) => result.projectRoot.includes(filter)));
   const skipped = inventory
     .filter((project) => project.classification === "client-only")
     .map((project) => emptyResult(project, "skipped-client-only", base));
   await Promise.all(
-    skipped.map((result) =>
-      writeStatusOnly(repositoryRoot, result, reportDirectory),
-    ),
+    skipped.map((result) => writeStatusOnly(repositoryRoot, result, reportDirectory)),
   );
   const blocked =
     targetRule === undefined
@@ -1430,20 +1171,17 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
           )
       : [];
   await Promise.all(
-    blocked.map((result) =>
-      writeStatusOnly(repositoryRoot, result, reportDirectory),
-    ),
+    blocked.map((result) => writeStatusOnly(repositoryRoot, result, reportDirectory)),
   );
   const requests =
     targetRule === undefined
       ? []
       : await runPool(
-          inventory.filter(
-            (project) => project.classification === "main-bearing",
-          ),
+          inventory.filter((project) => project.classification === "main-bearing"),
           options.concurrency,
           async (project): Promise<WorkerRequest> => ({
             repositoryRoot,
+            sourceRepository,
             project,
             sourceSha,
             sourceLockHash,
@@ -1473,9 +1211,7 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
           discoveredByRoot.get(result.projectRoot) === result.classification,
       )
       .map(async (result) =>
-        (await validateStoredResult(repositoryRoot, result, reportDirectory))
-          ? result
-          : undefined,
+        (await validateStoredResult(repositoryRoot, result, reportDirectory)) ? result : undefined,
       ),
   );
   const completed = new Map(
@@ -1483,15 +1219,14 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
       .filter((result): result is ProjectResult => result !== undefined)
       .map((result) => [result.projectRoot, result]),
   );
-  for (const result of [...skipped, ...blocked])
-    completed.set(result.projectRoot, result);
+  for (const result of [...skipped, ...blocked]) completed.set(result.projectRoot, result);
   const createManifest = (): Manifest => {
     const projects = [...completed.values()].sort((left, right) =>
       left.projectRoot.localeCompare(right.projectRoot),
     );
     return {
       schemaVersion: 9,
-      repository: "Azure/azure-rest-api-specs",
+      repository: sourceRepository,
       sourceSha,
       sourceTimestamp,
       generationTimestamp,
@@ -1530,25 +1265,17 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
       projects,
     };
   };
-  await atomicWriteFile(
-    manifestPath,
-    `${JSON.stringify(createManifest(), null, 2)}\n`,
-  );
+  await atomicWriteFile(manifestPath, `${JSON.stringify(createManifest(), null, 2)}\n`);
   let checkpointWrite = Promise.resolve();
   enablePersistentWorkers();
   try {
     await runPool(requests, options.concurrency, async (request) => {
-      let result = options.resume
-        ? await canResume(repositoryRoot, request)
-        : undefined;
+      let result = options.resume ? await canResume(repositoryRoot, request) : undefined;
       if (!result) {
         try {
           result = await runChild(request, options.timeoutMs);
         } catch (error) {
-          if (
-            error instanceof Error &&
-            error.message.startsWith("Project timed out")
-          ) {
+          if (error instanceof Error && error.message.startsWith("Project timed out")) {
             try {
               result = await runChild(request, options.timeoutMs * 2);
             } catch (retryError) {
@@ -1563,10 +1290,7 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
       }
       completed.set(result.projectRoot, result);
       checkpointWrite = checkpointWrite.then(() =>
-        atomicWriteFile(
-          manifestPath,
-          `${JSON.stringify(createManifest(), null, 2)}\n`,
-        ),
+        atomicWriteFile(manifestPath, `${JSON.stringify(createManifest(), null, 2)}\n`),
       );
       await checkpointWrite;
       console.log(`${result.status.padEnd(24)} ${result.projectRoot}`);
@@ -1584,24 +1308,14 @@ export async function runReports(options: RunOptions): Promise<Manifest> {
   await validateGeneratedReport(repositoryRoot, manifest);
   const summaryPath = join(dirname(manifestPath), "SUMMARY.md");
   if (ruleDefinition.code === providerOrResourceRuleCode) {
-    await atomicWriteFile(
-      summaryPath,
-      createOperationExecutiveSummary(manifest),
-    );
+    await atomicWriteFile(summaryPath, createOperationExecutiveSummary(manifest));
   } else {
     try {
-      if (
-        (await readFile(summaryPath, "utf8")).startsWith(operationSummaryMarker)
-      ) {
+      if ((await readFile(summaryPath, "utf8")).startsWith(operationSummaryMarker)) {
         await rm(summaryPath);
       }
     } catch (error) {
-      if (!(
-        error instanceof Error &&
-        "code" in error &&
-        error.code === "ENOENT"
-      ))
-        throw error;
+      if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
     }
   }
   return manifest;

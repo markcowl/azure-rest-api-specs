@@ -26,6 +26,7 @@ import {
   targetDiagnosticsJson,
 } from "./report.ts";
 import {
+  defaultSourceRepository,
   type AnalysisConfiguration,
   type ArmLibraryProvenance,
   type DiagnosticSummary,
@@ -129,6 +130,7 @@ async function validateConfiguredRuleset(
 
 export interface WorkerRequest {
   repositoryRoot: string;
+  sourceRepository?: string;
   project: ProjectInventory;
   sourceSha: string;
   sourceLockHash: string;
@@ -269,6 +271,7 @@ export async function runWorker(request: WorkerRequest): Promise<ProjectResult> 
         request.sourceSha,
         request.analysis.ruleCode,
         program,
+        request.sourceRepository ?? defaultSourceRepository,
       );
       const known = new Set(
         allDiagnostics.map((diagnostic) =>
@@ -335,6 +338,7 @@ export async function runWorker(request: WorkerRequest): Promise<ProjectResult> 
         provider.resources ?? [],
         request.repositoryRoot,
         request.sourceSha,
+        request.sourceRepository ?? defaultSourceRepository,
       );
     } catch (error) {
       throw Object.assign(
