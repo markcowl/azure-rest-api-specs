@@ -939,6 +939,9 @@ importers:
       '@azure-tools/tsp-client-tests':
         specifier: workspace:*
         version: link:tsp-client-tests
+      '@azure-tools/typespec-arm-resource-data-report':
+        specifier: workspace:*
+        version: link:typespec-arm-resource-data
       '@azure-tools/typespec-migration-validation':
         specifier: workspace:*
         version: link:typespec-migration-validation
@@ -1164,6 +1167,24 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+
+  eng/tools/typespec-arm-resource-data:
+    dependencies:
+      '@azure-tools/specs-shared':
+        specifier: workspace:*
+        version: link:../../../.github/shared
+      '@azure-tools/typespec-azure-resource-manager':
+        specifier: 'catalog:'
+        version: 0.75.1(62efb916e1334d9d0c4065ef1786c585)
+      '@typespec/compiler':
+        specifier: 'catalog:'
+        version: 1.19.0(@types/node@26.6.11)
+      '@typespec/http':
+        specifier: 'catalog:'
+        version: 1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11)))
+      '@typespec/rest':
+        specifier: 'catalog:'
+        version: 0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@26.6.11))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))))
 
   eng/tools/typespec-migration-validation:
     dependencies:
