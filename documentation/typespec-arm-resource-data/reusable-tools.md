@@ -62,6 +62,21 @@ node eng/tools/typespec-arm-resource-data/cmd/typespec-arm-resource-data.js \
   --source-repository Azure/azure-rest-api-specs-pr
 ```
 
+Compare two completed `no-resource-name-conflict` reports after copying them into one publication
+checkout:
+
+```console
+node .github/scripts/compare-no-resource-name-conflict-reports.mjs \
+  --root . \
+  --main-report Report_YYYYMMDD_no-resource-name-conflict-main \
+  --comparison-report Report_YYYYMMDD_no-resource-name-conflict-rpsaas \
+  --output-directory Report_YYYYMMDD_no-resource-name-conflict-main-vs-rpsaas
+```
+
+The comparison validates revision-pinned source links, preserves each repository's provenance,
+classifies shared and branch-only findings, and emits project-level and per-finding remediation
+guidance plus machine-readable JSON.
+
 For a provider-operation report, select `--rule provider-or-resource-operation`. To regenerate its
 compact summary without compiling projects, use `--operation-summary` with the same
 `--report-directory`. To create a category key and grouped per-spec findings with recommended
