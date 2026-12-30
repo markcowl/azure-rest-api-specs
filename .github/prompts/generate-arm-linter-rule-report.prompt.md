@@ -51,9 +51,9 @@ Use the tracked custom tool when it exists in the selected source snapshot. Othe
 reference implementation:
 
 - Repository: `markcowl/azure-rest-api-specs`
-- Commit: `59e16c42bb15e830d4c7cffc126a2ef2beae0b81`
+- Commit: `991895ea98ad3281594fbdb3ac298571ef55f151`
 - Path: `eng/tools/typespec-arm-resource-data/`
-- Package: `@azure-tools/typespec-arm-resource-data-report@1.4.0`
+- Package: `@azure-tools/typespec-arm-resource-data-report@1.8.0`
 - Reference output:
   `documentation/typespec-arm-resource-data/Report_20261106/`
 
