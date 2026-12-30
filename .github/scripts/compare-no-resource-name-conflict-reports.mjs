@@ -81,7 +81,9 @@ function operationName(finding) {
 
 function targetPath(finding) {
   const operation = finding.triggerOperation ?? finding.operation;
-  if (!operation) return finding.conflictingInstancePaths?.[0];
+  if (!operation) {
+    throw new Error(`Finding ${finding.findingId} has no trigger-operation evidence.`);
+  }
   for (const resource of finding.correlatedResources ?? []) {
     if (
       resource.operations?.some(
@@ -93,32 +95,67 @@ function targetPath(finding) {
       return resource.resourceInstancePath;
     }
   }
-  return finding.conflictingInstancePaths?.[0];
+  throw new Error(
+    `Finding ${finding.findingId} does not correlate trigger operation ${operation.name} to a resource path.`,
+  );
+}
+
+function recommendedLogicalName(finding) {
+  return new Map([
+    ["NRNC-CA49989EB7A4", "RaiExternalSafetyProvider"],
+    ["NRNC-074B9D98E2E0", "ApplyUpdateGrandParent"],
+    ["NRNC-2E99435B7C92", "ApplyUpdateParent"],
+    ["NRNC-7D40CFCC667A", "ConfigurationAssignmentParent"],
+    ["NRNC-480F026D2F06", "PolicyRemediationResourceGroup"],
+    ["NRNC-62D402899987", "PolicyAttestationSubscription"],
+    ["NRNC-836C68F3BC81", "PolicyRemediationManagementGroup"],
+    ["NRNC-923151AD0B18", "PolicyAttestationResourceGroup"],
+    ["NRNC-F68EC7E0B51F", "PolicyRemediationSubscription"],
+  ]).get(finding.findingId);
 }
 
 function fixText(finding) {
   const operation = markdownCode(operationName(finding));
   const path = markdownCode(finding.targetPath ?? "the indicated resource path");
+  const suggestedName = recommendedLogicalName(finding);
+  const nameGuidance = suggestedName
+    ? ` using a logical name such as ${markdownCode(suggestedName)}`
+    : "";
   if (finding.recommendationKind === "add-template-resource-name") {
     const template = finding.operation?.templateName
       ? markdownCode(finding.operation.templateName)
       : "the indicated Legacy operation template";
-    return `Pass a route-specific \`OverrideResourceName\` through ${template} for ${operation}, and use that same name for every lifecycle/list operation resolving to ${path}.`;
+    const accountGuard =
+      finding.findingId === "NRNC-CA49989EB7A4"
+        ? " Keep `listByResourceGroup` and the existing `Accounts` lifecycle operations on `CognitiveServicesAccount`."
+        : "";
+    return `Pass a route-specific \`OverrideResourceName\` through ${template} for ${operation}${nameGuidance}, and use that same name for every operation, including actions, whose route resolves to ${path}.${accountGuard}`;
   }
   if (finding.recommendationKind === "override-operation-resource-name") {
-    const operationType = markdownCode(finding.operation?.kind ?? "the existing operation type");
-    return `Apply \`@Azure.ResourceManager.Legacy.nonStandardResourceOperation\` to ${operation} with ${operationType} and a route-specific \`resourceName\`; reuse that name for every operation resolving to ${path}.`;
+    if (finding.projectRoot.includes("/Microsoft.Marketplace/")) {
+      const decorator = markdownCode(
+        `@armResourceRead(${finding.resourceName}, "<route-specific-name>")`,
+      );
+      return `Set the optional resource-name argument on the existing decorator for ${operation}, for example ${decorator}; reuse that name for every operation whose route resolves to ${path}.`;
+    }
+    const decorator = markdownCode(
+      `@Azure.ResourceManager.Legacy.nonStandardResourceOperation(${finding.resourceName}, #{ operationType: "${finding.operation?.kind ?? "<existing-operation-type>"}", resourceName: "<route-specific-name>" })`,
+    );
+    return `Apply ${decorator} to ${operation}; reuse that name for every operation whose route resolves to ${path}.`;
   }
   return `Assign a distinct logical resource name to the operation set resolving to ${path}, without changing its route or HTTP contract.`;
 }
 
 function projectFix(findings) {
   const kinds = new Set(findings.map((finding) => finding.recommendationKind));
+  if (findings.every((finding) => finding.projectRoot.includes("/Microsoft.Marketplace/"))) {
+    return "Set distinct resource-name arguments on the existing `@armResourceRead` decorators, consistently per resource path.";
+  }
   if (kinds.size === 1 && kinds.has("add-template-resource-name")) {
     return "Pass distinct `OverrideResourceName` values through the indicated Legacy templates, consistently per resource path.";
   }
   if (kinds.size === 1 && kinds.has("override-operation-resource-name")) {
-    return "Use `Legacy.nonStandardResourceOperation` to assign route-specific `resourceName` values to the indicated custom operations.";
+    return "Use the complete `Legacy.nonStandardResourceOperation` form to assign route-specific `resourceName` values to the indicated custom operations.";
   }
   return "Use template `OverrideResourceName` arguments and `Legacy.nonStandardResourceOperation` overrides as indicated, consistently per resource path.";
 }
@@ -253,6 +290,33 @@ const failedProjects = reports.flatMap((report) =>
     .filter((project) => project.status.startsWith("failed") || project.status === "timed-out")
     .map((project) => ({ ...project, report: report.report, label: report.label })),
 );
+const toolVersions = new Set(reports.map((report) => report.manifest.customTool.packageVersion));
+const compilerVersions = new Set(reports.map((report) => report.manifest.compilerVersion));
+const armVersions = new Set(reports.map((report) => report.manifest.armLibraryVersion));
+if (toolVersions.size !== 1 || compilerVersions.size !== 1 || armVersions.size !== 1) {
+  throw new Error("Compared reports must use the same tool, compiler, and ARM library versions.");
+}
+const [toolVersion] = toolVersions;
+const [compilerVersion] = compilerVersions;
+const [armVersion] = armVersions;
+const mainOnlyProjectCount = mainOnlyProjectRoots.size;
+const mainOnlyInterpretation =
+  absentFromComparison.length === mainOnlyProjectCount
+    ? `All occur in ${absentFromComparison.length} affected projects that are not present in the RPSaaSMaster inventory; this does not establish that RPSaaSMaster fixed them.`
+    : `${absentFromComparison.length} of ${mainOnlyProjectCount} affected projects are not present in the RPSaaSMaster inventory; absence does not establish that RPSaaSMaster fixed them.`;
+const comparisonOnlyProjectRoots = new Set(comparisonOnly.map((finding) => finding.projectRoot));
+const comparisonOnlyStatuses = new Set(
+  comparisonOnlyAgainstMain.map((finding) => finding.mainStatus),
+);
+const comparisonOnlyInterpretation =
+  comparisonOnlyProjectRoots.size === 1 && comparisonOnlyStatuses.size === 1
+    ? `All are in ${markdownCode([...comparisonOnlyProjectRoots][0])}, which is ${markdownCode([...comparisonOnlyStatuses][0])} on main and therefore represents branch-specific divergence.`
+    : `These findings occur in ${comparisonOnlyProjectRoots.size} affected projects; compare each project's main status in the machine-readable report before treating the difference as resolved or introduced.`;
+const comparisonIncomplete = failedProjects.filter((project) => project.label === reports[1].label);
+const comparisonOnlyLowerBound =
+  comparisonIncomplete.length > 0
+    ? ` This is a lower bound because ${comparisonIncomplete.length} RPSaaSMaster project failed compilation and could contain additional findings.`
+    : "";
 
 const comparisonJson = {
   schemaVersion: 1,
@@ -285,22 +349,23 @@ const lines = [
     return `| ${report.label} (${markdownCode(report.manifest.repository)}) | ${markdownCode(report.manifest.sourceSha)} | ${metadata.projectCount} | ${metadata.findingCount} | ${coverage} | [generated report](${relativeLink(outputPath, reportPath(report.report, "README.md"))}) |`;
   }),
   "",
-  "Both reports used `@azure-tools/typespec-arm-resource-data-report@1.8.0`, TypeSpec `1.19.0`, ARM `0.75.1`, and the selected `no-resource-name-conflict` rule only. Source links are pinned to each repository and commit.",
+  `Both reports used ${markdownCode(`@azure-tools/typespec-arm-resource-data-report@${toolVersion}`)}, TypeSpec ${markdownCode(compilerVersion)}, ARM ${markdownCode(armVersion)}, and the selected ${markdownCode("no-resource-name-conflict")} rule only. Source links are pinned to each repository and commit.`,
   "",
   "## Comparison",
   "",
   "| Category | Findings | Interpretation |",
   "| --- | ---: | --- |",
   `| Shared | ${shared.length} | Identical project-qualified findings occur in both snapshots. |`,
-  `| main only | ${mainOnly.length} | All occur in ${absentFromComparison.length} affected projects that are not present in the RPSaaSMaster inventory; this does not establish that RPSaaSMaster fixed them. |`,
-  `| RPSaaSMaster only | ${comparisonOnly.length} | All are in ${markdownCode("Microsoft.Maintenance/Maintenance")}, which is clean on main and therefore represents branch-specific divergence. |`,
+  `| main only | ${mainOnly.length} | ${mainOnlyInterpretation} |`,
+  `| RPSaaSMaster only | ${comparisonOnly.length} | ${comparisonOnlyInterpretation}${comparisonOnlyLowerBound} |`,
   "",
-  "The union contains 60 distinct findings across 22 specs. Fixes must only change logical metadata: preserve routes, HTTP verbs, operation IDs, request/response schemas, API versions, and LRO behavior.",
+  `The union contains ${findings.length} distinct findings across ${projects.length} specs. Fixes must preserve routes, HTTP verbs, operation IDs, request/response schemas, API versions, and LRO behavior. Logical resource names can affect generated SDK type and collection names, so keep the already-shipped path on its existing name when possible and compare generated SDK output before accepting a client-facing rename.`,
   "",
   "## Recommended fix mechanisms",
   "",
-  "- **Legacy template operations:** pass a distinct `OverrideResourceName` for each resource instance path and use it consistently across that path's lifecycle/list operations.",
-  "- **Custom operations:** apply `@Azure.ResourceManager.Legacy.nonStandardResourceOperation` with the existing `operationType` and a route-specific `resourceName`; reuse the same name for operations belonging to the same resolved resource.",
+  "- **Legacy template operations:** pass a distinct `OverrideResourceName` for each resource instance path and use it consistently across every operation on that path, including actions.",
+  "- **Existing ARM resource decorators:** where an operation already uses `@armResourceRead` or another explicit ARM resource decorator, set its optional resource-name argument instead of stacking another decorator.",
+  '- **Other custom operations:** apply the complete `@Azure.ResourceManager.Legacy.nonStandardResourceOperation(ResourceModel, #{ operationType: "...", resourceName: "..." })` form and reuse the same name for operations belonging to the same resolved resource.',
   "- **Do not suppress:** these conflicts represent ambiguous logical resource identities; resolve the metadata instead of suppressing the rule.",
   "",
   "## Affected specs",
@@ -336,6 +401,9 @@ lines.push("## Incomplete coverage", "");
 if (failedProjects.length === 0) {
   lines.push("- None.");
 } else {
+  lines.push(
+    "- Finding counts for any snapshot with an incomplete project are lower bounds; failed projects may contain additional violations.",
+  );
   for (const project of failedProjects) {
     const errors = projectReportPath(project.projectRoot, project.report, "ERRORS.md");
     lines.push(
